@@ -18,9 +18,10 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
   /* verze a nastavení vždy čerstvé z internetu */
   if (/\/(version|config)\.json$/.test(u.pathname)) return;
-  if (e.request.mode === "navigate") {
+  if (e.request.mode === "navigate" && !/\/[^\/]+\.html$/.test(u.pathname.replace(/\/index\.html$/, "/"))) {
     e.respondWith(caches.open(V).then((c) => c.match("./index.html")).then((hit) => hit || fetch(e.request)));
     return;
   }
   e.respondWith(caches.open(V).then((c) => c.match(e.request, { ignoreSearch: true })).then((hit) => hit || fetch(e.request)));
+  /* ostatní stránky (např. soukromi.html) jdou z internetu */
 });
