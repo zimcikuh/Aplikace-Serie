@@ -682,6 +682,20 @@ body.wopen{overflow:hidden}
 .cn small{color:var(--mute);font:12px ui-monospace,Menlo,monospace}
 .fb-ta{display:block;width:100%;margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;resize:vertical}
 .fb-msg{min-height:18px;margin:8px 0 0;font-size:13px;color:var(--bad)}
+
+/* ---------- přihlášení přes Google ---------- */
+.wl-gbox{padding:16px}
+.wl-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 16px;border-radius:999px;
+  background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:600;font-size:16px;font-family:inherit;box-shadow:0 1px 2px rgba(60,64,67,.15)}
+.wl-google:active{background:#f6f8fc}
+.wl-google:disabled{opacity:.7}
+html[data-theme="dark"] .wl-google{background:#131314;color:#e3e3e3;border-color:#8e918f}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .wl-google{background:#131314;color:#e3e3e3;border-color:#8e918f}}
+.wl-note{margin:12px 4px 0;font-size:13px;line-height:1.45;color:var(--mute);text-align:center}
+.wl-alt{margin-top:18px}
+.wl-alt > summary{cursor:pointer;text-align:center;font-size:14px;font-weight:600;color:var(--mute);padding:8px;list-style:none}
+.wl-alt > summary::-webkit-details-marker{display:none}
+.wl-alt[open] > summary{margin-bottom:6px}
 .musb{font-size:13px;color:var(--mute);margin:0 0 10px;line-height:1.45}
 .musb b{color:var(--ink);font-weight:600}
 .rir{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
@@ -2051,18 +2065,19 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "2.0", APP_CHANGES = ["Každý má vlastní Google Tabulku a propojí ji jedním kódem", "Nová verze se ohlásí sama, stačí klepnout na Aktualizovat", "Statistiky s grafy a zápisem měření InBody", "Nový výběr cviků do plánu a nastavení stroje u cviku", "V Nastavení můžeš autorovi poslat nápad nebo chybu"];
+var APP_VER = "2.1", APP_CHANGES = ["Přihlášení přes Google: appka si sama založí Tabulku v tvém Disku", "Nová verze se ohlásí sama, stačí klepnout na Aktualizovat", "Statistiky s grafy a zápisem měření InBody", "Nový výběr cviků do plánu a nastavení stroje u cviku", "V Nastavení můžeš autorovi poslat nápad nebo chybu"];
 var APP_CONF = { stats: "", template: "" };
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
 /* ---------- propojení s vlastní Google Tabulkou (Apps Script) ---------- */
 var CFG = { url: "", key: "" };
-try { var c0 = JSON.parse(localStorage.getItem("cviceni_cfg") || "null"); if (c0 && c0.url && c0.key) CFG = c0; } catch (e) {}
+try { var c0 = JSON.parse(localStorage.getItem("cviceni_cfg") || "null"); if (c0 && (c0.mode === "google" || (c0.url && c0.key))) CFG = c0; } catch (e) {}
 try { var h0 = JSON.parse(localStorage.getItem("cviceni_hist") || "null"); if (h0){ hist = h0.h || {}; histLast = h0.l || {}; histRows = h0.r || {}; } } catch (e) {}
 var SETUP_RE = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec$/;
-function cfgOk(){ return !!(CFG.url && CFG.key); }
+function cfgOk(){ return CFG.mode === "google" ? !!GS.sheet : !!(CFG.url && CFG.key); }
 function call(tool, input){
   if (!cfgOk()) return Promise.reject(new Error("nomcp"));
+  if (CFG.mode === "google") return gCall(tool, input);
   var ctrl = typeof AbortController === "function" ? new AbortController() : null;
   var to = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
   return fetch(CFG.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ key: CFG.key, tool: tool, input: input }), redirect: "follow", signal: ctrl ? ctrl.signal : undefined })
@@ -2103,13 +2118,15 @@ function ensureTabs(force){
 function loadConf(){
   return fetch("config.json", { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (!j) return;
-    APP_CONF = { stats: SETUP_RE.test(j.stats || "") ? j.stats : "", template: /^https:\/\/docs\.google\.com\//.test(j.template || "") ? j.template : "" };
+    APP_CONF = { stats: SETUP_RE.test(j.stats || "") ? j.stats : "", template: /^https:\/\/docs\.google\.com\//.test(j.template || "") ? j.template : "",
+      gid: /^[\w-]+\.apps\.googleusercontent\.com$/.test(j.google_client_id || "") ? j.google_client_id : "" };
     try { localStorage.setItem("serie_conf", JSON.stringify(APP_CONF)); } catch (e) {}
   }).catch(function(){});
 }
 
 function boot(){
   if (!cfgOk()){ setNet("off"); render(); openWelcome(); return Promise.resolve(); }
+  if (CFG.mode === "google" && !gValid()){ render(); afterBoot(); showRelogin(); return Promise.resolve(); }
   setNet("connecting");
   return ensureTabs().then(function(){ return Promise.all([pullExercises(), pullHistory()]); })
     .then(function(){ setNet("ok"); pullBody(); })
@@ -2342,6 +2359,7 @@ function openWelcome(msg){
     var prev = CFG; CFG = cfg;
     ensureTabs(true).then(function(){ return call("get_values", { spreadsheetId: SHEET_ID, range: TAB_LOG + "!A1:A1" }); }).then(function(){
       try { localStorage.setItem("cviceni_cfg", JSON.stringify(CFG)); } catch (e) {}
+      GS.sheet = ""; gSave();
       closeWelcome(); booted = false; boot();
       notice({ id: "conn", icon: "link", tone: "ok", title: "Propojeno", sub: "Tréninky se ukládají do tvé Google Tabulky.", timeout: 4500 });
     }, function(e){
@@ -2385,18 +2403,47 @@ function openWelcome(msg){
     : h("p", null, "Odkaz na šablonu Tabulky ti pošle ten, kdo ti appku doporučil. Dej v ní ", h("b", null, "Vytvořit kopii"), ".");
   function step(n, title, body){ return h("li", { class: "wl-step" }, h("span", { class: "wl-n" }, String(n)), h("div", null, h("h3", null, title), body)); }
 
-  var card = h("div", { class: "wl-in-wrap" },
-    h("div", { class: "wl-hero" },
-      h("img", { class: "wl-logo", alt: "", src: logo ? logo.src : "icon-192.png", width: "76", height: "76" }),
-      h("h1", null, change ? "Změnit propojení" : "Série"),
-      h("p", { class: "wl-lead" }, change ? "Vlož nový propojovací kód ze své Tabulky." : "Tréninkový deník, který ukládá všechno do tvé vlastní Google Tabulky.")),
-    change ? null : h("ol", { class: "wl-steps" },
-      step(1, "Vytvoř si svou Tabulku", step1),
-      step(2, "Získej propojovací kód", h("p", null, "V Tabulce otevři menu ", h("b", null, "Série → Propojit s aplikací"), ". Poprvé tě provede zapnutím skriptu, zabere to asi dvě minuty.")),
-      step(3, "Vlož kód sem", h("p", null, "Kód začíná SERIE- a je jako heslo k tvé Tabulce."))),
-    h("div", { class: "wl-box" }, ta, paste, st, go, adv),
-    h("p", { class: "wl-priv" }, "Tvoje tréninky se ukládají jen do tvé Tabulky. Autor appky ani nikdo jiný k nim nemá přístup."),
-    change ? h("button", { type: "button", class: "wl-ghost wl-cancel", onclick: closeWelcome }, "Zrušit") : null);
+  var hero = h("div", { class: "wl-hero" },
+    h("img", { class: "wl-logo", alt: "", src: logo ? logo.src : "icon-192.png", width: "76", height: "76" }),
+    h("h1", null, change ? "Změnit propojení" : "Série"),
+    h("p", { class: "wl-lead" }, change ? "Přihlas se znovu nebo vlož nový propojovací kód." : "Tréninkový deník, který ukládá všechno do tvé vlastní Google Tabulky."));
+  var codeSteps = h("ol", { class: "wl-steps" },
+    step(1, "Vytvoř si svou Tabulku", step1),
+    step(2, "Získej propojovací kód", h("p", null, "V Tabulce otevři menu ", h("b", null, "Série → Propojit s aplikací"), ". Poprvé tě provede zapnutím skriptu, zabere to asi dvě minuty.")),
+    step(3, "Vlož kód sem", h("p", null, "Kód začíná SERIE- a je jako heslo k tvé Tabulce.")));
+  var card;
+  if (APP_CONF.gid){
+    gsiLoad().catch(function(){});
+    var gst = h("p", { class: "wl-st", role: "status" }, "");
+    var gb = h("button", { type: "button", class: "wl-google" });
+    gb.innerHTML = G_LOGO; gb.appendChild(h("span", null, "Přihlásit se přes Google"));
+    gb.addEventListener("click", function(){
+      gb.disabled = true; gst.className = "wl-st busy"; gst.textContent = "Čekám na přihlášení Google…";
+      var p = gAsk("");
+      p.then(function(){ gst.textContent = "Hledám tvou Tabulku v Disku…"; return gFindOrCreate(); }).then(function(r){
+        GS.sheet = r.id; GS.meta = null; gSave();
+        CFG = { mode: "google" }; try { localStorage.setItem("cviceni_cfg", JSON.stringify(CFG)); localStorage.removeItem("serie_tabs"); } catch (e) {}
+        track("prihlaseni_google", r.made ? "nová Tabulka" : "existující");
+        closeWelcome(); booted = false; reloginShown = false; boot();
+        notice({ id: "conn", icon: "ok", tone: "ok", title: r.made ? "Hotovo, Tabulka je založená" : "Přihlášeno", sub: r.made ? "V Google Disku máš novou Tabulku „" + G_TITLE + "“." : "Navazuješ na svou Tabulku „" + G_TITLE + "“.", timeout: 5000 });
+      }).catch(function(e){
+        gb.disabled = false; gst.className = "wl-st err";
+        gst.textContent = "Nepovedlo se: " + errText(e) + ".";
+      });
+    });
+    card = h("div", { class: "wl-in-wrap" }, hero,
+      h("div", { class: "wl-box wl-gbox" }, gb, gst,
+        h("p", { class: "wl-note" }, "Appka si ve tvém Google Disku založí Tabulku „" + G_TITLE + "“ a uvidí jen ji. Ke zbytku Disku přístup nemá.")),
+      h("details", { class: "wl-alt" }, h("summary", null, "Mám propojovací kód z Tabulky"), codeSteps, h("div", { class: "wl-box" }, ta, paste, st, go, adv)),
+      h("p", { class: "wl-priv" }, "Tvoje tréninky se ukládají jen do tvého Google Disku. Autor appky ani nikdo jiný k nim nemá přístup."),
+      change ? h("button", { type: "button", class: "wl-ghost wl-cancel", onclick: closeWelcome }, "Zrušit") : null);
+  } else {
+    card = h("div", { class: "wl-in-wrap" }, hero,
+      change ? null : codeSteps,
+      h("div", { class: "wl-box" }, ta, paste, st, go, adv),
+      h("p", { class: "wl-priv" }, "Tvoje tréninky se ukládají jen do tvé Tabulky. Autor appky ani nikdo jiný k nim nemá přístup."),
+      change ? h("button", { type: "button", class: "wl-ghost wl-cancel", onclick: closeWelcome }, "Zrušit") : null);
+  }
   var ov = h("div", { class: "wl", id: "welcome" }, card);
   document.body.appendChild(ov);
   document.body.classList.add("wopen");
@@ -2407,14 +2454,16 @@ function closeSetup(){ var o = document.getElementById("setup"); if (o) o.remove
 function openSetup(){
   closeSetup();
   if (!cfgOk()){ openWelcome(); return; }
+  var gm = CFG.mode === "google";
   var conn = h("div", { class: "cn" },
     h("div", { class: "cn-ic" }, ntIcon("link")),
-    h("div", null, h("b", null, net.state === "error" ? "Tabulka neodpovídá" : "Propojeno s tvou Google Tabulkou"),
-      h("small", null, "…" + CFG.url.replace(/\/exec$/, "").slice(-10) + "/exec")));
-  var off = h("button", { type: "button", class: "btn ghost bad" }, "Odpojit tento telefon"), armed = false;
+    h("div", null, h("b", null, net.state === "error" ? (gm && !gValid() ? "Přihlášení vypršelo" : "Tabulka neodpovídá") : (gm ? "Přihlášeno přes Google" : "Propojeno s tvou Google Tabulkou")),
+      h("small", null, gm ? G_TITLE : "…" + CFG.url.replace(/\/exec$/, "").slice(-10) + "/exec")));
+  var off = h("button", { type: "button", class: "btn ghost bad" }, gm ? "Odhlásit tento telefon" : "Odpojit tento telefon"), armed = false;
   off.addEventListener("click", function(){
-    if (!armed){ armed = true; off.textContent = "Opravdu odpojit? Klepni znovu"; setTimeout(function(){ if (armed){ armed = false; off.textContent = "Odpojit tento telefon"; } }, 4000); return; }
-    CFG = { url: "", key: "" }; try { localStorage.removeItem("cviceni_cfg"); } catch (e) {} closeSetup(); setNet("off"); openWelcome();
+    if (!armed){ armed = true; off.textContent = "Opravdu? Klepni znovu"; setTimeout(function(){ if (armed){ armed = false; off.textContent = gm ? "Odhlásit tento telefon" : "Odpojit tento telefon"; } }, 4000); return; }
+    if (gm) gLogout(); else { CFG = { url: "", key: "" }; try { localStorage.removeItem("cviceni_cfg"); } catch (e) {} }
+    closeSetup(); setNet("off"); openWelcome();
   });
   var tbtn = h("button", { type: "button", class: "btn ghost" }, TMR ? "Vypnout časovač telefonu" : "Zapnout časovač telefonu");
   var tmsg = h("p", { class: "setmsg" }, "");
@@ -2437,7 +2486,9 @@ function openSetup(){
   var kids = [
     h("div", { class: "plsh-h" }, h("h2", null, "Propojení a upozornění"), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: closeSetup }, "✕")),
     conn,
-    h("button", { type: "button", class: "btn ghost", onclick: function(){ closeSetup(); openWelcome(); } }, "Vložit nový propojovací kód"),
+    gm ? h("a", { class: "btn ghost", href: "https://docs.google.com/spreadsheets/d/" + GS.sheet + "/edit", target: "_blank", rel: "noopener", style: "display:block;text-align:center;text-decoration:none;margin-top:10px" }, "Otevřít moji Tabulku") : null,
+    gm && !gValid() ? h("button", { type: "button", class: "btn", onclick: function(){ closeSetup(); reloginShown = false; showRelogin(); } }, "Přihlásit znovu") : null,
+    gm ? null : h("button", { type: "button", class: "btn ghost", onclick: function(){ closeSetup(); openWelcome(); } }, "Vložit nový propojovací kód"),
     off,
     h("h2", { style: "margin-top:24px" }, "Časovač telefonu"),
     h("p", { class: "setp" }, isIOS()
@@ -2452,6 +2503,171 @@ function openSetup(){
   ov.addEventListener("click", function(e){ if (e.target === ov) closeSetup(); });
   document.body.appendChild(ov);
 }
+
+/* ---------- přihlášení přes Google: appka píše přímo do Tabulky v Disku uživatele ---------- */
+var G_SCOPE = "https://www.googleapis.com/auth/drive.file";
+var G_TITLE = "Série – deník";
+var GS = { tok: "", exp: 0, sheet: "", meta: null, tc: null, pend: null, gsi: null };
+try { var g0 = JSON.parse(localStorage.getItem("serie_g") || "null"); if (g0){ GS.tok = g0.t || ""; GS.exp = g0.e || 0; GS.sheet = g0.s || ""; } } catch (e) {}
+function gSave(){ try { localStorage.setItem("serie_g", JSON.stringify({ t: GS.tok, e: GS.exp, s: GS.sheet })); } catch (e) {} }
+function gValid(){ return !!GS.tok && Date.now() < GS.exp - 90000; }
+function gErr(msg, relogin){ var e = new Error(msg); if (relogin) e.relogin = true; return e; }
+function gsiLoad(){
+  if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+  if (GS.gsi) return GS.gsi;
+  GS.gsi = new Promise(function(res, rej){
+    var sc = document.createElement("script");
+    sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+    sc.onload = function(){ res(); };
+    sc.onerror = function(){ GS.gsi = null; rej(gErr("přihlášení Google se nenačetlo (internet?)")); };
+    document.head.appendChild(sc);
+  });
+  return GS.gsi;
+}
+/* musí běžet hned v klepnutí, jinak prohlížeč okno přihlášení zablokuje */
+function gAsk(prompt){
+  return new Promise(function(res, rej){
+    if (!(window.google && google.accounts && google.accounts.oauth2)){ rej(gErr("přihlášení Google se ještě načítá, zkus to za chvilku")); return; }
+    if (!GS.tc){
+      GS.tc = google.accounts.oauth2.initTokenClient({ client_id: APP_CONF.gid, scope: G_SCOPE,
+        callback: function(r){
+          var p = GS.pend; GS.pend = null; if (!p) return;
+          if (r && r.access_token && (!google.accounts.oauth2.hasGrantedAllScopes || google.accounts.oauth2.hasGrantedAllScopes(r, G_SCOPE))){
+            GS.tok = r.access_token; GS.exp = Date.now() + (+r.expires_in || 3600) * 1000; gSave(); p.res(GS.tok);
+          } else p.rej(gErr(r && r.access_token ? "bez povolení k Disku appka nemůže ukládat" : "přihlášení se nepovedlo"));
+        },
+        error_callback: function(e){
+          var p = GS.pend; GS.pend = null; if (!p) return;
+          var t = e && e.type;
+          p.rej(gErr(t === "popup_closed" ? "přihlášení jsi zavřel" : t === "popup_failed_to_open" ? "prohlížeč zablokoval okno přihlášení" : "přihlášení se nepovedlo", true));
+        } });
+    }
+    if (GS.pend) GS.pend.rej(gErr("přihlášení zrušeno"));
+    GS.pend = { res: res, rej: rej };
+    GS.tc.requestAccessToken({ prompt: prompt || "" });
+  });
+}
+function gFetch(method, url, body){
+  if (!gValid()) return Promise.reject(gErr("přihlášení vypršelo", true));
+  var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  var to = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
+  return fetch(url, { method: method, headers: body ? { "Authorization": "Bearer " + GS.tok, "Content-Type": "application/json" } : { "Authorization": "Bearer " + GS.tok }, body: body ? JSON.stringify(body) : undefined, signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r){
+      if (to) clearTimeout(to);
+      if (r.status === 401){ GS.tok = ""; GS.exp = 0; gSave(); throw gErr("přihlášení vypršelo", true); }
+      return r.text().then(function(t){
+        var j = null; try { j = t ? JSON.parse(t) : {}; } catch (e) {}
+        if (!r.ok){
+          var m = j && j.error && j.error.message ? j.error.message : "HTTP " + r.status;
+          if (r.status === 404) m = "Tabulka nenalezena (smazaná?)";
+          if (r.status === 403 && /insufficient|scope/i.test(m)) throw gErr("chybí povolení k Disku", true);
+          throw gErr(m);
+        }
+        return j || {};
+      });
+    }, function(e){ if (to) clearTimeout(to); throw gErr(e && e.name === "AbortError" ? "vypršel čas" : (e && e.relogin ? e.message : "bez připojení"), e && e.relogin); });
+}
+var SH_API = "https://sheets.googleapis.com/v4/spreadsheets/";
+function gMeta(force){
+  if (GS.meta && !force) return Promise.resolve(GS.meta);
+  return gFetch("GET", SH_API + GS.sheet + "?fields=sheets.properties(sheetId,title)").then(function(j){
+    GS.meta = {}; (j.sheets || []).forEach(function(s){ GS.meta[s.properties.title] = s.properties.sheetId; });
+    return GS.meta;
+  });
+}
+function gCall(tool, input){
+  input = input || {};
+  var rng = function(r){ return encodeURIComponent(r); }, p;
+  if (tool === "ping") p = gMeta(true).then(function(){ return { ver: "google" }; });
+  else if (tool === "get_values") p = gFetch("GET", SH_API + GS.sheet + "/values/" + rng(input.range) + "?valueRenderOption=FORMATTED_VALUE").then(function(j){ return { values: j.values || [] }; });
+  else if (tool === "append_values") p = gFetch("POST", SH_API + GS.sheet + "/values/" + rng(input.range) + ":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS", { values: input.values || [] }).then(function(){ return {}; });
+  else if (tool === "update_values") p = gFetch("PUT", SH_API + GS.sheet + "/values/" + rng(input.range) + "?valueInputOption=RAW", { range: input.range, majorDimension: "ROWS", values: input.values || [] }).then(function(){ return {}; });
+  else if (tool === "update_spreadsheet") p = gMeta().then(function(meta){
+    var reqs = (input.requests || []).map(function(rq){
+      var d = rq && rq.deleteDimension;
+      if (d && d.range && d.range.sheetName){
+        var id = meta[d.range.sheetName]; if (id == null) throw gErr("v Tabulce chybí list " + d.range.sheetName);
+        return { deleteDimension: { range: { sheetId: id, dimension: d.range.dimension, startIndex: d.range.startIndex, endIndex: d.range.endIndex } } };
+      }
+      return rq;
+    });
+    return gFetch("POST", SH_API + GS.sheet + ":batchUpdate", { requests: reqs });
+  }).then(function(){ return {}; });
+  else if (tool === "ensure_tabs") p = gEnsureTabs(input.tabs || []);
+  else p = Promise.reject(gErr("neznámá operace"));
+  return p.catch(function(e){ if (e && e.relogin) showRelogin(); throw e; });
+}
+function gEnsureTabs(tabs){
+  return gMeta(true).then(function(meta){
+    var miss = tabs.filter(function(t){ return meta[t.name] == null; });
+    if (!miss.length) return;
+    return gFetch("POST", SH_API + GS.sheet + ":batchUpdate", { requests: miss.map(function(t){ return { addSheet: { properties: { title: t.name, gridProperties: { frozenRowCount: 1 } } } }; }) })
+      .then(function(){ return gMeta(true); });
+  }).then(function(){
+    var q = tabs.map(function(t){ return "ranges=" + encodeURIComponent(t.name + "!1:1"); }).join("&");
+    return gFetch("GET", SH_API + GS.sheet + "/values:batchGet?" + q);
+  }).then(function(j){
+    var data = [];
+    tabs.forEach(function(t, i){
+      var cur = ((j.valueRanges || [])[i] || {}).values; cur = cur && cur[0] ? cur[0].slice() : [];
+      var ch = false;
+      t.header.forEach(function(x, k){ if (!cur[k]){ cur[k] = x; ch = true; } });
+      if (ch) data.push({ range: t.name + "!A1", values: [cur.map(function(v){ return v == null ? "" : v; })] });
+    });
+    if (!data.length) return;
+    return gFetch("POST", SH_API + GS.sheet + "/values:batchUpdate", { valueInputOption: "RAW", data: data }).then(function(){
+      return gFetch("POST", SH_API + GS.sheet + ":batchUpdate", { requests: tabs.filter(function(t){ return GS.meta[t.name] != null; }).map(function(t){
+        return { repeatCell: { range: { sheetId: GS.meta[t.name], startRowIndex: 0, endRowIndex: 1 }, cell: { userEnteredFormat: { textFormat: { bold: true } } }, fields: "userEnteredFormat.textFormat.bold" } };
+      }) });
+    });
+  }).then(function(){ return {}; });
+}
+/* najde Tabulku, kterou appka dřív vytvořila (i z jiného telefonu), jinak založí novou */
+function gFindOrCreate(){
+  var q = "appProperties has { key='serie' and value='denik' } and trashed=false";
+  return gFetch("GET", "https://www.googleapis.com/drive/v3/files?q=" + encodeURIComponent(q) + "&orderBy=createdTime&fields=files(id,name)").then(function(j){
+    if (j.files && j.files.length) return { id: j.files[0].id, made: false };
+    var tz = "Europe/Prague"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+    return gFetch("POST", "https://sheets.googleapis.com/v4/spreadsheets", {
+      properties: { title: G_TITLE, locale: "cs_CZ", timeZone: tz },
+      sheets: tabDefs().map(function(t){ return { properties: { title: t.name, gridProperties: { frozenRowCount: 1 } },
+        data: [{ startRow: 0, startColumn: 0, rowData: [{ values: t.header.map(function(x){ return { userEnteredValue: { stringValue: x }, userEnteredFormat: { textFormat: { bold: true } } }; }) }] }] }; })
+    }).then(function(s){
+      return gFetch("PATCH", "https://www.googleapis.com/drive/v3/files/" + s.spreadsheetId, { appProperties: { serie: "denik" }, description: "Tréninkový deník z aplikace Série. Neměň názvy listů." })
+        .then(function(){ return { id: s.spreadsheetId, made: true }; });
+    });
+  });
+}
+function gSignIn(prompt){
+  return gAsk(prompt).then(function(){ return gFindOrCreate(); }).then(function(r){
+    GS.sheet = r.id; GS.meta = null; gSave();
+    CFG = { mode: "google" }; try { localStorage.setItem("cviceni_cfg", JSON.stringify(CFG)); localStorage.removeItem("serie_tabs"); } catch (e) {}
+    track("prihlaseni_google", r.made ? "nová Tabulka" : "existující");
+    return r;
+  });
+}
+var reloginShown = false;
+function showRelogin(){
+  if (CFG.mode !== "google" || reloginShown || document.getElementById("welcome")) return;
+  reloginShown = true;
+  if (APP_CONF.gid) gsiLoad().catch(function(){});
+  setNet("error", "přihlášení vypršelo");
+  notice({ id: "relogin", icon: "link", title: "Přihlas se znovu přes Google", sub: "Přihlášení vydrží hodinu. Série zatím počkají v telefonu.", close: false,
+    actions: [{ t: "Teď ne", fn: function(){ reloginShown = false; } }, { t: "Pokračovat", primary: true, fn: function(b){
+      b.disabled = true; b.textContent = "Přihlašuji…";
+      gAsk("").then(function(){
+        reloginShown = false; var n = document.getElementById("nt-relogin"); if (n) n.remove();
+        booted = true; boot();
+      }, function(e){ b.disabled = false; b.textContent = "Zkusit znovu"; if (e && e.message) b.title = e.message; });
+      return true;
+    } }] });
+}
+function gLogout(){
+  try { if (GS.tok && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(GS.tok, function(){}); } catch (e) {}
+  GS.tok = ""; GS.exp = 0; GS.sheet = ""; GS.meta = null; gSave();
+  CFG = { url: "", key: "" }; try { localStorage.removeItem("cviceni_cfg"); localStorage.removeItem("serie_g"); } catch (e) {}
+}
+var G_LOGO = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
 function setNet(state, msg){ net.state = state; net.msg = msg || ""; paintStatus(); }
 function errText(e){ return (e && (e.message || e.code)) ? String(e.message || e.code).slice(0, 140) : "neznámá chyba"; }
@@ -6924,7 +7140,7 @@ function paintStatus(){
   var t;
   if (net.state === "connecting"){ t = "Připojuji Google Tabulku…"; }
   else if (net.state === "off"){ dot.className = "dot pend"; t = "Tabulka není propojená – data držím v telefonu" + (pend ? " (" + pend + " čeká)" : ""); }
-  else if (net.state === "error"){ dot.className = "dot err"; t = "Tabulka neodpovídá: " + net.msg + (pend ? " (" + pend + " čeká)" : ""); }
+  else if (net.state === "error"){ dot.className = "dot err"; t = net.msg === "přihlášení vypršelo" ? "Přihlášení vypršelo – data držím v telefonu" : "Tabulka neodpovídá: " + net.msg + (pend ? " (" + pend + " čeká)" : ""); }
   else if (pend){ dot.className = "dot pend"; t = pend + " čeká na uložení do Tabulky"; }
   else { dot.className = "dot ok"; t = "Uloženo v Google Tabulce"; }
   tx.textContent = t;

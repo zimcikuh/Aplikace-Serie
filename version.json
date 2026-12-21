@@ -1,7 +1,7 @@
 {
- "ver": "2.0",
+ "ver": "2.1",
  "changes": [
-  "Každý má vlastní Google Tabulku a propojí ji jedním kódem",
+  "Přihlášení přes Google: appka si sama založí Tabulku v tvém Disku",
   "Nová verze se ohlásí sama, stačí klepnout na Aktualizovat",
   "Statistiky s grafy a zápisem měření InBody",
   "Nový výběr cviků do plánu a nastavení stroje u cviku",
