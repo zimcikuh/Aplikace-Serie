@@ -2737,7 +2737,7 @@ function helpUi(again){
   var box = h("div", { class: "hlp" }), ch = h("div", { class: "adchips" });
   BROW.forEach(function(x){ ch.appendChild(h("button", { type: "button", class: "chip" + (x === b ? " on" : ""), "aria-pressed": x === b ? "true" : "false", onclick: function(){ helpBr = x[0]; again(); } }, x[1])); });
   function sec(title, a){ box.appendChild(h("h4", null, title)); var l = h("ol", { class: "ng-l" }); a.forEach(function(t){ l.appendChild(h("li", null, t)); }); box.appendChild(l); }
-  box.appendChild(h("p", { class: "setp", style: "margin:0 0 8px" }, "Vyber, v čem Sérii máš." + (cur === mine && !helpBr ? " Poznal jsem " + b[0] + "." : "")));
+  box.appendChild(h("p", { class: "setp", style: "margin:0 0 8px" }, "Vyber, v čem Sérii máš." + (cur === mine && !helpBr ? " Tenhle telefon: " + b[0] + "." : "")));
   box.appendChild(ch);
   sec("Přidat Sérii na plochu", b[2]);
   sec("Povolit upozornění na konec pauzy", b[3]);
