@@ -1,7 +1,8 @@
 {
- "ver": "2.5.3",
+ "ver": "2.6",
  "changes": [
-  "Postava je štíhlejší a jednodušší, bez vlasů",
-  "Ramena, biceps, triceps a předloktí jsou vypracovanější"
+  "Paže a ramena překreslené podle anatomie, u muže i ženy",
+  "Vlákna na svalech vedou stejným směrem jako ve skutečnosti",
+  "V Nastavení → Postava a tělo si vybereš svaly s vlákny, nebo bez nich"
  ]
 }
