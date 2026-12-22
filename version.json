@@ -1,8 +1,7 @@
 {
- "ver": "2.7",
+ "ver": "2.7.1",
  "changes": [
-  "Upozornění na konec pauzy vyskočí i v jiné aplikaci a klepnutí tě vrátí ke cviku",
-  "Plovoucí odpočet pauzy všude v appce, klepnutím se vrátíš ke cviku",
-  "Názvy cviků se samy srovnají do jednoho stylu, i ty dřív přidané"
+  "Opravený zabělený nápis na tlačítku Zapsat rozcvičku",
+  "Váhy jako 22,5 kg se už nezaokrouhlují"
  ]
 }

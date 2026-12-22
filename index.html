@@ -921,7 +921,7 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .ps-r{margin-top:8px;gap:6px}.ps-r .pbtn{padding:7px 8px;font-size:12.5px;border-radius:10px}
 .ps-r .pbtn.main{padding:10px;font-size:14.5px}
 /* --- spodní lišta: pilulky a odpočet --- */
-.logw .btn.log.warmb{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;touch-action:pan-y;-webkit-user-select:none;user-select:none}.warmb .wl{position:relative;font-size:18px;font-weight:800}.warmb .rhint{position:relative;flex:none;font-size:12.5px;font-weight:600;color:#fff;opacity:.8;padding:0}.warmb.drag .rhint{opacity:0}.warmb .rskip{pointer-events:none}.warmb .rhint .rar{animation:rarw 2.6s ease-in-out infinite}
+.logw .btn.log.warmb{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;touch-action:pan-y;-webkit-user-select:none;user-select:none}.warmb .wlab{position:relative;font-size:18px;font-weight:800}.warmb .rhint{position:relative;flex:none;font-size:12.5px;font-weight:600;color:#fff;opacity:.8;padding:0}.warmb.drag .rhint{opacity:0}.warmb .rskip{pointer-events:none}.warmb .rhint .rar{animation:rarw 2.6s ease-in-out infinite}
 .lq{display:flex;gap:8px;margin:0 0 8px}
 .lqb{flex:1;padding:10px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--gc) 50%,var(--line));background:color-mix(in srgb,var(--gc) 9%,var(--card));color:var(--gc);font-weight:800;font-size:14px;letter-spacing:.01em}
 .lqb:active{transform:scale(.98)}
@@ -2168,7 +2168,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "2.7", APP_CHANGES = ["Upozornění na konec pauzy vyskočí i v jiné aplikaci a klepnutí tě vrátí ke cviku", "Plovoucí odpočet pauzy všude v appce, klepnutím se vrátíš ke cviku", "Názvy cviků se samy srovnají do jednoho stylu, i ty dřív přidané"];
+var APP_VER = "2.7.1", APP_CHANGES = ["Opravený zabělený nápis na tlačítku Zapsat rozcvičku", "Váhy jako 22,5 kg se už nezaokrouhlují"];
 var APP_CONF = { stats: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -5561,7 +5561,7 @@ function renderDetail(name){
   if (nxc && nxc.warm){
     var wbt = lw._btn, wlab = wbt.textContent, wsk = h("i", { class: "rskip" }, h("span", null, "Přeskočit rozcvičku"));
     wbt.textContent = ""; wbt.classList.add("warmb");
-    wbt.appendChild(wsk); wbt.appendChild(h("span", { class: "wl" }, wlab));
+    wbt.appendChild(wsk); wbt.appendChild(h("span", { class: "wlab" }, wlab));
     wbt.appendChild(h("span", { class: "rhint" }, h("i", { class: "rar", "aria-hidden": "true" }, "\u2039\u2039"), "Přeskočit"));
     var wx0 = null, wdx = 0, wsw = false, sw = function(v){ wsw = v; wbt._sw = v; };
     wbt.addEventListener("pointerdown", function(e){ wx0 = e.clientX; wdx = 0; sw(false); try { wbt.setPointerCapture(e.pointerId); } catch (x) {} });
@@ -7095,7 +7095,7 @@ function plHero(box){
 /* odcvičené tréninky: rolovací okno s rozbalením */
 var planHistSel = null;
 var HS_MON = ["led", "úno", "bře", "dub", "kvě", "čvn", "čvc", "srp", "zář", "říj", "lis", "pro"], HS_DOW = ["ne", "po", "út", "st", "čt", "pá", "so"];
-function fmtKg(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+function fmtVol(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
 function plHistList(sess, win){
   function ghue(g){ return GHUE[g] != null ? GHUE[g] : 200; }
   function card(x){
@@ -7107,7 +7107,7 @@ function plHistList(sess, win){
     var gk = Object.keys(gs).sort(function(a, b){ return gs[b] - gs[a]; });
     var bar = h("span", { class: "hs-bar" }); gk.forEach(function(g){ bar.appendChild(h("i", { style: "flex:" + gs[g] + ";--gh:" + ghue(g) })); });
     var p = x.date.split("-"), dt = new Date(+p[0], +p[1] - 1, +p[2]);
-    var sub = x.items.length + " " + pl(x.items.length, "cvik", "cviky", "cviků") + " · " + x.sets + " " + pl(x.sets, "série", "série", "sérií") + (vol > 0 ? " · " + fmtKg(vol) + " kg" : "");
+    var sub = x.items.length + " " + pl(x.items.length, "cvik", "cviky", "cviků") + " · " + x.sets + " " + pl(x.sets, "série", "série", "sérií") + (vol > 0 ? " · " + fmtVol(vol) + " kg" : "");
     var el = h("div", { class: "hs" + (open ? " open" : ""), style: "--gh:" + ghue(gk[0]) });
     el.appendChild(hk("button", { type: "button", class: "hs-top", "aria-expanded": open ? "true" : "false", onclick: function(){ planHistSel = open ? null : x.date; fill(true); } }, [
       hk("span", { class: "hs-d" }, [h("small", null, HS_DOW[dt.getDay()]), h("b", null, String(+p[2])), h("small", null, HS_MON[+p[1] - 1])]),
