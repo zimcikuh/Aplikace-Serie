@@ -696,7 +696,7 @@ body.hasrest:not(.dopen):not(.sopen):not(.wopen) .nt-wrap{bottom:calc(138px + en
 
 /* průvodce upozorněním */
 .ng{display:grid;gap:10px}.ng .btn{width:100%}.ng .btn:disabled{opacity:.75}
-.ng-p{margin:0;font-size:15px;line-height:1.45}.ng-p.bad{color:var(--bad);font-size:13.5px}.ng-p.bad:empty{display:none}
+.ng-p{margin:0;font-size:15px;line-height:1.45}.ng-p.bad{color:var(--bad);font-size:13.5px}.ng-p.bad:empty{display:none}.ng-p.warn{font-size:13.5px;color:var(--mute)}
 .ng-l{margin:0;padding:0 0 0 22px;display:grid;gap:8px;font-size:14.5px;line-height:1.42}
 .ng-r{display:flex;align-items:flex-start;gap:10px}.ng-r i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff;background:#b45309}.ng-r.ok i{background:#15803d}
 .ng-r b{display:block;font-size:15px;line-height:1.6}.ng-r small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
@@ -2209,7 +2209,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "2.8.1", APP_CHANGES = ["Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání", "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují", "Odpočet tě vrátí na cvik, kde byl poslední zápis, a po splnění na další v plánu", "Konec pauzy ti ohlásí i mimo appku, s průvodcem, který to na tvém telefonu vyzkouší", "Displej nezhasíná, jen se po chvíli ztlumí"];
+var APP_VER = "2.8.2", APP_CHANGES = ["Návod na upozornění ukáže přesně, kde ho v tvém prohlížeči povolit", "Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání", "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují", "Odpočet tě vrátí na cvik, kde byl poslední zápis, a po splnění na další v plánu", "Konec pauzy ti ohlásí i mimo appku, s průvodcem, který to na tvém telefonu vyzkouší", "Displej nezhasíná, jen se po chvíli ztlumí"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -2635,6 +2635,8 @@ function notiPlan(end, ex, sub, test){
 }
 function notiClear(){ if (notiCan()) navigator.serviceWorker.ready.then(function(reg){ return reg.getNotifications({ tag: "pauza" }); }).then(function(l){ l.forEach(function(n){ n.close(); }); }).catch(function(){}); }
 function notiB64(t){ t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+/* po povolení v nastavení prohlížeče rovnou zapnout a pokračovat zkouškou */
+function notiGo(){ notiEnable().then(function(){ notiOpenGuide("test"); }, function(){ notiOpenGuide(); }); }
 /* pošle si zkušební zprávu a počká, jestli opravdu dorazí do telefonu */
 function notiCheck(){
   return new Promise(function(res){
@@ -2698,12 +2700,20 @@ function notiBrowser(){
   var u = navigator.userAgent || "";
   return /OPR\/|OPT\/|Opera/.test(u) ? "Opera" : /SamsungBrowser/.test(u) ? "Samsung Internet" : /EdgA?\//.test(u) ? "Edge" : /Firefox/.test(u) ? "Firefox" : /Brave/.test(u) ? "Brave" : "Chrome";
 }
+/* kde se upozornění webu povolují; Opera podle české verze pro Android z prosince 2026 */
+function notiWhere(br){
+  if (br === "Opera") return ["V Opeře otevři Nastavení → Soukromí a zabezpečení → Místní nastavení. (Položka Oznámení na první obrazovce je jen pro zprávy od Opery.)",
+    "Klepni na Všechny weby a vyber zimcikuh.github.io.", "Úplně dole klepni na Oznámení a přepni na Povoleno.", "O kus výš zapni Externí aplikace → Otevřít v aplikaci, ať může appka spustit časovač v hodinách."];
+  if (br === "Chrome") return ["V Chromu otevři ⋮ → Nastavení → Nastavení webu → Oznámení.", "Najdi zimcikuh.github.io mezi blokovanými, klepni na něj a přepni na Povolit."];
+  return ["V prohlížeči " + br + " otevři nastavení a najdi oprávnění nebo nastavení webů, v něm Oznámení.", "Najdi zimcikuh.github.io a přepni na Povolit."];
+}
+function notiDenied(){ return notiCan() && Notification.permission === "denied"; }
 /* průvodce: zapnout → ověřit → vyzkoušet v jiné aplikaci → poradit, když nevyskočí */
 function notiOpenGuide(step){
   closePlSheet();
-  var st = step || (notiOn() ? "test" : "off"), ios = isIOS(), br = notiBrowser(), app = ios ? "Série" : br;
+  var st = step && !(step === "off" && notiDenied()) ? step : notiDenied() ? "denied" : notiOn() ? "test" : "off", ios = isIOS(), br = notiBrowser(), app = ios ? "Série" : br;
   plSheet("Upozornění na konec pauzy", function(card){
-    var bx = h("div", { class: "ng" }); card.appendChild(bx);
+    var bx = h("div", { class: "ng " + st }); card.appendChild(bx);
     function p(t){ bx.appendChild(h("p", { class: "ng-p" }, t)); }
     function steps(a){ var l = h("ol", { class: "ng-l" }); a.forEach(function(x){ l.appendChild(h("li", null, x)); }); bx.appendChild(l); }
     function btn(t, fn, ghost){ var b = h("button", { type: "button", class: "btn" + (ghost ? " ghost" : "") }, t); b.addEventListener("click", function(){ fn(b); }); bx.appendChild(b); return b; }
@@ -2719,14 +2729,15 @@ function notiOpenGuide(step){
       });
       bx.appendChild(er);
     } else if (st === "denied"){
-      p("Upozornění pro Sérii jsou v prohlížeči zakázaná. Povolit je musíš ty:");
+      p("Upozornění pro Sérii máš v prohlížeči zakázaná, takže nic přijít nemůže. Povolíš je takhle:");
       steps(ios ? ["Otevři Nastavení telefonu → Oznámení → Série.", "Zapni Povolit oznámení.", "Vrať se sem a zkus to znovu."]
-        : ["Otevři " + br + " a v jeho nastavení najdi Nastavení webů → Oznámení.", "Najdi zimcikuh.github.io a přepni na Povolit.", "Vrať se sem a zkus to znovu."]);
-      btn("Zkusit znovu", function(){ notiOpenGuide("off"); });
+        : notiWhere(br).concat(["Vrať se sem, zbytek se zapne sám."]));
+      if (!ios) bx.appendChild(h("p", { class: "ng-p warn" }, "Na „Vymazat data“ neklepej, smazalo by to přihlášení a neodeslané série."));
+      btn("Mám povoleno", function(b){ if (notiDenied()){ b.textContent = "Pořád zakázané, zkus zavřít a otevřít appku"; return; } notiGo(); });
     } else if (st === "test"){
       row(true, "Povolení v prohlížeči");
       if (NOTI.push) row(true, "Dorazí i do zavřené appky", "Právě ověřeno zkušební zprávou.");
-      else if (NOTI.why === "server" || NOTI.tm) row(notiAndroid() ? true : null, notiAndroid() ? "Pauzu pohlídá časovač v hodinách" : "Hlídá to appka na pozadí", notiAndroid() ? "Zazvoní i přes jinou aplikaci nebo zamčený telefon. Když se telefon zeptá na otevření Hodin, povol to." : "U zamčeného telefonu může upozornění přijít pozdě.");
+      else if (NOTI.why === "server" || NOTI.tm) row(notiAndroid() ? true : null, notiAndroid() ? "Pauzu pohlídá časovač v hodinách" : "Hlídá to appka na pozadí", notiAndroid() ? "Zazvoní i přes jinou aplikaci nebo zamčený telefon. Když se telefon zeptá na otevření Hodin, povol to." + (br === "Opera" ? " V Opeře k tomu musí být u Série zapnuté Externí aplikace → Otevřít v aplikaci." : "") : "U zamčeného telefonu může upozornění přijít pozdě.");
       else row(false, "Doručení přes internet tu nefunguje", "Důvod: " + (NOTI.why || "neověřeno") + ". " + (notiAndroid() ? "Místo něj spustím časovač v hodinách telefonu." : "Upozornění může u zamčeného telefonu přijít pozdě."));
       if (S.snd === false) row(false, "Zvuk po pauze máš vypnutý", "Tiché upozornění zůstane jen v liště a nevyskočí.");
       p("Teď to zkusíme naostro. Klepni na tlačítko a hned se přepni do jiné aplikace. Za 15 sekund má upozornění vyskočit.");
@@ -2754,7 +2765,7 @@ function notiOpenGuide(step){
     } else {
       p("Nejčastěji to blokuje telefon, ne appka. Projdi tohle:");
       steps(ios ? ["Nastavení telefonu → Oznámení → Série: zapni Povolit oznámení, Zvuky a Bannery.", "Vypni režim Nerušit a Soustředění.", "Sérii otevírej z plochy, ne ze Safari."]
-        : ["Nastavení telefonu → Aplikace → " + app + " → Oznámení: zapni.", "Tamtéž Baterie: nastav Neomezeno (Bez omezení), jinak telefon " + app + " uspí.", "Zkontroluj, že není zapnutý režim Nerušit."]);
+        : ["Nastavení telefonu → Aplikace → " + app + " → Oznámení: zapni.", "Tamtéž Baterie: nastav Neomezeno (Bez omezení), jinak telefon " + app + " uspí.", "Zkontroluj, že není zapnutý režim Nerušit."].concat(br === "Opera" && !NOTI.push ? ["V Opeře: Nastavení → Soukromí a zabezpečení → Místní nastavení → Všechny weby → zimcikuh.github.io: zapni Externí aplikace → Otevřít v aplikaci."] : []));
       btn("Vyzkoušet znovu", function(){ notiOpenGuide("test"); });
       if (notiAndroid() && NOTI.push) btn("Radši časovač v hodinách telefonu", function(){ NOTI.push = false; NOTI.tm = true; NOTI.why = "vybraný je časovač telefonu"; NOTI.reg = Date.now(); notiSave(); notiPath(); closePlSheet(); toast("Pauzu bude hlídat časovač telefonu"); }, true);
     }
@@ -2772,12 +2783,16 @@ function notiTest(){
 function notiAsk(){
   if (!notiCan() || document.getElementById("nt-noti") || (NOTI.ask && Date.now() - NOTI.ask < 3 * 864e5)) return;
   var on = notiOn(); if (on && NOTI.tst) return;
-  notice({ id: "noti", icon: "bell", title: on ? "Vyskakuje ti konec pauzy?" : "Upozornit, až skončí pauza?", sub: on ? "Vyzkoušíme to za 15 sekund v jiné aplikaci." : "Vyskočí i přes jinou aplikaci. Klepnutím se vrátíš rovnou ke cviku.", close: false,
-    actions: [{ t: "Teď ne", fn: function(){ NOTI.ask = Date.now(); notiSave(); } }, { t: on ? "Vyzkoušet" : "Zapnout", primary: true, fn: function(){ NOTI.ask = Date.now(); notiSave(); notiOpenGuide(); } }] });
+  notice({ id: "noti", icon: "bell", title: notiDenied() ? "Upozornění máš zakázaná" : on ? "Vyskakuje ti konec pauzy?" : "Upozornit, až skončí pauza?", sub: notiDenied() ? "Konec pauzy ti proto mimo appku neohlásím. Ukážu ti, kde to povolit." : on ? "Vyzkoušíme to za 15 sekund v jiné aplikaci." : "Vyskočí i přes jinou aplikaci. Klepnutím se vrátíš rovnou ke cviku.", close: false,
+    actions: [{ t: "Teď ne", fn: function(){ NOTI.ask = Date.now(); notiSave(); } }, { t: notiDenied() ? "Ukázat" : on ? "Vyzkoušet" : "Zapnout", primary: true, fn: function(){ NOTI.ask = Date.now(); notiSave(); notiOpenGuide(); } }] });
 }
 function notiUi(again){
   var on = notiOn(), box = h("div", { class: "noti-set" });
   if (!notiCan()) return h("p", { class: "setp" }, isIOS() ? "Upozornění mimo appku fungují na iPhonu až po přidání Série na plochu (Sdílet → Přidat na plochu)." : "Upozornění mimo appku tenhle prohlížeč neumí.");
+  if (notiDenied()){
+    box.appendChild(swRow("Upozornění na konec pauzy", "V prohlížeči jsou zakázaná.", false, function(){ notiOpenGuide("denied"); }));
+    box.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ notiOpenGuide("denied"); } }, "Ukázat, kde je povolit")); return box;
+  }
   box.appendChild(swRow("Upozornění na konec pauzy", !on ? "Vyskočí i přes jinou aplikaci. Klepnutí tě vrátí ke cviku." : NOTI.push ? (NOTI.tst ? "Zapnuto a vyzkoušeno." : "Zapnuto, doručení ověřené.") : notiAndroid() ? "Zapnuto. Pauzu hlídá časovač v hodinách telefonu." : "Zapnuto, u zamčeného telefonu může přijít pozdě.", on, function(v){
     if (!v){ notiDisable(); again(); return; } notiOpenGuide("off");
   }));
@@ -2801,7 +2816,7 @@ function notiInit(){
     if (e.data.type === "OVERENO" && notiWait && notiWait.chk === e.data.chk) notiWait.end(true);
   });
   document.addEventListener("visibilitychange", function(){
-    if (!document.hidden){ notiClear(); return; }
+    if (!document.hidden){ notiClear(); if (document.querySelector("#plsheet .ng.denied") && Notification.permission === "granted") notiGo(); return; }
     /* odchod do jiné aplikace: konec pohlídá i service worker */
     if (notiOn() && notiCur && notiCur.end > Date.now()) notiSw({ type: "HLIDEJ" });
   });
