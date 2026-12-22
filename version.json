@@ -1,10 +1,10 @@
 {
- "ver": "2.1",
+ "ver": "2.2",
  "changes": [
-  "Přihlášení přes Google: appka si sama založí Tabulku v tvém Disku",
-  "Nová verze se ohlásí sama, stačí klepnout na Aktualizovat",
-  "Statistiky s grafy a zápisem měření InBody",
-  "Nový výběr cviků do plánu a nastavení stroje u cviku",
-  "V Nastavení můžeš autorovi poslat nápad nebo chybu"
+  "Mužská a ženská postava, přepneš ji v Nastavení",
+  "Regenerace zvlášť pro 24 svalů, klepni na sval a uvidíš podrobnosti",
+  "Animace, jak se cvik dělá: tlačítko Jak na to",
+  "Zpět gestem nebo přejetím doprava",
+  "Kratší a jasnější texty, za každým víc plně přečtených studií"
  ]
 }
