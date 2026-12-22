@@ -1,8 +1,8 @@
 {
- "ver": "2.3",
+ "ver": "2.4",
  "changes": [
-  "U cviku nejvíc svítí cílená část svalu, zbytek svalu slaběji a pomocné svaly nejméně",
-  "Části svalu do sebe plynule přecházejí, stejně i v souhrnu tréninku a na obrázku na story",
-  "Dlouhé názvy cviků se ve výběru už nepřekrývají"
+  "Nová postava: celé tělo v jednom tvaru, ostřejší svaly a na trénovaných svalech vlákna",
+  "Prsa překreslená podle anatomie, místo tří oblouků jeden vějíř",
+  "Přihlášení přes Google líp hlásí, když se okno nevrátí do appky"
  ]
 }
