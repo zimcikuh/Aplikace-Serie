@@ -1,8 +1,8 @@
 {
- "ver": "2.6",
+ "ver": "2.7",
  "changes": [
-  "Paže a ramena překreslené podle anatomie, u muže i ženy",
-  "Vlákna na svalech vedou stejným směrem jako ve skutečnosti",
-  "V Nastavení → Postava a tělo si vybereš svaly s vlákny, nebo bez nich"
+  "Upozornění na konec pauzy vyskočí i v jiné aplikaci a klepnutí tě vrátí ke cviku",
+  "Plovoucí odpočet pauzy všude v appce, klepnutím se vrátíš ke cviku",
+  "Názvy cviků se samy srovnají do jednoho stylu, i ty dřív přidané"
  ]
 }

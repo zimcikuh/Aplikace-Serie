@@ -690,6 +690,9 @@ html[data-theme="dark"] .wl-google{background:#131314;color:#e3e3e3;border-color
 .wl-alt > summary{cursor:pointer;text-align:center;font-size:14px;font-weight:600;color:var(--mute);padding:8px;list-style:none}
 .wl-alt > summary::-webkit-details-marker{display:none}
 .wl-alt[open] > summary{margin-bottom:6px}
+
+body.hasrest:not(.dopen):not(.sopen):not(.wopen) .nt-wrap{bottom:calc(138px + env(safe-area-inset-bottom))}
+.noti-set .btn{margin-top:8px}.noti-set .setmsg:empty{display:none}
 .musb{font-size:13px;color:var(--mute);margin:0 0 10px;line-height:1.45}
 .musb b{color:var(--ink);font-weight:600}
 .rir{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
@@ -1516,6 +1519,24 @@ html[data-theme="dark"] .rt{--rt-bg:#2e271c}
 .rg-stage .bsil{fill:rgba(255,255,255,.1)}.rg-stage .rgfig path.bm{fill:rgba(255,255,255,.1)}.rg-stage .rgfig path.bh{fill:rgba(255,255,255,.2)}.rg-stage .rg-none{fill:rgba(255,255,255,.17)}
 :root[data-theme="dark"]{--b1:14%;--b2:29%;--b3:42%}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:14%;--b2:29%;--b3:42%}}
+/* ===== plovoucí odpočet pauzy ===== */
+.rest{left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));padding:0;background:none;border:0;z-index:75;pointer-events:none;transition:bottom .2s}
+body:not(.dopen):not(.sopen) .rest{bottom:calc(66px + env(safe-area-inset-bottom));padding-bottom:0}
+.rest.hi,body:not(.dopen):not(.sopen) .rest.hi{bottom:calc(136px + env(safe-area-inset-bottom))}
+.rest.top,body:not(.dopen):not(.sopen) .rest.top{bottom:auto;top:calc(6px + env(safe-area-inset-top))}
+body.dopen .rest.top{display:block}
+.rp{pointer-events:auto;max-width:540px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 6px;border-radius:22px;background:#17140f;color:#fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.1);animation:rpIn .28s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes rpIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.rp-go{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:0;border:0;background:none;color:inherit;text-align:left}
+.rp-ring{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:radial-gradient(closest-side,#17140f 82%,transparent 83%),conic-gradient(hsl(var(--gh,350) 75% 62%) calc(var(--rpv,100)*1%),rgba(255,255,255,.14) 0)}
+.rp-ring b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+.rp-tx{min-width:0;display:flex;flex-direction:column;gap:1px}.rp-tx b{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}.rp-tx small{font-size:12px;color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-b{flex:none;min-width:40px;height:40px;padding:0 8px;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:13.5px;font-weight:700}.rp-b.x{color:rgba(255,255,255,.75);font-weight:500}
+.rest.done{background:none;color:inherit}
+.rest.done .rp{background:hsl(var(--gh,350) 62% 38%);animation:rpIn .28s cubic-bezier(.2,.9,.3,1.1),rpPulse 1.6s ease-in-out .3s 6}
+.rest.done .rp-ring{background:rgba(255,255,255,.2)}.rest.done .rp-ring b{font-size:21px}
+@keyframes rpPulse{50%{box-shadow:0 0 0 7px hsl(var(--gh,350) 70% 50%/.22),0 14px 30px -12px rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion:reduce){.rp,.rest.done .rp{animation:none}}
 </style>
 </head>
 <body>
@@ -1931,6 +1952,53 @@ function findEntry(name){
   var i = String(name).indexOf(" @ ");
   return i > 0 ? (DB_INDEX[normKey(name.slice(0, i))] || null) : null;
 }
+/* jednotný zápis názvů cviků: velké první písmeno, dál malá, značky a zkratky správně, mezery kolem závorek.
+   Stejně se upraví i názvy načtené z Tabulky, takže „vertical traction“ a „Vertical Traction“ jsou jeden cvik. */
+var NICE_P = {}, NICE_V = {}, NICE_C = {};
+"Technogym Matrix Precor Cybex Panatta Nautilus Gym80 Hoist Eleiko Rogue Concept2 SkiErg BikeErg RowErg TRX Smith Scott Arnold Pallof Pendlay Zottman Zercher Meadows Bayesian Jefferson Larsen Spoto Kroc Stairmaster Fitify Bosu EZ SZ RDL HIIT EMOM AMRAP JM Pilates Multisport".split(" ").forEach(function(w){ NICE_P[normKey(w)] = w; });
+DB.forEach(function(e){
+  e.n.split(/[\s()\/,–-]+/).forEach(function(w, i){ if (!w) return; var k = normKey(w), low = w === w.toLowerCase(); if (i && !low && !NICE_P[k]) NICE_P[k] = w; if (low) NICE_V[k] = 1; });
+  e.al.forEach(function(a){ a.split(/[\s()\/,–-]+/).forEach(function(w){ if (w) NICE_V[w] = 1; }); });
+});
+function nice(name){
+  var raw = String(name == null ? "" : name); if (NICE_C[raw]) return NICE_C[raw];
+  var i = raw.indexOf(" @ "), t = (i > 0 ? raw.slice(0, i) : raw).trim(), pl = i > 0 ? raw.slice(i + 3).trim().replace(/\s+/g, " ") : "";
+  t = t.replace(/\s+/g, " ").replace(/\s*\(\s*/g, " (").replace(/\s*\)/g, ")").replace(/\)(?=[^\s),.])/g, ") ").replace(/[\s.,;:]+$/, "").trim();
+  if (!t) return raw.trim();
+  var e = DB_INDEX[normKey(t)];
+  if (e && normKey(e.n) === normKey(t)) t = e.n;
+  else {
+    var caps = t === t.toUpperCase() && /[^\s\d()\/.,-]{4,}/.test(t), n = 0;
+    t = t.replace(/[^\s()\/,–-]+/g, function(w){
+      var k = normKey(w), first = n++ === 0;
+      if (NICE_P[k]) return NICE_P[k];
+      if (caps) return w.toLowerCase();
+      if (!first && w.length > 1 && w.charAt(0) !== w.charAt(0).toLowerCase() && w.slice(1) === w.slice(1).toLowerCase() && NICE_V[k]) return w.toLowerCase();
+      return w;
+    }).replace(/\blife fitness\b/i, "Life Fitness").replace(/\bhammer strength\b/i, "Hammer Strength");
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  if (pl) t += " @ " + pl.charAt(0).toUpperCase() + pl.slice(1);
+  return (NICE_C[raw] = t);
+}
+/* jednorázově sjednotí názvy, které už jsou v telefonu (deník, plán, nastavení strojů…) */
+function niceAll(){
+  var map = {}, any = false;
+  function see(x){ if (typeof x === "string" && x){ var y = nice(x); if (y !== x){ map[x] = y; any = true; } } }
+  S.ex.forEach(see); S.log.forEach(function(x){ see(x.ex); }); Object.keys(hist || {}).forEach(see); if (S.open) see(S.open);
+  if (!any) return false;
+  var has = Object.prototype.hasOwnProperty;
+  function walk(o){
+    if (typeof o === "string") return has.call(map, o) ? map[o] : o;
+    if (!o || typeof o !== "object") return o;
+    if (Array.isArray(o)){ for (var i = 0; i < o.length; i++) o[i] = walk(o[i]); return o; }
+    Object.keys(o).forEach(function(k){ var v = walk(o[k]); if (has.call(map, k)){ delete o[k]; if (!has.call(o, map[k])) o[map[k]] = v; } else o[k] = v; });
+    return o;
+  }
+  walk(S); S.ex = S.ex.filter(function(x, i){ return S.ex.indexOf(x) === i; }); S.exDirty = true;
+  [hist, histLast, histRows, histMore, histAll].forEach(function(o){ if (o) walk(o); });
+  return true;
+}
 function ml(c){ return MU[c] || c; }
 function suggestEntries(q){
   q = normKey(q);
@@ -2100,7 +2168,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "2.6", APP_CHANGES = ["Paže a ramena překreslené podle anatomie, u muže i ženy", "Vlákna na svalech vedou stejným směrem jako ve skutečnosti", "V Nastavení → Postava a tělo si vybereš svaly s vlákny, nebo bez nich"];
+var APP_VER = "2.7", APP_CHANGES = ["Upozornění na konec pauzy vyskočí i v jiné aplikaci a klepnutí tě vrátí ke cviku", "Plovoucí odpočet pauzy všude v appce, klepnutím se vrátíš ke cviku", "Názvy cviků se samy srovnají do jednoho stylu, i ty dřív přidané"];
 var APP_CONF = { stats: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -2192,6 +2260,7 @@ var NT_ICO = {
   ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   warn: '<path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'
 };
@@ -2484,6 +2553,133 @@ function openWelcome(msg){
   document.body.classList.add("wopen");
 }
 
+/* ---------- upozornění na konec pauzy, i když je otevřená jiná aplikace ----------
+   1) stránka na pozadí sama řekne service workeru, ať upozornění ukáže,
+   2) pojistka pro uspaný telefon: naplánovaný web push přes veřejný server ntfy.sh. Odchází jen náhodné označení a čas, nic o cviku.
+   Service worker drží podrobnosti v mezipaměti telefonu a hlídá, aby upozornění přišlo jen jednou. */
+var NOTI_SRV = "https://ntfy.sh/", NOTI_KEY = "BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc", NOTI_CACHE = "serie-pauza";
+var NOTI = { on: false, topic: "", ask: 0, reg: 0, push: false }, notiCur = null, notiMsg = "", notiT = null;
+try { var n0 = JSON.parse(localStorage.getItem("serie_noti") || "null"); if (n0) NOTI = { on: !!n0.on, topic: n0.topic || "", ask: +n0.ask || 0, reg: +n0.reg || 0, push: !!n0.push }; } catch (e) {}
+function notiSave(){ try { localStorage.setItem("serie_noti", JSON.stringify(NOTI)); } catch (e) {} }
+function notiCan(){ return "Notification" in window && "serviceWorker" in navigator && "caches" in window; }
+function notiOn(){ return NOTI.on && notiCan() && Notification.permission === "granted"; }
+function notiRnd(n){ var a = new Uint8Array(n), t = ""; try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256); } for (var j = 0; j < n; j++) t += ("0" + a[j].toString(16)).slice(-2); return t; }
+function notiStore(p){ return caches.open(NOTI_CACHE).then(function(c){ return c.put("./__pauza", new Response(JSON.stringify(p), { headers: { "Content-Type": "application/json" } })); }).catch(function(){}); }
+function notiSw(msg){ return navigator.serviceWorker.ready.then(function(reg){ if (reg.active) reg.active.postMessage(msg); }); }
+function notiSub(ex){
+  if (!ex) return "Jedeme na další sérii";
+  try { var it = planOn() ? planItem(ex) : null, n = workToday(ex).length + 1; return it && n <= it.sets ? "Série " + n + " z " + it.sets : "Teď " + n + ". série"; } catch (e) { return "Jedeme na další sérii"; }
+}
+function notiCancel(p){
+  if (!p || !p.seq || p.end <= Date.now() || !NOTI.topic) return;
+  try { fetch(NOTI_SRV + NOTI.topic + "/" + p.seq, { method: "DELETE" }).catch(function(){}); } catch (e) {}
+}
+function notiPlan(end, ex, sub, test){
+  var old = notiCur, ms = end - Date.now(), p = { tok: notiRnd(6), seq: "", end: end, ex: ex || "", sub: sub, silent: S.snd === false, vib: S.vib !== false, test: !!test };
+  if (NOTI.push && NOTI.topic && ms >= 10000){
+    p.seq = "s" + p.tok;
+    /* server posílá po deseti sekundách, proto o kousek dřív; service worker počká na přesný čas */
+    fetch(NOTI_SRV + NOTI.topic + "/" + p.seq, { method: "POST", headers: { "Delay": Math.max(10, Math.floor(ms / 1000) - 10) + "s", "Firebase": "no" }, body: JSON.stringify({ s: 1, tok: p.tok, end: end }) }).catch(function(){});
+  }
+  notiCur = p; notiStore(p); notiCancel(old);
+}
+function notiClear(){ if (notiCan()) navigator.serviceWorker.ready.then(function(reg){ return reg.getNotifications({ tag: "pauza" }); }).then(function(l){ l.forEach(function(n){ n.close(); }); }).catch(function(){}); }
+function notiB64(t){ t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+/* zaregistruje pojistku na serveru; po 60 dnech by vypršela, proto se obnovuje */
+function notiRegister(force){
+  if (!("PushManager" in window)){ NOTI.push = false; notiSave(); return Promise.resolve(false); }
+  if (!force && NOTI.push && Date.now() - NOTI.reg < 5 * 864e5) return Promise.resolve(true);
+  if (!NOTI.topic) NOTI.topic = "serie-" + notiRnd(12);
+  return navigator.serviceWorker.ready.then(function(reg){
+    return reg.pushManager.getSubscription().then(function(sb){ return sb || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: notiB64(NOTI_KEY) }); });
+  }).then(function(sb){
+    var j = sb.toJSON();
+    return fetch(NOTI_SRV + "v1/webpush", { method: "POST", body: JSON.stringify({ endpoint: j.endpoint, auth: j.keys.auth, p256dh: j.keys.p256dh, topics: [NOTI.topic] }) });
+  }).then(function(r){ if (!r.ok) throw new Error("server " + r.status); NOTI.push = true; NOTI.reg = Date.now(); notiSave(); return true; })
+    .catch(function(){ NOTI.push = false; notiSave(); return false; });
+}
+function notiEnable(){
+  if (!notiCan()) return Promise.reject(new Error("tenhle prohlížeč upozornění neumí"));
+  return Promise.resolve(Notification.requestPermission()).then(function(p){
+    if (p !== "granted") throw new Error(p === "denied" ? "upozornění jsou pro Sérii v telefonu zakázaná" : "bez povolení to nejde");
+    NOTI.on = true; NOTI.ask = Date.now(); notiSave();
+    if (TMR){ TMR = false; try { localStorage.setItem("cviceni_tmr", "0"); } catch (e) {} }
+    stopAlarmOld(); track("upozorneni", "zapnuto");
+    return notiRegister(true);
+  });
+}
+function stopAlarmOld(){ try { if (alarmEl) alarmEl.pause(); } catch (e) {} alarmOk = false; }
+function notiDisable(){
+  NOTI.on = false; notiSave(); notiCancel(notiCur); notiCur = null; notiStore({ off: true });
+  if (NOTI.push) navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(sb){
+    if (!sb) return; var j = sb.toJSON();
+    fetch(NOTI_SRV + "v1/webpush", { method: "DELETE", body: JSON.stringify({ endpoint: j.endpoint, auth: j.keys.auth, p256dh: j.keys.p256dh }) }).catch(function(){});
+    return sb.unsubscribe();
+  }).catch(function(){});
+  NOTI.push = false; NOTI.reg = 0; notiSave();
+}
+function notiTest(done){
+  var end = Date.now() + 15000, ex = S.restEx || S.open || S.ex[0] || "";
+  notiPlan(end, ex, "Zkouška: klepni a otevře se cvik", true); clearTimeout(notiT);
+  notiT = setTimeout(function(){
+    notiSw({ type: "PAUZA" });
+    if (S.restEnd && S.restEnd > Date.now()) setTimeout(function(){ notiPlan(S.restEnd, S.restEx, notiSub(S.restEx)); }, 1500);
+  }, 15050);
+  if (done) done("Přepni teď do jiné aplikace nebo zamkni telefon. Za 15 sekund přijde upozornění.");
+}
+function notiAsk(){
+  if (!notiCan() || NOTI.on || Notification.permission === "denied" || (NOTI.ask && Date.now() - NOTI.ask < 30 * 864e5) || document.getElementById("nt-noti")) return;
+  notice({ id: "noti", icon: "bell", title: "Upozornit, až skončí pauza?", sub: "Vyskočí i v jiné aplikaci. Klepnutím se vrátíš rovnou ke cviku.", close: false,
+    actions: [{ t: "Teď ne", fn: function(){ NOTI.ask = Date.now(); notiSave(); } }, { t: "Zapnout", primary: true, fn: function(b){
+      b.disabled = true;
+      notiEnable().then(function(){
+        var n = document.getElementById("nt-noti"); if (n) n.remove();
+        if (S.restEnd && S.restEnd > Date.now()) notiPlan(S.restEnd, S.restEx, notiSub(S.restEx));
+        notice({ id: "noti2", icon: "ok", tone: "ok", title: "Upozornění zapnuto", sub: "Vyzkoušíš a vypneš ho v Nastavení → Průběh tréninku.", timeout: 5000 });
+      }, function(e){ var n = document.getElementById("nt-noti"); if (n) n.remove(); NOTI.ask = Date.now(); notiSave(); notice({ id: "noti2", icon: "bell", title: "Upozornění se nezaplo", sub: "Důvod: " + errText(e) + ".", timeout: 6000 }); });
+      return true;
+    } }] });
+}
+function notiUi(again){
+  var on = notiOn(), box = h("div", { class: "noti-set" }), msg = h("p", { class: "setmsg" }, notiMsg || "");
+  if (!notiCan()) return h("p", { class: "setp" }, "Upozornění mimo appku tenhle prohlížeč neumí. Na iPhonu si Sérii nejdřív přidej na plochu.");
+  box.appendChild(swRow("Upozornění na konec pauzy", "Vyskočí i v jiné aplikaci. Klepnutí tě vrátí ke cviku.", on, function(v){
+    notiMsg = "";
+    if (!v){ notiDisable(); again(); return; }
+    notiEnable().then(function(ok){ notiMsg = ok ? "" : "Zapnuto. Pojistka přes internet se nepřipojila, takže u zamčeného telefonu může upozornění přijít pozdě."; again(); }, function(e){ notiMsg = "Nejde zapnout: " + errText(e) + "."; again(); });
+  }));
+  if (on){
+    box.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ notiTest(function(t){ msg.textContent = t; }); } }, "Vyzkoušet za 15 sekund"));
+    box.appendChild(h("p", { class: "setp", style: "margin:8px 0 0" }, "Když je upozornění jen v liště a nevyskočí, zapni mu v telefonu vyskakovací okno: podrž na něm prst a otevři jeho nastavení."));
+  }
+  box.appendChild(msg);
+  return box;
+}
+function notiInit(){
+  PAUSE = {
+    start: function(){ if (!notiOn()){ setTimeout(notiAsk, 900); return false; } notiPlan(S.restEnd, S.restEx || S.open, notiSub(S.restEx || S.open)); return true; },
+    /* po zapsání série se může otevřít další cvik z plánu */
+    sync: function(){ if (notiOn() && notiCur && notiCur.end === S.restEnd){ notiCur.ex = S.restEx || ""; notiCur.sub = notiSub(S.restEx); notiStore(notiCur); } },
+    stop: function(){ if (!notiCur) return; var p = notiCur; notiCur = null; notiStore({ off: true }); notiCancel(p); notiClear(); },
+    fire: function(){ if (!notiOn() || !document.hidden) return false; notiSw({ type: "PAUZA" }); return true; },
+    ui: notiUi
+  };
+  if (!notiCan()) return;
+  navigator.serviceWorker.addEventListener("message", function(e){ if (e.data && e.data.type === "CVIK") notiOpen(e.data.ex); });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) notiClear(); });
+  if (!document.hidden) notiClear();
+  /* klepnutí na upozornění, když appka mezitím nebyla v paměti */
+  caches.open(NOTI_CACHE).then(function(c){ return c.match("./__otevrit").then(function(x){ if (!x) return; c.delete("./__otevrit"); return x.json(); }); })
+    .then(function(o){ if (o && o.ex && Date.now() - o.at < 60000) notiOpen(o.ex); }).catch(function(){});
+  if (notiOn()) notiRegister(false);
+  else if (NOTI.on && Notification.permission !== "granted"){ NOTI.on = false; notiSave(); }
+}
+function notiOpen(ex){
+  if (ex && S.ex.indexOf(ex) >= 0) S.restEx = ex;
+  try { caches.open(NOTI_CACHE).then(function(c){ c.delete("./__otevrit"); }); } catch (e) {}
+  if (S.restEx) restGo();
+}
+
 /* ---------- nastavení propojení a upozornění ---------- */
 function closeSetup(){ var o = document.getElementById("setup"); if (o) o.remove(); }
 function openSetup(){
@@ -2525,6 +2721,8 @@ function openSetup(){
     gm && !gValid() ? h("button", { type: "button", class: "btn", onclick: function(){ closeSetup(); reloginShown = false; showRelogin(); } }, "Přihlásit znovu") : null,
     gm ? null : h("button", { type: "button", class: "btn ghost", onclick: function(){ closeSetup(); openWelcome(); } }, "Vložit nový propojovací kód"),
     off,
+    h("h2", { style: "margin-top:24px" }, "Upozornění na konec pauzy"),
+    h("p", { class: "setp" }, notiOn() ? "Zapnuto. Vypneš a vyzkoušíš ho v Nastavení → Průběh tréninku. Možnosti níž jsou náhradní a teď se nepoužijí." : "Nejjednodušší je zapnout ho v Nastavení → Průběh tréninku. Níž jsou náhradní možnosti."),
     h("h2", { style: "margin-top:24px" }, "Časovač telefonu"),
     h("p", { class: "setp" }, isIOS()
       ? "iPhone: pauza spustí časovač přes zkratku „Pauza“ z aplikace Zkratky. Jednou si ji vytvoř: Zkratky → + → akce „Spustit časovač“ → doba = „Vstup zkratky“, jednotka sekundy → pojmenuj ji přesně Pauza."
@@ -2824,15 +3022,17 @@ function flush(){
   });
 }
 function pullExercises(){
+  try { if (niceAll()) save(); } catch (e) {}
   return call("get_values", { spreadsheetId: SHEET_ID, range: TAB_EX + "!A2:E300" }).then(function(p){
     var vals = (p && p.values) || [];
-    var list = [], grp = {}, tops = {}, bws = {}, msets = {};
+    var list = [], grp = {}, tops = {}, bws = {}, msets = {}, fixd = false;
     vals.forEach(function(r){
       var n = r && r[0] ? String(r[0]).trim() : "";
+      if (n){ var n1 = nice(n); if (n1 !== n){ n = n1; fixd = true; } }
       if (n && list.indexOf(n) < 0){ list.push(n); if (r[4] && String(r[4]).trim()) msets[n] = String(r[4]).trim(); var g = r[1] ? ng(String(r[1]).trim()) : ""; if (g) grp[n] = g; var tp = num(r[2]); if (tp) tops[n] = tp; var bv = r[3] === undefined ? "" : String(r[3]).trim(); if (bv === "1") bws[n] = true; else if (bv === "0") bws[n] = false; }
     });
     if (!S.exDirty){
-      if (list.length){ S.ex = list; S.grp = grp; S.top = tops; S.bw = bws; S.mset = msets; }
+      if (list.length){ S.ex = list; S.grp = grp; S.top = tops; S.bw = bws; S.mset = msets; if (fixd) S.exDirty = true; }
       else if (S.ex.length){ S.exDirty = true; }
     }
     if (!S.migAdd){ if (!fixGroups()) S.migAdd = true; }
@@ -2863,7 +3063,7 @@ function pullHistory(){
     var byEx = {}, last = {}, rows = {}, daysSeen = {}, byDay = {}, hs = [];
     vals.forEach(function(r){
       if (!r || r.length < 6) return;
-      var ex = String(r[2] || "").trim(); if (!ex) return;
+      var ex = nice(r[2] || ""); if (!ex) return;
       var tsS = num(r[8]), ts = tsS ? tsS * 1000 : 0;
       var day = ts ? isoDate(new Date(ts)) : parseDay(r[0]);
       if (!day) return;
@@ -3972,6 +4172,8 @@ function logSet(name){
   if (isW) inp.rir = null;
   try { prefill0(name); } catch (e) {}
   planAfterLog(name);
+  S.restEx = S.open || name;
+  if (S.restEnd && PAUSE && PAUSE.sync) PAUSE.sync();
   save(); render(); flush();
   try { vib(30); } catch(e){}
 }
@@ -3981,7 +4183,7 @@ function findSheetRow(r){
     var vals = (p && p.values) || [];
     for (var i = vals.length - 1; i >= 0; i--){
       var v = vals[i];
-      if (v && num(v[8]) === ts && String(v[2] || "").trim() === r.ex) return i + 2;
+      if (v && num(v[8]) === ts && nice(v[2] || "") === r.ex) return i + 2;
     }
     throw new Error("řádek v Tabulce jsem nenašel");
   });
@@ -4014,7 +4216,7 @@ function renumberEx(name){
   if (!ch.length) return Promise.resolve();
   return call("get_values", { spreadsheetId: SHEET_ID, range: TAB_LOG + "!A2:I6000" }).then(function(p){
     var vals = (p && p.values) || [], pos = {};
-    vals.forEach(function(v, i){ if (v){ var t = Math.round(num(v[8]) || 0); if (t) pos[t + "|" + String(v[2] || "").trim()] = i + 2; } });
+    vals.forEach(function(v, i){ if (v){ var t = Math.round(num(v[8]) || 0); if (t) pos[t + "|" + nice(v[2] || "")] = i + 2; } });
     var seq = Promise.resolve();
     ch.forEach(function(x){
       var row = pos[Math.round(x.at / 1000) + "|" + x.ex]; if (!row) return;
@@ -4055,10 +4257,10 @@ function deleteAllToday(name){
   });
 }
 function addExercise(name, group){
-  name = name.trim().replace(/\s+/g, " ");
+  name = nice(name);
   if (!name) return;
-  var low = name.toLowerCase();
-  if (S.ex.some(function(x){ return x.toLowerCase() === low; })) return;
+  var low = normKey(name);
+  if (S.ex.some(function(x){ return normKey(x) === low; })) return;
   S.ex.push(name); var en = findEntry(name), g = group || (en && en.g) || guess(name); if (g) S.grp[name] = g;
   S.cat = {}; S.cat[g || "Ostatní"] = true;
   S.exDirty = true; save(); render(); flush();
@@ -4067,7 +4269,7 @@ function baseOf(name){ var i = String(name).indexOf(" @ "); return i > 0 ? name.
 function addVariant(name, place){
   place = String(place || "").trim().replace(/\s+/g, " ");
   if (!place) return "";
-  var nn = baseOf(name) + " @ " + place, low = nn.toLowerCase();
+  var nn = nice(baseOf(name) + " @ " + place), low = nn.toLowerCase();
   if (S.ex.some(function(x){ return x.toLowerCase() === low; })) return "exists";
   var g = groupOf(name), at = S.ex.indexOf(name);
   S.ex.splice(at >= 0 ? at + 1 : S.ex.length, 0, nn);
@@ -4719,7 +4921,7 @@ function removeExerciseData(name){
   setNet("connecting");
   call("get_values", { spreadsheetId: SHEET_ID, range: TAB_LOG + "!C2:C6000" }).then(function(p){
     var vals = (p && p.values) || [], idx = [];
-    vals.forEach(function(v, i){ if (v && String(v[0] || "").trim() === name) idx.push(i + 1); });
+    vals.forEach(function(v, i){ if (v && nice(v[0] || "") === name) idx.push(i + 1); });
     if (!idx.length) return null;
     idx.sort(function(a, b){ return b - a; });
     return call("update_spreadsheet", { spreadsheetId: SHEET_ID, requests: idx.map(function(i){ return { deleteDimension: { range: { sheetId: LOG_SHEET_ID, sheetName: TAB_LOG, dimension: "ROWS", startIndex: i, endIndex: i + 1 } } }; }) });
@@ -4838,14 +5040,17 @@ function ntfySend(delaySec, text){
   if (delaySec >= 10) hd["Delay"] = Math.round(delaySec) + "s";
   try { return fetch(ntfyUrl(ntfyId), { method: "POST", headers: hd, body: text || "Pauza je u konce, jedeme na další sérii!" }); } catch (e) {}
 }
+/* samostatná aplikace sem zapojí upozornění telefonu (viz pwa.js) */
+var PAUSE = null;
 function stopAlarm(keepNtfy){
-  if (!keepNtfy) ntfyCancel();
+  if (!keepNtfy){ ntfyCancel(); if (PAUSE) PAUSE.stop(); }
   try { if (alarmEl) alarmEl.pause(); } catch (e) {}
   if (alarmUrl){ try { URL.revokeObjectURL(alarmUrl); } catch (e) {} alarmUrl = null; }
   alarmOk = false;
 }
 function startAlarm(ms, alarmSec){
   stopAlarm(true);
+  if (PAUSE && !alarmSec && PAUSE.start(ms)) return;
   if (S.snd === false && !alarmSec) return;
   if (TMR && !alarmSec){ phoneTimer(ms / 1000, "Pauza mezi sériemi"); return; }
   if (NTFY && !alarmSec){
@@ -7469,7 +7674,8 @@ function openAppSet(){
     box.appendChild(segCtl([[1, "1 kg"], [1.25, "1,25"], [2.5, "2,5 kg"], [5, "5 kg"]], S.kgStep, function(v){ S.kgStep = v; again(); render(); }));
     box.appendChild(h("div", { class: "lbl" }, "Výchozí pauza mezi sériemi"));
     box.appendChild(segCtl([[0, "Bez"], [60, "1:00"], [90, "1:30"], [120, "2:00"], [180, "3:00"]], S.restLen, function(v){ S.restLen = v; again(); render(); }));
-    box.appendChild(swRow("Zvuk po pauze", "Vypne zvuk, časovač telefonu i upozornění.", S.snd !== false, function(v){ S.snd = v; if (!v) stopAlarm(); again(); }));
+    if (PAUSE && PAUSE.ui) box.appendChild(PAUSE.ui(again));
+    box.appendChild(swRow("Zvuk po pauze", PAUSE ? "Vypnuto: upozornění přijde potichu." : "Vypne zvuk, časovač telefonu i upozornění.", S.snd !== false, function(v){ S.snd = v; if (!v) stopAlarm(); again(); }));
     box.appendChild(swRow("Vibrace", "Po zapsání série a po pauze.", S.vib !== false, function(v){ S.vib = v; again(); if (v) vib(30); }));
     box.appendChild(h("div", { class: "lbl" }, "Týdenní cíl tréninků"));
     box.appendChild(segCtl([[0, "Vyp."], [1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"]], S.weekGoal, function(v){ S.weekGoal = v; again(); render(); }));
@@ -7617,19 +7823,42 @@ function paintStatus(){
   tx.parentNode.classList.toggle("ok", net.state === "ok" && !pend);
   sy.hidden = !(pend && net.state !== "connecting");
 }
+/* plovoucí odpočet: všude mimo kartu cviku a taky nad otevřenými okny; klepnutí vrátí ke cviku */
+var restSig = "";
+function restOver(){
+  return [].some.call(document.body.querySelectorAll(".ovl,.tipov"), function(o){ return !o.hidden && !o.classList.contains("out"); });
+}
+function restGo(){
+  var n = S.restEx || S.open, L, k = 0;
+  while ((L = navLayers()).length && k++ < 8){
+    if (L.length === 1 && document.body.classList.contains("dopen") && curTab() === "d") break;
+    var c = document.querySelectorAll(".ovl,.tipov").length, d0 = L.length; L[d0 - 1]();
+    if (navLayers().length >= d0 && document.querySelectorAll(".ovl,.tipov").length >= c) break;
+  }
+  if (S.restEnd && S.restEnd <= Date.now()){ S.restEnd = null; stopAlarm(); }
+  if (curTab() !== "d") setTab("d");
+  if (n && S.ex.indexOf(n) >= 0 && S.open !== n){ S.open = n; S.dset = false; prefill(n); }
+  save(); render(); paintRest(); window.scrollTo(0, 0);
+}
 function paintRest(){
-  var el = document.getElementById("rest");
-  document.body.classList.toggle("hasrest", !!S.restEnd);
-  if (!S.restEnd){ el.hidden = true; el.textContent = ""; el.className = "rest"; return; }
-  el.hidden = false; el.textContent = "";
-  var remain = Math.ceil((S.restEnd - Date.now()) / 1000), done = remain <= 0;
-  el.className = "rest" + (done ? " done" : "");
-  var barI = h("i", { id: "rbar" });
-  el.appendChild(h("div", { class: "rest-in" },
-    h("div", null, h("span", { class: "lbl" }, done ? "Pauza hotová" : "Pauza"), h("span", { class: "time", id: "rt" }, done ? "Jedeme!" : mmss(remain))),
-    h("div", { class: "grow" }, done ? null : h("div", { class: "bar" }, barI)),
-    (done || TMR) ? null : h("button", { class: "btn ghost small", type: "button", onclick: function(){ S.restEnd += 15000; S.restBeeped = false; startAlarm(S.restEnd - Date.now()); save(); paintRest(); } }, "+15 s"),
-    h("button", { class: "btn small", type: "button", onclick: function(){ S.restEnd = null; stopAlarm(); save(); paintRest(); } }, done ? "OK" : "Přeskočit")));
+  var el = document.getElementById("rest"), on = !!S.restEnd;
+  document.body.classList.toggle("hasrest", on);
+  var over = on && restOver(), show = on && !document.body.classList.contains("sopen") && (over || !document.body.classList.contains("dopen"));
+  if (!show){ if (restSig){ restSig = ""; el.hidden = true; el.textContent = ""; } el.className = "rest"; return; }
+  var remain = Math.ceil((S.restEnd - Date.now()) / 1000), done = remain <= 0, n = S.restEx || "", sig = (done ? "d" : "r") + "|" + n;
+  el.className = "rest" + (done ? " done" : "") + (over ? " top" : curTab() === "p" && document.querySelector(".pn-bar") ? " hi" : "");
+  if (restSig !== sig){
+    restSig = sig; el.hidden = false; el.textContent = "";
+    el.style.setProperty("--gh", n && GHUE[groupOf(n)] != null ? GHUE[groupOf(n)] : 350);
+    var ring = h("i", { class: "rp-ring", id: "rring", "aria-hidden": "true" }, h("b", { id: "rt" }, done ? "✓" : mmss(remain)));
+    el.appendChild(h("div", { class: "rp" },
+      h("button", { type: "button", class: "rp-go", "aria-label": (n ? "Zpět na cvik " + n : "Zpět do deníku"), onclick: restGo }, ring,
+        h("span", { class: "rp-tx" }, h("b", null, done ? "Pauza skončila, jedeme!" : n || "Pauza"), h("small", null, done ? n || "Zpět do deníku" : "Pauza · klepni a vrátíš se ke cviku"))),
+      done ? null : h("button", { type: "button", class: "rp-b", "aria-label": "Přidat 15 sekund", onclick: function(){ S.restEnd += 15000; S.restBeeped = false; startAlarm(S.restEnd - Date.now()); save(); paintRest(); } }, "+15"),
+      h("button", { type: "button", class: "rp-b x", "aria-label": done ? "Zavřít" : "Přeskočit pauzu", onclick: function(){ skipRest(); } }, "✕")));
+  }
+  var rt = document.getElementById("rt"), rg = document.getElementById("rring");
+  if (!done){ if (rt) rt.textContent = mmss(remain); if (rg) rg.style.setProperty("--rpv", Math.max(0, Math.min(100, remain / Math.max(S.restLen, remain) * 100)).toFixed(1)); }
 }
 function skipRest(){ S.restEnd = null; stopAlarm(); save(); paintRest(); paintRestBtn(); }
 function ringPaint(el, rem){ var p = Math.round(Math.min(100, (rem / Math.max(S.restLen, rem)) * 100)); el.style.background = "conic-gradient(#fff " + p + "%, rgba(255,255,255,.22) 0%)"; }
@@ -7675,12 +7904,11 @@ function tick(){
   if (S.restEnd){
     var remain = Math.ceil((S.restEnd - now) / 1000);
     if (remain <= 0){
-      if (!S.restBeeped){ S.restBeeped = true; save(); beep(); paintRest(); }
-    } else {
-      var rt = document.getElementById("rt"); if (rt) rt.textContent = mmss(remain);
-      var rb = document.getElementById("rbar"); if (rb && S.restLen) rb.style.width = Math.max(0, Math.min(100, 100 - (remain / S.restLen) * 100)) + "%";
+      if (!S.restBeeped){ S.restBeeped = true; save(); if (!(PAUSE && PAUSE.fire())) beep(); paintRest(); }
+      else if (remain < -900){ S.restEnd = null; save(); }
     }
   }
+  paintRest();
 }
 
 /* ---------- události ---------- */
@@ -7710,6 +7938,7 @@ document.getElementById("addd").addEventListener("submit", function(e){
   var nm = i.value, gv = g.value; i.value = ""; g.value = ""; closeAdd();
   var si = document.getElementById("addi"); si.value = ""; qSearch = ""; document.getElementById("srchx").hidden = true;
   addExercise(nm, gv);
+  if (nice(nm) !== nm.trim()) toast("Přidáno jako „" + nice(nm) + "“");
 });
 document.getElementById("startb").addEventListener("click", function(){ startWorkout(false); });
 document.getElementById("sync").addEventListener("click", function(){ setNet(net.state === "off" ? "connecting" : net.state); if (!cfgOk()){ setNet("off"); openWelcome(); return; } flush(); });
@@ -7798,7 +8027,7 @@ render();
 setInterval(tick, 500);
 setInterval(function(){ var t = document.activeElement && document.activeElement.tagName; if (t !== "INPUT" && t !== "SELECT") render(); else renderRec(); }, 5 * 60000);
 navInit();
-swInit(); telStart();
+swInit(); notiInit(); telStart();
 Promise.race([loadConf(), new Promise(function(r){ setTimeout(r, 2500); })]).then(boot);
 })();
 </script>
