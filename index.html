@@ -1575,6 +1575,9 @@ body.dopen .rest.top{display:block}
 .gset-r label>div{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px 0 4px}.gset-r input{flex:1;min-width:0;width:100%;border:0;background:transparent;padding:10px 6px;font-size:17px;font-weight:700;text-align:center;color:var(--ink)}.gset-r input:focus{outline:none}.gset-r label>div:focus-within{border-color:var(--gc)}.gset-r em{font-style:normal;font-size:13px}
 .gset-p{margin:0;font-size:12.5px;line-height:1.4;color:var(--mute)}.gset-p b{color:var(--ink);font-variant-numeric:tabular-nums}
 .fd-src a,.setp a{color:inherit}
+/* ztlumený displej */
+#dim{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease}
+#dim.on{opacity:.55;transition:opacity 1.6s ease}
 </style>
 </head>
 <body>
@@ -2206,8 +2209,8 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "2.8", APP_CHANGES = ["Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání", "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují", "Odpočet tě vrátí na cvik, kde byl poslední zápis, a po splnění na další v plánu", "Upozornění na konec pauzy s průvodcem, který ho na tvém telefonu vyzkouší", "Rezerva 5+ zrychlí přidávání, když je to moc lehké"];
-var APP_CONF = { stats: "", template: "" }, confAt = 0;
+var APP_VER = "2.8.1", APP_CHANGES = ["Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání", "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují", "Odpočet tě vrátí na cvik, kde byl poslední zápis, a po splnění na další v plánu", "Konec pauzy ti ohlásí i mimo appku, s průvodcem, který to na tvém telefonu vyzkouší", "Displej nezhasíná, jen se po chvíli ztlumí"];
+var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
 /* ---------- propojení s vlastní Google Tabulkou (Apps Script) ---------- */
@@ -2259,10 +2262,11 @@ function ensureTabs(force){
 function loadConf(){
   return fetch("config.json", { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (!j) return;
-    APP_CONF = { stats: SETUP_RE.test(j.stats || "") ? j.stats : "", template: /^https:\/\/docs\.google\.com\//.test(j.template || "") ? j.template : "",
+    APP_CONF = { stats: SETUP_RE.test(j.stats || "") ? j.stats : "", push: SETUP_RE.test(j.push || "") ? j.push : "", template: /^https:\/\/docs\.google\.com\//.test(j.template || "") ? j.template : "",
       gid: /^[\w-]+\.apps\.googleusercontent\.com$/.test(j.google_client_id || "") ? j.google_client_id : "", redir: j.google_redirect === true };
     confAt = Date.now();
     try { localStorage.setItem("serie_conf", JSON.stringify(APP_CONF)); } catch (e) {}
+    try { notiRefresh(); } catch (e) {}
   }).catch(function(){});
 }
 
@@ -2595,13 +2599,14 @@ function openWelcome(msg){
    Každý telefon a prohlížeč pouští appku na pozadí jinak, proto jde upozornění víc cestami naráz a appka si ověří, která tu funguje:
    1) stránka na pozadí sama řekne service workeru, ať upozornění ukáže (přesně, ale uspaný telefon ji zastaví),
    2) service worker po přepnutí do jiné aplikace sám odpočítává konec,
-   3) naplánovaný web push přes veřejný server ntfy.sh; dorazí i do uspané nebo zavřené appky. Odchází jen náhodné označení a čas, nic o cviku.
+   3) web push z malého serveru autora (Google Apps Script, adresa v config.json); dorazí i do uspané nebo zavřené appky.
+      Odchází jen náhodné označení, adresa pro doručení a čas konce, nic o cviku. Samotná zpráva je prázdná.
    Když web push na telefonu nefunguje, na Androidu se místo něj spustí časovač v hodinách telefonu.
    Service worker drží podrobnosti v mezipaměti telefonu a hlídá, aby upozornění přišlo jen jednou. */
-var NOTI_SRV = "https://ntfy.sh/", NOTI_KEY = "BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc", NOTI_CACHE = "serie-pauza";
+var NOTI_CACHE = "serie-pauza";
 /* on = zapnuto, push = ověřeno, že zpráva přes internet dorazí, why = proč ne, tst = člověk potvrdil, že upozornění vyskočilo */
-var NOTI = { on: false, topic: "", ask: 0, reg: 0, push: false, ep: "", why: "", tst: 0, tm: false, tp: 0, v: 28 }, notiCur = null, notiT = null, notiWait = null, notiBusy = null;
-try { var n0 = JSON.parse(localStorage.getItem("serie_noti") || "null"); if (n0) NOTI = { on: !!n0.on, topic: n0.topic || "", ask: n0.v === 28 ? +n0.ask || 0 : 0, reg: n0.v === 28 ? +n0.reg || 0 : 0, push: n0.v === 28 && !!n0.push, ep: n0.ep || "", why: n0.why || "", tst: +n0.tst || 0, tm: !!n0.tm, tp: +n0.tp || 0, v: 28 }; } catch (e) {}
+var NOTI = { on: false, topic: "", ask: 0, reg: 0, push: false, ep: "", why: "", tst: 0, tm: false, tp: 0, key: "", srv: "", v: 29 }, notiCur = null, notiT = null, notiWait = null, notiBusy = null;
+try { var n0 = JSON.parse(localStorage.getItem("serie_noti") || "null"); if (n0){ var n9 = n0.v === 29; NOTI = { on: !!n0.on, topic: n9 ? n0.topic || "" : "", ask: n9 ? +n0.ask || 0 : 0, reg: n9 ? +n0.reg || 0 : 0, push: n9 && !!n0.push, ep: n9 ? n0.ep || "" : "", why: n0.why || "", tst: n9 ? +n0.tst || 0 : 0, tm: !!n0.tm, tp: +n0.tp || 0, key: n9 ? n0.key || "" : "", srv: n9 ? n0.srv || "" : "", v: 29 }; } } catch (e) {}
 function notiSave(){ try { localStorage.setItem("serie_noti", JSON.stringify(NOTI)); } catch (e) {} }
 function notiCan(){ return "Notification" in window && "serviceWorker" in navigator && "caches" in window; }
 function notiOn(){ return NOTI.on && notiCan() && Notification.permission === "granted"; }
@@ -2613,16 +2618,18 @@ function notiSub(ex){
   if (!ex) return "Vyber si další cvik";
   try { var it = planOn() ? planItem(ex) : null, n = workToday(ex).length + 1; return it && n <= it.sets ? "Série " + n + " z " + it.sets : "Teď " + n + ". série"; } catch (e) { return "Jedeme na další sérii"; }
 }
+function notiPost(o, cors){
+  o.id = NOTI.topic;
+  return fetch(APP_CONF.push, { method: "POST", mode: cors ? "cors" : "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(o) });
+}
 function notiCancel(p){
-  if (!p || !p.seq || p.end <= Date.now() || !NOTI.topic) return;
-  try { fetch(NOTI_SRV + NOTI.topic + "/" + p.seq, { method: "DELETE" }).catch(function(){}); } catch (e) {}
+  if (!p || !p.sent || p.end <= Date.now() || !APP_CONF.push) return;
+  try { notiPost({ a: "stop", t: p.tok }).catch(function(){}); } catch (e) {}
 }
 function notiPlan(end, ex, sub, test){
-  var old = notiCur, ms = end - Date.now(), p = { tok: notiRnd(6), seq: "", end: end, ex: ex || "", sub: sub, silent: S.snd === false, vib: S.vib !== false, test: !!test };
-  if (NOTI.push && NOTI.topic && ms >= 10000){
-    p.seq = "s" + p.tok;
-    /* server posílá po deseti sekundách: o chlup dřív, service worker zbytek krátce počká */
-    fetch(NOTI_SRV + NOTI.topic + "/" + p.seq, { method: "POST", headers: { "Delay": Math.max(10, Math.floor(ms / 1000) - 4) + "s", "Firebase": "no" }, body: JSON.stringify({ s: 1, tok: p.tok, end: end }) }).catch(function(){});
+  var old = notiCur, ms = end - Date.now(), p = { tok: notiRnd(6), sent: false, end: end, ex: ex || "", sub: sub, silent: S.snd === false, vib: S.vib !== false, test: !!test };
+  if (NOTI.push && APP_CONF.push && ms > 4000 && ms < 320000){
+    p.sent = true; notiPost({ a: "push", ep: NOTI.ep, w: Math.round(ms / 1000), e: end, t: p.tok }).catch(function(){});
   }
   notiCur = p; notiStore(p); notiCancel(old);
 }
@@ -2631,34 +2638,39 @@ function notiB64(t){ t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.lengt
 /* pošle si zkušební zprávu a počká, jestli opravdu dorazí do telefonu */
 function notiCheck(){
   return new Promise(function(res){
-    var chk = notiRnd(6), t = setTimeout(function(){ end(false, "zkušební zpráva nedorazila"); }, 20000);
+    var chk = notiRnd(6), t = setTimeout(function(){ end(false, "zkušební zpráva nedorazila"); }, 25000);
     function end(ok, why){ if (!t) return; clearTimeout(t); t = null; notiWait = null; res({ ok: ok, why: why || "" }); }
     notiWait = { chk: chk, end: end };
-    fetch(NOTI_SRV + NOTI.topic, { method: "POST", headers: { "Firebase": "no" }, body: JSON.stringify({ s: 2, chk: chk }) })
-      .then(function(r){ if (!r.ok) end(false, r.status === 429 ? "server má plno, zkusím to později" : "server odpověděl chybou " + r.status); }, function(){ end(false, "nejde se spojit s internetem"); });
+    caches.open(NOTI_CACHE).then(function(c){ return c.put("./__overit", new Response(JSON.stringify({ chk: chk, at: Date.now() }))); })
+      .then(function(){ return notiPost({ a: "push", ep: NOTI.ep, w: 0, t: chk }, true); })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (!j.ok) end(false, j.s === 429 ? "moc zkoušek za hodinu, zkus to později" : "služba prohlížeče zprávu odmítla (" + j.s + ")"); }, function(){ end(false, "nejde se spojit s internetem"); });
   });
 }
-/* přihlásí telefon k doručování a ověří ho; registrace na serveru po 60 dnech vyprší, proto se obnovuje */
+/* přihlásí telefon k doručování a ověří ho */
 function notiRegister(force){
   if (notiBusy) return notiBusy;
   if (NOTI.tm && !force) return Promise.resolve(false); /* časovač telefonu si člověk vybral sám */
   NOTI.tm = false;
   function no(why){ NOTI.push = false; NOTI.why = why; NOTI.reg = Date.now(); notiSave(); return false; }
+  if (!APP_CONF.push) return Promise.resolve(no("server"));
   if (!("PushManager" in window)) return Promise.resolve(no("prohlížeč doručování nepodporuje"));
-  if (!NOTI.topic) NOTI.topic = "serie-" + notiRnd(12);
+  if (!NOTI.topic) NOTI.topic = notiRnd(12);
   notiBusy = navigator.serviceWorker.ready.then(function(reg){
     return reg.pushManager.getSubscription().then(function(sb){
-      var known = sb && NOTI.ep && sb.toJSON().endpoint === NOTI.ep;
-      if (!force && known && NOTI.push && Date.now() - NOTI.reg < 5 * 864e5) return null;
-      return sb || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: notiB64(NOTI_KEY) });
+      var ok = sb && NOTI.push && NOTI.srv === APP_CONF.push && sb.toJSON().endpoint === NOTI.ep;
+      if (!force && ok && Date.now() - NOTI.reg < 5 * 864e5) return null;
+      return fetch(APP_CONF.push + "?a=key").then(function(r){ return r.json(); }).then(function(k){
+        if (!k || !k.key) throw new Error("klíč");
+        /* starý odběr s jiným klíčem se musí nejdřív zrušit */
+        var drop = sb && NOTI.key !== k.key ? sb.unsubscribe() : Promise.resolve();
+        return drop.then(function(){ return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: notiB64(k.key) }); }).then(function(s2){ NOTI.key = k.key; return s2; });
+      });
     });
   }).then(function(sb){
     if (!sb) return true;
-    var j = sb.toJSON();
-    return fetch(NOTI_SRV + "v1/webpush", { method: "POST", body: JSON.stringify({ endpoint: j.endpoint, auth: j.keys.auth, p256dh: j.keys.p256dh, topics: [NOTI.topic] }) }).then(function(r){
-      if (!r.ok) return no("server telefon nepřijal (" + r.status + ")");
-      return notiCheck().then(function(c){ if (!c.ok) return no(c.why); NOTI.push = true; NOTI.why = ""; NOTI.ep = j.endpoint; NOTI.reg = Date.now(); notiSave(); return true; });
-    });
+    NOTI.ep = sb.toJSON().endpoint; NOTI.srv = APP_CONF.push;
+    return notiCheck().then(function(c){ if (!c.ok) return no(c.why); NOTI.push = true; NOTI.why = ""; NOTI.reg = Date.now(); notiSave(); return true; });
   }).catch(function(e){ return no(e && e.name === "AbortError" ? "prohlížeč nemá službu pro doručování" : e && e.name === "NotAllowedError" ? "prohlížeč doručování zakázal" : "nejde se spojit s internetem"); })
     .then(function(ok){ notiBusy = null; return ok; });
   return notiBusy;
@@ -2679,12 +2691,8 @@ function notiPath(){
 function stopAlarmOld(){ try { if (alarmEl) alarmEl.pause(); } catch (e) {} alarmOk = false; }
 function notiDisable(){
   NOTI.on = false; notiSave(); notiCancel(notiCur); notiCur = null; notiStore({ off: true });
-  if (NOTI.push) navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(sb){
-    if (!sb) return; var j = sb.toJSON();
-    fetch(NOTI_SRV + "v1/webpush", { method: "DELETE", body: JSON.stringify({ endpoint: j.endpoint, auth: j.keys.auth, p256dh: j.keys.p256dh }) }).catch(function(){});
-    return sb.unsubscribe();
-  }).catch(function(){});
-  NOTI.push = false; NOTI.reg = 0; NOTI.ep = ""; NOTI.tst = 0; notiSave();
+  if (NOTI.push) navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(sb){ if (sb) return sb.unsubscribe(); }).catch(function(){});
+  NOTI.push = false; NOTI.reg = 0; NOTI.ep = ""; NOTI.key = ""; NOTI.tst = 0; notiSave();
 }
 function notiBrowser(){
   var u = navigator.userAgent || "";
@@ -2718,6 +2726,7 @@ function notiOpenGuide(step){
     } else if (st === "test"){
       row(true, "Povolení v prohlížeči");
       if (NOTI.push) row(true, "Dorazí i do zavřené appky", "Právě ověřeno zkušební zprávou.");
+      else if (NOTI.why === "server" || NOTI.tm) row(notiAndroid() ? true : null, notiAndroid() ? "Pauzu pohlídá časovač v hodinách" : "Hlídá to appka na pozadí", notiAndroid() ? "Zazvoní i přes jinou aplikaci nebo zamčený telefon. Když se telefon zeptá na otevření Hodin, povol to." : "U zamčeného telefonu může upozornění přijít pozdě.");
       else row(false, "Doručení přes internet tu nefunguje", "Důvod: " + (NOTI.why || "neověřeno") + ". " + (notiAndroid() ? "Místo něj spustím časovač v hodinách telefonu." : "Upozornění může u zamčeného telefonu přijít pozdě."));
       if (S.snd === false) row(false, "Zvuk po pauze máš vypnutý", "Tiché upozornění zůstane jen v liště a nevyskočí.");
       p("Teď to zkusíme naostro. Klepni na tlačítko a hned se přepni do jiné aplikace. Za 15 sekund má upozornění vyskočit.");
@@ -2731,7 +2740,7 @@ function notiOpenGuide(step){
           clearInterval(iv); notiOpenGuide("ask");
         }, 400);
       });
-      if (!NOTI.push) btn("Ověřit doručení znovu", function(b){ b.disabled = true; b.textContent = "Ověřuju…"; notiRegister(true).then(function(){ notiPath(); notiOpenGuide("test"); }); }, true);
+      if (!NOTI.push && APP_CONF.push) btn(NOTI.tm ? "Zkusit radši upozornění" : "Ověřit doručení znovu", function(b){ b.disabled = true; b.textContent = "Ověřuju…"; notiRegister(true).then(function(){ notiPath(); notiOpenGuide("test"); }); }, true);
     } else if (st === "ask"){
       p("Vyskočilo ti upozornění přes druhou aplikaci?");
       btn("Ano, vyskočilo", function(){ NOTI.tst = Date.now(); notiSave(); closePlSheet(); toast("Hotovo, pauzu ti ohlídám"); });
@@ -2747,7 +2756,7 @@ function notiOpenGuide(step){
       steps(ios ? ["Nastavení telefonu → Oznámení → Série: zapni Povolit oznámení, Zvuky a Bannery.", "Vypni režim Nerušit a Soustředění.", "Sérii otevírej z plochy, ne ze Safari."]
         : ["Nastavení telefonu → Aplikace → " + app + " → Oznámení: zapni.", "Tamtéž Baterie: nastav Neomezeno (Bez omezení), jinak telefon " + app + " uspí.", "Zkontroluj, že není zapnutý režim Nerušit."]);
       btn("Vyzkoušet znovu", function(){ notiOpenGuide("test"); });
-      if (notiAndroid()) btn("Radši časovač v hodinách telefonu", function(){ NOTI.push = false; NOTI.tm = true; NOTI.why = "vybraný je časovač telefonu"; NOTI.reg = Date.now(); notiSave(); notiPath(); closePlSheet(); toast("Pauzu bude hlídat časovač telefonu"); }, true);
+      if (notiAndroid() && NOTI.push) btn("Radši časovač v hodinách telefonu", function(){ NOTI.push = false; NOTI.tm = true; NOTI.why = "vybraný je časovač telefonu"; NOTI.reg = Date.now(); notiSave(); notiPath(); closePlSheet(); toast("Pauzu bude hlídat časovač telefonu"); }, true);
     }
   });
 }
@@ -2800,8 +2809,13 @@ function notiInit(){
   /* klepnutí na upozornění, když appka mezitím nebyla v paměti */
   caches.open(NOTI_CACHE).then(function(c){ return c.match("./__otevrit").then(function(x){ if (!x) return; c.delete("./__otevrit"); return x.json(); }); })
     .then(function(o){ if (o && Date.now() - o.at < 60000) notiOpen(o.ex); }).catch(function(){});
-  if (notiOn()){ if (NOTI.push || Date.now() - NOTI.reg > 6e5) notiRegister(false).then(notiPath); else notiPath(); }
-  else if (NOTI.on && Notification.permission !== "granted"){ NOTI.on = false; notiSave(); }
+  notiRefresh();
+  if (NOTI.on && Notification.permission !== "granted"){ NOTI.on = false; notiSave(); }
+}
+/* po startu a po načtení config.json: obnoví odběr, a když mezitím přibyl server, sama ho zapojí */
+function notiRefresh(){
+  if (!notiOn()) return;
+  if (NOTI.push || (NOTI.srv !== APP_CONF.push && APP_CONF.push) || Date.now() - NOTI.reg > 6e5) notiRegister(false).then(notiPath); else notiPath();
 }
 function notiOpen(ex){
   try { caches.open(NOTI_CACHE).then(function(c){ c.delete("./__otevrit"); }); } catch (e) {}
@@ -2832,17 +2846,6 @@ function openSetup(){
     tbtn.textContent = TMR ? "Vypnout časovač telefonu" : "Zapnout časovač telefonu";
     tmsg.textContent = TMR ? "Zapnuto. Klepni na „Vyzkoušet upozornění na pauzu“." : "Vypnuto.";
   });
-  var nmsg = h("p", { class: "setmsg" }, "");
-  var nbtn = h("button", { type: "button", class: "btn ghost" }, NTFY ? "Vypnout upozornění" : "Zapnout upozornění na pauzu");
-  var ntopic = h("input", { type: "text", readonly: true, value: NTFY || "", placeholder: "zatím vypnuto" });
-  nbtn.addEventListener("click", function(){
-    if (NTFY){ NTFY = ""; try { localStorage.removeItem("cviceni_ntfy"); } catch (e) {} nbtn.textContent = "Zapnout upozornění na pauzu"; ntopic.value = ""; nmsg.textContent = "Vypnuto. Zvuk bude jen v aplikaci."; return; }
-    var a = new Uint8Array(10); try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < 10; i++) a[i] = Math.floor(Math.random() * 256); }
-    var tp = "cviceni-"; for (var j = 0; j < a.length; j++) tp += ("0" + a[j].toString(16)).slice(-2);
-    NTFY = tp; try { localStorage.setItem("cviceni_ntfy", NTFY); } catch (e) {}
-    ntopic.value = NTFY; nbtn.textContent = "Vypnout upozornění";
-    nmsg.textContent = "Teď v aplikaci ntfy přidej odběr tohoto tématu (název nahoře). Pak klepni na „Vyzkoušet upozornění na pauzu“.";
-  });
   var kids = [
     h("div", { class: "plsh-h" }, h("h2", null, "Propojení a upozornění"), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: closeSetup }, "✕")),
     conn,
@@ -2851,16 +2854,13 @@ function openSetup(){
     gm ? null : h("button", { type: "button", class: "btn ghost", onclick: function(){ closeSetup(); openWelcome(); } }, "Vložit nový propojovací kód"),
     off,
     h("h2", { style: "margin-top:24px" }, "Upozornění na konec pauzy"),
-    h("p", { class: "setp" }, notiOn() ? "Zapnuto. Vypneš a vyzkoušíš ho v Nastavení → Průběh tréninku. Možnosti níž jsou náhradní a teď se nepoužijí." : "Nejjednodušší je zapnout ho v Nastavení → Průběh tréninku. Níž jsou náhradní možnosti."),
+    h("p", { class: "setp" }, notiOn() ? "Zapnuto. Vypneš a vyzkoušíš ho v Nastavení → Průběh tréninku. Časovač níž je náhradní možnost." : "Nejjednodušší je zapnout ho v Nastavení → Průběh tréninku. Níž je náhradní možnost."),
     h("h2", { style: "margin-top:24px" }, "Časovač telefonu"),
     h("p", { class: "setp" }, isIOS()
       ? "iPhone: pauza spustí časovač přes zkratku „Pauza“ z aplikace Zkratky. Jednou si ji vytvoř: Zkratky → + → akce „Spustit časovač“ → doba = „Vstup zkratky“, jednotka sekundy → pojmenuj ji přesně Pauza."
       : "Android: pauza se spustí jako běžný časovač v hodinách telefonu a zazvoní i v jiné aplikaci nebo při zamčeném telefonu."),
     tbtn, tmsg,
-    h("button", { type: "button", class: "btn ghost", onclick: function(){ diagEl = tmsg; testAlarm(); } }, "Vyzkoušet upozornění na pauzu"),
-    h("h2", { style: "margin-top:24px" }, "Jiná možnost: aplikace ntfy"),
-    h("p", { class: "setp" }, "Běžné upozornění i v jiné aplikaci nebo při zamčeném telefonu. Potřebuješ zdarma aplikaci ntfy: v ní klepni na + a vlož název tématu níže."),
-    h("label", null, "Název tématu (drž v tajnosti)"), ntopic, nmsg, nbtn];
+    h("button", { type: "button", class: "btn ghost", onclick: function(){ diagEl = tmsg; testAlarm(); } }, "Vyzkoušet upozornění na pauzu")];
   var ov = h("div", { class: "ovl", id: "setup" }, h.apply(null, ["div", { class: "ovl-card" }].concat(kids)));
   ov.addEventListener("click", function(e){ if (e.target === ov) closeSetup(); });
   document.body.appendChild(ov);
@@ -5413,7 +5413,7 @@ function wavAlarm(silSec, alarmSec){
   }
   return new Blob([buf], { type: "audio/wav" });
 }
-var NTFY = ""; try { NTFY = localStorage.getItem("cviceni_ntfy") || ""; } catch (e) {}
+var NTFY = ""; /* ntfy.sh od 16. 12. 2026 nepřijímá zprávy z cizích webů, cesta je vypnutá */
 /* Android i iPhone: pauza se spustí jako běžný časovač v hodinách telefonu (iPhone přes zkratku „Pauza“) (zvuk i notifikace jako u normálního časovače) */
 var TMR = false;
 try {
@@ -6768,22 +6768,39 @@ function wipePhone(msgEl, btn){
   location.reload();
 }
 
-/* ---------- displej svítí při tréninku ---------- */
-var wlock = null, wlBusy = false;
+/* ---------- displej nezhasíná ----------
+   Dokud je appka na obrazovce, displej drží. Po půl minutě bez doteku se jen ztlumí, dotyk nebo konec pauzy ho rozjasní.
+   Zapomenutý telefon se po 10 minutách (při tréninku po 30) zase nechá normálně zhasnout. */
+var wlock = null, wlBusy = false, wlTouch = Date.now(), wlTry = 0, wlDim = false;
+function wakeWant(){ return S.awake !== false && document.visibilityState === "visible" && Date.now() - wlTouch < (S.start ? 18e5 : 6e5); }
 function wakeSync(){
   try {
-    var want = S.awake !== false && !!S.start && document.visibilityState === "visible";
+    var want = wakeWant();
     if (want && !wlock && !wlBusy && navigator.wakeLock && navigator.wakeLock.request){
-      wlBusy = true;
+      wlBusy = true; wlTry = Date.now();
       navigator.wakeLock.request("screen").then(function(l){
         wlBusy = false; wlock = l;
         l.addEventListener("release", function(){ if (wlock === l) wlock = null; });
-        if (!(S.awake !== false && S.start)){ try { l.release(); } catch (e) {} wlock = null; }
+        if (!wakeWant()){ try { l.release(); } catch (e) {} wlock = null; }
       }, function(){ wlBusy = false; });
     } else if (!want && wlock){ var l0 = wlock; wlock = null; try { l0.release(); } catch (e) {} }
   } catch (e) { wlBusy = false; }
 }
-document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") wakeSync(); });
+function dimSet(on){
+  if (on === wlDim) return; wlDim = on;
+  var d = document.getElementById("dim"); if (!d){ d = h("div", { id: "dim", "aria-hidden": "true" }); document.body.appendChild(d); void d.offsetWidth; }
+  d.classList.toggle("on", on);
+}
+/* dotyk, návrat do appky nebo konec pauzy */
+function wakeUp(){ wlTouch = Date.now(); dimSet(false); if (!wlock) wakeSync(); }
+function wakeTick(){
+  var now = Date.now();
+  if (wlock ? !wakeWant() : wakeWant() && now - wlTry > 5000) wakeSync();
+  dimSet(!!wlock && now - wlTouch > 30000);
+}
+["pointerdown", "touchstart", "keydown", "wheel"].forEach(function(t){ document.addEventListener(t, wakeUp, { passive: true, capture: true }); });
+document.addEventListener("scroll", function(){ if (Date.now() - wlTouch > 1000) wakeUp(); }, { passive: true, capture: true });
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") wakeUp(); });
 
 /* ---------- týdenní cíl ---------- */
 function weekRange(){
@@ -8083,7 +8100,7 @@ function openAppSet(){
 
   if ((box = setSec(card, "train", "Průběh tréninku", "Pauza, zvuk, krok váhy, týdenní cíl"))){
     var wlOk = !!(navigator.wakeLock && navigator.wakeLock.request);
-    box.appendChild(swRow("Displej svítí při tréninku", wlOk ? "Zhasne zase po ukončení tréninku." : "Tenhle prohlížeč to neumí.", S.awake !== false, function(v){ S.awake = v; wakeSync(); again(); }));
+    box.appendChild(swRow("Displej nezhasíná", wlOk ? "Dokud máš Sérii na obrazovce. Po půl minutě se jen ztlumí, dotykem ho rozjasníš." : "Tenhle prohlížeč to neumí.", S.awake !== false, function(v){ S.awake = v; wakeSync(); again(); }));
     box.appendChild(h("div", { class: "lbl" }, "Obvyklý krok váhy u činek (u stroje se nastavuje na kartě cviku ⚙)"));
     box.appendChild(segCtl([[1, "1 kg"], [1.25, "1,25"], [2.5, "2,5 kg"], [5, "5 kg"]], S.kgStep, function(v){ S.kgStep = v; again(); render(); }));
     box.appendChild(h("div", { class: "lbl" }, "Výchozí pauza mezi sériemi"));
@@ -8337,11 +8354,11 @@ function tick(){
   if (S.start){ wt.textContent = hms((now - S.start) / 1000); document.getElementById("wl").textContent = "Trénink od " + hhmm(S.start); }
   else { wt.textContent = "0:00"; document.getElementById("wl").textContent = "Trénink"; }
   wt.parentNode.classList.toggle("off", !S.start);
-  paintRestBtn();
+  paintRestBtn(); wakeTick();
   if (S.restEnd){
     var remain = Math.ceil((S.restEnd - now) / 1000);
     if (remain <= 0){
-      if (!S.restBeeped){ S.restBeeped = true; save(); if (!(PAUSE && PAUSE.fire())) beep(); paintRest(); }
+      if (!S.restBeeped){ S.restBeeped = true; save(); wakeUp(); if (!(PAUSE && PAUSE.fire())) beep(); paintRest(); }
       else if (remain < -900){ S.restEnd = null; save(); }
     }
   }

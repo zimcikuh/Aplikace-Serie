@@ -1,5 +1,5 @@
 /* Série – service worker. Každá verze appky má vlastní paměť; nová verze čeká, až uživatel klepne na Aktualizovat. */
-const V = "serie-2.8-87362a8c";
+const V = "serie-2.8.1-b38e6401";
 const PC = "serie-pauza";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./badge-96.png"];
 self.addEventListener("install", (e) => {
@@ -47,16 +47,16 @@ async function nic() {
 }
 self.addEventListener("push", (e) => {
   e.waitUntil((async () => {
-    let x = null;
-    try { const d = e.data.json(); if (d.message && d.message.event === "message") x = JSON.parse(d.message.message); } catch (err) {}
-    if (x && x.s === 2) { /* ověření, že zprávy do telefonu opravdu chodí */
-      (await okna()).forEach((c) => c.postMessage({ type: "OVERENO", chk: x.chk }));
-      return nic();
+    /* zpráva je schválně prázdná: co ukázat, ví jen telefon */
+    const c = await caches.open(PC), o = await c.match("./__overit"), v = o ? await o.json() : null;
+    if (v && Date.now() - v.at < 60000) { /* ověření, že zprávy do telefonu opravdu chodí */
+      await c.delete("./__overit"); (await okna()).forEach((w) => w.postMessage({ type: "OVERENO", chk: v.chk })); return nic();
     }
     let p = await pauza();
-    if (!x || !p || p.off || p.tok !== x.tok) return nic();
-    const w = Math.min(8000, p.end - Date.now());
-    if (w > 0) { await spi(w); p = await pauza(); if (!p || p.off || p.tok !== x.tok) return nic(); }
+    const w = p ? p.end - Date.now() : 0;
+    /* zrušená pauza, už ukázané upozornění nebo opožděná zpráva z minulé pauzy */
+    if (!p || p.off || p.done || w > 12000 || w < -120000) return nic();
+    if (w > 0) { const tok = p.tok; await spi(w); p = await pauza(); if (!p || p.off || p.tok !== tok) return nic(); }
     await ukaz(p);
   })());
 });
