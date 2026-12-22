@@ -1,12 +1,12 @@
 {
- "ver": "3.1",
+ "ver": "3.2",
  "changes": [
+  "Připravené svaly jsou dlaždice s výřezem svalu, zlaté mají právě ideální čas",
+  "Z připravených partií rovnou sestavíš trénink",
   "Kolečka odpočtu jsou zpátky, teď přímo na časové ose",
   "Regenerace je na Deníku samostatná karta",
   "Regenerace svalů má nový vzhled: postava bez tmavého pole a větší",
   "Postavu přiblížíš dvěma prsty, klepnutí na sval ho přiblíží samo",
-  "Přepínač regeneruje, připravené, nedotčené: postava ukáže jen vybranou skupinu",
-  "U nedotčených svalů je rovnou cvik, který je zapojí",
-  "Barvy: bílá drží celou adaptaci, modrá nastupuje pomaleji"
+  "Přepínač regeneruje, připravené, nedotčené: postava ukáže jen vybranou skupinu"
  ]
 }
