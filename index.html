@@ -1587,6 +1587,9 @@ body.dopen .rest.top{display:block}
 /* ztlumený displej */
 #dim{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease}
 #dim.on{opacity:.55;transition:opacity 1.6s ease}
+/* Deník: regenerace je samostatná karta, stejný rám jako dlaždice cviků pod ní */
+.rec:not(.slim){margin:16px 0 8px;padding:16px 16px 13px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 30px -26px rgba(60,40,10,.5)}
+.rec:not(.slim) .rg-h{padding:0 0 6px}.rec:not(.slim) .rg-next{margin:11px 0 0;padding-top:11px;border-top:1px solid var(--line)}
 /* přehled regenerace: škála se značkou, přepínače s čísly, časová osa */
 .rg-hbar{position:relative;height:9px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent)}
 .rg-mark{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border-radius:50%;background:var(--hc);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--ink),0 4px 10px -3px rgba(0,0,0,.5);transition:left .5s cubic-bezier(.2,.8,.2,1)}.rg-mark[hidden]{display:none}
@@ -1600,12 +1603,15 @@ body.dopen .rest.top{display:block}
 :root[data-theme="dark"] .rcs-tabs button.on{background:color-mix(in srgb,var(--ink) 17%,var(--card))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rcs-tabs button.on{background:color-mix(in srgb,var(--ink) 17%,var(--card))}}
 .rcs-list{min-height:150px;padding-top:8px}.rcs-list[hidden]{display:none}
-.tx-g{position:relative;display:grid;grid-template-columns:86px 14px 1fr;column-gap:12px;padding:0 2px 14px}
-.tx-w{text-align:right;padding-top:6px}.tx-w b{display:block;font-size:15px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}.tx-w small{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
-.tx-g>i{position:relative;display:block}
-.tx-g>i::before{content:"";position:absolute;left:6px;top:16px;bottom:-30px;width:2px;background:var(--line)}.tx-g:last-child>i::before,.tx-g:has(+.tx-h)>i::before{display:none}
-.tx-g>i::after{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border-radius:50%;background:var(--hc);box-shadow:0 0 0 3px var(--card),inset 0 0 0 1px color-mix(in srgb,var(--ink) 24%,transparent)}
-.tx-m{display:flex;flex-direction:column;min-width:0}
+.tx-g{position:relative;display:grid;grid-template-columns:50px 48px 1fr;column-gap:11px;padding:0 2px 12px 0}
+.tx-w{text-align:right;padding-top:6px;line-height:1.25}.tx-w b{display:block;font-size:15px;font-weight:700}.tx-w small{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tx-g>i{position:relative;display:block;font-style:normal}
+.tx-g>i::before{content:"";position:absolute;left:23px;top:50px;bottom:-10px;width:2px;border-radius:2px;background:var(--line)}.tx-g:last-child>i::before,.tx-g:has(+.tx-h)>i::before{display:none}
+.tx-g .rg-ring,.tx-d{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%}
+.tx-g .rg-ring{box-shadow:none}.tx-g .rg-ring::before{inset:5px;background:var(--card)}
+.tx-g .rg-ring b,.tx-d b{font-size:16px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.tx-g .rg-ring small,.tx-d small{font-size:10px;font-weight:600;line-height:1;margin-top:1px}
+.tx-d{color:#211d16;box-shadow:inset 0 0 0 1.5px rgba(60,48,30,.2)}
+.tx-m{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:48px}
 .tx-m button{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;min-height:34px;padding:5px 0;text-align:left;font-size:15px;font-weight:550;line-height:1.3}
 .tx-m small{flex:none;font-size:12.5px;font-weight:450;color:var(--mute)}.tx-m button.sel span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--hc)}
 .rcs .tx-h{margin:14px 2px 10px;font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)}.rcs .tx-h:first-child{margin-top:4px}.tx-h small{display:block;font-size:13px;font-weight:450;color:var(--mute)}
@@ -2245,7 +2251,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.0", APP_CHANGES = ["Regenerace svalů má nový vzhled: postava bez tmavého pole a větší", "Postavu přiblížíš dvěma prsty, klepnutí na sval ho přiblíží samo", "Přepínač regeneruje, připravené, nedotčené: postava ukáže jen vybranou skupinu", "Časová osa, kdy bude který sval zase připravený", "U nedotčených svalů je rovnou cvik, který je zapojí", "Barvy: bílá drží celou adaptaci, modrá nastupuje pomaleji"];
+var APP_VER = "3.1", APP_CHANGES = ["Kolečka odpočtu jsou zpátky, teď přímo na časové ose", "Regenerace je na Deníku samostatná karta", "Regenerace svalů má nový vzhled: postava bez tmavého pole a větší", "Postavu přiblížíš dvěma prsty, klepnutí na sval ho přiblíží samo", "Přepínač regeneruje, připravené, nedotčené: postava ukáže jen vybranou skupinu", "U nedotčených svalů je rovnou cvik, který je zapojí", "Barvy: bílá drží celou adaptaci, modrá nastupuje pomaleji"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -3593,7 +3599,7 @@ function regTag(x){ var o = phObj(x.ph), c = o.c; return h("em", { class: "rg-ta
 function regHero(sel){
   var hrs = Math.max(0, (Date.now() - sel.last) / 3.6e6), regen = sel.k === "red" || sel.k === "amber";
   var ring = h("span", { class: "rg-ring", style: "--rc:" + sel.col + ";--p:" + (regen ? Math.round(Math.max(0.03, Math.min(1, sel.left / Math.max(1, sel.R))) * 100) : 100) + "%" },
-    regen ? h("b", null, sel.left < 48 ? sel.left : Math.floor(sel.left / 24)) : h("b", null, "✓"), regen ? h("small", null, sel.left < 48 ? "h" : "d") : null);
+    regen ? h("b", null, ringTxt(sel.left)[0]) : h("b", null, "✓"), regen ? h("small", null, ringTxt(sel.left)[1]) : null);
   var ai = sel.ph;
   return h("div", { class: "rg-hero " + sel.k, style: "--hc:" + (sel.col || "var(--line)") },
     h("div", { class: "rg-hh" }, ring, h("div", { class: "rg-hm" }, h("b", null, sel.r.n), regTag(sel), h("span", null, sel.sub))),
@@ -4204,12 +4210,22 @@ function recPick(id, view, up){
   paintRecSheet(); recFocus(view);
   if (up && recUi){ var c = recUi.card; c.scrollTo ? c.scrollTo({ top: 0, behavior: "smooth" }) : (c.scrollTop = 0); }
 }
-/* řádek časové osy: vlevo kdy, vpravo svaly, kterých se to týká */
-function recLine(t, sub, col, ms, note){
-  return h("div", { class: "tx-g", style: "--hc:" + col }, h("div", { class: "tx-w" }, h("b", null, t), sub ? h("small", null, sub) : null), h("i"),
-    hk("div", { class: "tx-m" }, ms.map(function(x){ var n = note ? note(x) : ""; return h("button", { type: "button", class: recIsSel(x.r) ? "sel" : "", onclick: function(){ recPick(x.r.id, null, true); } }, h("span", null, x.r.n), n ? h("small", null, n) : null); })));
+/* číslo do kolečka: do 100 hodin hodiny, pak dny */
+function ringTxt(hh){ return hh < 100 ? [hh, "h"] : [Math.round(hh / 24), "d"]; }
+/* řádek časové osy: vlevo den a čas, na ose kolečko (odpočet, nebo dny bez zátěže), vpravo svaly, kterých se to týká */
+function recLine(day, time, ring, ms, note){
+  return h("div", { class: "tx-g" }, h("div", { class: "tx-w" }, h("b", null, day), time ? h("small", null, time) : null), h("i", null, ring),
+    hk("div", { class: "tx-m" }, ms.map(function(x){ var n = note ? note(x) : ""; return h("button", { type: "button", style: "--hc:" + x.col, class: recIsSel(x.r) ? "sel" : "", onclick: function(){ recPick(x.r.id, null, true); } }, h("span", null, x.r.n), n ? h("small", null, n) : null); })));
 }
-function recMerge(a, key){ var o = []; a.forEach(function(x){ var k = key(x), l = o[o.length - 1]; if (l && Math.abs(l.k - k) <= 1 && Math.abs(l.k0 - k) <= 1){ l.m.push(x); l.k = k; } else o.push({ k: k, k0: k, m: [x] }); }); return o; }
+function recRing(x){
+  var q = ringTxt(x.left);
+  return h("span", { class: "rg-ring", style: "--rc:" + x.col + ";--p:" + Math.round(Math.max(.03, Math.min(1, x.left / Math.max(1, x.R))) * 100) + "%" }, h("b", null, q[0]), h("small", null, q[1]));
+}
+function recDisc(x, d){
+  var a = (Date.now() - x.last) / 3.6e6 - x.R;
+  return h("span", { class: "tx-d", style: "background:" + x.col + (a > 420 && !x.fade ? ";color:#fff" : "") }, h("b", null, d || "<1"), h("small", null, "d"));
+}
+function recMerge(a, key){ var o = []; a.forEach(function(x){ var k = key(x), l = o[o.length - 1]; if (l && Math.abs(l.k0 - k) <= .75){ l.m.push(x); l.k = k; } else o.push({ k: k, k0: k, m: [x] }); }); return o; }
 /* cvik, který nedotčený sval zapojí: nejdřív z vlastních, pak z nabídky */
 function recTip(r){
   function hit(e, k){ return e && e[k].some(function(c){ return r.c.indexOf(c) >= 0; }); }
@@ -4239,16 +4255,16 @@ function paintRecSheet(){
     });
     if (tb === "r"){
       if (!rg.length) u.list.appendChild(h("p", { class: "tx-e" }, "Teď nic neregeneruje, všechno je v plné síle."));
-      recMerge(rg, function(x){ return x.left; }).forEach(function(g){
-        var f = g.m[0]; u.list.appendChild(recLine("za " + fmtLeft(f.left), fmtWhen(readyAt(f)), f.col, g.m, function(x){ return phObj(x.ph).n; }));
+      recMerge(rg, function(x){ return readyAt(x) / 3.6e6; }).forEach(function(g){
+        var f = g.m[0], w = fmtWhen(readyAt(f)).split(" "); u.list.appendChild(recLine(w[0], w[1], recRing(f), g.m, function(x){ return phObj(x.ph).n; }));
       });
     } else if (tb === "k"){
       var fit = rdy.filter(function(x){ return x.k === "green"; }), old = rdy.filter(function(x){ return x.k !== "green"; }), first = true;
       if (!rdy.length) u.list.appendChild(h("p", { class: "tx-e" }, "Všechny zapsané svaly teď regenerují."));
       [["Teď je na ně ideální čas", fit], ["Odpočívají déle", old]].forEach(function(p){
-        if (!p[1].length) return; u.list.appendChild(h("h3", { class: "tx-h" }, p[0], first ? h("small", null, "vlevo je, jak dlouho jsou bez zátěže") : null)); first = false;
+        if (!p[1].length) return; u.list.appendChild(h("h3", { class: "tx-h" }, p[0], first ? h("small", null, "v kolečku dny bez zátěže, vlevo poslední trénink") : null)); first = false;
         recMerge(p[1], function(x){ return -Math.floor((Date.now() - x.last) / 8.64e7) * 10; }).forEach(function(g){
-          var d = Math.floor((Date.now() - g.m[0].last) / 8.64e7); u.list.appendChild(recLine(d ? d + "\u00a0" + pl(d, "den", "dny", "dní") : "dnes", "", g.m[0].col, g.m));
+          var d = Math.floor((Date.now() - g.m[0].last) / 8.64e7); var ld = new Date(g.m[0].last); u.list.appendChild(recLine(["ne", "po", "út", "st", "čt", "pá", "so"][ld.getDay()], ld.getDate() + ".\u00a0" + (ld.getMonth() + 1) + ".", recDisc(g.m[0], d), g.m));
         });
       });
     } else {
