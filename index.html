@@ -1661,6 +1661,25 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .td-x{flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:11px;font-size:13.5px;color:var(--mute)}.td-r{padding:4px 10px;border-radius:99px;font-weight:650;color:var(--ink);background:var(--acc-soft)}
 .td-o{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:12px 16px;border-radius:18px;text-align:left;font-size:14px;background:var(--card);border:1px solid var(--line)}.td-o b{font-weight:650}.td-o span,.td-o small{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}.td-o small{margin-left:auto}.td-o i{font-style:normal;font-size:19px;line-height:1;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.runb>i,.top .wt::before{animation:none}}
+/* stav svalu u cviku a partie */
+.xr{flex:none;position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%}
+.xr.rg-ring{box-shadow:none}.xr.rg-ring::before{inset:4.5px;background:var(--card)}
+.xr b{position:relative;font-size:14.5px;font-weight:750;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}.xr small{position:relative;margin-top:1px;font-size:9.5px;font-weight:600;line-height:1;color:var(--mute)}
+.xr.ok{background:var(--hc);box-shadow:inset 0 0 0 1.5px rgba(60,48,30,.22)}
+.xr.ok::before{content:"";width:9px;height:16px;margin-top:-5px;border:solid #211d16;border-width:0 2.6px 2.6px 0;border-radius:1px;transform:rotate(42deg)}
+.card .xh{gap:13px;padding:9px 13px 9px 9px}.xh .pk-mini{flex:none;overflow:hidden;border-radius:13px;background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 13%,var(--card))}.xh .pk-mini:empty{width:52px;height:64px}
+.xh .name{display:block}.xh .nm{display:block;font-size:16.5px;line-height:1.25}
+.xl,.xs{display:block;margin-top:2px;font-size:13px;font-weight:450;line-height:1.35;color:var(--mute)}.xs{color:var(--ink);font-weight:550}
+.xl.td{color:hsl(var(--gh) 60% 34%);font-weight:650}:root[data-theme="dark"] .xl.td{color:hsl(var(--gh) 60% 68%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xl.td{color:hsl(var(--gh) 60% 68%)}}
+.tst{display:flex;align-items:center;gap:9px;min-height:36px;padding:1px 4px 3px}.tst .xr{width:36px;height:36px}.tst .xr.rg-ring::before{inset:4px}.tst .xr b{font-size:13px}.tst .xr small{font-size:8.5px;margin-top:0}.tst .xr.ok::before{width:7px;height:13px;margin-top:-4px}
+.tst span b{display:block;font-size:13px;font-weight:650;line-height:1.25}.tst>span:last-child{min-width:0}.tst>span:last-child small{display:block;font-size:12px;line-height:1.3;color:var(--mute)}
+.tile.open .xr.rg-ring::before{background:var(--gs)}
+.grp .mr,.grp-b .mr{width:13px;height:13px;vertical-align:-2px;box-shadow:none;background:conic-gradient(var(--rc) var(--p),color-mix(in srgb,var(--ink) 16%,transparent) 0);-webkit-mask:radial-gradient(circle,transparent 3.4px,#000 3.9px);mask:radial-gradient(circle,transparent 3.4px,#000 3.9px)}
+.grp-b .mk{width:5px;height:9px;margin:0 9px 0 3px;border:solid currentColor;border-width:0 2px 2px 0;border-radius:1px;background:none;box-shadow:none;transform:rotate(42deg);vertical-align:1px}
+/* kardio */
+.tfig svg.kfig{padding:0}.kfig .k1{stop-color:hsl(var(--gh) 74% 47%)}.kfig .k2{stop-color:hsl(calc(var(--gh) + 26) 72% 38%)}
+.kfig .kr{fill:none;stroke:hsl(var(--gh) 70% 42%);stroke-width:.9}.kfig .kp{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -2292,7 +2311,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.3", APP_CHANGES = ["Během tréninku vypadá Deník stejně, místo tlačítka Začít běží čas", "Klepnutím na běžící čas ukončíš trénink", "Každý trénink se počítá a shrnuje zvlášť, i když jich máš za den víc", "Nové stručné shrnutí dnešního tréninku na Deníku, kardio už není mezi partiemi", "Předloktí patří pod Ruce", "Oprava: série se už neuloží do Tabulky dvakrát", "Pauzu mezi sériemi změníš v nastavení cviku (⚙)"];
+var APP_VER = "3.4", APP_CHANGES = ["U každého cviku v Deníku je výřez svalů a co jsi dal minule", "Místo tečky je kolečko s odpočtem regenerace, nebo fajfka, když je sval připravený", "Kardio má novou ilustraci a barvu", "Během tréninku vypadá Deník stejně, místo tlačítka Začít běží čas", "Klepnutím na běžící čas ukončíš trénink", "Každý trénink se počítá a shrnuje zvlášť, i když jich máš za den víc", "Nové stručné shrnutí dnešního tréninku na Deníku, kardio už není mezi partiemi"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -4081,12 +4100,34 @@ function exState(name){
   rs.forEach(function(r){ var x = st[r.id]; if (x.k === "none") return; if (!best || x.ord > best.ord) best = x; });
   return best;
 }
+function isReg(x){ return !!x && x.left > 0 && (x.k === "red" || x.k === "amber"); }
+/* regeneruje = ubývající kolečko s hodinami, připravený = fajfka; barva je ze stejné škály jako postava */
+function stRing(x){
+  if (!isReg(x)) return h("span", { class: "xr ok", style: "--hc:" + (x.col || "#fff"), "aria-hidden": "true" });
+  var q = ringTxt(x.left);
+  return h("span", { class: "xr rg-ring", "aria-hidden": "true", style: "--rc:" + x.col + ";--p:" + Math.round(Math.max(.04, Math.min(1, x.left / Math.max(1, x.R))) * 100) + "%" }, h("b", null, q[0]), h("small", null, q[1]));
+}
+function stTxt(x){ return x.r.n + (isReg(x) ? " regeneruje" : " v plné síle"); }
+/* partie = její hlavní svaly dohromady; rozhoduje ten, který se zotaví poslední */
+function grpState(g){
+  var st = regStates(), a = [], best = null;
+  (GROUP_MUSCLES[g] || []).forEach(function(c){ var m = MUS_OF[c], x = m && st[m.id]; if (x && x.k !== "none" && a.indexOf(x) < 0) a.push(x); });
+  if (!a.length || g === "Kardio") return null;
+  var rg = a.filter(isReg); (rg.length ? rg : a).forEach(function(x){ if (!best || (rg.length ? x.left > best.left : x.last > best.last)) best = x; });
+  return { x: best, t: !rg.length ? "Připraveno" : rg.length === a.length ? "Regeneruje" : "Část regeneruje" };
+}
+/* co bylo minule, jedním řádkem */
+function exLast(n){
+  var hs = hist[n]; if (!hs || !hs.sets.length) return "zatím bez záznamu";
+  if (isCardio(n)){ var m = 0, k = 0; hs.sets.forEach(function(x){ m += x.reps; k += cvKm(x.cv || {}); }); return fmtDur(m * 60) + (k > 0 ? ", " + fmtN(k) + " km" : "") + ", " + pkAgo(hs.date); }
+  return pkLast(n).replace(/ · /g, ", ");
+}
 function grpEl(name, plain){
   var g = groupOf(name); if (!g) return null;
-  if (g === "Kardio"){ var cs = cardioState(); return h("span", { class: "grp " + cs.k }, h("i"), g + " · " + cs.txt); }
+  if (g === "Kardio"){ var cs = cardioState(); return h("span", { class: "grp" }, g + ", " + cs.txt.replace(" · ", ", ")); }
   var x = exState(name);
-  if (!x) return h("span", { class: "grp none" }, h("i"), g + (exRegions(name).length ? " · zatím nedotčeno" : ""));
-  return h(plain ? "span" : "button", plain ? { class: "grp grp-b" } : { type: "button", class: "grp grp-b", onclick: function(e){ e.stopPropagation(); openRec(x.r.id); } }, h("i", { style: x.col ? "background:" + x.col : "" }), x.r.n + (x.left > 0 ? " · ještě " + fmtLeft(x.left).replace(" ", "\u00a0") : isPl(x.r) ? " jsou v plné síle" : " je v plné síle"), plain ? null : h("u", null, "\u00a0›"));
+  if (!x) return h("span", { class: "grp none" }, g + (exRegions(name).length ? " · zatím nedotčeno" : ""));
+  return h(plain ? "span" : "button", plain ? { class: "grp grp-b" } : { type: "button", class: "grp grp-b", onclick: function(e){ e.stopPropagation(); openRec(x.r.id); } }, isReg(x) ? h("i", { class: "mr", style: "--rc:" + x.col + ";--p:" + Math.round(Math.max(.08, Math.min(1, x.left / Math.max(1, x.R))) * 100) + "%" }) : h("i", { class: "mk" }), x.r.n + (x.left > 0 ? " · ještě " + fmtLeft(x.left).replace(" ", "\u00a0") : isPl(x.r) ? " jsou v plné síle" : " je v plné síle"), plain ? null : h("u", null, "\u00a0›"));
 }
 function readyRegions(){
   var st = regStates();
@@ -5925,7 +5966,7 @@ function flashField(name, key){
 
 /* ---------- barvy partií ---------- */
 var GHUE = { "Prsa": 350, "Záda": 215, "Ruce": 265, "Předloktí": 175, "Nohy": 142, "Hýždě": 328, "Břicho": 42, "Celé tělo": 240 };
-GHUE["Kalistenika"] = 95; GROUP_MUSCLES["Kalistenika"] = []; DEFAULT_REC["Kalistenika"] = 48; GHUE["Kardio"] = 70; GROUP_MUSCLES["Kardio"] = ["qua", "ham", "glu", "gas"]; DEFAULT_REC["Kardio"] = 24;
+GHUE["Kalistenika"] = 95; GROUP_MUSCLES["Kalistenika"] = []; DEFAULT_REC["Kalistenika"] = 48; GHUE["Kardio"] = 188; GROUP_MUSCLES["Kardio"] = ["qua", "ham", "glu", "gas"]; DEFAULT_REC["Kardio"] = 24;
 function gHue(name){ var g = groupOf(name); return GHUE[g] != null ? GHUE[g] : 200; }
 function toast(msg){
   try {
@@ -6283,11 +6324,14 @@ function renderCard(name){
   var vs = variantsOf(name), multi = vs.length > 1, open = false, sets = [], mi = musInfo(name);
   vs.forEach(function(v){ sets = sets.concat(todaysSets(v)); });
   if (!multi) sets = todaysSets(name);
-  var musLine = mi ? h("span", { class: "mus" }, (mi.exact ? "hlavně: " : "obvykle: ") + mi.p.slice(0, 3).join(", ")) : null;
-  var btn = h("button", { class: "head", type: "button", "aria-expanded": open ? "true" : "false", onclick: function(){ if (Date.now() - lpFired < 900) return; toggleOpen(name); } },
-    h("span", { class: "name" }, h("span", { class: "nm" }, multi ? baseOf(name) : name, multi ? h("em", { class: "vplc" }, vs.length + " " + pl(vs.length, "místo", "místa", "míst")) : null), grpEl(name, true), musLine),
-    sets.length ? h("span", { class: "badge" }, sets.length + " " + (isCardio(name) ? pl(sets.length, "blok", "bloky", "bloků") : pl(sets.length, "série", "série", "sérií"))) : null,
-    h("span", { class: "chev" }, "›"));
+  var x = isCardio(name) ? null : exState(name), td = sets.filter(function(r){ return !r.w; }).length;
+  var last = vs.slice().sort(function(a, b){ var p = hist[a] ? hist[a].date : "", q = hist[b] ? hist[b].date : ""; return p < q ? 1 : p > q ? -1 : 0; })[0] || name;
+  var btn = h("button", { class: "head xh", type: "button", "aria-expanded": open ? "true" : "false", onclick: function(){ if (Date.now() - lpFired < 900) return; toggleOpen(name); } },
+    mi ? pkMini(name) : h("span", { class: "pk-mini" }),
+    h("span", { class: "name" }, h("span", { class: "nm" }, multi ? baseOf(name) : name, multi ? h("em", { class: "vplc" }, vs.length + " " + pl(vs.length, "místo", "místa", "míst")) : null),
+      td ? h("span", { class: "xl td" }, "teď " + td + " " + (isCardio(name) ? pl(td, "blok", "bloky", "bloků") : pl(td, "série", "série", "sérií"))) : h("span", { class: "xl" }, exLast(last)),
+      x ? h("span", { class: "xs" }, stTxt(x)) : null),
+    x ? stRing(x) : h("span", { class: "chev" }, "›"));
   var card = h("div", { class: "card" + (open ? " open" : ""), style: "--gh:" + gHue(name) });
   attachHold(btn, name);
   card.appendChild(btn);
@@ -6533,10 +6577,9 @@ function tileOf(g, list, open){
     onclick: function(){ var op = !S.cat[g]; S.cat = {}; if (op) S.cat[g] = true; save(); render(); if (op) setTimeout(function(){ var t = document.querySelector("#list .tile.open"); if (t && t.scrollIntoView) t.scrollIntoView({ block: "start", behavior: "smooth" }); }, 30); } },
     fig,
     h("div", { class: "tname" }, h("b", null, g), h("span", null, list.length + " " + pl(list.length, "cvik", "cviky", "cviků"))));
-  var dc = ""; if (lt && g !== "Ostatní"){ try { dc = heatCol((Date.now() - lt) / 3.6e6, recHours(g)); } catch (e) {} }
-  var ms = h("span", null, g === "Ostatní" ? "bez určené partie" : lt ? "naposledy " + fmtAgo(lt) : "zatím bez záznamu");
-  if (dc) ms.insertBefore(h("i", { class: "tdot", style: "--dc:" + dc }), ms.firstChild);
-  t.appendChild(h("div", { class: "tmood" }, ms));
+  var gs = g === "Celé tělo" || g === "Kalistenika" || g === "Ostatní" ? null : grpState(g);
+  var ago = g === "Ostatní" ? "bez určené partie" : lt ? (gs ? "" : "naposledy ") + fmtAgo(lt) : "zatím bez záznamu";
+  t.appendChild(h("div", { class: "tst" }, gs ? stRing(gs.x) : null, h("span", null, gs ? h("b", null, gs.t) : null, h("small", null, ago))));
   return t;
 }
 function zoomTiles(){
@@ -6569,7 +6612,7 @@ function render(){
   renderRec(); paintRest(); tick(); paintStatus();
   applyTab();
   wakeSync();
-  zoomTiles();
+  zoomTiles(); pkZoom(document.getElementById("pgD"));
   paintDetail();
   paintSummary();
   window.scrollTo(0, y);
@@ -6956,14 +6999,16 @@ function cardioState(){
   if (hrs < 96) return { k: "green", ord: 0, pct: 1, title: "Kondice roste", sub: ago, txt: ago + " · kondice roste" };
   return { k: "idle", ord: 0.5, pct: 1, title: "Čas se rozhýbat", sub: ago, txt: ago + " · čas se rozhýbat" };
 }
+/* hrudník jako u ostatních partií, srdce na svém místě a od něj tep */
 function cardioFig(){
-  var svg = document.createElementNS(SVGNS, "svg");
-  svg.setAttribute("viewBox", "0 0 100 56"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "kfig");
-  var hr = document.createElementNS(SVGNS, "path"); hr.setAttribute("class", "hrt");
-  hr.setAttribute("d", "M50 49C26 33 16 22 16 14.5 16 8 21 4 27 4c9 0 21 8 23 15 2-7 14-15 23-15 6 0 11 4 11 10.5C84 22 74 33 50 49Z");
-  var pu = document.createElementNS(SVGNS, "path"); pu.setAttribute("class", "pulse");
-  pu.setAttribute("d", "M4 30 H30 L38 14 L49 44 L58 22 L64 30 H96");
-  svg.appendChild(hr); svg.appendChild(pu);
+  var svg = bodyFig("front", MAP_F, [], []), id = "kg" + (++FIGID);
+  svg.setAttribute("viewBox", "17 27 66 36"); svg.setAttribute("preserveAspectRatio", "xMidYMid slice"); svg.setAttribute("class", "kfig");
+  function el(t, a, to){ var e = document.createElementNS(SVGNS, t); Object.keys(a).forEach(function(k){ e.setAttribute(k, a[k]); }); (to || svg).appendChild(e); return e; }
+  var g = el("linearGradient", { id: id, x1: 0, y1: 0, x2: .7, y2: 1 });
+  el("stop", { offset: 0, class: "k1" }, g); el("stop", { offset: 1, class: "k2" }, g);
+  [[11.5, .5], [17, .28], [23, .13]].forEach(function(r){ el("circle", { cx: 52, cy: 46, r: r[0], class: "kr", "stroke-opacity": r[1] }); });
+  el("path", { d: "M52 54.6C45.6 50.4 42.6 47 42.6 43.2 42.6 40.2 44.8 38.2 47.3 38.2 49.3 38.2 51 39.3 52 41 53 39.3 54.7 38.2 56.7 38.2 59.2 38.2 61.4 40.2 61.4 43.2 61.4 47 58.4 50.4 52 54.6Z", fill: "url(#" + id + ")" });
+  el("path", { d: "M45 45.6H48.6L50.2 42.4 52.8 49 54.5 45.6H59", class: "kp" });
   return svg;
 }
 function prefillCardio(name){

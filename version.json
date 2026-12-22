@@ -1,12 +1,12 @@
 {
- "ver": "3.3",
+ "ver": "3.4",
  "changes": [
+  "U každého cviku v Deníku je výřez svalů a co jsi dal minule",
+  "Místo tečky je kolečko s odpočtem regenerace, nebo fajfka, když je sval připravený",
+  "Kardio má novou ilustraci a barvu",
   "Během tréninku vypadá Deník stejně, místo tlačítka Začít běží čas",
   "Klepnutím na běžící čas ukončíš trénink",
   "Každý trénink se počítá a shrnuje zvlášť, i když jich máš za den víc",
-  "Nové stručné shrnutí dnešního tréninku na Deníku, kardio už není mezi partiemi",
-  "Předloktí patří pod Ruce",
-  "Oprava: série se už neuloží do Tabulky dvakrát",
-  "Pauzu mezi sériemi změníš v nastavení cviku (⚙)"
+  "Nové stručné shrnutí dnešního tréninku na Deníku, kardio už není mezi partiemi"
  ]
 }
