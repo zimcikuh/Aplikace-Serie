@@ -1,7 +1,10 @@
 {
- "ver": "2.7.1",
+ "ver": "2.8",
  "changes": [
-  "Opravený zabělený nápis na tlačítku Zapsat rozcvičku",
-  "Váhy jako 22,5 kg se už nezaokrouhlují"
+  "Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání",
+  "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují",
+  "Odpočet tě vrátí na cvik, kde byl poslední zápis, a po splnění na další v plánu",
+  "Upozornění na konec pauzy s průvodcem, který ho na tvém telefonu vyzkouší",
+  "Rezerva 5+ zrychlí přidávání, když je to moc lehké"
  ]
 }

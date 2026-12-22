@@ -1,0 +1,15 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><title>Zkouška doručování</title><body><h1>Zkouška</h1><pre id="o">běží</pre><script>
+var o=document.getElementById("o"),T="serie-zk"+Math.random().toString(16).slice(2,14),S="https://ntfy.sh/";function l(t){o.textContent+="\n"+t;}
+(async function(){
+ l("ua "+navigator.userAgent); l("permission "+(window.Notification&&Notification.permission));
+ try{var r=await fetch(S+T+"/s1",{method:"POST",headers:{Delay:"60s",Firebase:"no"},body:'{"s":1}'});l("plan "+r.status+" "+(await r.text()).slice(0,200));}catch(e){l("plan chyba "+e);}
+ try{r=await fetch(S+T+"/json?poll=1&sched=1");l("naplanovane "+r.status+" "+(await r.text()).slice(0,300));}catch(e){l("poll chyba "+e);}
+ try{r=await fetch(S+T+"/s1",{method:"DELETE"});l("zruseni "+r.status+" "+(await r.text()).slice(0,160));}catch(e){l("zruseni chyba "+e);}
+ try{r=await fetch(S+T+"/json?poll=1&sched=1");l("po zruseni "+r.status+" "+(await r.text()).slice(0,300));}catch(e){l("poll chyba "+e);}
+ var b={endpoint:"https://fcm.googleapis.com/fcm/send/zkouska-serie",auth:"AAAAAAAAAAAAAAAAAAAAAA",p256dh:"BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc",topics:[T]};
+ try{r=await fetch(S+"v1/webpush",{method:"POST",body:JSON.stringify(b)});l("webpush "+r.status+" "+(await r.text()).slice(0,200));}catch(e){l("webpush chyba "+e);}
+ try{r=await fetch(S+"v1/webpush",{method:"DELETE",body:JSON.stringify(b)});l("webpush smazani "+r.status+" "+(await r.text()).slice(0,200));}catch(e){l("webpush smazani chyba "+e);}
+ try{r=await fetch(S+"config.js");l("config "+r.status+" "+((await r.text()).match(/web_push_public_key[^,\n]*/)||[""])[0]);}catch(e){l("config chyba "+e);}
+ l("KONEC");
+})();
+</script></body></html>

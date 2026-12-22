@@ -1,5 +1,5 @@
 /* Série – service worker. Každá verze appky má vlastní paměť; nová verze čeká, až uživatel klepne na Aktualizovat. */
-const V = "serie-2.7.1-927bbbd5";
+const V = "serie-2.8-87362a8c";
 const PC = "serie-pauza";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./badge-96.png"];
 self.addEventListener("install", (e) => {
@@ -14,12 +14,19 @@ self.addEventListener("message", (e) => {
   if (!e.data) return;
   if (e.data.type === "SKIP_WAITING") self.skipWaiting();
   if (e.data.type === "PAUZA") e.waitUntil(pauza().then((p) => (p && !p.off ? ukaz(p) : null)));
+  /* appka jde do pozadí: konec pauzy pohlídám sám, dokud mě telefon neuspí */
+  if (e.data.type === "HLIDEJ") e.waitUntil((async () => {
+    let p = await pauza(); if (!p || p.off) return;
+    const tok = p.tok, w = p.end - Date.now(); if (w < 0 || w > 280000) return;
+    await spi(w + 300); p = await pauza(); if (p && !p.off && p.tok === tok) await ukaz(p);
+  })());
 });
 /* ---------- konec pauzy ---------- */
 const spi = (ms) => new Promise((r) => setTimeout(r, ms));
 async function pauza() { try { const r = await (await caches.open(PC)).match("./__pauza"); return r ? await r.json() : null; } catch (e) { return null; } }
 async function okna() { return self.clients.matchAll({ type: "window", includeUncontrolled: true }); }
 async function ukaz(p) {
+  if (p.done) return;
   /* appka je otevřená na obrazovce: pauzu hlásí sama */
   if (!p.test && (await okna()).some((c) => c.visibilityState === "visible")) return;
   const uz = await self.registration.getNotifications({ tag: "pauza" });
@@ -27,6 +34,9 @@ async function ukaz(p) {
   const o = { body: [p.ex, p.sub].filter(Boolean).join("\n"), tag: "pauza", renotify: true, icon: "icon-192.png", badge: "badge-96.png", lang: "cs", timestamp: p.end, data: { tok: p.tok, ex: p.ex } };
   if (p.silent) o.silent = true; else if (p.vib) o.vibrate = [200, 100, 200, 100, 300];
   await self.registration.showNotification("Pauza skončila", o);
+  /* ať po zavření upozornění nepřijde znovu jinou cestou */
+  const ted = await pauza();
+  if (ted && ted.tok === p.tok) { try { await (await caches.open(PC)).put("./__pauza", new Response(JSON.stringify({ ...ted, done: true }))); } catch (e) {} }
 }
 /* prohlížeč chce po každém pushi nějaké upozornění; když není co hlásit, ukáže se a hned zmizí */
 async function nic() {
@@ -39,9 +49,13 @@ self.addEventListener("push", (e) => {
   e.waitUntil((async () => {
     let x = null;
     try { const d = e.data.json(); if (d.message && d.message.event === "message") x = JSON.parse(d.message.message); } catch (err) {}
+    if (x && x.s === 2) { /* ověření, že zprávy do telefonu opravdu chodí */
+      (await okna()).forEach((c) => c.postMessage({ type: "OVERENO", chk: x.chk }));
+      return nic();
+    }
     let p = await pauza();
     if (!x || !p || p.off || p.tok !== x.tok) return nic();
-    const w = Math.min(20000, p.end - Date.now());
+    const w = Math.min(8000, p.end - Date.now());
     if (w > 0) { await spi(w); p = await pauza(); if (!p || p.off || p.tok !== x.tok) return nic(); }
     await ukaz(p);
   })());
