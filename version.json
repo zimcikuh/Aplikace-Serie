@@ -1,11 +1,11 @@
 {
- "ver": "2.9",
+ "ver": "3.0",
  "changes": [
-  "Přihlásíš se jednou, přístup ke Googlu se pak prodlužuje sám",
-  "Konec pauzy hlídá jen appka, bez časovače v hodinách",
-  "Když upozornění povolíš v prohlížeči, zapnou se v Sérii sama",
-  "Návod v Nastavení pro Chrome, Operu, Samsung, Edge, Firefox i iPhone: přidání na plochu a upozornění",
-  "Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání",
-  "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují"
+  "Regenerace svalů má nový vzhled: postava bez tmavého pole a větší",
+  "Postavu přiblížíš dvěma prsty, klepnutí na sval ho přiblíží samo",
+  "Přepínač regeneruje, připravené, nedotčené: postava ukáže jen vybranou skupinu",
+  "Časová osa, kdy bude který sval zase připravený",
+  "U nedotčených svalů je rovnou cvik, který je zapojí",
+  "Barvy: bílá drží celou adaptaci, modrá nastupuje pomaleji"
  ]
 }

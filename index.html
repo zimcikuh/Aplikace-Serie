@@ -1459,20 +1459,28 @@ html[data-theme="dark"] .rt{--rt-bg:#2e271c}
 .bodymap .bh,.hero svg .bh,.tfig svg .bh,.s-figs svg .bh,.pk-mini .bh,.pk-cov .bh,.pk-map .bh,.rgfig path.bh{fill:color-mix(in srgb,var(--ink) 24%,var(--card))}
 .rgfig{overflow:visible}
 .rgfig path.sel{stroke:var(--ink);stroke-width:1.2;paint-order:stroke;stroke-linejoin:round}
-.rg-stage{--ink:#fff;--mute:#a59c8d;--card:#17140f;display:block;padding:14px 14px 10px;border:0;border-radius:24px;overflow:hidden;color:#fff;cursor:pointer;
-  background:radial-gradient(75% 60% at 50% 38%,#3a3226 0%,#211c15 48%,#12100c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 34px -26px rgba(0,0,0,.8)}
-.rg-figs{display:flex;justify-content:center;gap:14px}
-.rg-stage figure{flex:0 1 118px}.rg-stage .rgfig{max-height:236px}
-.rg-stage.big figure{flex-basis:168px}.rg-stage.big .rgfig{max-height:336px}
-.rg-stage figcaption{text-transform:none;letter-spacing:0;font-size:11.5px;margin-top:6px}
-.rg-stage .rgfig path.bm{fill:rgba(255,255,255,.13)}.rg-stage .rgfig path.bh{fill:rgba(255,255,255,.24)}
-.rg-stage .rg-none{fill:rgba(255,255,255,.2)}
-.rg-stage .rg-red{filter:drop-shadow(0 0 2.2px var(--hc))}.rg-stage .rg-amber{filter:drop-shadow(0 0 1.4px var(--hc))}
-.rg-stage .rg-green{filter:drop-shadow(0 0 1.8px color-mix(in srgb,var(--hc) 75%,transparent))}
-.rg-stage .rgfig path.sel{stroke:#fff}
+.rg-stage{display:block;position:relative;padding:0;border:0;background:none;cursor:pointer}
+.rg-stage,.ph-fig,.hs-fig{--rb:#8b806f;--rn:#c2b8a9;--rt:#4d463b}
+:root[data-theme="dark"] :is(.rg-stage,.ph-fig,.hs-fig){--rb:#4a453c;--rn:#38342d;--rt:#c9bda8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.rg-stage,.ph-fig,.hs-fig){--rb:#4a453c;--rn:#38342d;--rt:#c9bda8}}
+.rg-stage .rg-figs{display:flex;justify-content:center;gap:0;transform-origin:0 0}
+.rg-stage figure{flex:0 1 142px;margin:0}.rg-stage .rgfig{max-height:284px;width:100%}
+.rg-stage.big figure{flex:1 1 50%}.rg-stage.big .rgfig{max-height:min(372px,46vh)}
+.rg-stage .bsil,.ph-fig .bsil,.hs-fig .bsil,svg.rgfig path.bm.bh{fill:var(--rb)}svg.rgfig path.bm,svg.rgfig path.rg-none{fill:var(--rn)}.ph-fig .rgfig path,.hs-fig .rgfig path{filter:none;animation:none}
+.rg-stage .rg-red,.rg-stage .rg-amber{filter:none;animation:none}
+.rg-stage .rg-green{filter:none}
+:root[data-theme="dark"] .rg-stage .rg-green{filter:drop-shadow(0 0 1.6px #fff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rg-stage .rg-green{filter:drop-shadow(0 0 1.6px #fff)}}
+.rgfig path{transition:fill .35s,opacity .3s}
+.rg-stage .rgfig path.off,.rg-stage .rgfig path.dim{fill:var(--rn)!important;filter:none!important}
+.rg-stage .rgfig path.rg-none.on,.rg-stage .rgfig path.rg-none.sel{fill:var(--rt)}
+.rg-stage .rgfig path.sel{stroke:none}
+.rg-view{position:relative;touch-action:pan-y}
+.big .rg-view{overflow:hidden;margin:0 -16px;padding:4px 16px 0}
+.rg-view.zin{touch-action:none;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.rg-full{position:absolute;right:16px;top:34px;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:650;color:var(--ink);background:color-mix(in srgb,var(--card) 86%,transparent);box-shadow:0 0 0 1px var(--line),0 8px 18px -12px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+.rg-full.on{opacity:1;pointer-events:auto}
 .rg-heat{margin:12px 2px 0}
-.rg-hbar{height:8px;box-shadow:none;background:linear-gradient(90deg,#b3192b 0%,#e5412f 14%,#f2802b 27%,#f6b935 42%,#f7e3a1 52%,#fafcff 57%,#e6f1fc 61%,#bad9f7 68%,#7eb2ef 78%,#528ee2 89%,#3672d0 100%)}
-.rg-stage .rg-hl{color:#b6ad9e}
 .rec{padding:0;border:0;background:none;border-radius:0;margin:16px 0 6px}
 .rec .rg-h{padding:2px 4px 10px}.rec .rg-ht b{font-size:19px;letter-spacing:-.015em}.rec .rg-chev{font-size:24px;line-height:1}
 .rec.slim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin:12px 0 4px}.rec.slim .rg-h{padding:0}.rec.slim .rg-ht b{font-size:15.5px}
@@ -1525,7 +1533,6 @@ html[data-theme="dark"] .rt{--rt-bg:#2e271c}
 .bfib{fill:none;stroke:color-mix(in srgb,var(--card) 88%,transparent);stroke-width:.22;stroke-linecap:round;opacity:.66;pointer-events:none}.bfib.lo{opacity:.72}
 .pk-mini .bfib,.pk-cov .bfib,.hin .bfib,[data-fib="0"] .bfib{display:none}.set-fig .bfib{stroke-width:.36;opacity:.85}.set-l{display:block;margin:12px 2px 6px;font-size:13px;color:var(--mute)}
 .hz svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 80%,transparent);mask-composite:intersect}
-.rg-stage .bsil{fill:rgba(255,255,255,.1)}.rg-stage .rgfig path.bm{fill:rgba(255,255,255,.1)}.rg-stage .rgfig path.bh{fill:rgba(255,255,255,.2)}.rg-stage .rg-none{fill:rgba(255,255,255,.17)}
 :root[data-theme="dark"]{--b1:14%;--b2:29%;--b3:42%}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:14%;--b2:29%;--b3:42%}}
 /* ===== plovoucí odpočet pauzy ===== */
@@ -1580,6 +1587,33 @@ body.dopen .rest.top{display:block}
 /* ztlumený displej */
 #dim{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease}
 #dim.on{opacity:.55;transition:opacity 1.6s ease}
+/* přehled regenerace: škála se značkou, přepínače s čísly, časová osa */
+.rg-hbar{position:relative;height:9px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 13%,transparent)}
+.rg-mark{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border-radius:50%;background:var(--hc);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--ink),0 4px 10px -3px rgba(0,0,0,.5);transition:left .5s cubic-bezier(.2,.8,.2,1)}.rg-mark[hidden]{display:none}
+.rcs .plsh-h{align-items:center}
+.rcs-det .rg-hero{margin:16px 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.rcs-det .rg-det{margin:16px 0 0}
+.rcs-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:20px 0 6px;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--ink) 6%,var(--card))}.rcs-tabs[hidden]{display:none}
+.rcs-tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px 8px;border-radius:14px;color:var(--mute);background:none;transition:background .2s}
+.rcs-tabs b{font-size:21px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}.rcs-tabs span{font-size:12.5px;font-weight:550}
+.rcs-tabs button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 1px var(--line)}.rcs-tabs .on span{color:var(--ink)}
+:root[data-theme="dark"] .rcs-tabs button.on{background:color-mix(in srgb,var(--ink) 17%,var(--card))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rcs-tabs button.on{background:color-mix(in srgb,var(--ink) 17%,var(--card))}}
+.rcs-list{min-height:150px;padding-top:8px}.rcs-list[hidden]{display:none}
+.tx-g{position:relative;display:grid;grid-template-columns:86px 14px 1fr;column-gap:12px;padding:0 2px 14px}
+.tx-w{text-align:right;padding-top:6px}.tx-w b{display:block;font-size:15px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}.tx-w small{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tx-g>i{position:relative;display:block}
+.tx-g>i::before{content:"";position:absolute;left:6px;top:16px;bottom:-30px;width:2px;background:var(--line)}.tx-g:last-child>i::before,.tx-g:has(+.tx-h)>i::before{display:none}
+.tx-g>i::after{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border-radius:50%;background:var(--hc);box-shadow:0 0 0 3px var(--card),inset 0 0 0 1px color-mix(in srgb,var(--ink) 24%,transparent)}
+.tx-m{display:flex;flex-direction:column;min-width:0}
+.tx-m button{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;min-height:34px;padding:5px 0;text-align:left;font-size:15px;font-weight:550;line-height:1.3}
+.tx-m small{flex:none;font-size:12.5px;font-weight:450;color:var(--mute)}.tx-m button.sel span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--hc)}
+.rcs .tx-h{margin:14px 2px 10px;font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)}.rcs .tx-h:first-child{margin-top:4px}.tx-h small{display:block;font-size:13px;font-weight:450;color:var(--mute)}
+.tx-e{margin:2px 2px 8px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.tx-n1{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 2px;text-align:left;border-bottom:1px solid var(--line)}.tx-n1:last-child{border-bottom:0}
+.tx-n1 span{min-width:0}.tx-n1 b{display:block;font-size:15px;font-weight:600}.tx-n1 small{font-size:13px;color:var(--mute)}
+.tx-n1>i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:19px;line-height:1;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+@media (prefers-reduced-motion:reduce){.rg-figs,.rg-mark{transition:none!important}}
 </style>
 </head>
 <body>
@@ -2211,7 +2245,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "2.9", APP_CHANGES = ["Přihlásíš se jednou, přístup ke Googlu se pak prodlužuje sám", "Konec pauzy hlídá jen appka, bez časovače v hodinách", "Když upozornění povolíš v prohlížeči, zapnou se v Sérii sama", "Návod v Nastavení pro Chrome, Operu, Samsung, Edge, Firefox i iPhone: přidání na plochu a upozornění", "Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání", "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují"];
+var APP_VER = "3.0", APP_CHANGES = ["Regenerace svalů má nový vzhled: postava bez tmavého pole a větší", "Postavu přiblížíš dvěma prsty, klepnutí na sval ho přiblíží samo", "Přepínač regeneruje, připravené, nedotčené: postava ukáže jen vybranou skupinu", "Časová osa, kdy bude který sval zase připravený", "U nedotčených svalů je rovnou cvik, který je zapojí", "Barvy: bílá drží celou adaptaci, modrá nastupuje pomaleji"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -3413,7 +3447,7 @@ function fmtAgo(ms){
 }
 /* teplotní škála: čerstvě trénované = žhavě červená, pak oranžová, žlutá, zářivě bílá (adaptace), modrá (klid) a po dlouhém klidu návrat do výchozí šedé */
 var HEAT_A = [[0, [179, 25, 43]], [0.3, [229, 65, 47]], [0.55, [242, 128, 43]], [0.8, [246, 185, 53]], [0.94, [247, 227, 161]], [1, [250, 252, 255]]];
-var HEAT_B = [[0, [250, 252, 255]], [18, [238, 246, 254]], [60, [186, 217, 247]], [140, [126, 178, 239]], [336, [82, 142, 226]], [672, [54, 114, 208]]];
+var HEAT_B = [[0, [251, 253, 255]], [54, [247, 251, 255]], [84, [232, 242, 253]], [150, [201, 224, 249]], [264, [150, 193, 243]], [420, [100, 155, 232]], [672, [54, 114, 208]]];
 var GREY_MIX = "color-mix(in srgb,var(--ink) 17%,var(--card))";
 var FADE_FROM = 672, FADE_LEN = 672; /* po 4 týdnech klidu se modrá během dalších 4 týdnů vrací do výchozí šedé */
 function heatFade(hrs, R){ return Math.max(0, Math.min(1, (hrs - R - FADE_FROM) / FADE_LEN)); }
@@ -3427,6 +3461,14 @@ function heatMix(st, v){
   }
   var e = st[st.length - 1][1]; return "rgb(" + e.join(",") + ")";
 }
+/* místo na ukazateli pod postavou (0 až 100); přechod ukazatele se skládá ze stejných barev, takže značka vždy sedí */
+var HP_A = 52, HP_B = [[0, 52], [84, 71], [264, 86], [672, 100]];
+function heatPos(hrs, R){
+  var p = hrs / Math.max(1, R), a = hrs - R, i; if (p < 1) return p * HP_A;
+  for (i = 1; i < HP_B.length; i++) if (a <= HP_B[i][0]) return HP_B[i - 1][1] + (HP_B[i][1] - HP_B[i - 1][1]) * (a - HP_B[i - 1][0]) / (HP_B[i][0] - HP_B[i - 1][0]);
+  return 100;
+}
+var HEAT_CSS = "linear-gradient(90deg," + HEAT_A.map(function(x){ return "rgb(" + x[1].join(",") + ") " + (x[0] * HP_A).toFixed(1) + "%"; }).concat(HEAT_B.map(function(x){ return "rgb(" + x[1].join(",") + ") " + heatPos(x[0] + 1, 1).toFixed(1) + "%"; })).join(",") + ")";
 function heatCol(hrs, R){ var p = hrs / Math.max(1, R); return p < 1 ? heatMix(HEAT_A, p) : heatMix(HEAT_B, hrs - R); }
 function phaseIdx(hrs, R){ return hrs >= R + 72 ? 4 : hrs >= R ? 3 : hrs < 6 ? 0 : hrs < 30 ? 1 : 2; }
 function heat(hrs, R, o){
@@ -4003,7 +4045,7 @@ function fmtWhen(ts){
   var t = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
   return (dd <= 0 ? "dnes" : dd === 1 ? "zítra" : ["ne", "po", "út", "st", "čt", "pá", "so"][d.getDay()]) + " " + t;
 }
-var recSel = null, recMore = false;
+var recSel = null, recTab = "", recUi = null;
 function readyAt(x){ return x && (x.k === "red" || x.k === "amber") ? x.last + x.R * 3.6e6 : 0; }
 function fmtRest(ms){ var hh = Math.max(0, ms / 3.6e6); return hh < 48 ? Math.round(hh) + " h" : Math.floor(hh / 24) + " d"; }
 function regCalc(trained){
@@ -4023,19 +4065,32 @@ function regCalc(trained){
   return pnl;
 }
 function regionFig(view, st, nc, onPick){
-  var svg = document.createElementNS(SVGNS, "svg");
+  var svg = document.createElementNS(SVGNS, "svg"); svg._p = [];
   svg.setAttribute("viewBox", "0 0 100 200"); svg.setAttribute("class", "rgfig"); svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", view === "front" ? "Tělo zepředu" : "Tělo zezadu");
   bodyOf(view).forEach(function(p){
-    var pa = document.createElementNS(SVGNS, "path"), m = MUS_OF[p.c[0]], x = m ? st[m.id] || st[m.g] : null;
+    var pa = document.createElementNS(SVGNS, "path"), m = MUS_OF[p.c[0]];
     pa.setAttribute("d", p.d);
-    pa.setAttribute("class", x ? "rg-" + x.k + (!nc && recSel === m.id ? " sel" : "") : p.sil ? "bsil" : p.hair ? "bm bh" : "bm");
-    if (x && x.col){ pa.style.fill = x.col; pa.style.setProperty("--hc", x.col); pa.style.fillOpacity = "1"; }
-    if (m && onPick) pa.addEventListener("click", function(e){ e.stopPropagation(); onPick(m.id); });
+    if (m) svg._p.push([pa, m]); else pa.setAttribute("class", p.sil ? "bsil" : p.hair ? "bm bh" : "bm");
+    if (m && onPick) pa.addEventListener("click", function(e){ e.stopPropagation(); onPick(m.id, view); });
     svg.appendChild(pa);
   });
+  paintFig(svg, st, nc);
   return svg;
 }
+/* recSel = vybraný sval (nebo partie), recTab = přepínač, který na postavě nechá svítit jen svou skupinu */
+function recIsSel(m){ return !!recSel && (recSel === m.id || recSel === m.g); }
+function paintFig(svg, st, nc){
+  svg._p.forEach(function(q){
+    var pa = q[0], m = q[1], x = st[m.id] || st[m.g], off = "";
+    if (!nc) off = recSel ? (recIsSel(m) && (x.k !== "none" || recSel === m.id) ? " sel" : " dim") : recTab && recGrp(x) !== recTab ? " off" : recTab === "n" ? " on" : "";
+    pa.setAttribute("class", "rg-" + x.k + off);
+    if (x.col){ pa.style.fill = x.col; pa.style.setProperty("--hc", x.col); pa.style.fillOpacity = "1"; }
+    else { pa.style.removeProperty("fill"); pa.style.removeProperty("--hc"); }
+  });
+}
+/* do které skupiny sval patří: r = regeneruje, k = připravený, n = nedotčený */
+function recGrp(x){ return x.k === "none" ? "n" : x.left > 0 && (x.k === "red" || x.k === "amber") ? "r" : "k"; }
 function recTrained(st){
   return MUSCLES.map(function(r){ return st[r.id]; }).filter(function(x){ return x.k !== "none"; })
     .sort(function(a, b){ return b.ord - a.ord || (a.left || 0) - (b.left || 0); });
@@ -4047,13 +4102,61 @@ function recSumm(tr, rg){
   var ok = tr.length - rg.length;
   return (ok ? ok + " v plné síle, " : "") + rg.length + " " + pl(rg.length, "regeneruje", "regenerují", "regeneruje");
 }
+function recHeat(){
+  return hk("div", { class: "rg-heat" }, [
+    h("i", { class: "rg-hbar", style: "background:" + HEAT_CSS }),
+    hk("div", { class: "rg-hl" }, [h("span", { style: "left:0" }, "únava"), h("span", { style: "left:20%;transform:translateX(-50%)" }, "syntéza"), h("span", { style: "left:41%;transform:translateX(-50%)" }, "regenerace"), h("span", { style: "left:62%;transform:translateX(-50%)" }, "adaptace"), h("span", { style: "right:0" }, "klid")])]);
+}
 function recStage(st, onPick, big){
-  var ax = hk("div", { class: "rg-heat" }, [
-    h("i", { class: "rg-hbar" }),
-    hk("div", { class: "rg-hl" }, [h("span", { style: "left:0" }, "únava"), h("span", { style: "left:22%;transform:translateX(-50%)" }, "syntéza"), h("span", { style: "left:42%;transform:translateX(-50%)" }, "regenerace"), h("span", { style: "left:62%;transform:translateX(-50%)" }, "adaptace"), h("span", { style: "right:0" }, "klid")])]);
-  return h("div", { class: "rg-stage" + (big ? " big" : "") },
-    h("div", { class: "rg-figs" }, h("figure", null, regionFig("front", st, !big, onPick), big ? h("figcaption", null, "zepředu") : null), h("figure", null, regionFig("back", st, !big, onPick), big ? h("figcaption", null, "zezadu") : null)),
-    ax);
+  var f = regionFig("front", st, !big, onPick), b = regionFig("back", st, !big, onPick);
+  var figs = h("div", { class: "rg-figs" }, h("figure", null, f), h("figure", null, b)), view = h("div", { class: "rg-view" }, figs), heat = recHeat();
+  var el = h("div", { class: "rg-stage" + (big ? " big" : "") }, view, heat);
+  el._f = { front: f, back: b }; el._figs = figs; el._view = view; el._heat = heat;
+  return el;
+}
+/* přiblížení: dva prsty, posun jedním prstem, nebo samo na vybraný sval */
+function recZoom(view, el, onChange){
+  var z = { s: 1, x: 0, y: 0 }, g = null, tm = 0, MAX = 4.5;
+  function put(anim){
+    var W = view.clientWidth, H = view.clientHeight;
+    z.s = Math.max(1, Math.min(MAX, z.s)); if (z.s < 1.03) z.s = 1;
+    z.x = Math.min(0, Math.max(W - W * z.s, z.x)); z.y = Math.min(0, Math.max(H - H * z.s, z.y));
+    el.style.willChange = "transform"; el.style.transition = anim ? "transform .45s cubic-bezier(.2,.8,.2,1)" : "none";
+    el.style.transform = z.s === 1 ? "translate(0px,0px) scale(1)" : "translate(" + z.x.toFixed(1) + "px," + z.y.toFixed(1) + "px) scale(" + z.s.toFixed(3) + ")";
+    view.classList.toggle("zin", z.s > 1); view.classList.toggle("noswipe", z.s > 1);
+    clearTimeout(tm); tm = setTimeout(function(){ el.style.willChange = "auto"; }, anim ? 480 : 160);
+    if (onChange) onChange(z.s > 1);
+  }
+  function pt(t){ var r = view.getBoundingClientRect(); return [t.clientX - r.left, t.clientY - r.top]; }
+  function start(e){
+    var a = pt(e.touches[0]);
+    if (e.touches.length > 1){ var b = pt(e.touches[1]); g = { n: 2, d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, s: z.s, x: z.x, y: z.y }; if (e.cancelable) e.preventDefault(); }
+    else g = z.s > 1 ? { n: 1, cx: a[0], cy: a[1], x: z.x, y: z.y } : null;
+  }
+  view.addEventListener("touchstart", start, { passive: false });
+  view.addEventListener("touchmove", function(e){
+    if (!g) return; var a = pt(e.touches[0]);
+    if (g.n === 2 && e.touches.length > 1){
+      var b = pt(e.touches[1]), cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, s = Math.max(1, Math.min(MAX, g.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / g.d));
+      z.s = s; z.x = cx - (g.cx - g.x) * s / g.s; z.y = cy - (g.cy - g.y) * s / g.s;
+    } else if (g.n === 1){ z.x = g.x + a[0] - g.cx; z.y = g.y + a[1] - g.cy; }
+    if (e.cancelable) e.preventDefault(); put(false);
+  }, { passive: false });
+  view.addEventListener("touchend", function(e){ if (e.touches.length) start(e); else g = null; }, { passive: false });
+  view.addEventListener("touchcancel", function(){ g = null; });
+  return {
+    reset: function(){ z.s = 1; z.x = z.y = 0; put(true); },
+    to: function(svg, ids){
+      var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      svg._p.forEach(function(q){ if (!ids(q[1])) return; var b = q[0].getBBox(); if (!b.width) return; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+      if (x0 > x1) return false;
+      /* poloha v nezvětšené postavě */
+      var W = view.clientWidth, H = view.clientHeight, fw = svg.parentNode.offsetWidth, hh = svg.parentNode.offsetHeight, k = Math.min(fw / 100, hh / 200), ox = svg.parentNode.offsetLeft + (fw - 100 * k) / 2, oy = svg.parentNode.offsetTop + (hh - 200 * k) / 2;
+      var cx = ox + (x0 + x1) / 2 * k, cy = oy + (y0 + y1) / 2 * k;
+      z.s = Math.max(1.5, Math.min(2.5, W * .72 / Math.max(1, (x1 - x0) * k), H * .72 / Math.max(1, (y1 - y0) * k)));
+      z.x = W / 2 - cx * z.s; z.y = H / 2 - cy * z.s; put(true); return true;
+    }
+  };
 }
 /* Deník: jen postava a jedna věta, podrobnosti po klepnutí */
 function renderRec(){
@@ -4071,54 +4174,101 @@ function renderRec(){
   }
   if (document.getElementById("recov")) paintRecSheet();
 }
-function closeRec(){ var o = document.getElementById("recov"); if (o) o.remove(); recSel = null; recMore = false; }
+function closeRec(){ var o = document.getElementById("recov"); if (o) o.remove(); recSel = null; recTab = ""; recUi = null; }
 function openRec(sel){
   closeRec(); recSel = sel || null;
-  var ov = h("div", { class: "ovl", id: "recov" }, h("div", { class: "ovl-card plsh rcs", role: "dialog", "aria-modal": "true", "aria-label": "Regenerace svalů" }));
+  var card = h("div", { class: "ovl-card plsh rcs", role: "dialog", "aria-modal": "true", "aria-label": "Regenerace svalů" });
+  var ov = h("div", { class: "ovl", id: "recov" }, card);
   ov.addEventListener("click", function(e){ if (e.target === ov) closeRec(); });
+  var u = recUi = { card: card, tab: "" };
+  u.stage = recStage(regStates(), recPick, true);
+  u.full = h("button", { type: "button", class: "rg-full", onclick: function(e){ e.stopPropagation(); recPick(null); } }, "Celé tělo");
+  u.mark = h("i", { class: "rg-mark", hidden: "" }); u.stage._heat.firstChild.appendChild(u.mark);
+  u.stage._view.appendChild(u.full);
+  u.stage._view.addEventListener("click", function(){ if (recSel || recTab) recPick(null); });
+  u.zoom = recZoom(u.stage._view, u.stage._figs, function(on){ u.full.classList.toggle("on", on); });
+  u.det = h("div", { class: "rcs-det" }); u.tabs = h("div", { class: "rcs-tabs", role: "tablist" }); u.list = h("div", { class: "rcs-list" }); u.foot = h("div");
+  card.appendChild(h("div", { class: "plsh-h" }, h("h2", null, "Regenerace svalů"), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: closeRec }, "✕")));
+  [u.stage, u.det, u.tabs, u.list, u.foot].forEach(function(x){ card.appendChild(x); });
   document.body.appendChild(ov); paintRecSheet();
+  if (recSel) setTimeout(function(){ if (recUi === u) recFocus(); }, 220);
+}
+function recFocus(view){
+  var u = recUi; if (!u) return;
+  if (!recSel){ u.zoom.reset(); return; }
+  var m = MUSCLES.filter(recIsSel)[0], v = view || (m && MAP_F[m.c[0]] && MAP_F[m.c[0]][1] ? "front" : "back");
+  if (!u.zoom.to(u.stage._f[v], recIsSel)) u.zoom.to(u.stage._f[v === "front" ? "back" : "front"], recIsSel);
+}
+function recPick(id, view, up){
+  if (!id || recSel === id){ recSel = null; recTab = ""; } else recSel = id;
+  paintRecSheet(); recFocus(view);
+  if (up && recUi){ var c = recUi.card; c.scrollTo ? c.scrollTo({ top: 0, behavior: "smooth" }) : (c.scrollTop = 0); }
+}
+/* řádek časové osy: vlevo kdy, vpravo svaly, kterých se to týká */
+function recLine(t, sub, col, ms, note){
+  return h("div", { class: "tx-g", style: "--hc:" + col }, h("div", { class: "tx-w" }, h("b", null, t), sub ? h("small", null, sub) : null), h("i"),
+    hk("div", { class: "tx-m" }, ms.map(function(x){ var n = note ? note(x) : ""; return h("button", { type: "button", class: recIsSel(x.r) ? "sel" : "", onclick: function(){ recPick(x.r.id, null, true); } }, h("span", null, x.r.n), n ? h("small", null, n) : null); })));
+}
+function recMerge(a, key){ var o = []; a.forEach(function(x){ var k = key(x), l = o[o.length - 1]; if (l && Math.abs(l.k - k) <= 1 && Math.abs(l.k0 - k) <= 1){ l.m.push(x); l.k = k; } else o.push({ k: k, k0: k, m: [x] }); }); return o; }
+/* cvik, který nedotčený sval zapojí: nejdřív z vlastních, pak z nabídky */
+function recTip(r){
+  function hit(e, k){ return e && e[k].some(function(c){ return r.c.indexOf(c) >= 0; }); }
+  var own = S.ex.filter(function(n){ return hit(findEntry(n), "p"); })[0]; if (own) return { n: own, own: true };
+  var e = DB.filter(function(x){ return x.p.length < 3 && hit(x, "p"); }).sort(function(a, b){ return (r.c.indexOf(a.p[0]) < 0) - (r.c.indexOf(b.p[0]) < 0) || a.p.length - b.p.length; })[0] || DB.filter(function(x){ return hit(x, "p"); })[0];
+  return e ? { n: e.n, g: e.g } : null;
 }
 function paintRecSheet(){
-  var ov = document.getElementById("recov"); if (!ov) return;
-  var card = ov.firstChild, y = card.scrollTop, st = regStates(), tr = recTrained(st), rg = recRegen(tr);
-  card.textContent = "";
-  function pick(id, up){ recSel = recSel === id ? null : id; paintRecSheet(); if (recSel && up){ var c = ov.firstChild; c.scrollTo ? c.scrollTo({ top: 0, behavior: "smooth" }) : (c.scrollTop = 0); } }
-  card.appendChild(h("div", { class: "plsh-h" }, h("div", { class: "rcs-t" }, h("h2", null, "Regenerace svalů"), h("span", null, recSumm(tr, rg))), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: closeRec }, "✕")));
-  card.appendChild(recStage(st, function(id){ pick(id); }, true));
+  var u = recUi; if (!u) return;
+  var y = u.card.scrollTop, st = regStates(), tr = recTrained(st), rg = recRegen(tr);
+  var rdy = tr.filter(function(x){ return rg.indexOf(x) < 0; }).sort(function(a, b){ return a.last - b.last; }), non = MUSCLES.map(function(r){ return st[r.id]; }).filter(function(x){ return x.k === "none"; });
+  paintFig(u.stage._f.front, st); paintFig(u.stage._f.back, st);
+  /* vybraný sval */
   var sel = recSel && st[recSel] ? st[recSel] : null;
-  if (sel) card.appendChild(sel.k === "none" ? h("div", { class: "rg-det none" }, h("b", null, sel.r.n), h("span", null, "Zatím nedotčeno. Jakmile ho nějaký cvik zapojí, začne se tu odpočítávat zotavení.")) : regHero(sel));
-  else if (tr.length) card.appendChild(h("div", { class: "rg-det hint" }, "Klepni na sval a uvidíš, co se v něm teď děje."));
-  var list = h("div", { class: "rg-list" });
-  if (rg.length){
-    list.appendChild(h("div", { class: "rg-sh" }, "Regeneruje", h("small", null, "odpočet do plné síly")));
-    var grid = h("div", { class: "rg-grid" }), lim = recMore || rg.length <= 7 ? rg.length : 6;
-    rg.slice(0, lim).forEach(function(x){
-      var rem = Math.max(0.03, Math.min(1, x.left / Math.max(1, x.R)));
-      grid.appendChild(h("button", { class: "rg-row " + x.k + (recSel === x.r.id ? " sel" : ""), type: "button", style: "--hc:" + x.col, onclick: function(){ pick(x.r.id, true); } },
-        h("span", { class: "rg-ring", style: "--rc:" + x.col + ";--p:" + Math.round(rem * 100) + "%" }, h("b", null, x.left < 48 ? x.left : Math.floor(x.left / 24)), h("small", null, x.left < 48 ? "h" : "d")),
-        h("span", { class: "rg-rm" }, h("b", null, x.r.n), h("span", null, h("em", { style: "color:" + phObj(x.ph).c }, phObj(x.ph).n), "od " + fmtWhen(readyAt(x))))));
+  u.det.textContent = ""; u.mark.hidden = !sel || sel.k === "none";
+  if (!u.mark.hidden) u.mark.style.cssText = "left:" + heatPos((Date.now() - sel.last) / 3.6e6, sel.R).toFixed(1) + "%;--hc:" + sel.col;
+  if (sel) u.det.appendChild(sel.k === "none" ? h("div", { class: "rg-det none" }, h("b", null, sel.r.n), h("span", null, "Zatím nedotčeno. Jakmile ho nějaký cvik zapojí, začne se tu odpočítávat zotavení.")) : regHero(sel));
+  /* tři skupiny, číslo je zároveň přepínač */
+  var tb = recTab || u.tab || (rg.length ? "r" : rdy.length ? "k" : "n"), has = tr.length > 0;
+  u.tab = tb; u.tabs.textContent = ""; u.list.textContent = ""; u.foot.textContent = ""; u.tabs.hidden = u.list.hidden = !has;
+  if (!has && !sel) u.det.appendChild(h("p", { class: "rg-next" }, "Zapiš první sérii a svaly se tu vybarví."));
+  if (has){
+    [["r", rg.length, pl(rg.length, "regeneruje", "regenerují", "regeneruje")], ["k", rdy.length, pl(rdy.length, "připravený", "připravené", "připravených")], ["n", non.length, pl(non.length, "nedotčený", "nedotčené", "nedotčených")]].forEach(function(t){
+      var on = tb === t[0];
+      u.tabs.appendChild(h("button", { type: "button", role: "tab", class: "tx-" + t[0] + (on ? " on" : ""), "aria-selected": on ? "true" : "false", onclick: function(){
+        var was = recTab === t[0]; recSel = null; recTab = was ? "" : t[0]; u.tab = t[0]; paintRecSheet(); u.zoom.reset(); } }, h("b", null, t[1]), h("span", null, t[2])));
     });
-    list.appendChild(grid);
-    if (lim < rg.length) list.appendChild(h("button", { type: "button", class: "rg-more", onclick: function(){ recMore = true; paintRecSheet(); } }, "Ukázat dalších " + (rg.length - lim)));
+    if (tb === "r"){
+      if (!rg.length) u.list.appendChild(h("p", { class: "tx-e" }, "Teď nic neregeneruje, všechno je v plné síle."));
+      recMerge(rg, function(x){ return x.left; }).forEach(function(g){
+        var f = g.m[0]; u.list.appendChild(recLine("za " + fmtLeft(f.left), fmtWhen(readyAt(f)), f.col, g.m, function(x){ return phObj(x.ph).n; }));
+      });
+    } else if (tb === "k"){
+      var fit = rdy.filter(function(x){ return x.k === "green"; }), old = rdy.filter(function(x){ return x.k !== "green"; }), first = true;
+      if (!rdy.length) u.list.appendChild(h("p", { class: "tx-e" }, "Všechny zapsané svaly teď regenerují."));
+      [["Teď je na ně ideální čas", fit], ["Odpočívají déle", old]].forEach(function(p){
+        if (!p[1].length) return; u.list.appendChild(h("h3", { class: "tx-h" }, p[0], first ? h("small", null, "vlevo je, jak dlouho jsou bez zátěže") : null)); first = false;
+        recMerge(p[1], function(x){ return -Math.floor((Date.now() - x.last) / 8.64e7) * 10; }).forEach(function(g){
+          var d = Math.floor((Date.now() - g.m[0].last) / 8.64e7); u.list.appendChild(recLine(d ? d + "\u00a0" + pl(d, "den", "dny", "dní") : "dnes", "", g.m[0].col, g.m));
+        });
+      });
+    } else {
+      if (!non.length) u.list.appendChild(h("p", { class: "tx-e" }, "Žádný sval nezůstal stranou."));
+      else u.list.appendChild(h("p", { class: "tx-e" }, "Žádný zapsaný cvik je zatím nezapojil. Pod každým je cvik, který to umí, klepnutím na něj přejdeš."));
+      non.forEach(function(x){
+        var t = recTip(x.r);
+        u.list.appendChild(h("button", { type: "button", class: "tx-n1", onclick: function(){ if (!t){ recPick(x.r.id, null, true); return; } closeRec(); if (t.own) jumpToExercise(t.n); else openAdd(t.n, t.g); } },
+          h("span", null, h("b", null, x.r.n), t ? h("small", null, t.n) : null), h("i", null, t && !t.own ? "+" : "›")));
+      });
+    }
   }
-  var full = tr.filter(function(x){ return rg.indexOf(x) < 0; }).sort(function(a, b){ return a.last - b.last; });
-  if (full.length){
-    list.appendChild(h("div", { class: "rg-sh" }, "V plné síle", h("small", null, "nejdéle bez zátěže první")));
-    list.appendChild(hk("div", { class: "rg-chips" }, full.map(function(x){
-      return h("button", { class: "rg-chip " + x.k + (recSel === x.r.id ? " sel" : ""), type: "button", onclick: function(){ pick(x.r.id, true); } }, h("i", { style: "background:" + x.col }), x.r.n, h("small", null, fmtRest(Date.now() - x.last)));
-    })));
-  }
-  var none = MUSCLES.filter(function(r){ return st[r.id].k === "none"; });
-  if (none.length && tr.length) list.appendChild(h("p", { class: "rg-none-l" }, h("b", null, "Zatím nedotčené: "), none.map(function(r){ return r.n.toLowerCase(); }).join(", ") + "."));
-  card.appendChild(list);
-  card.appendChild(h("button", { class: "ri-open", type: "button", onclick: function(){ openRegInfo({ tab: 0 }); } },
+  u.foot.appendChild(h("button", { class: "ri-open", type: "button", onclick: function(){ openRegInfo({ tab: 0 }); } },
     h.apply(null, ["i", null].concat(RG_PH.map(function(p){ return h("s", { style: "background:" + p.c }); }))),
     h("span", null, "Fáze, zotavení, šlachy a doplňky", h("small", null, "Co se ve svalu děje, co zotavení pomáhá a co mu škodí")), h("b", null, "›")));
   if (tr.length){
-    card.appendChild(h("button", { class: "link", type: "button", style: "margin-top:12px", onclick: function(){ S.recOpen = !S.recOpen; save(); paintRecSheet(); } }, S.recOpen ? "Skrýt výpočet" : "Jak aplikace počítá"));
-    if (S.recOpen) card.appendChild(regCalc(tr));
+    u.foot.appendChild(h("button", { class: "link", type: "button", style: "margin-top:12px", onclick: function(){ S.recOpen = !S.recOpen; save(); paintRecSheet(); } }, S.recOpen ? "Skrýt výpočet" : "Jak aplikace počítá"));
+    if (S.recOpen) u.foot.appendChild(regCalc(tr));
   }
-  card.scrollTop = y;
+  u.card.scrollTop = y;
 }
 
 /* ---------- logika cvičení ---------- */
