@@ -1,0 +1,7 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><title>Zkouška rámu</title><body><h1>Zkouška 3</h1><pre id="o" style="white-space:pre-wrap">běží</pre><script>
+var o=document.getElementById("o"),t0=Date.now();function l(t){o.textContent+="\n"+(Date.now()-t0)+" ms: "+t;}
+addEventListener("message",function(e){if(e.data&&e.data.serieAuth)l("odpověď: "+e.data.serieAuth.replace(/access_token=[^&]+/,"access_token=(skryto)"));});
+fetch("config.json",{cache:"no-store"}).then(r=>r.json()).then(function(c){var f=document.createElement("iframe");f.onload=function(){l("rám načten");};
+f.src="https://accounts.google.com/o/oauth2/v2/auth?client_id="+encodeURIComponent(c.google_client_id)+"&redirect_uri="+encodeURIComponent(location.origin+"/Aplikace-Serie/")+"&response_type=token&scope="+encodeURIComponent("https://www.googleapis.com/auth/drive.file")+"&state=zk&prompt=none";document.body.appendChild(f);});
+setTimeout(function(){l("KONEC");},7000);
+</script></body></html>

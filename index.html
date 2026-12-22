@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+<script>if(self!==top&&/[#&](access_token|error)=/.test(location.hash)){try{parent.postMessage({serieAuth:location.hash.slice(1)},location.origin)}catch(e){}window.stop()}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d9488">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2210,7 +2211,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "2.8.4", APP_CHANGES = ["Když upozornění povolíš v prohlížeči, zapnou se v Sérii sama", "Návod v Nastavení pro Chrome, Operu, Samsung, Edge, Firefox i iPhone: přidání na plochu a upozornění", "Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání", "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují", "Odpočet tě vrátí na cvik, kde byl poslední zápis, a po splnění na další v plánu", "Konec pauzy ti ohlásí i mimo appku, s průvodcem, který to na tvém telefonu vyzkouší"];
+var APP_VER = "2.9", APP_CHANGES = ["Přihlásíš se jednou, přístup ke Googlu se pak prodlužuje sám", "Konec pauzy hlídá jen appka, bez časovače v hodinách", "Když upozornění povolíš v prohlížeči, zapnou se v Sérii sama", "Návod v Nastavení pro Chrome, Operu, Samsung, Edge, Firefox i iPhone: přidání na plochu a upozornění", "Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání", "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -2277,9 +2278,16 @@ function boot(){
     if (gr.ok && (gr.first || !cfgOk())){ setNet("off"); render(); openWelcome(); gFinish(document.querySelector("#welcome .wl-google"), document.querySelector("#welcome .wl-gbox .wl-st")); return Promise.resolve(); }
     if (gr.ok){ if (gr.open && S.ex.indexOf(gr.open) >= 0) S.open = gr.open; }
     else if (!cfgOk()){ setNet("off"); render(); openWelcome(); var gs1 = document.querySelector("#welcome .wl-gbox .wl-st"); if (gs1){ gs1.className = "wl-st err"; gs1.textContent = "Nepovedlo se: " + gr.err + "."; } return Promise.resolve(); }
-  } else if (gSilentOk()){ gRedirect({ silent: true }); return Promise.resolve(); }
+  }
   if (!cfgOk()){ setNet("off"); render(); openWelcome(); return Promise.resolve(); }
-  if (CFG.mode === "google" && !gValid()){ render(); afterBoot(); showRelogin(); return Promise.resolve(); }
+  if (CFG.mode === "google" && !gValid()){
+    setNet("connecting"); render();
+    return gRenew().then(function(ok){
+      if (ok) return boot();
+      if (gSilentOk()){ gRedirect({ silent: true }); return; }
+      afterBoot(); showRelogin();
+    });
+  }
   setNet("connecting");
   return ensureTabs().then(function(){ return Promise.all([pullExercises(), pullHistory()]); })
     .then(function(){ setNet("ok"); pullBody(); gMail(); })
@@ -2602,7 +2610,6 @@ function openWelcome(msg){
    2) service worker po přepnutí do jiné aplikace sám odpočítává konec,
    3) web push z malého serveru autora (Google Apps Script, adresa v config.json); dorazí i do uspané nebo zavřené appky.
       Odchází jen náhodné označení, adresa pro doručení a čas konce, nic o cviku. Samotná zpráva je prázdná.
-   Když web push na telefonu nefunguje, na Androidu se místo něj spustí časovač v hodinách telefonu.
    Service worker drží podrobnosti v mezipaměti telefonu a hlídá, aby upozornění přišlo jen jednou. */
 var NOTI_CACHE = "serie-pauza";
 /* on = zapnuto, push = ověřeno, že zpráva přes internet dorazí, why = proč ne, tst = člověk potvrdil, že upozornění vyskočilo */
@@ -2611,7 +2618,6 @@ try { var n0 = JSON.parse(localStorage.getItem("serie_noti") || "null"); if (n0)
 function notiSave(){ try { localStorage.setItem("serie_noti", JSON.stringify(NOTI)); } catch (e) {} }
 function notiCan(){ return "Notification" in window && "serviceWorker" in navigator && "caches" in window; }
 function notiOn(){ return NOTI.on && notiCan() && Notification.permission === "granted"; }
-function notiAndroid(){ return /Android/i.test(navigator.userAgent || ""); }
 function notiRnd(n){ var a = new Uint8Array(n), t = ""; try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256); } for (var j = 0; j < n; j++) t += ("0" + a[j].toString(16)).slice(-2); return t; }
 function notiStore(p){ return caches.open(NOTI_CACHE).then(function(c){ return c.put("./__pauza", new Response(JSON.stringify(p), { headers: { "Content-Type": "application/json" } })); }).catch(function(){}); }
 function notiSw(msg){ return navigator.serviceWorker.ready.then(function(reg){ if (reg.active) reg.active.postMessage(msg); }); }
@@ -2653,8 +2659,6 @@ function notiCheck(){
 /* přihlásí telefon k doručování a ověří ho */
 function notiRegister(force){
   if (notiBusy) return notiBusy;
-  if (NOTI.tm && !force) return Promise.resolve(false); /* časovač telefonu si člověk vybral sám */
-  NOTI.tm = false;
   function no(why){ NOTI.push = false; NOTI.why = why; NOTI.reg = Date.now(); notiSave(); return false; }
   if (!APP_CONF.push) return Promise.resolve(no("server"));
   if (!("PushManager" in window)) return Promise.resolve(no("prohlížeč doručování nepodporuje"));
@@ -2686,10 +2690,10 @@ function notiEnable(){
     return notiRegister(true);
   }).then(function(ok){ notiPath(); return ok; });
 }
-/* co zazvoní, když je appka uspaná: ověřený web push, jinak na Androidu časovač v hodinách */
+/* hodiny Androidu webová appka spustit neumí, dřívější pokus o časovač telefonu je proto vypnutý; iPhone má zkratku Pauza */
 function notiPath(){
-  var t = notiOn() && !NOTI.push && notiAndroid();
-  if (notiOn()){ TMR = t; try { localStorage.setItem("cviceni_tmr", t ? "1" : "0"); } catch (e) {} if (!t) stopAlarmOld(); }
+  if (!isIOS() && TMR){ TMR = false; try { localStorage.setItem("cviceni_tmr", "0"); } catch (e) {} }
+  if (notiOn() && NOTI.push) stopAlarmOld();
 }
 function stopAlarmOld(){ try { if (alarmEl) alarmEl.pause(); } catch (e) {} alarmOk = false; }
 function notiDisable(){
@@ -2710,7 +2714,7 @@ var BROW = [
     ["Když máš Sérii na ploše: podrž na její ikoně prst → Informace o aplikaci (ikona i) → Oznámení → zapni.", "Když ji máš otevřenou v Chromu: klepni na ikonu vlevo od adresy → Oprávnění → Oznámení → zapni.", "Když tam položka Oznámení není, vrať se do Série a zapni upozornění tam, Chrome se zeptá."]],
   ["Opera", "Opera",
     ["Otevři Sérii v Opeře a klepni na nabídku ⋮.", "Vyber přidání na plochu a potvrď."],
-    ["V Opeře otevři Nastavení → Soukromí a zabezpečení → Místní nastavení. (Položka Oznámení na první obrazovce je jen pro zprávy od Opery.)", "Klepni na Všechny weby a vyber " + SITE_ + ".", "Úplně dole klepni na Oznámení a přepni na Povoleno.", "O kus výš zapni Externí aplikace → Otevřít v aplikaci, ať může appka spustit časovač v hodinách."]],
+    ["V Opeře otevři Nastavení → Soukromí a zabezpečení → Místní nastavení. (Položka Oznámení na první obrazovce je jen pro zprávy od Opery.)", "Klepni na Všechny weby a vyber " + SITE_ + ".", "Úplně dole klepni na Oznámení a přepni na Povoleno."]],
   ["Samsung Internet", "Samsung",
     ["Otevři Sérii v prohlížeči Samsung Internet a klepni na nabídku ☰.", "Vyber přidání na plochu a potvrď."],
     ["Vpravo dole klepni na ☰ → Nastavení → Oznámení.", "Nahoře musí být oznámení zapnutá.", "Otevři správu oznámení webů a u " + SITE_ + " je zapni."]],
@@ -2779,8 +2783,7 @@ function notiOpenGuide(step){
     } else if (st === "test"){
       row(true, "Povolení v prohlížeči");
       if (NOTI.push) row(true, "Dorazí i do zavřené appky", "Právě ověřeno zkušební zprávou.");
-      else if (NOTI.why === "server" || NOTI.tm) row(notiAndroid() ? true : null, notiAndroid() ? "Pauzu pohlídá časovač v hodinách" : "Hlídá to appka na pozadí", notiAndroid() ? "Zazvoní i přes jinou aplikaci nebo zamčený telefon. Když se telefon zeptá na otevření Hodin, povol to." + (br === "Opera" ? " V Opeře k tomu musí být u Série zapnuté Externí aplikace → Otevřít v aplikaci." : "") : "U zamčeného telefonu může upozornění přijít pozdě.");
-      else row(false, "Doručení přes internet tu nefunguje", "Důvod: " + (NOTI.why || "neověřeno") + ". " + (notiAndroid() ? "Místo něj spustím časovač v hodinách telefonu." : "Upozornění může u zamčeného telefonu přijít pozdě."));
+      else row(false, "V jiné aplikaci přijde jen někdy", (NOTI.why === "server" ? "Telefon appku na pozadí uspí. Spolehlivě to půjde, až autor spustí server, zapojí se to samo." : "Důvod: " + (NOTI.why || "neověřeno") + ".") + " Pomůže nastavit baterii: Nastavení telefonu → Aplikace → " + app + " → Baterie → Neomezeno.");
       if (S.snd === false) row(false, "Zvuk po pauze máš vypnutý", "Tiché upozornění zůstane jen v liště a nevyskočí.");
       p("Teď to zkusíme naostro. Klepni na tlačítko a hned se přepni do jiné aplikace. Za 15 sekund má upozornění vyskočit.");
       if (S.snd === false) btn("Zapnout zvuk po pauze", function(){ S.snd = true; save(); notiOpenGuide("test"); }, true);
@@ -2793,7 +2796,7 @@ function notiOpenGuide(step){
           clearInterval(iv); notiOpenGuide("ask");
         }, 400);
       });
-      if (!NOTI.push && APP_CONF.push) btn(NOTI.tm ? "Zkusit radši upozornění" : "Ověřit doručení znovu", function(b){ b.disabled = true; b.textContent = "Ověřuju…"; notiRegister(true).then(function(){ notiPath(); notiOpenGuide("test"); }); }, true);
+      if (!NOTI.push && APP_CONF.push) btn("Ověřit doručení znovu", function(b){ b.disabled = true; b.textContent = "Ověřuju…"; notiRegister(true).then(function(){ notiPath(); notiOpenGuide("test"); }); }, true);
     } else if (st === "ask"){
       p("Vyskočilo ti upozornění přes druhou aplikaci?");
       btn("Ano, vyskočilo", function(){ NOTI.tst = Date.now(); notiSave(); closePlSheet(); toast("Hotovo, pauzu ti ohlídám"); });
@@ -2807,16 +2810,14 @@ function notiOpenGuide(step){
     } else {
       p("Nejčastěji to blokuje telefon, ne appka. Projdi tohle:");
       steps(ios ? ["Nastavení telefonu → Oznámení → Série: zapni Povolit oznámení, Zvuky a Bannery.", "Vypni režim Nerušit a Soustředění.", "Sérii otevírej z plochy, ne ze Safari."]
-        : notiPhone(false, app).concat(br === "Opera" && !NOTI.push ? ["V Opeře: Nastavení → Soukromí a zabezpečení → Místní nastavení → Všechny weby → " + SITE_ + ": zapni Externí aplikace → Otevřít v aplikaci."] : []));
+        : notiPhone(false, app));
       btn("Vyzkoušet znovu", function(){ notiOpenGuide("test"); });
-      if (notiAndroid() && NOTI.push) btn("Radši časovač v hodinách telefonu", function(){ NOTI.push = false; NOTI.tm = true; NOTI.why = "vybraný je časovač telefonu"; NOTI.reg = Date.now(); notiSave(); notiPath(); closePlSheet(); toast("Pauzu bude hlídat časovač telefonu"); }, true);
     }
   });
 }
 function notiTest(){
   var end = Date.now() + 15000, ex = S.restEx || S.open || S.ex[0] || "";
   NOTI.tp = end; notiSave(); notiPlan(end, ex, "Zkouška: klepni a otevře se cvik", true); clearTimeout(notiT);
-  if (!NOTI.push && notiAndroid()) phoneTimer(15, "Zkouška pauzy");
   notiT = setTimeout(function(){
     notiSw({ type: "PAUZA" });
     if (S.restEnd && S.restEnd > Date.now()) setTimeout(function(){ notiPlan(S.restEnd, S.restEx, notiSub(S.restEx)); }, 1500);
@@ -2835,7 +2836,7 @@ function notiUi(again){
     box.appendChild(swRow("Upozornění na konec pauzy", "V prohlížeči jsou zakázaná.", false, function(){ notiOpenGuide("denied"); }));
     box.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ notiOpenGuide("denied"); } }, "Ukázat, kde je povolit")); return box;
   }
-  box.appendChild(swRow("Upozornění na konec pauzy", !on ? "Vyskočí i přes jinou aplikaci. Klepnutí tě vrátí ke cviku." : NOTI.push ? (NOTI.tst ? "Zapnuto a vyzkoušeno." : "Zapnuto, doručení ověřené.") : notiAndroid() ? "Zapnuto. Pauzu hlídá časovač v hodinách telefonu." : "Zapnuto, u zamčeného telefonu může přijít pozdě.", on, function(v){
+  box.appendChild(swRow("Upozornění na konec pauzy", !on ? "Vyskočí i přes jinou aplikaci. Klepnutí tě vrátí ke cviku." : NOTI.push ? (NOTI.tst ? "Zapnuto a vyzkoušeno." : "Zapnuto, doručení ověřené.") : "Zapnuto. V jiné aplikaci zatím přijde jen někdy.", on, function(v){
     if (!v){ notiDisable(); again(); return; } notiOpenGuide("off");
   }));
   if (on) box.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ notiOpenGuide("test"); } }, "Vyzkoušet nebo opravit"));
@@ -2843,8 +2844,8 @@ function notiUi(again){
 }
 function notiInit(){
   PAUSE = {
-    /* false = ať zazvoní ještě starší cesta (časovač telefonu nebo zvuk) */
-    start: function(){ if (!notiOn()){ setTimeout(notiAsk, 900); return false; } if (!NOTI.tst) setTimeout(notiAsk, 900); notiPlan(S.restEnd, S.restEx || S.open, notiSub(S.restEx || S.open)); notiPath(); return NOTI.push || !notiAndroid(); },
+    /* false = ať se spustí ještě zkratka Pauza na iPhonu */
+    start: function(){ if (!notiOn()){ notiPath(); setTimeout(notiAsk, 900); return !(isIOS() && TMR); } if (!NOTI.tst) setTimeout(notiAsk, 900); notiPlan(S.restEnd, S.restEx || S.open, notiSub(S.restEx || S.open)); notiPath(); return NOTI.push || !(isIOS() && TMR); },
     /* po zapsání série se může otevřít další cvik z plánu */
     sync: function(){ if (notiOn() && notiCur && notiCur.end === S.restEnd){ notiCur.ex = S.restEx || ""; notiCur.sub = notiSub(S.restEx); notiStore(notiCur); } },
     stop: function(){ if (!notiCur) return; var p = notiCur; notiCur = null; notiStore({ off: true }); notiCancel(p); notiClear(); },
@@ -2909,17 +2910,14 @@ function openSetup(){
     h("div", { class: "plsh-h" }, h("h2", null, "Propojení a upozornění"), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: closeSetup }, "✕")),
     conn,
     gm ? h("a", { class: "btn ghost", href: "https://docs.google.com/spreadsheets/d/" + GS.sheet + "/edit", target: "_blank", rel: "noopener", style: "display:block;text-align:center;text-decoration:none;margin-top:10px" }, "Otevřít moji Tabulku") : null,
-    gm && !gValid() ? h("button", { type: "button", class: "btn", onclick: function(){ closeSetup(); reloginShown = false; showRelogin(); } }, "Přihlásit znovu") : null,
+    gm && !gValid() ? h("button", { type: "button", class: "btn", onclick: function(){ closeSetup(); reloginShown = false; showRelogin(true); } }, "Přihlásit znovu") : null,
     gm ? null : h("button", { type: "button", class: "btn ghost", onclick: function(){ closeSetup(); openWelcome(); } }, "Vložit nový propojovací kód"),
     off,
     h("h2", { style: "margin-top:24px" }, "Upozornění na konec pauzy"),
-    h("p", { class: "setp" }, notiOn() ? "Zapnuto. Vypneš a vyzkoušíš ho v Nastavení → Průběh tréninku. Časovač níž je náhradní možnost." : "Nejjednodušší je zapnout ho v Nastavení → Průběh tréninku. Níž je náhradní možnost."),
-    h("h2", { style: "margin-top:24px" }, "Časovač telefonu"),
-    h("p", { class: "setp" }, isIOS()
-      ? "iPhone: pauza spustí časovač přes zkratku „Pauza“ z aplikace Zkratky. Jednou si ji vytvoř: Zkratky → + → akce „Spustit časovač“ → doba = „Vstup zkratky“, jednotka sekundy → pojmenuj ji přesně Pauza."
-      : "Android: pauza se spustí jako běžný časovač v hodinách telefonu a zazvoní i v jiné aplikaci nebo při zamčeném telefonu."),
+    h("p", { class: "setp" }, notiOn() ? "Zapnuto. Vypneš a vyzkoušíš ho v Nastavení → Průběh tréninku." : "Nejjednodušší je zapnout ho v Nastavení → Průběh tréninku.")].concat(isIOS() ? [h("h2", { style: "margin-top:24px" }, "Časovač telefonu"),
+    h("p", { class: "setp" }, "iPhone: pauza spustí časovač přes zkratku „Pauza“ z aplikace Zkratky. Jednou si ji vytvoř: Zkratky → + → akce „Spustit časovač“ → doba = „Vstup zkratky“, jednotka sekundy → pojmenuj ji přesně Pauza."),
     tbtn, tmsg,
-    h("button", { type: "button", class: "btn ghost", onclick: function(){ diagEl = tmsg; testAlarm(); } }, "Vyzkoušet upozornění na pauzu")];
+    h("button", { type: "button", class: "btn ghost", onclick: function(){ diagEl = tmsg; testAlarm(); } }, "Vyzkoušet upozornění na pauzu")] : []);
   var ov = h("div", { class: "ovl", id: "setup" }, h.apply(null, ["div", { class: "ovl-card" }].concat(kids)));
   ov.addEventListener("click", function(e){ if (e.target === ov) closeSetup(); });
   document.body.appendChild(ov);
@@ -2962,8 +2960,48 @@ function gGo(o){
   confAt = 0;
   return loadConf().then(function(){ if (!confAt) throw gErr("nejsi připojený k internetu"); gRedirect(o); });
 }
-function gSilentOk(){
-  if (!APP_CONF.redir || !APP_CONF.gid || CFG.mode !== "google" || !cfgOk() || gValid() || !GS.mail || !confAt || booted) return false;
+/* Přístup od Googlu platí hodinu. Dokud je prohlížeč k účtu přihlášený, prodlouží se potichu ve skrytém rámu a nikdo nic nemačká.
+   Rám se vrátí na adresu appky, skript v hlavičce stránky pošle odpověď sem a dál se nic nenačítá. */
+var gRen = null, gRenAt = 0, gRenNo = 0;
+function gRenew(){
+  if (gRen) return gRen;
+  if (!APP_CONF.redir || !APP_CONF.gid || CFG.mode !== "google" || !GS.sheet || !GS.mail || navigator.onLine === false || Date.now() - gRenNo < 60000) return Promise.resolve(false);
+  gRenAt = Date.now();
+  gRen = new Promise(function(res){
+    var st = "tise-" + notiRnd(12), f = document.createElement("iframe"), t = null;
+    function end(ok){ if (!t) return; clearTimeout(t); t = null; window.removeEventListener("message", msg); setTimeout(function(){ f.remove(); }, 0); gRen = null; gRenNo = ok ? 0 : Date.now(); res(ok); }
+    function msg(e){
+      if (e.origin !== location.origin || e.source !== f.contentWindow || !e.data || typeof e.data.serieAuth !== "string") return;
+      var o = {}; e.data.serieAuth.split("&").forEach(function(p){ var i = p.indexOf("="); if (i > 0) try { o[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1).replace(/\+/g, " ")); } catch (x) {} });
+      if (o.state !== st) return;
+      if (!o.access_token || (" " + (o.scope || "") + " ").indexOf(" " + G_SCOPE + " ") < 0){ end(false); return; }
+      GS.tok = o.access_token; GS.exp = Date.now() + (+o.expires_in || 3600) * 1000; gSave(); end(true);
+    }
+    t = setTimeout(function(){ end(false); }, 9000);
+    window.addEventListener("message", msg);
+    f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "Obnovení přihlášení"; f.style.cssText = "position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none;left:-9px;top:0";
+    f.src = "https://accounts.google.com/o/oauth2/v2/auth?" + [["client_id", APP_CONF.gid], ["redirect_uri", gHere()], ["response_type", "token"], ["scope", G_SCOPE], ["state", st], ["prompt", "none"], ["login_hint", GS.mail]].map(function(x){ return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
+    /* když rám dojede a odpověď nepřišla, Google nebo prohlížeč ho nepustil */
+    f.addEventListener("load", function(){ setTimeout(function(){ end(false); }, 1000); });
+    document.body.appendChild(f);
+  });
+  return gRen;
+}
+/* hlídá platnost: prodlouží dřív, než vyprší; když rám prohlížeč nepustí, udělá to krátkým skokem na Google hned po návratu do appky */
+function gKeep(back){
+  if (CFG.mode !== "google" || !booted || !GS.mail || document.visibilityState !== "visible") return;
+  var left = GS.exp - Date.now(); if (left > 12 * 60000 || Date.now() - gRenAt < 120000) return;
+  gRenew().then(function(ok){
+    if (ok){ if (net.state === "error"){ var n = document.getElementById("nt-relogin"); if (n) n.remove(); reloginShown = false; boot(); } return; }
+    var a = document.activeElement, busy = document.querySelector(".ovl:not([hidden])") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+    if (back && !busy && navigator.onLine !== false && GS.exp - Date.now() < 5 * 60000 && gSilentOk(true)) gRedirect({ silent: true });
+  });
+}
+setInterval(gKeep, 30000);
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") setTimeout(function(){ gKeep(true); }, 250); });
+window.addEventListener("online", function(){ setTimeout(function(){ gKeep(true); }, 1500); });
+function gSilentOk(late){
+  if (!APP_CONF.redir || !APP_CONF.gid || CFG.mode !== "google" || !cfgOk() || (gValid() && !late) || !GS.mail || !confAt || (booted && !late)) return false;
   if (isIOS() && navigator.standalone) return false;
   var l = 0; try { l = +localStorage.getItem("serie_gsil") || 0; } catch (e) {}
   return Date.now() - l > 5 * 60000;
@@ -3030,14 +3068,17 @@ function gAsk(prompt){
     GS.tc.requestAccessToken({ prompt: prompt || "" });
   });
 }
-function gFetch(method, url, body){
-  if (!gValid()) return Promise.reject(gErr("přihlášení vypršelo", true));
+function gFetch(method, url, body, again){
+  if (!gValid()) return (again ? Promise.resolve(false) : gRenew()).then(function(ok){ if (!ok) throw gErr("přihlášení vypršelo", true); return gFetch(method, url, body, true); });
   var ctrl = typeof AbortController === "function" ? new AbortController() : null;
   var to = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
   return fetch(url, { method: method, headers: body ? { "Authorization": "Bearer " + GS.tok, "Content-Type": "application/json" } : { "Authorization": "Bearer " + GS.tok }, body: body ? JSON.stringify(body) : undefined, signal: ctrl ? ctrl.signal : undefined })
     .then(function(r){
       if (to) clearTimeout(to);
-      if (r.status === 401){ GS.tok = ""; GS.exp = 0; gSave(); throw gErr("přihlášení vypršelo", true); }
+      if (r.status === 401){
+        GS.tok = ""; GS.exp = 0; gSave(); if (again) throw gErr("přihlášení vypršelo", true);
+        return gRenew().then(function(ok){ if (!ok) throw gErr("přihlášení vypršelo", true); return gFetch(method, url, body, true); });
+      }
       return r.text().then(function(t){
         var j = null; try { j = t ? JSON.parse(t) : {}; } catch (e) {}
         if (!r.ok){
@@ -3121,14 +3162,17 @@ function gFindOrCreate(){
     });
   });
 }
-var reloginShown = false;
-function showRelogin(){
+var reloginShown = false, relogSnooze = 0;
+try { relogSnooze = +localStorage.getItem("serie_relog") || 0; } catch (e) {}
+function showRelogin(force){
+  if (!force && navigator.onLine === false){ setNet("error", "bez připojení"); return; }
+  if (!force && Date.now() < relogSnooze){ setNet("error", "přihlášení vypršelo"); return; }
   if (CFG.mode !== "google" || reloginShown || document.getElementById("welcome")) return;
   reloginShown = true;
   if (APP_CONF.gid && !APP_CONF.redir) gsiLoad().catch(function(){});
   setNet("error", "přihlášení vypršelo");
-  notice({ id: "relogin", icon: "link", title: "Přihlas se znovu přes Google", sub: "Přihlášení vydrží hodinu. Série zatím počkají v telefonu.", close: false,
-    actions: [{ t: "Teď ne", fn: function(){ reloginShown = false; } }, { t: "Pokračovat", primary: true, fn: function(b){
+  notice({ id: "relogin", icon: "link", title: "Přihlas se znovu přes Google", sub: "Nešlo ho obnovit samo. Série zatím počkají v telefonu.", close: false,
+    actions: [{ t: "Teď ne", fn: function(){ reloginShown = false; relogSnooze = Date.now() + 8 * 36e5; try { localStorage.setItem("serie_relog", String(relogSnooze)); } catch (e) {} } }, { t: "Pokračovat", primary: true, fn: function(b){
       b.disabled = true; b.textContent = "Přihlašuji…";
       if (APP_CONF.redir){ gGo({}).catch(function(e){ b.disabled = false; b.textContent = "Zkusit znovu"; b.title = errText(e); }); return true; }
       gAsk("").then(function(){
