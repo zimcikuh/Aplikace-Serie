@@ -1,7 +1,8 @@
 {
- "ver": "3.5",
+ "ver": "3.6",
  "changes": [
-  "Kardio má vlastní grafiku: běžeckou dráhu a ikonu pro každý stroj",
+  "U kardia jsou zase vidět svaly, které cvik zapojuje",
+  "Kardio má vlastní grafiku: běžeckou dráhu",
   "Kalistenika: stojka na rukou a opora na hrazdě",
   "U každého cviku v Deníku je výřez svalů a co jsi dal minule",
   "Místo tečky je kolečko s odpočtem regenerace, nebo fajfka, když je sval připravený",
