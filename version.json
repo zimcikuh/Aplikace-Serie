@@ -1,12 +1,12 @@
 {
- "ver": "3.2",
+ "ver": "3.3",
  "changes": [
-  "Připravené svaly jsou dlaždice s výřezem svalu, zlaté mají právě ideální čas",
-  "Z připravených partií rovnou sestavíš trénink",
-  "Kolečka odpočtu jsou zpátky, teď přímo na časové ose",
-  "Regenerace je na Deníku samostatná karta",
-  "Regenerace svalů má nový vzhled: postava bez tmavého pole a větší",
-  "Postavu přiblížíš dvěma prsty, klepnutí na sval ho přiblíží samo",
-  "Přepínač regeneruje, připravené, nedotčené: postava ukáže jen vybranou skupinu"
+  "Během tréninku vypadá Deník stejně, místo tlačítka Začít běží čas",
+  "Klepnutím na běžící čas ukončíš trénink",
+  "Každý trénink se počítá a shrnuje zvlášť, i když jich máš za den víc",
+  "Nové stručné shrnutí dnešního tréninku na Deníku, kardio už není mezi partiemi",
+  "Předloktí patří pod Ruce",
+  "Oprava: série se už neuloží do Tabulky dvakrát",
+  "Pauzu mezi sériemi změníš v nastavení cviku (⚙)"
  ]
 }
