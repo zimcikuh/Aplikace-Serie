@@ -1678,8 +1678,14 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .grp .mr,.grp-b .mr{width:13px;height:13px;vertical-align:-2px;box-shadow:none;background:conic-gradient(var(--rc) var(--p),color-mix(in srgb,var(--ink) 16%,transparent) 0);-webkit-mask:radial-gradient(circle,transparent 3.4px,#000 3.9px);mask:radial-gradient(circle,transparent 3.4px,#000 3.9px)}
 .grp-b .mk{width:5px;height:9px;margin:0 9px 0 3px;border:solid currentColor;border-width:0 2px 2px 0;border-radius:1px;background:none;box-shadow:none;transform:rotate(42deg);vertical-align:1px}
 /* kardio */
-.tfig svg.kfig{padding:0}.kfig .k1{stop-color:hsl(var(--gh) 74% 47%)}.kfig .k2{stop-color:hsl(calc(var(--gh) + 26) 72% 38%)}
-.kfig .kr{fill:none;stroke:hsl(var(--gh) 70% 42%);stroke-width:.9}.kfig .kp{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tfig svg.kfig{padding:0}.k1{stop-color:hsl(calc(var(--gh) - 10) 70% 45%)}.k2{stop-color:hsl(calc(var(--gh) + 30) 74% 45%)}
+.kfig .kt{fill:none;stroke:hsl(var(--gh) 60% 40% / .15);stroke-width:6.4}.kfig .kl{fill:none;stroke-width:6.4;stroke-linecap:round}.kfig .kh{fill:hsl(calc(var(--gh) + 30) 74% 45% / .22)}.kfig .kd{fill:hsl(calc(var(--gh) + 30) 74% 45%)}
+.pk-mini.kic{display:grid;place-items:center;width:52px;height:64px}.pk-mini svg.kico{width:36px;height:36px}.kico path{fill:none;stroke-width:3.7;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] :is(.kfig,.kico) .k1{stop-color:hsl(calc(var(--gh) - 10) 66% 56%)}:root[data-theme="dark"] :is(.kfig,.kico) .k2{stop-color:hsl(calc(var(--gh) + 24) 84% 64%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.kfig,.kico) .k1{stop-color:hsl(calc(var(--gh) - 10) 66% 56%)}:root:not([data-theme="light"]) :is(.kfig,.kico) .k2{stop-color:hsl(calc(var(--gh) + 24) 84% 64%)}}
+/* kalistenika */
+.kalfig .ks{fill:var(--kl);stroke:var(--kl);stroke-width:1.9;stroke-linejoin:round}.kalfig .kn{fill:color-mix(in srgb,var(--ink) 7%,var(--card))}.kalfig .kx{fill:var(--gc)}
+.kalfig{--kl:color-mix(in srgb,var(--ink) 19%,var(--card))}.kalfig .kg,.kalfig .kb{fill:none;stroke-linecap:round}.kalfig .kg{fill:color-mix(in srgb,var(--gc) 34%,var(--gs));stroke:color-mix(in srgb,var(--gc) 34%,var(--gs));stroke-width:4;stroke-linejoin:round}.kalfig .kj{fill:none;stroke:var(--kl);stroke-width:11;stroke-linecap:round}.kalfig .kb{stroke:color-mix(in srgb,var(--ink) 72%,var(--card));stroke-width:4.4}
 </style>
 </head>
 <body>
@@ -2311,7 +2317,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.4", APP_CHANGES = ["U každého cviku v Deníku je výřez svalů a co jsi dal minule", "Místo tečky je kolečko s odpočtem regenerace, nebo fajfka, když je sval připravený", "Kardio má novou ilustraci a barvu", "Během tréninku vypadá Deník stejně, místo tlačítka Začít běží čas", "Klepnutím na běžící čas ukončíš trénink", "Každý trénink se počítá a shrnuje zvlášť, i když jich máš za den víc", "Nové stručné shrnutí dnešního tréninku na Deníku, kardio už není mezi partiemi"];
+var APP_VER = "3.5", APP_CHANGES = ["Kardio má vlastní grafiku: běžeckou dráhu a ikonu pro každý stroj", "Kalistenika: stojka na rukou a opora na hrazdě", "U každého cviku v Deníku je výřez svalů a co jsi dal minule", "Místo tečky je kolečko s odpočtem regenerace, nebo fajfka, když je sval připravený", "Během tréninku vypadá Deník stejně, místo tlačítka Začít běží čas", "Klepnutím na běžící čas ukončíš trénink", "Každý trénink se počítá a shrnuje zvlášť, i když jich máš za den víc"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -6564,7 +6570,8 @@ var TILE_ALL = ["pecS", "pecC", "pecL", "delA", "delL", "delP", "trU", "trM", "s
 var BACK_GROUPS = { "Záda": 1, "Hýždě": 1 };
 function tileFig(g){
   if (g === "Kardio") return cardioFig();
-  var codes = (g === "Celé tělo" || g === "Kalistenika") ? TILE_ALL : (GROUP_MUSCLES[g] || []);
+  if (g === "Kalistenika") return kalFig();
+  var codes = g === "Celé tělo" ? TILE_ALL : (GROUP_MUSCLES[g] || []);
   var view = BACK_GROUPS[g] ? "back" : "front";
   return bodyFig(view, view === "back" ? MAP_B : MAP_F, codes, []);
 }
@@ -6999,16 +7006,65 @@ function cardioState(){
   if (hrs < 96) return { k: "green", ord: 0, pct: 1, title: "Kondice roste", sub: ago, txt: ago + " · kondice roste" };
   return { k: "idle", ord: 0.5, pct: 1, title: "Čas se rozhýbat", sub: ago, txt: ago + " · čas se rozhýbat" };
 }
-/* hrudník jako u ostatních partií, srdce na svém místě a od něj tep */
+/* kardio nemá postavu: běžecká dráha, tři okruhy různě daleko */
+function kGrad(id){ return '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="1" y2="0"><stop offset="0" class="k1"/><stop offset="1" class="k2"/></linearGradient></defs>'; }
 function cardioFig(){
-  var svg = bodyFig("front", MAP_F, [], []), id = "kg" + (++FIGID);
-  svg.setAttribute("viewBox", "17 27 66 36"); svg.setAttribute("preserveAspectRatio", "xMidYMid slice"); svg.setAttribute("class", "kfig");
-  function el(t, a, to){ var e = document.createElementNS(SVGNS, t); Object.keys(a).forEach(function(k){ e.setAttribute(k, a[k]); }); (to || svg).appendChild(e); return e; }
-  var g = el("linearGradient", { id: id, x1: 0, y1: 0, x2: .7, y2: 1 });
-  el("stop", { offset: 0, class: "k1" }, g); el("stop", { offset: 1, class: "k2" }, g);
-  [[11.5, .5], [17, .28], [23, .13]].forEach(function(r){ el("circle", { cx: 52, cy: 46, r: r[0], class: "kr", "stroke-opacity": r[1] }); });
-  el("path", { d: "M52 54.6C45.6 50.4 42.6 47 42.6 43.2 42.6 40.2 44.8 38.2 47.3 38.2 49.3 38.2 51 39.3 52 41 53 39.3 54.7 38.2 56.7 38.2 59.2 38.2 61.4 40.2 61.4 43.2 61.4 47 58.4 50.4 52 54.6Z", fill: "url(#" + id + ")" });
-  el("path", { d: "M45 45.6H48.6L50.2 42.4 52.8 49 54.5 45.6H59", class: "kp" });
+  var svg = document.createElementNS(SVGNS, "svg"), id = "kg" + (++FIGID), g = 'stroke="url(#' + id + ')"';
+  svg.setAttribute("viewBox", "0 0 170 92"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "kfig");
+  svg.innerHTML = kGrad(id).replace('x1="0" y1="1" x2="1" y2="0"', 'x1="20" y1="82" x2="150" y2="10"') +
+    '<g class="kt"><rect x="20" y="10" width="130" height="72" rx="36"/><rect x="31.5" y="21.5" width="107" height="49" rx="24.5"/><rect x="43" y="33" width="84" height="26" rx="13"/></g>' +
+    '<g class="kl"><path ' + g + ' d="M56 82A36 36 0 0 1 56 10H114A36 36 0 0 1 149.4 39"/><path ' + g + ' opacity=".74" d="M108 70.5H56A24.5 24.5 0 0 1 56 21.5H86"/><path ' + g + ' opacity=".48" d="M112 33H114A13 13 0 0 1 114 59H88"/></g>' +
+    '<circle class="kh" cx="149.4" cy="39" r="11"/><circle cx="149.4" cy="39" r="6.6" fill="#fff"/><circle class="kd" cx="149.4" cy="39" r="4.2"/>';
+  return svg;
+}
+/* ikona podle stroje, stejná linka jako dráha */
+var KICO = {
+  "Běh na pásu": "M5 39H34L41 11H32M10 18H22M6 28H18", "Chůze do kopce": "M6 40H42L42 20ZM10 24L22 12M13 11.5H22.5V21",
+  "Venkovní běh": "M5 38L17 20 25 30 32 21 43 38M33.5 10.5h.01", "Rotoped": "M20.5 33a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M42.5 33a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M13 33L19 19H31L35 33M19 19L25 33M31 19L29 11H35M15.5 14H22",
+  "Orbitrek (eliptický trenažér)": "M41 34a17 7 0 1 1-34 0 17 7 0 0 1 34 0M17 34L23 8M31 34L27 8", "Schodový stroj (Stairmaster)": "M6 41H15V32H24V23H33V14H42",
+  "Veslovací trenažér": "M42 27a8 8 0 1 1-16 0 8 8 0 0 1 16 0M5 40H43M8 32H18M26 24L10 17", "SkiErg": "M9 7H39M17 7V26M31 7V26M12 28H22M26 28H36M24 34V42M20 39L24 42.5 28 39",
+  "Air bike (Assault bike)": "M41 24a17 17 0 1 1-34 0 17 17 0 0 1 34 0M24 24C24 17 28 13 33 13M24 24C31 24 35 28 35 33M24 24C24 31 20 35 15 35M24 24C17 24 13 20 13 15", "Šplhací stroj (VersaClimber)": "M15 5V43M33 5V43M15 13H33M15 24H33M15 35H33",
+  "Skákací lano": "M12 17C-3 50 51 50 36 17M17 5L12 17M31 5L36 17", "Plavání": "M5 31c5-5 8-5 12.5 0s8 5 12.5 0 8-5 12.5 0M5 40c5-5 8-5 12.5 0s8 5 12.5 0 8-5 12.5 0M9 22L20 12 28 20M38 15.5h.01"
+};
+function kIcon(name){
+  var e = findEntry(name), svg = document.createElementNS(SVGNS, "svg"), id = "kg" + (++FIGID);
+  svg.setAttribute("viewBox", "0 0 48 48"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "kico");
+  svg.innerHTML = kGrad(id).replace('x1="0" y1="1" x2="1" y2="0"', 'x1="6" y1="42" x2="42" y2="6"') + '<path stroke="url(#' + id + ')" d="' + (KICO[e && e.n] || "M5 26H14L20 12 28 38 33 26H43") + '"/>';
+  return svg;
+}
+/* kalistenika: postava rozložená na díly, aby šly ruce nad hlavu. Stojka je celá obráceně, vedle opora na hrazdě. */
+var KAL = {};
+function kalParts(){
+  var k = S.gender || "m", dx0 = 1e9, dx1 = -1e9, dy = 1e9; if (KAL[k]) return KAL[k];
+  var tmp = document.createElementNS(SVGNS, "svg"), out = []; tmp.setAttribute("viewBox", "0 0 100 200"); tmp.style.cssText = "position:absolute;width:100px;height:200px;visibility:hidden"; document.body.appendChild(tmp);
+  bodyOf("front").forEach(function(q){
+    if (q.sil){ out.sil = q.d; return; }
+    q.d.split(/(?=M)/).forEach(function(d){
+      var e = document.createElementNS(SVGNS, "path"); e.setAttribute("d", d); tmp.appendChild(e); var b = e.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, c = (q.c || [])[0] || "";
+      if (/^del/.test(c) && cx < 50){ dx0 = Math.min(dx0, b.x); dx1 = Math.max(dx1, b.x + b.width); dy = Math.min(dy, b.y); }
+      out.push({ d: d, c: c, sd: cx < 50 ? -1 : 1, pt: /^del/.test(c) ? "del" : /^(tri|bic|bra|brr|ext|fle)$/.test(c) ? "arm" : c ? "b" : (cx < 33.5 || cx > 66.5) && cy > 34 && cy < 118 ? (cy > 94 ? "hand" : "arm") : "b" });
+    });
+  });
+  out.x = (dx0 + dx1) / 2; out.y = dy + 6;
+  tmp.remove(); if (out.length) KAL[k] = out; return out;
+}
+function kalFig(){
+  var ps = kalParts(), svg = document.createElementNS(SVGNS, "svg"), hi1 = "delA,delL,trU,tri,rec,brr,fle,ext".split(","), hi2 = "pecS,pecC,pecL,tri,delA,lat,rec".split(",");
+  function p(q, c){ return '<path class="' + c + '" d="' + q.d + '"/>'; }
+  function fig(aD, aA, hi, want){
+    var o = "";
+    ["ks", ""].forEach(function(l){ [["b", 0], ["del", aD], ["arm", aA], ["hand", aA]].forEach(function(g){
+      if (want && want !== (g[0] === "hand" ? "h" : "b")) return;
+      [-1, 1].forEach(function(sd){
+        var t = g[1] ? ' transform="rotate(' + (-g[1] * sd) + " " + (sd < 0 ? ps.x : 100 - ps.x) + " " + ps.y + ')"' : "";
+        o += "<g" + t + ">" + ps.filter(function(q){ return q.pt === g[0] && q.sd === sd; }).map(function(q){ return p(q, l || (hi.indexOf(q.c) >= 0 ? "kx" : "kn")); }).join("") + "</g>";
+      });
+    }); });
+    return o;
+  }
+  svg.setAttribute("viewBox", "0 0 285 154"); svg.setAttribute("preserveAspectRatio", "xMidYMid slice"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "kalfig");
+  svg.innerHTML = '<g transform="translate(24 ' + (S.gender === "f" ? -63 : -74) + ')"><g transform="rotate(180 50 100)">' + '<path class="kj" d="M50 18V40"/><path class="kj" d="M' + (ps.x + 3) + " " + (ps.y + 1) + "H" + (97 - ps.x) + '"/>' + fig(130, 161, hi1) + '</g></g><path class="kg" d="M10 147H138V160H10Z"/>' +
+    '<g transform="translate(160 6)"><path class="ks" d="' + ps.sil + '"/>' + fig(0, 0, hi2, "b") + '<path class="kb" d="M-16 103H116"/>' + fig(0, 0, hi2, "h") + "</g>";
   return svg;
 }
 function prefillCardio(name){
@@ -8103,6 +8159,7 @@ function pkAgo(iso){ var d = Math.round((new Date(isoDate()) - new Date(iso)) / 
 function pkLast(n){
   var hs = hist[n];
   if (!hs || !hs.sets.length) return null;
+  if (isCardio(n)) return exLast(n);
   var best = hs.sets.reduce(function(a, s){ return (s.kg || 0) > (a.kg || 0) ? s : a; }, hs.sets[0]);
   return hs.sets.length + " × " + best.reps + (isBW(n) && !best.kg ? "" : " · " + kgTxt(n, best.kg)) + " · " + pkAgo(hs.date);
 }
@@ -8125,6 +8182,7 @@ function pkFig(view, st, onPick){
   return svg;
 }
 function pkMini(n){
+  if (isCardio(n)) return h("span", { class: "pk-mini kic" }, kIcon(n));
   var c = pkCodes(n), v = pkView(c), f = figSplit(c.p, c.s);
   var w = h("span", { class: "pk-mini" }); w.appendChild(bodyFig(v, v === "back" ? MAP_B : MAP_F, f.p, f.s, f.m));
   return w;
