@@ -1,0 +1,17 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><title>Zkouška doručování 2</title><body><h1>Zkouška 2</h1><pre id="o" style="white-space:pre-wrap">běží</pre><script>
+var o=document.getElementById("o"),T="serie-zk"+Math.random().toString(16).slice(2,14),S="https://ntfy.sh/";function l(t){o.textContent+="\n"+t;}
+async function t(n,u,q){try{var r=await fetch(u,q);l(n+": "+r.status+" "+(await r.text()).replace(/\s+/g," ").slice(0,220));}catch(e){l(n+": CHYBA "+e.message);}}
+(async function(){
+ await t("httpbin post","https://httpbin.org/post",{method:"POST",body:"a"});
+ await t("postman post","https://postman-echo.com/post",{method:"POST",body:"a"});
+ await t("post prosty",S+T,{method:"POST",body:"ahoj"});
+ await t("post nocors",S+T,{method:"POST",body:"nocors",mode:"no-cors"});
+ await t("put",S+T,{method:"PUT",body:"put"});
+ await t("get publish",S+T+"/publish?message=getplan&delay=60s&sid=s1&firebase=no",{});
+ await t("get trigger",S+T+"/trigger?message=trig",{});
+ await t("poll",S+T+"/json?poll=1&sched=1",{});
+ await t("webpush nocors",S+"v1/webpush",{method:"POST",mode:"no-cors",body:"{}"});
+ await t("health",S+"v1/health",{}); await t("config",S+"v1/config",{});
+ l("KONEC");
+})();
+</script></body></html>
