@@ -697,6 +697,7 @@ body.hasrest:not(.dopen):not(.sopen):not(.wopen) .nt-wrap{bottom:calc(138px + en
 /* průvodce upozorněním */
 .ng{display:grid;gap:10px}.ng .btn{width:100%}.ng .btn:disabled{opacity:.75}
 .ng-p{margin:0;font-size:15px;line-height:1.45}.ng-p.bad{color:var(--bad);font-size:13.5px}.ng-p.bad:empty{display:none}.ng-p.warn{font-size:13.5px;color:var(--mute)}
+.hlp{scroll-margin-top:150px}.hlp h4{margin:16px 0 8px;font-size:15px}.hlp .ng-p.warn{margin-top:10px}.hlp .adchips{margin:0}.hlp .adchips .chip{padding:8px 13px;font-size:14px}
 .ng-l{margin:0;padding:0 0 0 22px;display:grid;gap:8px;font-size:14.5px;line-height:1.42}
 .ng-r{display:flex;align-items:flex-start;gap:10px}.ng-r i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff;background:#b45309}.ng-r.ok i{background:#15803d}
 .ng-r b{display:block;font-size:15px;line-height:1.6}.ng-r small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
@@ -2209,7 +2210,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "2.8.2", APP_CHANGES = ["Návod na upozornění ukáže přesně, kde ho v tvém prohlížeči povolit", "Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání", "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují", "Odpočet tě vrátí na cvik, kde byl poslední zápis, a po splnění na další v plánu", "Konec pauzy ti ohlásí i mimo appku, s průvodcem, který to na tvém telefonu vyzkouší", "Displej nezhasíná, jen se po chvíli ztlumí"];
+var APP_VER = "2.8.3", APP_CHANGES = ["Návod v Nastavení pro Chrome, Operu, Samsung, Edge, Firefox i iPhone: přidání na plochu a upozornění", "Nový cvik: appka ti pomůže najít správnou váhu, bez hádání a bez přepínání", "Závaží u každého cviku (⚙): stoh, kotouče nebo jednoručky a jejich posun. Návrhy jsou jen na váhy, které existují", "Odpočet tě vrátí na cvik, kde byl poslední zápis, a po splnění na další v plánu", "Konec pauzy ti ohlásí i mimo appku, s průvodcem, který to na tvém telefonu vyzkouší", "Displej nezhasíná, jen se po chvíli ztlumí"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -2700,13 +2701,53 @@ function notiBrowser(){
   var u = navigator.userAgent || "";
   return /OPR\/|OPT\/|Opera/.test(u) ? "Opera" : /SamsungBrowser/.test(u) ? "Samsung Internet" : /EdgA?\//.test(u) ? "Edge" : /Firefox/.test(u) ? "Firefox" : /Brave/.test(u) ? "Brave" : "Chrome";
 }
-/* kde se upozornění webu povolují; Opera podle české verze pro Android z prosince 2026 */
-function notiWhere(br){
-  if (br === "Opera") return ["V Opeře otevři Nastavení → Soukromí a zabezpečení → Místní nastavení. (Položka Oznámení na první obrazovce je jen pro zprávy od Opery.)",
-    "Klepni na Všechny weby a vyber zimcikuh.github.io.", "Úplně dole klepni na Oznámení a přepni na Povoleno.", "O kus výš zapni Externí aplikace → Otevřít v aplikaci, ať může appka spustit časovač v hodinách."];
-  if (br === "Chrome") return ["V Chromu otevři ⋮ → Nastavení → Nastavení webu → Oznámení.", "Najdi zimcikuh.github.io mezi blokovanými, klepni na něj a přepni na Povolit."];
-  return ["V prohlížeči " + br + " otevři nastavení a najdi oprávnění nebo nastavení webů, v něm Oznámení.", "Najdi zimcikuh.github.io a přepni na Povolit."];
+/* návod podle prohlížeče. Opera je opsaná z české verze pro Android, Chrome z nápovědy Googlu (prosinec 2026);
+   u ostatních se názvy položek můžou trochu lišit, proto je tam vždycky i popis, co se hledá. */
+var SITE_ = "zimcikuh.github.io";
+var BROW = [
+  ["Chrome", "Chrome",
+    ["Otevři Sérii v Chromu a klepni vpravo nahoře na ⋮.", "Vyber Přidat na plochu nebo Nainstalovat aplikaci a potvrď."],
+    ["Když máš Sérii na ploše: podrž na její ikoně prst → Informace o aplikaci (ikona i) → Oznámení → zapni.", "Když ji máš otevřenou v Chromu: klepni na ikonu vlevo od adresy → Oprávnění → Oznámení → zapni.", "Když tam položka Oznámení není, vrať se do Série a zapni upozornění tam, Chrome se zeptá."]],
+  ["Opera", "Opera",
+    ["Otevři Sérii v Opeře a klepni na nabídku ⋮.", "Vyber přidání na plochu a potvrď."],
+    ["V Opeře otevři Nastavení → Soukromí a zabezpečení → Místní nastavení. (Položka Oznámení na první obrazovce je jen pro zprávy od Opery.)", "Klepni na Všechny weby a vyber " + SITE_ + ".", "Úplně dole klepni na Oznámení a přepni na Povoleno.", "O kus výš zapni Externí aplikace → Otevřít v aplikaci, ať může appka spustit časovač v hodinách."]],
+  ["Samsung Internet", "Samsung",
+    ["Otevři Sérii v prohlížeči Samsung Internet a klepni na nabídku ☰.", "Vyber přidání na plochu a potvrď."],
+    ["Vpravo dole klepni na ☰ → Nastavení → Oznámení.", "Nahoře musí být oznámení zapnutá.", "Otevři správu oznámení webů a u " + SITE_ + " je zapni."]],
+  ["Edge", "Edge",
+    ["Otevři Sérii v Edgi a klepni dole na nabídku.", "Vyber přidání na plochu a potvrď."],
+    ["Se Sérií otevřenou v Edgi klepni na ikonu vlevo od adresy → Oznámení → Povolit.", "Nebo: nabídka → Nastavení → oprávnění webů → Oznámení → " + SITE_ + " → Povolit."]],
+  ["Firefox", "Firefox",
+    ["Otevři Sérii ve Firefoxu a klepni na nabídku ⋮.", "Vyber přidání na plochu nebo Instalovat a potvrď."],
+    ["Klepni na ⋮ → Nastavení → oprávnění stránek → Oznámení.", "Nesmí být blokovaná. Když je mezi výjimkami " + SITE_ + ", výjimku smaž.", "Vrať se do Série a zapni upozornění znovu, Firefox se zeptá."]],
+  ["iPhone", "iPhone",
+    ["Otevři Sérii v Safari a klepni na Sdílet (čtvereček se šipkou).", "Vyber Přidat na plochu. Když je tam přepínač Otevřít jako webovou aplikaci, nech ho zapnutý.", "Sérii pak otevírej z plochy. Upozornění fungují jen tam, od iOS 16.4."],
+    ["Otevři Nastavení telefonu → Oznámení → Série.", "Zapni Povolit oznámení, Zvuky a Bannery."]]
+];
+function notiWhere(br){ var o = null; BROW.forEach(function(b){ if (b[0] === br) o = b; }); return o ? o[3] : ["V prohlížeči " + br + " otevři nastavení a najdi oprávnění nebo nastavení webů, v něm Oznámení.", "Najdi " + SITE_ + " a přepni na Povolit."]; }
+/* co nastavit v telefonu, aby upozornění vyskočilo přes jinou aplikaci */
+function notiPhone(ios, app){
+  return ios ? ["Nastavení telefonu → Oznámení → Série: zapni Bannery a u nich Trvalé.", "Vypni režim Nerušit a Soustředění."]
+    : ["Nastavení telefonu → Aplikace → " + app + " → Oznámení: zapni.", "Tamtéž Baterie: nastav Neomezeno (Bez omezení), jinak ho telefon uspí.", "Když upozornění přijde jen do horní lišty: podrž na něm prst → ozubené kolo → zapni Vyskakovací okno.", "Zkontroluj, že není zapnutý režim Nerušit."];
 }
+var helpBr = null;
+function helpUi(again){
+  var mine = isIOS() ? "iPhone" : notiBrowser(), cur = helpBr || mine, b = null;
+  BROW.forEach(function(x){ if (x[0] === cur) b = x; }); if (!b) b = BROW[0];
+  var box = h("div", { class: "hlp" }), ch = h("div", { class: "adchips" });
+  BROW.forEach(function(x){ ch.appendChild(h("button", { type: "button", class: "chip" + (x === b ? " on" : ""), "aria-pressed": x === b ? "true" : "false", onclick: function(){ helpBr = x[0]; again(); } }, x[1])); });
+  function sec(title, a){ box.appendChild(h("h4", null, title)); var l = h("ol", { class: "ng-l" }); a.forEach(function(t){ l.appendChild(h("li", null, t)); }); box.appendChild(l); }
+  box.appendChild(h("p", { class: "setp", style: "margin:0 0 8px" }, "Vyber, v čem Sérii máš." + (cur === mine && !helpBr ? " Poznal jsem " + b[0] + "." : "")));
+  box.appendChild(ch);
+  sec("Přidat Sérii na plochu", b[2]);
+  sec("Povolit upozornění na konec pauzy", b[3]);
+  sec("Aby vyskočilo i přes jinou aplikaci", notiPhone(b[0] === "iPhone", b[0] === "Chrome" ? "Série (nebo Chrome)" : b[0]));
+  if (b[0] !== "iPhone") box.appendChild(h("p", { class: "ng-p warn" }, "V nastavení webu neklepej na Vymazat data, smazalo by to přihlášení a neodeslané série."));
+  if (["Samsung Internet", "Edge", "Firefox"].indexOf(b[0]) >= 0) box.appendChild(h("p", { class: "ng-p warn" }, "Názvy položek se můžou podle verze trochu lišit."));
+  if (notiCan()) box.appendChild(h("button", { type: "button", class: "btn", style: "margin-top:12px;width:100%", onclick: function(){ closeAppSet(); notiOpenGuide(); } }, notiOn() ? "Vyzkoušet upozornění" : "Zapnout a vyzkoušet"));
+  return box;
+}
+function openHelp(){ closePlSheet(); try { closeAppSet(); } catch (e) {} setOpenKey = "help"; openAppSet(); setTimeout(function(){ var e = document.querySelector("#appset .hlp"); if (e) e.scrollIntoView({ block: "start" }); }, 60); }
 function notiDenied(){ return notiCan() && Notification.permission === "denied"; }
 /* průvodce: zapnout → ověřit → vyzkoušet v jiné aplikaci → poradit, když nevyskočí */
 function notiOpenGuide(step){
@@ -2734,6 +2775,7 @@ function notiOpenGuide(step){
         : notiWhere(br).concat(["Vrať se sem, zbytek se zapne sám."]));
       if (!ios) bx.appendChild(h("p", { class: "ng-p warn" }, "Na „Vymazat data“ neklepej, smazalo by to přihlášení a neodeslané série."));
       btn("Mám povoleno", function(b){ if (notiDenied()){ b.textContent = "Pořád zakázané, zkus zavřít a otevřít appku"; return; } notiGo(); });
+      btn("Mám jiný prohlížeč", openHelp, true);
     } else if (st === "test"){
       row(true, "Povolení v prohlížeči");
       if (NOTI.push) row(true, "Dorazí i do zavřené appky", "Právě ověřeno zkušební zprávou.");
@@ -2765,7 +2807,7 @@ function notiOpenGuide(step){
     } else {
       p("Nejčastěji to blokuje telefon, ne appka. Projdi tohle:");
       steps(ios ? ["Nastavení telefonu → Oznámení → Série: zapni Povolit oznámení, Zvuky a Bannery.", "Vypni režim Nerušit a Soustředění.", "Sérii otevírej z plochy, ne ze Safari."]
-        : ["Nastavení telefonu → Aplikace → " + app + " → Oznámení: zapni.", "Tamtéž Baterie: nastav Neomezeno (Bez omezení), jinak telefon " + app + " uspí.", "Zkontroluj, že není zapnutý režim Nerušit."].concat(br === "Opera" && !NOTI.push ? ["V Opeře: Nastavení → Soukromí a zabezpečení → Místní nastavení → Všechny weby → zimcikuh.github.io: zapni Externí aplikace → Otevřít v aplikaci."] : []));
+        : notiPhone(false, app).concat(br === "Opera" && !NOTI.push ? ["V Opeře: Nastavení → Soukromí a zabezpečení → Místní nastavení → Všechny weby → " + SITE_ + ": zapni Externí aplikace → Otevřít v aplikaci."] : []));
       btn("Vyzkoušet znovu", function(){ notiOpenGuide("test"); });
       if (notiAndroid() && NOTI.push) btn("Radši časovač v hodinách telefonu", function(){ NOTI.push = false; NOTI.tm = true; NOTI.why = "vybraný je časovač telefonu"; NOTI.reg = Date.now(); notiSave(); notiPath(); closePlSheet(); toast("Pauzu bude hlídat časovač telefonu"); }, true);
     }
@@ -8191,6 +8233,7 @@ function openAppSet(){
     if (typeof openSetup === "function") box.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ closeAppSet(); openSetup(); } }, "Propojení s Tabulkou a upozornění"));
   }
 
+  if ((box = setSec(card, "help", "Návod pro tvůj prohlížeč", "Přidání na plochu a upozornění"))) box.appendChild(helpUi(again));
   if ((box = setSec(card, "contact", "Kontakt a vývoj", "Nápad, chyba, anonymní statistiky"))){
     box.appendChild(h("p", { class: "setp", style: "margin:0 0 8px" }, "Něco nefunguje, chybí ti funkce nebo tě něco napadlo? Napiš autorovi."));
     if (APP_CONF.stats) box.appendChild(h("button", { type: "button", class: "btn", onclick: function(){ closeAppSet(); openFeedback(); } }, "Poslat nápad nebo chybu"));
