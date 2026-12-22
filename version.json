@@ -1,8 +1,7 @@
 {
- "ver": "2.4",
+ "ver": "2.5",
  "changes": [
-  "Nová postava: celé tělo v jednom tvaru, ostřejší svaly a na trénovaných svalech vlákna",
-  "Prsa překreslená podle anatomie, místo tří oblouků jeden vějíř",
-  "Přihlášení přes Google líp hlásí, když se okno nevrátí do appky"
+  "Postava je štíhlejší a jednodušší, bez vlasů",
+  "Ramena plynule přecházejí do paží"
  ]
 }
