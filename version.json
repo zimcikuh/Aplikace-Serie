@@ -1,10 +1,10 @@
 {
- "ver": "2.2",
+ "ver": "2.2.1",
  "changes": [
   "Mužská a ženská postava, přepneš ji v Nastavení",
   "Regenerace zvlášť pro 24 svalů, klepni na sval a uvidíš podrobnosti",
   "Animace, jak se cvik dělá: tlačítko Jak na to",
   "Zpět gestem nebo přejetím doprava",
-  "Kratší a jasnější texty, za každým víc plně přečtených studií"
+  "Kratší a jasnější texty, zdroje vždy čtené v plném znění"
  ]
 }
