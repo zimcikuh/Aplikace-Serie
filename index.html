@@ -168,11 +168,10 @@ select{font:inherit;color:inherit;padding:11px 12px;border-radius:12px;border:1p
 .bodymap svg{width:100%;height:auto;display:block;max-height:190px}
 .bodymap figcaption{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .bodymap .bm{fill:var(--line);stroke:var(--bg);stroke-width:.5}
-.bodymap .bs{fill:var(--acc);fill-opacity:.4;stroke:var(--bg);stroke-width:.5}
-.bodymap .bp{fill:var(--acc);stroke:var(--bg);stroke-width:.5}
 .bm-leg{flex:1 1 100%;display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--mute)}
 .bm-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--acc)}
-.bm-leg i.k2{opacity:.4}
+.bm-leg i.k2{opacity:.24}.bm-leg i.k3{opacity:.56}
+svg{--mc:var(--gc,var(--acc))}.bodymap svg{--mc:var(--acc)}
 .bodymap.sm figure{flex-basis:70px} .bodymap.sm svg{max-height:120px} .bodymap.sm{margin:6px 0 2px;justify-content:flex-start}
 .bodymap.sm figcaption{display:none}
 .detail{position:fixed;inset:0;z-index:8;background:var(--bg);overflow:hidden}
@@ -231,15 +230,13 @@ body.dopen,.card,.detail{--gc:hsl(var(--gh,200) 62% 36%);--gc2:hsl(var(--gh,200)
 .hlbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gc)}
 .hch{display:flex;flex-wrap:wrap;gap:6px}
 .mch{font-size:13px;padding:5px 10px;border-radius:999px;line-height:1.1}
-.mch.p{background:var(--gc);color:#fff;font-weight:600}
+.mch.p{background:var(--gc);color:#fff;font-weight:600}.mch.m{background:color-mix(in srgb,var(--gc) 36%,var(--card));color:var(--ink);font-weight:600}
 .mch.s{border:1.5px dashed color-mix(in srgb,var(--gc) 55%,transparent);color:var(--ink)}
 .hr{position:relative;flex:0 0 50%;height:206px}
 .hz{display:block;width:100%;height:100%;border-radius:16px;background:radial-gradient(70% 70% at 50% 45%,color-mix(in srgb,var(--gc) 20%,transparent),transparent 75%)}
 .hz svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--gc) 30%,transparent))}
 svg path.nl{stroke:none!important}
 .hero svg .bm{fill:color-mix(in srgb,var(--ink) 10%,var(--card));stroke:var(--card);stroke-width:.6}
-.hero svg .bs{fill:var(--gc);fill-opacity:.38;stroke:var(--card);stroke-width:.6}
-.hero svg .bp{fill:var(--gc);stroke:var(--card);stroke-width:.6}
 .hin{position:absolute;left:-2px;bottom:-4px;width:34px;height:68px;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:3px;box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
 .hin svg{width:100%;height:100%;display:block}
 .hflip{position:absolute;right:2px;bottom:0;font-size:11px;color:var(--mute);background:var(--card);border-radius:999px;padding:1px 7px;border:1px solid var(--line)}
@@ -371,7 +368,6 @@ body.dopen .rest .bar i{background:var(--gc)}
 .tfig{position:relative;height:92px;border-radius:16px;background:radial-gradient(80% 90% at 50% 40%,color-mix(in srgb,var(--gc) 22%,transparent),var(--gs));overflow:hidden}
 .tfig svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px color-mix(in srgb,var(--gc) 35%,transparent))}
 .tfig svg .bm{fill:color-mix(in srgb,var(--ink) 12%,var(--card));stroke:var(--card);stroke-width:.6}
-.tfig svg .bp{fill:var(--gc);stroke:var(--card);stroke-width:.6}
 .tbadge{position:absolute;top:6px;right:6px;background:var(--gc);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
 .tname{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 4px}
 .tname b{font-size:16px} .tname span{font-size:12px;color:var(--mute);white-space:nowrap}
@@ -445,8 +441,6 @@ body.sopen{overflow:hidden}
 .s-figs figure{margin:0;text-align:center;font-size:11px;color:var(--mute)}
 .s-figs svg{height:230px;width:auto;display:block;margin:0 auto 4px}
 .s-figs svg .bm{fill:color-mix(in srgb,var(--ink) 11%,var(--card));stroke:var(--card);stroke-width:.6}
-.s-figs svg .bs{fill:var(--gc);fill-opacity:.4;stroke:var(--card);stroke-width:.6}
-.s-figs svg .bp{fill:var(--gc);stroke:var(--card);stroke-width:.6}
 .s-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .s-chips span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:hsl(var(--gh) 60% 94%);color:hsl(var(--gh) 60% 28%)}
 @media (prefers-color-scheme:dark){:where(html:not([data-theme="light"])) .s-chips span{background:hsl(var(--gh) 30% 20%);color:hsl(var(--gh) 70% 78%)}}
@@ -1344,7 +1338,7 @@ html[data-theme="dark"] .rt{--rt-bg:#2e271c}
 .pk-fb > i{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--card);border:1px solid var(--line);font:italic 700 10px/14px Georgia,serif;color:var(--mute)}
 .pk-mini svg{width:52px;height:64px;display:block}
 .pk-mini .bm,.pk-cov .bm,.pk-dc .bodymap .bm{fill:color-mix(in srgb,var(--ink) 12%,var(--card))}
-.pk-mini .bp,.pk-cov .bp{fill:hsl(var(--gh,0) 60% 45%)}.pk-mini .bs,.pk-cov .bs{fill:hsl(var(--gh,0) 60% 45% / .38)}
+.pk-mini svg,.pk-cov svg{--mc:hsl(var(--gh,0) 60% 45%)}
 .pk-mid{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;text-align:left;padding:2px 0;color:inherit}
 .pk-mid b{font-size:15px;font-weight:600;line-height:1.25}
 .pk-mid small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -1369,16 +1363,16 @@ html[data-theme="dark"] .rt{--rt-bg:#2e271c}
 .pk-dh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.pk-dh h3{margin:0;font-size:19px;line-height:1.2}
 .pk-back{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:22px;line-height:1;color:var(--ink)}
 .pk-dc .bodymap{margin:4px 0 8px}
-.pk-dc .bodymap .bp{fill:hsl(var(--gh) 60% 45%)}.pk-dc .bodymap .bs{fill:hsl(var(--gh) 60% 45% / .38)}
+.pk-dc .bodymap svg{--mc:hsl(var(--gh) 60% 45%)}
 .pk-mus{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .pk-mus span{font-size:12.5px;padding:5px 10px;border-radius:999px}
-.pk-mus .p{background:hsl(var(--gh) 55% 40%);color:#fff;font-weight:600}.pk-mus .s{border:1px dashed color-mix(in srgb,hsl(var(--gh) 50% 40%) 60%,var(--line));color:var(--ink)}
+.pk-mus .p{background:hsl(var(--gh) 55% 40%);color:#fff;font-weight:600}.pk-mus .m{background:color-mix(in srgb,hsl(var(--gh) 55% 42%) 34%,var(--card));color:var(--ink);font-weight:600}.pk-mus .s{border:1px dashed color-mix(in srgb,hsl(var(--gh) 50% 40%) 60%,var(--line));color:var(--ink)}
 .pk-rg{margin:0 0 8px;padding:8px 10px;border-radius:12px;font-size:13px;background:color-mix(in srgb,var(--rc) 14%,var(--card));border-left:3px solid var(--rc)}
 .pk-dl{margin:0 0 8px;font-size:13px;color:var(--mute)}.pk-dl b{color:var(--ink)}
 .pk-tip{margin:0 0 8px}.pk-tip b{font-size:12.5px;color:hsl(var(--gh) 55% 34%)}.pk-tip p{margin:2px 0 0;font-size:13.5px;line-height:1.45}
 .pk-dadd{width:100%;margin-top:6px}.pk-dadd.in{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .plsh.pk .plsh-h h2{color:var(--ink)}
-.pk-mid,.pk-mid b{color:var(--ink)}
+.pk-mid,.pk-mid b{color:var(--ink);white-space:normal;overflow-wrap:anywhere}.pk-dh h3{min-width:0;white-space:normal}
 .pk-st .plchips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}.pk-st .plchips::-webkit-scrollbar{display:none}
 .pk-st .plchip{flex:none}
 .pk-dc,.pk-dc *{box-sizing:border-box;max-width:100%}
@@ -1449,7 +1443,7 @@ html[data-theme="dark"] .rt{--rt-bg:#2e271c}
 .bf-h{display:flex;flex-direction:column;margin:18px 0 8px;font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}.bf-h small{font-weight:500;font-size:12px;color:var(--mute)}
 .plsh h3.bf-h,.plsh h3.bf-h small{text-transform:none;letter-spacing:0}.plsh h3.bf-h small{font-weight:500}.bf-n{font-size:12px;color:var(--mute)}.bf-b{display:flex;gap:8px;margin-top:10px}.bf-b .btn{flex:1}
 /* ===== v3: nové postavy, tmavé pódium, čistší Deník ===== */
-.bodymap .bm,.bodymap .bs,.bodymap .bp,.hero svg .bm,.hero svg .bs,.hero svg .bp,.tfig svg .bm,.tfig svg .bp,.s-figs svg .bm,.s-figs svg .bs,.s-figs svg .bp,.pk-map .pk-r,.rgfig path{stroke:none}
+.bq,.bodymap .bm,.bodymap .bs,.bodymap .bp,.hero svg .bm,.hero svg .bs,.hero svg .bp,.tfig svg .bm,.tfig svg .bp,.s-figs svg .bm,.s-figs svg .bs,.s-figs svg .bp,.pk-map .pk-r,.rgfig path{stroke:none}
 .bodymap .bh,.hero svg .bh,.tfig svg .bh,.s-figs svg .bh,.pk-mini .bh,.pk-cov .bh,.pk-map .bh,.rgfig path.bh{fill:color-mix(in srgb,var(--ink) 24%,var(--card))}
 .rgfig{overflow:visible}
 .rgfig path.sel{stroke:var(--ink);stroke-width:1.2;paint-order:stroke;stroke-linejoin:round}
@@ -1510,7 +1504,7 @@ html[data-theme="dark"] .rt{--rt-bg:#2e271c}
 .grp-b{display:inline;text-align:left;color:var(--mute);font-size:13px;line-height:1.4;padding:2px 0}.grp-b i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.grp-b u{text-decoration:none;opacity:.6}
 .ovl-card h3.set-g,.set-g{margin:22px 2px 6px;font-size:15px;font-weight:700;color:var(--ink);text-transform:none;letter-spacing:0}.ovl-card h3.set-g:first-of-type{margin-top:6px}
 .set-fig{display:flex;justify-content:center;gap:22px;margin:14px 0 6px;padding:14px 0;border-radius:18px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}.set-fig svg{height:190px;width:auto}
-.set-fig .bm{fill:color-mix(in srgb,var(--ink) 12%,var(--card))}.set-fig .bh{fill:color-mix(in srgb,var(--ink) 24%,var(--card))}.set-fig .bp{fill:color-mix(in srgb,var(--ink) 42%,var(--card))}
+.set-fig .bm{fill:color-mix(in srgb,var(--ink) 12%,var(--card))}.set-fig .bh{fill:color-mix(in srgb,var(--ink) 24%,var(--card))}.set-fig svg{--mc:color-mix(in srgb,var(--ink) 42%,var(--card))}
 /* ==/V3CSS== */
 </style>
 </head>
@@ -1971,23 +1965,82 @@ var MAP_F = {}, MAP_B = {};
     BODYS.m[v[0]].forEach(function(p){ p.c.forEach(function(c){ var main = (fr.indexOf(c) >= 0) === (v[0] === "front"); v[1][c] = main ? [1, 1] : [1]; }); });
   });
 })();
-function bodyFig(view, map, prim, sec){
-  var svg = document.createElementNS(SVGNS, "svg");
+/* zvýraznění na postavě má tři úrovně: cílená část (nejsytější), zbytek hlavního svalu, pomocné svaly.
+   Části jednoho svalu do sebe plynule přecházejí. FADE: osa přechodu a pásma částí ("x" = vzdálenost od středu těla, zrcadlově). */
+var FAM = { pec: ["pecC", "pecS", "pecL"], del: ["delA", "delL", "delP"], tra: ["trU", "trM"], cal: ["gas", "sol"] }, FAM_OF = {};
+Object.keys(FAM).forEach(function(k){ FAM[k].forEach(function(c){ FAM_OF[c] = k; }); });
+var FADE = {
+  m: { front: { pec: ["y", ["pecC", 36.8, 44], ["pecS", 44, 51], ["pecL", 51, 55.3]], del: ["x", ["delA", 13.5, 21.2], ["delL", 21.2, 26.7]], cal: ["x", ["gas", 6.3, 12], ["sol", 12, 17.6]] },
+       back: { tra: ["y", ["trU", 21.4, 43.3], ["trM", 43.3, 59.9]], del: ["x", ["delP", 16.3, 23.6], ["delL", 23.6, 26.7]], cal: ["y", ["gas", 139.8, 169], ["sol", 169, 189.8]] } },
+  f: { front: { pec: ["y", ["pecC", 45.8, 52], ["pecS", 52, 58.2], ["pecL", 58.2, 61.4]], del: ["x", ["delA", 11.3, 17], ["delL", 17, 21]], cal: ["x", ["gas", 2.2, 6.6], ["sol", 6.6, 12.8]] },
+       back: { tra: ["y", ["trU", 31.9, 46.9], ["trM", 46.9, 57.7]], del: ["x", ["delP", 11.8, 18.2], ["delL", 18.2, 20.9]], cal: ["y", ["gas", 137.5, 167.6], ["sol", 167.6, 189]] } } };
+var LV = [0, 1, .56, .24], FIGID = 0;
+/* rozdělí hlavní svaly cviku: když cvik míří na část svalu, ostatní hlavní svaly jsou o úroveň níž */
+function figSplit(prim, sec){
+  var f = prim.length ? FAM_OF[prim[0]] : null, part = f && FAM[f].some(function(c){ return prim.indexOf(c) < 0; });
+  return part ? { p: prim.filter(function(c){ return FAM_OF[c] === f; }), m: prim.filter(function(c){ return FAM_OF[c] !== f; }), s: sec, part: true } : { p: prim, m: [], s: sec, part: prim.some(function(c){ return FAM_OF[c] && FAM[FAM_OF[c]].some(function(d){ return prim.indexOf(d) < 0; }); }) };
+}
+function figSpec(view, prim, mid, sec){
+  var lv = {}, near = {}, far = {};
+  sec.forEach(function(c){ lv[c] = 3; }); mid.forEach(function(c){ lv[c] = 2; }); prim.forEach(function(c){ lv[c] = 1; });
+  Object.keys(lv).forEach(function(c){ near[c] = far[c] = LV[lv[c]]; });
+  Object.keys(FAM).forEach(function(k){
+    var o = FAM[k], best = 9; o.forEach(function(c){ if (lv[c] && lv[c] < best) best = lv[c]; });
+    if (best > 3) return;
+    o.forEach(function(c, i){
+      if (lv[c] === best) return;
+      var d = 9; o.forEach(function(e, q){ if (lv[e] === best) d = Math.min(d, Math.abs(q - i)); });
+      var b = LV[best], n = (d === 1 ? .6 : .4) * b, z = (d === 1 ? .4 : .32) * b; if (best === 3) z = n = n * .7;
+      near[c] = Math.max(near[c] || 0, n); far[c] = Math.max(far[c] || 0, z); if (best === 1) lv[c] = 2;
+    });
+  });
+  var sx = S.gender === "f" ? "f" : "m", grads = {};
+  Object.keys(FADE[sx][view] || {}).forEach(function(k){
+    var t = FADE[sx][view][k], ax = t[0], bd = t.slice(1), v = bd.map(function(x){ var c = x[0]; return c === "trM" && lv.rho && LV[lv.rho] > (near.trM || 0) ? [LV[lv.rho], LV[lv.rho]] : [near[c] || 0, far[c] || 0]; });
+    if (!v.some(function(x){ return x[0] !== v[0][0] || x[1] !== v[0][1]; }) && v[0][0] === v[0][1]) return;
+    var st = [];
+    bd.forEach(function(x, i){
+      var m = Math.min(3.2, (x[2] - x[1]) * .32), a = x[1] + m, b = x[2] - m, hi = i > 0 ? v[i - 1][0] : -1, lo = i < v.length - 1 ? v[i + 1][0] : -1, up = v[i][0] < Math.max(hi, lo) && hi >= lo;
+      if (v[i][0] === v[i][1]) st.push([a, v[i][0]], [b, v[i][0]]);
+      else if (hi > v[i][0] && lo > v[i][0]) st.push([a, v[i][0]], [b, v[i][0]]);
+      else if (up) st.push([a, v[i][0]], [x[2], v[i][1]]);
+      else st.push([x[1], v[i][1]], [b, v[i][0]]);
+    });
+    grads[k] = { ax: ax, st: st };
+  });
+  return { grads: grads, items: bodyOf(view).map(function(p){
+    var b = 0, op = 0, fam = null;
+    p.c.forEach(function(c){ if (lv[c] && (!b || lv[c] < b)) b = lv[c]; op = Math.max(op, ((near[c] || 0) + (far[c] || 0)) / 2); if (FAM_OF[c]) fam = FAM_OF[c]; });
+    if (fam && !grads[fam]) fam = null;
+    return { d: p.d, hair: p.hair, lv: b, op: op, fam: fam };
+  }) };
+}
+function bodyFig(view, map, prim, sec, mid){
+  var svg = document.createElementNS(SVGNS, "svg"), id = "fg" + (++FIGID), F = figSpec(view, prim, mid || [], sec);
   svg.setAttribute("viewBox", "0 0 100 200"); svg.setAttribute("aria-hidden", "true");
-  bodyOf(view).forEach(function(p){
-    var has = function(a){ return p.c.some(function(c){ return a.indexOf(c) >= 0; }); };
-    var pa = document.createElementNS(SVGNS, "path"); pa.setAttribute("d", p.d);
-    pa.setAttribute("class", has(prim) ? "bp" : has(sec) ? "bs" : p.hair ? "bm bh" : "bm"); svg.appendChild(pa);
+  Object.keys(F.grads).forEach(function(k){
+    var g = F.grads[k], el = document.createElementNS(SVGNS, "linearGradient"), y = g.ax === "y", st = y ? g.st.map(function(x){ return [x[0] / 200, x[1]]; }) : g.st.slice().reverse().map(function(x){ return [(50 - x[0]) / 100, x[1]]; }).concat(g.st.map(function(x){ return [(50 + x[0]) / 100, x[1]]; }));
+    el.setAttribute("id", id + k); el.setAttribute("gradientUnits", "userSpaceOnUse");
+    el.setAttribute("x1", 0); el.setAttribute("y1", 0); el.setAttribute("x2", y ? 0 : 100); el.setAttribute("y2", y ? 200 : 0);
+    st.forEach(function(x){ var o = document.createElementNS(SVGNS, "stop"); o.setAttribute("offset", x[0].toFixed(4)); o.setAttribute("style", "stop-color:var(--mc);stop-opacity:" + x[1].toFixed(3)); el.appendChild(o); });
+    svg.appendChild(el);
+  });
+  function add(d, c, st){ var pa = document.createElementNS(SVGNS, "path"); pa.setAttribute("d", d); pa.setAttribute("class", c); if (st) pa.setAttribute("style", st); svg.appendChild(pa); }
+  F.items.forEach(function(p){
+    add(p.d, p.hair ? "bm bh" : "bm");
+    if (!p.op) return;
+    add(p.d, p.lv === 1 ? "bp" : p.lv === 2 ? "bq" : "bs", p.fam ? "fill:url(#" + id + p.fam + ")" : "fill:var(--mc);fill-opacity:" + p.op.toFixed(2));
   });
   return svg;
 }
 function bodyMap(prim, sec, small){
-  var w = h("div", { class: "bodymap" + (small ? " sm" : "") });
+  var w = h("div", { class: "bodymap" + (small ? " sm" : "") }), c = figSplit(prim, sec);
   [["front", MAP_F, "Zepředu"], ["back", MAP_B, "Zezadu"]].forEach(function(v){
-    var f = h("figure", null, bodyFig(v[0], v[1], prim, sec), h("figcaption", null, v[2]));
+    var f = h("figure", null, bodyFig(v[0], v[1], c.p, c.s, c.m), h("figcaption", null, v[2]));
     w.appendChild(f);
   });
-  w.appendChild(h("div", { class: "bm-leg" }, h("span", null, h("i", { class: "k1" }), "hlavní"), sec.length ? h("span", null, h("i", { class: "k2" }), "pomocné") : null));
+  function lg(k, t){ return h("span", null, h("i", { class: k }), t); }
+  w.appendChild(h("div", { class: "bm-leg" }, c.part ? lg("k1", "cílená část") : lg("k1", "hlavní sval"), c.part ? lg("k3", "hlavní sval") : null, sec.length ? lg("k2", "pomocné") : null));
   return w;
 }
 function musCodes(name){
@@ -2038,7 +2091,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "2.2.1", APP_CHANGES = ["Mužská a ženská postava, přepneš ji v Nastavení", "Regenerace zvlášť pro 24 svalů, klepni na sval a uvidíš podrobnosti", "Animace, jak se cvik dělá: tlačítko Jak na to", "Zpět gestem nebo přejetím doprava", "Kratší a jasnější texty, zdroje vždy čtené v plném znění"];
+var APP_VER = "2.3", APP_CHANGES = ["U cviku nejvíc svítí cílená část svalu, zbytek svalu slaběji a pomocné svaly nejméně", "Části svalu do sebe plynule přecházejí, stejně i v souhrnu tréninku a na obrázku na story", "Dlouhé názvy cviků se ve výběru už nepřekrývají"];
 var APP_CONF = { stats: "", template: "" };
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -3436,7 +3489,7 @@ function readyRegions(){
 }
 
 /* karta Regenerace svalů */
-function fmtLeft(hh){ if (hh < 48) return hh + " h"; var d = Math.floor(hh / 24), r = hh % 24; return d + " d" + (r ? " " + r + " h" : ""); }
+function fmtLeft(hh){ if (hh < 48) return hh + "\u00a0h"; var d = Math.floor(hh / 24), r = hh % 24; return d + "\u00a0d" + (r ? " " + r + "\u00a0h" : ""); }
 function fmtWhen(ts){
   var d = new Date(ts), n = new Date();
   var dd = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
@@ -4820,7 +4873,7 @@ function shortMu(t){
   return t.replace(/\s*\(.*?\)/g, "").trim();
 }
 function heroBox(name){
-  var mc = musCodes(name), mi = musInfo(name);
+  var mc = musCodes(name), mi = musInfo(name), fc = mc ? figSplit(mc.p, mc.s) : null;
   var hero = h("div", { class: "hero" });
   if (!mc){ return null; }
   S.mview = S.mview || {};
@@ -4830,15 +4883,15 @@ function heroBox(name){
   var seen = {};
   if (mi){
     var np = 0, extra = 0;
-    mi.p.forEach(function(t){ var k = shortMu(t); if (seen[k]) return; seen[k] = 1; np++; chips.appendChild(h("span", { class: "mch p" }, k)); });
+    fc.p.concat(fc.m).forEach(function(c, i){ var k = shortMu(ml(c)); if (seen[k]) return; seen[k] = 1; np++; chips.appendChild(h("span", { class: "mch " + (i < fc.p.length ? "p" : "m") }, k)); });
     mi.s.forEach(function(t){ var k = shortMu(t); if (seen[k]) return; seen[k] = 1; if (np + (chips.children.length - np) >= 4){ extra++; return; } chips.appendChild(h("span", { class: "mch s" }, k)); });
     if (extra) chips.appendChild(h("span", { class: "mch s" }, "+" + extra));
   }
   var left = h("div", { class: "hl" }, h("span", { class: "hlbl" }, mi && !mi.exact ? "Obvykle zapojuje" : "Zapojené svaly"), chips,
     demoOf(name) || tipOf(name) ? h("button", { type: "button", class: "how-b", onclick: function(){ openTip(name); } }, h("i", { "aria-hidden": "true" }, "▶"), "Jak na to") : null);
   var zoom = h("button", { class: "hz", type: "button", "aria-label": "Přepnout pohled zepředu a zezadu", onclick: function(){ S.mview[name] = view === "front" ? "back" : "front"; render(); } },
-    bodyFig(view, map, mc.p, mc.s));
-  var inset = h("div", { class: "hin" }, bodyFig(view, map, mc.p, mc.s));
+    bodyFig(view, map, fc.p, fc.s, fc.m));
+  var inset = h("div", { class: "hin" }, bodyFig(view, map, fc.p, fc.s, fc.m));
   var flip = h("span", { class: "hflip" }, view === "front" ? "zepředu ⟲" : "zezadu ⟲");
   hero.appendChild(left);
   hero.appendChild(h("div", { class: "hr" }, zoom, inset, flip));
@@ -4852,7 +4905,7 @@ function bbOf(el){
 function zoomHero(){
   try {
     var svg = document.querySelector("#detail .hz svg"); if (!svg || !svg.getBBox) return;
-    var ps = svg.querySelectorAll(".bp"); if (!ps.length) ps = svg.querySelectorAll(".bs"); if (!ps.length) return;
+    var ps = svg.querySelectorAll(".bp,.bq"); if (!ps.length) ps = svg.querySelectorAll(".bs"); if (!ps.length) return;
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (var i = 0; i < ps.length; i++){ var b = bbOf(ps[i]); if (!b.width && !b.height) continue; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
     if (x0 > x1) return;
@@ -5384,7 +5437,7 @@ function renderList(){
   elList.appendChild(grid);
   if (!fresh) elList.appendChild(h("div", { class: "lphint" }, "Podržením cviku ho můžeš odstranit."));
 }
-var TILE_ALL = ["pecS", "pecC", "delA", "delL", "bic", "tri", "rec", "obl", "qua", "lat", "glu", "ham", "gas"];
+var TILE_ALL = ["pecS", "pecC", "pecL", "delA", "delL", "delP", "trU", "trM", "sol", "bic", "tri", "rec", "obl", "qua", "lat", "glu", "ham", "gas"];
 var BACK_GROUPS = { "Záda": 1, "Hýždě": 1 };
 function tileFig(g){
   if (g === "Kardio") return cardioFig();
@@ -5412,7 +5465,7 @@ function zoomTiles(){
     var figs = document.querySelectorAll("#list .tfig svg");
     for (var n = 0; n < figs.length; n++){
       var svg = figs[n], host = svg.parentNode; if (!svg.getBBox) return;
-      var ps = svg.querySelectorAll(".bp"); if (!ps.length) continue;
+      var ps = svg.querySelectorAll(".bp,.bq"); if (!ps.length) continue;
       var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       for (var i = 0; i < ps.length; i++){ var b = bbOf(ps[i]); if (!b.width && !b.height) continue; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
       if (x0 > x1) continue;
@@ -5491,7 +5544,7 @@ function buildSummary(){
   allRows.forEach(function(r){ if (r.at && r.at < first) first = r.at; });
   var startTs = S.start || first;
   var s = { id: now, date: S.date, startTs: startTs, endAt: now, dur: Math.max(60, (now - startTs) / 1000), sets: rows.length, reps: 0, vol: 0, groups: {}, exs: [], P: [], Sx: [], prs: 0, cmp: null };
-  var seen = {}, pset = {}, sset = {}, a = 0, b = 0;
+  var seen = {}, pset = {}, mset = {}, sset = {}, a = 0, b = 0;
   rows.forEach(function(r){
     s.reps += r.reps; s.vol += r.reps * Math.max(0, effKg(r.ex, r.kg));
     var g = r.grp || groupOf(r.ex) || "Ostatní"; s.groups[g] = (s.groups[g] || 0) + 1;
@@ -5499,7 +5552,7 @@ function buildSummary(){
   });
   s.exs.forEach(function(n){
     var mc = musCodes(n);
-    if (mc){ (mc.p || []).forEach(function(c){ pset[c] = 1; }); (mc.s || []).forEach(function(c){ sset[c] = 1; }); }
+    if (mc){ mc = figSplit(mc.p || [], mc.s || []); mc.p.forEach(function(c){ pset[c] = 1; }); mc.m.forEach(function(c){ mset[c] = 1; }); (mc.s || []).forEach(function(c){ sset[c] = 1; }); }
     var hs = hist[n]; if (!hs || !hs.sets.length) return;
     var best = -1, vp = 0, vt = 0, tb = -1;
     hs.sets.forEach(function(x){ best = Math.max(best, setScore(x.kg, x.reps)); vp += x.reps * Math.max(0, effKg(n, x.kg)); });
@@ -5514,10 +5567,10 @@ function buildSummary(){
   crows.forEach(function(r){
     s.cMin += r.reps; s.cKm += cvKm(r.cv || {});
     var g = r.grp || groupOf(r.ex) || "Kardio"; s.groups[g] = (s.groups[g] || 0) + 1;
-    if (s.cEx.indexOf(r.ex) < 0){ s.cEx.push(r.ex); var mc = musCodes(r.ex); if (mc){ (mc.p || []).forEach(function(c){ pset[c] = 1; }); (mc.s || []).forEach(function(c){ sset[c] = 1; }); } }
+    if (s.cEx.indexOf(r.ex) < 0){ s.cEx.push(r.ex); var mc = musCodes(r.ex); if (mc){ mc = figSplit(mc.p || [], mc.s || []); mc.p.forEach(function(c){ pset[c] = 1; }); mc.m.forEach(function(c){ mset[c] = 1; }); (mc.s || []).forEach(function(c){ sset[c] = 1; }); } }
   });
   if (b > 0) s.cmp = Math.round((a - b) / b * 100);
-  s.P = Object.keys(pset); s.Sx = Object.keys(sset).filter(function(c){ return !pset[c]; });
+  s.P = Object.keys(pset); s.M = Object.keys(mset).filter(function(c){ return !pset[c]; }); s.Sx = Object.keys(sset).filter(function(c){ return !pset[c] && !mset[c]; });
   s.slogan = pickSlogan(s);
   return s;
 }
@@ -5577,7 +5630,7 @@ function paintSummary(force){
   document.body.appendChild(sumEl); document.body.classList.add("sopen");
 }
 function sumFig(view, s){
-  return h("figure", null, bodyFig(view, view === "back" ? MAP_B : MAP_F, s.P, s.Sx), h("figcaption", null, view === "back" ? "zezadu" : "zepředu"));
+  return h("figure", null, bodyFig(view, view === "back" ? MAP_B : MAP_F, s.P, s.Sx, s.M), h("figcaption", null, view === "back" ? "zezadu" : "zepředu"));
 }
 function buildInfoView(){
   var s = S.lastSum, root = h("div", { class: "sumv", id: "sumv", style: "--gh:" + sumHue(s) });
@@ -5681,13 +5734,19 @@ function drawStory(s, mode){
   var top = Math.max(y + 10, 640), sc = 3, bx = [540 - 300 - 14, 540 + 14];
   [["front", MAP_F, bx[0]], ["back", MAP_B, bx[1]]].forEach(function(v){
     x.save(); x.translate(v[2], top); x.scale(sc, sc); x.lineJoin = "round";
-    bodyOf(v[0]).forEach(function(p){
-      var pa = new Path2D(p.d), t = p.c.some(function(c){ return s.P.indexOf(c) >= 0; }) ? "p" : p.c.some(function(c){ return s.Sx.indexOf(c) >= 0; }) ? "s" : "";
+    var F = figSpec(v[0], s.P, s.M || [], s.Sx), L = dark ? 42 : 62, gr = {};
+    Object.keys(F.grads).forEach(function(k){
+      var g = F.grads[k], y = g.ax === "y", lg = y ? x.createLinearGradient(0, 0, 0, 200) : x.createLinearGradient(0, 0, 100, 0);
+      g.st.forEach(function(q){ var cl = "hsla(" + hue + ",88%," + L + "%," + q[1].toFixed(3) + ")"; if (y) lg.addColorStop(q[0] / 200, cl); else { lg.addColorStop((50 - q[0]) / 100, cl); lg.addColorStop((50 + q[0]) / 100, cl); } });
+      gr[k] = lg;
+    });
+    F.items.forEach(function(p){
+      var pa = new Path2D(p.d);
       x.lineWidth = .35;
-      if (t === "p"){ x.fillStyle = "hsl(" + hue + ",88%," + (dark ? 42 : 62) + "%)"; x.strokeStyle = dark ? "rgba(16,19,18,.9)" : "rgba(255,255,255,.95)"; }
-      else if (t === "s"){ x.fillStyle = "hsla(" + hue + ",88%," + (dark ? 42 : 62) + "%,.45)"; x.strokeStyle = dark ? "rgba(16,19,18,.55)" : "rgba(255,255,255,.65)"; }
-      else { x.fillStyle = dark ? "rgba(16,19,18,.12)" : "rgba(255,255,255,.17)"; x.strokeStyle = dark ? "rgba(16,19,18,.4)" : "rgba(255,255,255,.5)"; }
-      x.fill(pa); x.stroke(pa);
+      x.fillStyle = dark ? "rgba(16,19,18,.12)" : "rgba(255,255,255,.17)"; x.fill(pa);
+      if (p.op){ x.fillStyle = p.fam ? gr[p.fam] : "hsla(" + hue + ",88%," + L + "%," + p.op.toFixed(2) + ")"; x.fill(pa); }
+      x.strokeStyle = p.lv === 1 ? (dark ? "rgba(16,19,18,.9)" : "rgba(255,255,255,.95)") : p.op ? (dark ? "rgba(16,19,18,.55)" : "rgba(255,255,255,.65)") : dark ? "rgba(16,19,18,.4)" : "rgba(255,255,255,.5)";
+      x.stroke(pa);
     });
     x.restore();
   });
@@ -6912,14 +6971,14 @@ function pkFig(view, st, onPick){
   return svg;
 }
 function pkMini(n){
-  var c = pkCodes(n), v = pkView(c);
-  var w = h("span", { class: "pk-mini" }); w.appendChild(bodyFig(v, v === "back" ? MAP_B : MAP_F, c.p, c.s));
+  var c = pkCodes(n), v = pkView(c), f = figSplit(c.p, c.s);
+  var w = h("span", { class: "pk-mini" }); w.appendChild(bodyFig(v, v === "back" ? MAP_B : MAP_F, f.p, f.s, f.m));
   return w;
 }
 function pkZoom(root){
   [].forEach.call(root.querySelectorAll(".pk-mini svg"), function(svg){
     try {
-      var ps = svg.querySelectorAll(".bp"); if (!ps.length) ps = svg.querySelectorAll(".bs"); if (!ps.length) return;
+      var ps = svg.querySelectorAll(".bp,.bq"); if (!ps.length) ps = svg.querySelectorAll(".bs"); if (!ps.length) return;
       var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       for (var i = 0; i < ps.length; i++){ var b = bbOf(ps[i]); if (!b.width && !b.height) continue; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
       if (x0 > x1) return;
@@ -7005,9 +7064,9 @@ function openPlanPicker(){
     }
     function paintBar(){
       bar.textContent = "";
-      var its = S.plan.items.filter(function(it){ return S.ex.indexOf(it.ex) >= 0; }), sets = 0, P = [], Sx = [];
-      its.forEach(function(it){ sets += it.sets || 0; var c = pkCodes(it.ex); c.p.forEach(function(k){ if (P.indexOf(k) < 0) P.push(k); }); c.s.forEach(function(k){ if (Sx.indexOf(k) < 0 && P.indexOf(k) < 0) Sx.push(k); }); });
-      var figs = h("span", { class: "pk-cov", "aria-hidden": "true" }); figs.appendChild(bodyFig("front", MAP_F, P, Sx)); figs.appendChild(bodyFig("back", MAP_B, P, Sx));
+      var its = S.plan.items.filter(function(it){ return S.ex.indexOf(it.ex) >= 0; }), sets = 0, P = [], M = [], Sx = [];
+      its.forEach(function(it){ sets += it.sets || 0; var c = pkCodes(it.ex), f = figSplit(c.p, c.s); f.p.forEach(function(k){ if (P.indexOf(k) < 0) P.push(k); }); f.m.forEach(function(k){ if (M.indexOf(k) < 0) M.push(k); }); f.s.forEach(function(k){ if (Sx.indexOf(k) < 0) Sx.push(k); }); });
+      var figs = h("span", { class: "pk-cov", "aria-hidden": "true" }); figs.appendChild(bodyFig("front", MAP_F, P, Sx, M)); figs.appendChild(bodyFig("back", MAP_B, P, Sx, M));
       var mins = Math.round(sets * 2.5);
       bar.appendChild(figs);
       bar.appendChild(h("span", { class: "pk-bt" }, h("b", null, its.length ? its.length + " " + pl(its.length, "cvik", "cviky", "cviků") + " v plánu" : "Plán je zatím prázdný"),
@@ -7024,7 +7083,7 @@ function openPlanPicker(){
       card2.appendChild(bodyMap(c.p, c.s));
       if (mi){
         var mw = h("div", { class: "pk-mus" });
-        mi.p.forEach(function(m){ mw.appendChild(h("span", { class: "p" }, m)); });
+        var fs = figSplit(c.p, c.s); fs.p.forEach(function(k){ mw.appendChild(h("span", { class: "p" }, ml(k))); }); fs.m.forEach(function(k){ mw.appendChild(h("span", { class: "m" }, ml(k))); });
         mi.s.forEach(function(m){ mw.appendChild(h("span", { class: "s" }, m)); });
         card2.appendChild(mw);
       }
