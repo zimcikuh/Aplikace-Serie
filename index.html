@@ -1679,7 +1679,11 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .grp-b .mk{width:5px;height:9px;margin:0 9px 0 3px;border:solid currentColor;border-width:0 2px 2px 0;border-radius:1px;background:none;box-shadow:none;transform:rotate(42deg);vertical-align:1px}
 /* kardio */
 .tfig svg.kfig{padding:0}.k1{stop-color:hsl(calc(var(--gh) - 10) 70% 45%)}.k2{stop-color:hsl(calc(var(--gh) + 30) 74% 45%)}
-.kfig .kt{fill:none;stroke:hsl(var(--gh) 60% 40% / .15);stroke-width:6.4}.kfig .kl{fill:none;stroke-width:6.4;stroke-linecap:round}.kfig .kh{fill:hsl(calc(var(--gh) + 30) 74% 45% / .22)}.kfig .kd{fill:hsl(calc(var(--gh) + 30) 74% 45%)}
+.kfig .ke{fill:none;stroke:hsl(calc(var(--gh) - 10) 70% 45%);stroke-opacity:.34;stroke-width:2.2}.kfig .ke.e2{stroke-opacity:.18}.kfig .kp{fill:none;stroke:#fff;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+.kfig :is(.ke,.kb0){transform-box:fill-box;transform-origin:50% 55%}
+@media (prefers-reduced-motion:no-preference){.kfig.bt .kb0{animation:kbeat 1.5s ease-in-out var(--kd,0s) 3}.kfig.bt .ke{animation:kecho 1.5s ease-out var(--kd,0s) 3}.kfig.bt .ke.e2{animation-name:kecho2}}
+@keyframes kbeat{0%,46%,100%{transform:scale(1)}10%{transform:scale(1.075)}20%{transform:scale(.99)}30%{transform:scale(1.045)}}
+@keyframes kecho{0%{transform:scale(.72);opacity:0}30%,100%{transform:scale(1);opacity:1}}@keyframes kecho2{0%,12%{transform:scale(.6);opacity:0}50%,100%{transform:scale(1);opacity:1}}
 :root[data-theme="dark"] .kfig .k1{stop-color:hsl(calc(var(--gh) - 10) 66% 56%)}:root[data-theme="dark"] .kfig .k2{stop-color:hsl(calc(var(--gh) + 24) 84% 64%)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kfig .k1{stop-color:hsl(calc(var(--gh) - 10) 66% 56%)}:root:not([data-theme="light"]) .kfig .k2{stop-color:hsl(calc(var(--gh) + 24) 84% 64%)}}
 /* kalistenika */
@@ -2316,7 +2320,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.6", APP_CHANGES = ["U kardia jsou zase vidět svaly, které cvik zapojuje", "Kardio má vlastní grafiku: běžeckou dráhu", "Kalistenika: stojka na rukou a opora na hrazdě", "U každého cviku v Deníku je výřez svalů a co jsi dal minule", "Místo tečky je kolečko s odpočtem regenerace, nebo fajfka, když je sval připravený", "Během tréninku vypadá Deník stejně, místo tlačítka Začít běží čas", "Klepnutím na běžící čas ukončíš trénink", "Každý trénink se počítá a shrnuje zvlášť, i když jich máš za den víc"];
+var APP_VER = "3.7", APP_CHANGES = ["Kardio má novou dlaždici: srdce s tepem", "U kardia jsou zase vidět svaly, které cvik zapojuje", "Kalistenika: stojka na rukou a opora na hrazdě", "U každého cviku v Deníku je výřez svalů a co jsi dal minule", "Místo tečky je kolečko s odpočtem regenerace, nebo fajfka, když je sval připravený", "Během tréninku vypadá Deník stejně, místo tlačítka Začít běží čas", "Klepnutím na běžící čas ukončíš trénink", "Každý trénink se počítá a shrnuje zvlášť, i když jich máš za den víc"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -7005,15 +7009,21 @@ function cardioState(){
   if (hrs < 96) return { k: "green", ord: 0, pct: 1, title: "Kondice roste", sub: ago, txt: ago + " · kondice roste" };
   return { k: "idle", ord: 0.5, pct: 1, title: "Čas se rozhýbat", sub: ago, txt: ago + " · čas se rozhýbat" };
 }
-/* kardio nemá postavu: běžecká dráha, tři okruhy různě daleko */
-function kGrad(id){ return '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="1" y2="0"><stop offset="0" class="k1"/><stop offset="1" class="k2"/></linearGradient></defs>'; }
+/* kardio nemá postavu: modré srdce s tepem a dvěma ozvěnami. Zatepe třikrát, když ho po otevření poprvé uvidíš. */
+function kGrad(id, a){ return '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" ' + a + '><stop offset="0" class="k1"/><stop offset="1" class="k2"/></linearGradient></defs>'; }
+function heartD(ht, cx, cy){
+  var k = ht / 50, p = function(x, y){ return (cx + x * k).toFixed(2) + " " + (cy + y * k).toFixed(2); }, c = function(a, b, d, e, f, g){ return "C" + p(a, b) + " " + p(d, e) + " " + p(f, g); };
+  return "M" + p(0, 25) + c(-10, 18, -28, 5, -28, -9.5) + c(-28, -19, -21, -25, -14, -25) + c(-8, -25, -3, -21.5, 0, -16.5) + c(3, -21.5, 8, -25, 14, -25) + c(21, -25, 28, -19, 28, -9.5) + c(28, 5, 10, 18, 0, 25) + "Z";
+}
+var KBEAT = 0;
 function cardioFig(){
-  var svg = document.createElementNS(SVGNS, "svg"), id = "kg" + (++FIGID), g = 'stroke="url(#' + id + ')"';
-  svg.setAttribute("viewBox", "0 0 170 92"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "kfig");
-  svg.innerHTML = kGrad(id).replace('x1="0" y1="1" x2="1" y2="0"', 'x1="20" y1="82" x2="150" y2="10"') +
-    '<g class="kt"><rect x="20" y="10" width="130" height="72" rx="36"/><rect x="31.5" y="21.5" width="107" height="49" rx="24.5"/><rect x="43" y="33" width="84" height="26" rx="13"/></g>' +
-    '<g class="kl"><path ' + g + ' d="M56 82A36 36 0 0 1 56 10H114A36 36 0 0 1 149.4 39"/><path ' + g + ' opacity=".74" d="M108 70.5H56A24.5 24.5 0 0 1 56 21.5H86"/><path ' + g + ' opacity=".48" d="M112 33H114A13 13 0 0 1 114 59H88"/></g>' +
-    '<circle class="kh" cx="149.4" cy="39" r="11"/><circle cx="149.4" cy="39" r="6.6" fill="#fff"/><circle class="kd" cx="149.4" cy="39" r="4.2"/>';
+  var svg = document.createElementNS(SVGNS, "svg"), id = "kg" + (++FIGID);
+  svg.setAttribute("viewBox", "0 0 155 92"); svg.setAttribute("preserveAspectRatio", "xMidYMid slice"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "kfig");
+  svg.innerHTML = kGrad(id, 'x1="40" y1="84" x2="130" y2="8"') + '<path class="ke" d="' + heartD(82, 77.5, 46) + '"/><path class="ke e2" d="' + heartD(106, 77.5, 46) + '"/>' +
+    '<g class="kb0"><path fill="url(#' + id + ')" d="' + heartD(58, 77.5, 46) + '"/><path class="kp" d="M55 45H67L72.5 34 81 58 86.5 45H100"/></g>';
+  function beat(){ var el = Date.now() - KBEAT; if (el < 4500){ svg.style.setProperty("--kd", (-el / 1000).toFixed(2) + "s"); svg.classList.add("bt"); } }
+  if (KBEAT) beat();
+  else if (window.IntersectionObserver){ var io = new IntersectionObserver(function(e){ if (!e[0].isIntersecting) return; io.disconnect(); if (!KBEAT) KBEAT = Date.now() + 250; beat(); }, { threshold: .6 }); io.observe(svg); }
   return svg;
 }
 /* kalistenika: postava rozložená na díly, aby šly ruce nad hlavu. Stojka je celá obráceně, vedle opora na hrazdě. */
