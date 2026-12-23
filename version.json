@@ -1,6 +1,7 @@
 {
- "ver": "4.0",
+ "ver": "4.1",
  "changes": [
+  "Přidat cvik je v Deníku nízký pruh přes celou šířku",
   "Nový cvik: jedno hledání na název, sval, partii i stroj, klidně vlastními slovy (třeba spodní sval na předloktí)",
   "Cvik přidáš jedním klepnutím na plus, i víc cviků za sebou",
   "Výsledky jdou zúžit podle svalu a vybavení",
@@ -8,7 +9,6 @@
   "Kalistenika má novou dlaždici: muscle-up se svaly, které zabírají",
   "Kardio má novou dlaždici: srdce s tepem",
   "U kardia jsou zase vidět svaly, které cvik zapojuje",
-  "U každého cviku v Deníku je výřez svalů a co jsi dal minule",
-  "Místo tečky je kolečko s odpočtem regenerace, nebo fajfka, když je sval připravený"
+  "U každého cviku v Deníku je výřez svalů a co jsi dal minule"
  ]
 }

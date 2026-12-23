@@ -1700,6 +1700,7 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .ad-gt b{font-size:14px;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ad-gt small{font-size:12px;color:var(--mute);padding:0 3px}
 .ad-e{display:flex;flex-wrap:wrap;gap:8px}.ad-e.hscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.ad-e.hscroll::-webkit-scrollbar{display:none}
 .ad-c{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:550}.ad-c i{font-style:normal;font-weight:500;color:var(--mute);margin-left:6px}.ad-c.on{background:var(--ink);border-color:var(--ink);color:var(--card)}.ad-c.on i{color:inherit;opacity:.7}.ad-c.ex{font-weight:500;color:var(--mute);background:var(--bg)}
+.tile.wide{grid-column:1/-1;display:grid;grid-template-columns:calc(50% - 13px) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:2px 14px;padding-bottom:8px}.tile.wide .tfig{grid-row:1/3}.tile.wide .tname{align-self:end}.tile.wide .tst{align-self:start;min-height:0}.tile.addt{grid-column:1/-1;flex-direction:row;justify-content:flex-start;text-align:left;gap:13px;min-height:0;padding:11px 16px;border-radius:18px}.tile.addt .ap{flex:none;width:40px;height:40px}.tile.addt .at{display:block;min-width:0}.tile.addt b{display:block;font-size:16px;line-height:1.25}.tile.addt small{display:block;padding:0;font-size:13px}
 .ad-ef{margin-bottom:6px!important}.ad-n{margin:2px 2px 10px;font-size:14px;color:var(--mute)}
 .ad-m{margin-bottom:12px}.ad-m1{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px 8px 8px;border-radius:18px;background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 11%,var(--card))}.ad-m1 .pk-mini{border-radius:12px;overflow:hidden;background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 10%,var(--card))}.ad-m1 b{display:block;font-size:16px}.ad-m1 small{display:block;font-size:13px;color:var(--mute);line-height:1.35}.ad-m1+.ad-e{margin-top:10px}
 .ad-r{grid-template-columns:52px minmax(0,1fr) 46px}.ad-r .pk-add{width:44px;height:44px;font-size:24px;background:hsl(var(--gh) 55% 40%);color:#fff;border-color:transparent}.ad-r.in .pk-add{background:none;color:var(--ink);border-color:var(--line)}.ad-r .pk-fb{overflow:hidden}.ad-r .pk-mid small{font-size:13px;line-height:1.3}.ad-r .pk-mid .ad-has{color:hsl(var(--gh) 55% 36%);font-weight:650}
@@ -2320,7 +2321,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "4.0", APP_CHANGES = ["Nový cvik: jedno hledání na název, sval, partii i stroj, klidně vlastními slovy (třeba spodní sval na předloktí)", "Cvik přidáš jedním klepnutím na plus, i víc cviků za sebou", "Výsledky jdou zúžit podle svalu a vybavení", "Stejně chytře hledá i Deník a Plán", "Kalistenika má novou dlaždici: muscle-up se svaly, které zabírají", "Kardio má novou dlaždici: srdce s tepem", "U kardia jsou zase vidět svaly, které cvik zapojuje", "U každého cviku v Deníku je výřez svalů a co jsi dal minule", "Místo tečky je kolečko s odpočtem regenerace, nebo fajfka, když je sval připravený"];
+var APP_VER = "4.1", APP_CHANGES = ["Přidat cvik je v Deníku nízký pruh přes celou šířku", "Nový cvik: jedno hledání na název, sval, partii i stroj, klidně vlastními slovy (třeba spodní sval na předloktí)", "Cvik přidáš jedním klepnutím na plus, i víc cviků za sebou", "Výsledky jdou zúžit podle svalu a vybavení", "Stejně chytře hledá i Deník a Plán", "Kalistenika má novou dlaždici: muscle-up se svaly, které zabírají", "Kardio má novou dlaždici: srdce s tepem", "U kardia jsou zase vidět svaly, které cvik zapojuje", "U každého cviku v Deníku je výřez svalů a co jsi dal minule"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -6627,7 +6628,7 @@ function renderList(){
   function addTile(){
     var nAll = 0; GROUPS.forEach(function(g){ nAll += unownedIn(g); });
     var ap = h("span", { class: "ap" }); ap.appendChild(plusIco());
-    return h("button", { class: "tile addt", type: "button", onclick: function(){ openAdd(""); } }, ap, h("b", null, "Přidat cvik"), h("small", null, "z nabídky " + nAll + " dalších cviků nebo vlastní"));
+    return h("button", { class: "tile addt", type: "button", onclick: function(){ openAdd(""); } }, ap, h("span", { class: "at" }, h("b", null, "Přidat cvik"), h("small", null, nAll ? "z nabídky " + nAll + " cviků nebo vlastní" : "vlastní název")));
   }
   var total = dedupeEx(S.ex).length, fresh = !gl.some(function(g){ return g !== "Kardio"; });
   elList.appendChild(h("div", { class: "mx-h" },
@@ -6649,14 +6650,13 @@ function renderList(){
       h("div", { class: "tfig" }, tileFig(g)), h("div", { class: "tname" }, h("b", null, g)), h("div", { class: "tmood" }, h("span", null, "vybrat z " + k + " cviků"))));
   });
   gl.forEach(function(g, i){
-    grid.appendChild(tileOf(g, by[g], !!S.cat[g]));
-    if (i === gl.length - 1 && i % 2 === 0) grid.appendChild(addTile());
+    var tl = tileOf(g, by[g], !!S.cat[g]); if (i === gl.length - 1 && i % 2 === 0) tl.classList.add("wide"); grid.appendChild(tl);
     if (i % 2 === 1 || i === gl.length - 1){
       var from = i - (i % 2);
       for (var j = from; j <= i; j++) if (S.cat[gl[j]]) grid.appendChild(bodyOf(gl[j]));
     }
   });
-  if (gl.length % 2 === 0) grid.appendChild(addTile());
+  grid.appendChild(addTile());
   elList.appendChild(grid);
   if (!fresh) elList.appendChild(h("div", { class: "lphint" }, "Podržením cviku ho můžeš odstranit."));
 }
