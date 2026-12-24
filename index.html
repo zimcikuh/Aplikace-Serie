@@ -1699,7 +1699,7 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .ad-gt b{font-size:14px;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ad-gt small{font-size:12px;color:var(--mute);padding:0 3px}
 .ad-e{display:flex;flex-wrap:wrap;gap:8px}.ad-e.hscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.ad-e.hscroll::-webkit-scrollbar{display:none}
 .ad-c{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:550}.ad-c i{font-style:normal;font-weight:500;color:var(--mute);margin-left:6px}.ad-c.on{background:var(--ink);border-color:var(--ink);color:var(--card)}.ad-c.on i{color:inherit;opacity:.7}.ad-c.ex{font-weight:500;color:var(--mute);background:var(--bg)}
-.tile.wide{grid-column:1/-1;display:grid;grid-template-columns:calc(50% - 13px) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:2px 14px;padding-bottom:8px}.tile.wide .tfig{grid-row:1/3}.tile.wide .tname{align-self:end}.tile.wide .tst{align-self:start;min-height:0}.tile.addt{grid-column:1/-1;flex-direction:row-reverse;justify-content:space-between;text-align:left;gap:14px;min-height:0;padding:12px 12px 12px 18px;border:1px solid var(--line);background:var(--card)}.tile.addt .ap{flex:none;width:46px;height:46px;background:var(--acc);color:var(--acc-ink)}.tile.addt .at{display:block;flex:1;min-width:0}.tile.addt b{display:block;font-size:17px;line-height:1.25}.tile.addt small{display:block;margin-top:1px;padding:0;font-size:13.5px}.tile.addt:active .ap{transform:scale(.93)}
+.tile.wide{grid-column:1/-1;display:grid;grid-template-columns:calc(50% - 13px) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:2px 14px;padding-bottom:8px}.tile.wide .tfig{grid-row:1/3}.tile.wide .tname{align-self:end}.tile.wide .tst{align-self:start;min-height:0}
 .ad-ef{margin-bottom:6px!important}.ad-n{margin:2px 2px 10px;font-size:14px;color:var(--mute)}
 .ad-m{margin-bottom:12px}.ad-m1{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px 8px 8px;border-radius:18px;background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 11%,var(--card))}.ad-m1 .pk-mini{border-radius:12px;overflow:hidden;background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 10%,var(--card))}.ad-m1 b{display:block;font-size:16px}.ad-m1 small{display:block;font-size:13px;color:var(--mute);line-height:1.35}.ad-m1+.ad-e{margin-top:10px}
 .ad-r{grid-template-columns:52px minmax(0,1fr) 46px}.ad-r .pk-add{width:44px;height:44px;font-size:24px;background:hsl(var(--gh) 55% 40%);color:#fff;border-color:transparent}.ad-r.in .pk-add{background:none;color:var(--ink);border-color:var(--line)}.ad-r .pk-fb{overflow:hidden}.ad-r .pk-mid small{font-size:13px;line-height:1.3}.ad-r .pk-mid .ad-has{color:hsl(var(--gh) 55% 36%);font-weight:650}
@@ -1708,8 +1708,12 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .ad-f{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}.ad-f[hidden]{display:none}.ad-f .btn{width:auto;margin:0;padding:12px 16px}.ad-f small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) :is(.ad-r .pk-mid .ad-has,.pk-tip b){color:hsl(var(--gh) 60% 68%)}}html[data-theme="dark"] :is(.ad-r .pk-mid .ad-has,.pk-tip b){color:hsl(var(--gh) 60% 68%)}
 /* nadpis Deníku */
-.mx-h{flex-wrap:wrap;align-items:center!important;row-gap:12px!important}.mx-t{flex:1;min-width:0}.mx-t h2{display:inline;margin-right:10px!important}.mx-n{white-space:nowrap;font-size:15px;color:var(--mute)}.mx-n b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.mx-h{flex-wrap:wrap;align-items:center!important;row-gap:12px!important}.mx-t{flex:1;min-width:0}.mx-t h2{display:inline;white-space:nowrap;margin-right:10px!important}.mx-n{white-space:nowrap;font-size:15px;color:var(--mute)}.mx-n b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .mx-h .mx-add{padding:10px 16px;font-size:14px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);box-shadow:none}
+/* najít nebo přidat cvik */
+.fx{display:flex;align-items:center;height:62px;margin-top:14px;padding-right:7px;border:1px solid var(--line);border-radius:31px;background:var(--card);box-shadow:0 10px 24px -18px rgba(60,40,10,.5)}
+.fx-q{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:13px;padding:0 10px 0 19px;border-radius:31px 0 0 31px;text-align:left;font-size:17px;color:var(--mute)}.fx-q svg{flex:none}.fx-q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-p{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink)}.fx-p svg{width:22px;height:22px}.fx-p:active{transform:scale(.93)}
 /* odcvičené tréninky */
 .hs{scroll-margin-top:calc(74px + env(safe-area-inset-top))}.hs-sh .hs{scroll-margin-top:66px}.hs.open .hs-top{padding-bottom:12px}
 .hs-b .hs-in{display:flex;gap:16px;align-items:center;padding:12px;border-radius:15px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
@@ -1785,14 +1789,9 @@ document.addEventListener("visibilitychange", function(){
 <div class="rec" id="rec"></div>
 
 <div id="list"></div>
-<form class="add" id="addf" autocomplete="off">
-  <div class="arow"><div class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="addi" type="search" placeholder="Hledat cvik, sval nebo stroj" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="60"><button id="srchx" type="button" aria-label="Smazat" hidden>✕</button></div></div>
-</form>
-<div id="sres"></div>
-
 <div class="ovl" id="addov" hidden><div class="ovl-card ad" role="dialog" aria-modal="true" aria-labelledby="adt">
   <div class="ad-top">
-    <div class="ad-h"><h2 id="adt">Nový cvik</h2><button class="plsh-x" id="adx" type="button" aria-label="Zavřít">✕</button></div>
+    <div class="ad-h"><h2 id="adt">Najít nebo přidat cvik</h2><button class="plsh-x" id="adx" type="button" aria-label="Zavřít">✕</button></div>
     <div class="ad-s"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="adn" type="search" placeholder="Cvik, sval nebo stroj" aria-label="Hledat cvik, sval nebo stroj" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="60"><button id="adc" type="button" aria-label="Smazat hledání" hidden>✕</button></div>
     <div class="plchips hscroll" id="adchips" hidden></div>
   </div>
@@ -2336,7 +2335,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "4.4", APP_CHANGES = ["Deník: sekce se jmenuje Gym deník a vedle názvu ukazuje počet cviků", "Deník: řádek Přidat cvik má text vlevo a velké plus vpravo pod palcem", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících", "Trénink ukončený dnes je v seznamu hned", "Historie už není omezená počtem zápisů"];
+var APP_VER = "4.5", APP_CHANGES = ["Deník tréninků: nový název sekce a vedle něj počet cviků", "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících", "Trénink ukončený dnes je v seznamu hned", "Historie už není omezená počtem zápisů"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -6489,7 +6488,6 @@ function paintDetail(){
 }
 
 /* ---------- hledání a kategorie ---------- */
-var qSearch = "";
 /* ---------- hledání: název, partie, sval lidově i odborně, vybavení ---------- */
 var EQ = { s: "stroj", k: "kladka", j: "jednoručky", c: "velká činka", m: "Smithův stroj", v: "vlastní váha", h: "hrazda", r: "bradla", b: "kettlebell", t: "kruhy, TRX", x: "kardio" };
 var EQF = [["s", "Stroje", "smx"], ["k", "Kladky", "k"], ["j", "Jednoručky", "jb"], ["c", "Velká činka", "c"], ["v", "Vlastní váha", "v"], ["h", "Hrazda a bradla", "hrt"]];
@@ -6637,22 +6635,11 @@ function lev(a, b){
 }
 function jumpToExercise(name){
   try { closeAdd(); } catch (e) {}
-  var si = document.getElementById("addi");
-  if (si){ si.value = name; qSearch = name; var sx = document.getElementById("srchx"); if (sx) sx.hidden = false; }
   if (S.open !== name){ S.open = name; prefill(name); }
   save(); render();
-  try { (document.getElementById("sres") || elList).scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
 }
 function catSetsToday(g){ return S.log.filter(function(r){ return !r.w && S.start && runRow(r) && (groupOf(r.ex) || "Ostatní") === g; }).length; }
 function renderList(){
-  var q = normKey(qSearch), sres = document.getElementById("sres");
-  if (sres) sres.textContent = "";
-  if (q && sres){
-    var res = dedupeEx(exSearch(S.ex, qSearch));
-    sres.appendChild(h("div", { class: "rescnt" }, res.length ? "Nalezeno: " + res.length : "Nic nenalezeno."));
-    if (!res.length) sres.appendChild(h("button", { type: "button", class: "nfadd", onclick: function(){ openAdd(qSearch.trim()); } }, "Najít „" + qSearch.trim() + "“ v nabídce"));
-    res.forEach(function(n){ sres.appendChild(renderCard(repOf(n))); });
-  }
   S.cat = S.cat || {};
   var by = {};
   dedupeEx(S.ex).forEach(function(n){ var g = groupOf(n) || "Ostatní"; (by[g] = by[g] || []).push(n); });
@@ -6660,14 +6647,15 @@ function renderList(){
   var grid = h("div", { class: "tiles" });
   var plusIco = function(){ var w = document.createElement("span"); w.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'; return w.firstChild; };
   function unownedIn(g){ var have = {}; S.ex.forEach(function(n){ var e = findEntry(n); if (e) have[e.n] = 1; }); return DB.filter(function(e){ return e.g === g && !have[e.n]; }).length; }
-  function addTile(){
-    var nAll = 0; GROUPS.forEach(function(g){ nAll += unownedIn(g); });
-    var ap = h("span", { class: "ap" }); ap.appendChild(plusIco());
-    return h("button", { class: "tile addt", type: "button", onclick: function(){ openAdd(""); } }, ap, h("span", { class: "at" }, h("b", null, "Přidat cvik"), h("small", null, nAll ? "z nabídky " + nAll + " cviků nebo vlastní" : "vlastní název")));
+  function findBar(){
+    var q = h("button", { type: "button", class: "fx-q", onclick: function(){ openAdd("", "", true); } });
+    q.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Najít nebo přidat cvik</span>';
+    var p = h("button", { type: "button", class: "fx-p", "aria-label": "Přidat cvik z nabídky", onclick: function(){ openAdd(""); } }); p.appendChild(plusIco());
+    return h("div", { class: "fx" }, q, p);
   }
   var total = dedupeEx(S.ex).length, fresh = !gl.some(function(g){ return g !== "Kardio"; });
   elList.appendChild(h("div", { class: "mx-h" },
-    h("div", { class: "mx-t" }, h("h2", null, "Gym deník"), fresh ? h("p", null, "Vyber partii a přidej svůj první cvik.") : h("span", { class: "mx-n" }, h("b", null, String(total)), " " + pl(total, "cvik", "cviky", "cviků"))),
+    h("div", { class: "mx-t" }, h("h2", null, "Deník tréninků"), fresh ? h("p", null, "Vyber partii a přidej svůj první cvik.") : h("span", { class: "mx-n" }, h("b", null, String(total)), " " + pl(total, "cvik", "cviky", "cviků"))),
     (function(){ var b = h("button", { class: "mx-add", type: "button", onclick: function(){ openAdd(""); } }); b.appendChild(document.createTextNode("Přidat cvik")); return b; })()));
   function bodyOf(g){
     var list = by[g], hue = GHUE[g] != null ? GHUE[g] : 200;
@@ -6691,8 +6679,8 @@ function renderList(){
       for (var j = from; j <= i; j++) if (S.cat[gl[j]]) grid.appendChild(bodyOf(gl[j]));
     }
   });
-  grid.appendChild(addTile());
   elList.appendChild(grid);
+  elList.appendChild(findBar());
   if (!fresh) elList.appendChild(h("div", { class: "lphint" }, "Podržením cviku ho můžeš odstranit."));
 }
 var TILE_ALL = ["pecS", "pecC", "pecL", "delA", "delL", "delP", "trU", "trM", "sol", "bic", "tri", "rec", "obl", "qua", "lat", "glu", "ham", "gas"];
@@ -9095,8 +9083,8 @@ function adRow(n, own, q){
   var has = own[n], s = adSub(n, q), hs = hist[n];
   return h("div", { class: "pk-row ad-r" + (has ? " in" : ""), style: "--gh:" + adHue(n) },
     h("button", { type: "button", class: "pk-fb", tabindex: "-1", "aria-hidden": "true", onclick: function(){ adDetail(n); } }, adThumb(n)),
-    h("button", { type: "button", class: "pk-mid", onclick: function(){ if (has) adOpenEx(has); else adDetail(n); } }, h("b", null, n), h("small", null, s[0]),
-      has ? h("small", { class: "ad-has" }, "Máš v Deníku") : s[1] ? h("small", { class: "ad-al" }, "Jinak také: " + s[1]) : hs && !findEntry(n) ? h("small", { class: "ad-al" }, "Dříve zapsáno") : null),
+    h("button", { type: "button", class: "pk-mid", onclick: function(){ if (has) adOpenEx(has); else adDetail(n); } }, h("b", null, n), has ? null : h("small", null, s[0]),
+      has ? h("small", { class: "ad-has" }, pkLast(has) || "zatím bez záznamu") : s[1] ? h("small", { class: "ad-al" }, "Jinak také: " + s[1]) : hs && !findEntry(n) ? h("small", { class: "ad-al" }, "Dříve zapsáno") : null),
     has ? h("button", { type: "button", class: "pk-add", "aria-label": "Otevřít " + n, onclick: function(){ adOpenEx(has); } }, "›")
         : h("button", { type: "button", class: "pk-add", "aria-label": "Přidat " + n, onclick: function(){ adAdd(n); } }, "+"));
 }
@@ -9188,18 +9176,24 @@ function adPaint(keep){
     var er = h("div", { class: "ad-e hscroll ad-ef" }); ef.forEach(function(f){ er.appendChild(h("button", { type: "button", class: "ad-c" + (AD.eq === f[0] ? " on" : ""), "aria-pressed": AD.eq === f[0] ? "true" : "false", onclick: function(){ AD.eq = AD.eq === f[0] ? "" : f[0]; AD.all = false; adPaint(); } }, f[1], h("i", null, String(f[2])))); }); adBody.appendChild(er);
   }
   if (AD.eq){ main = main.filter(function(n){ return adEqHit(n, AD.eq); }); sec = sec.filter(function(n){ return adEqHit(n, AD.eq); }); }
-  /* co už máš, nezdržuje: jen když jsi psal přímo název, zůstane nahoře */
-  var byName = {}; if (F && !F.mus.length) F.r.forEach(function(x){ if (x.s >= .95) byName[x.n] = 1; });
-  own = main.filter(function(n){ return N.own[n] && !byName[n] && AD.added.indexOf(n) < 0; }); main = main.filter(function(n){ return own.indexOf(n) < 0; });
+  /* při psaní jsou nahoře cviky z Deníku; při prohlížení nabídky nezdržují a čekají sbalené dole */
+  var mine = F ? main.filter(function(n){ return N.own[n] && AD.added.indexOf(n) < 0; }) : [];
+  own = F ? [] : main.filter(function(n){ return N.own[n] && AD.added.indexOf(n) < 0; }); main = main.filter(function(n){ return own.indexOf(n) < 0 && mine.indexOf(n) < 0; });
   sec = sec.filter(function(n){ return !N.own[n] || AD.added.indexOf(n) >= 0; });
+  if (mine.length){
+    adBody.appendChild(h("h3", null, "Máš v deníku"));
+    (AD.own || mine.length < 5 ? mine : mine.slice(0, 3)).forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); });
+    if (mine.length > 4) adBody.appendChild(adFold(AD.own ? "Ukázat méně" : "Další v deníku (" + (mine.length - 3) + ")", AD.own, function(){ AD.own = !AD.own; adPaint(true); }));
+    if (main.length) adBody.appendChild(h("h3", null, "Přidat z nabídky"));
+  }
   var lim = AD.all ? 1e9 : 24, last = null, by = null;
   if (!F && main.length > 6) by = AD.g ? function(n){ var c = musCodes(n), r = c && REG_OF[c.p[0]]; return r ? r.n : ""; } : function(n){ return groupOf(n); };
   if (by){ var ord = []; main.forEach(function(n){ var k = by(n); if (ord.indexOf(k) < 0) ord.push(k); }); if (!AD.g) ord.sort(function(a, b){ return GROUPS.indexOf(a) - GROUPS.indexOf(b); }); if (ord.length < 2) by = null; else main = main.map(function(n, j){ return [ord.indexOf(by(n)), j, n]; }).sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; }).map(function(x){ return x[2]; }); }
   main.slice(0, lim).forEach(function(n){ if (by && by(n) !== last){ last = by(n); adBody.appendChild(h("h3", null, last)); } adBody.appendChild(adRow(n, N.own, nq)); });
   if (main.length > lim) adBody.appendChild(h("button", { type: "button", class: "ad-fold", onclick: function(){ AD.all = true; adPaint(true); } }, h("span", null, "Ukázat dalších " + (main.length - lim)), h("i", null, "▾")));
-  if (own.length){ var so = AD.own || (!main.length && !sec.length); adBody.appendChild(adFold("Už máš v Deníku (" + own.length + ")", so, function(){ AD.own = !AD.own; adPaint(true); })); if (so) own.forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); }); }
-  if (sec.length){ var ss = AD.sec || (!main.length && !own.length); adBody.appendChild(adFold("Zapojují sval jen pomocně (" + sec.length + ")", ss, function(){ AD.sec = !AD.sec; adPaint(true); })); if (ss) sec.slice(0, 40).forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); }); }
-  var none = !main.length && !own.length && !sec.length;
+  if (own.length){ var so = AD.own || (!main.length && !sec.length); adBody.appendChild(adFold("Už máš v deníku (" + own.length + ")", so, function(){ AD.own = !AD.own; adPaint(true); })); if (so) own.forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); }); }
+  if (sec.length){ var ss = AD.sec || (!main.length && !own.length && !mine.length); adBody.appendChild(adFold("Zapojují sval jen pomocně (" + sec.length + ")", ss, function(){ AD.sec = !AD.sec; adPaint(true); })); if (ss) sec.slice(0, 40).forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); }); }
+  var none = !main.length && !own.length && !mine.length && !sec.length;
   if (none) adBody.appendChild(h("p", { class: "ad-n" }, F && F.r.length ? "S tímhle filtrem tu nic není." : F ? "„" + q + "“ v nabídce není. Můžeš si ho přidat jako vlastní cvik." : "Tady už máš všechno přidané."));
   if (F && !DB_INDEX[nq] && !S.ex.some(function(n){ return normKey(n) === nq; })) adBody.appendChild(adCustom(q, AD.cust || !F.r.length, F.mus.length > 0));
   else if (!F) adBody.appendChild(adCustom("", AD.cust, true));
@@ -9231,9 +9225,10 @@ function adDetail(n){
   card.appendChild(h("button", { type: "button", class: "btn pk-dadd", onclick: function(){ shut(); if (has) adOpenEx(has); else adAdd(n); } }, has ? "Otevřít v Deníku" : "+ Přidat cvik"));
   d.appendChild(card); d.classList.add("on"); d.onclick = function(e){ if (e.target === d) shut(); };
 }
-function openAdd(v, g){
+function openAdd(v, g, kb){
   AD = { q: v || "", g: g || "", mus: "", eq: "", sec: false, own: false, all: false, cust: false, cn: null, cg: "", added: [], det: "" }; QVOC = null; QLAST = null; ADT = {};
   adn.value = v || ""; document.getElementById("addov").hidden = false; adPaint();
+  if (kb) try { adn.focus({ preventScroll: true }); } catch (e) { adn.focus(); }
 }
 function closeAdd(){ adn.blur(); var d = document.getElementById("addet"); d.classList.remove("on"); d.textContent = ""; document.getElementById("addov").hidden = true; }
 adn.addEventListener("input", function(){ if (!AD.q){ AD.g = ""; AD.eq = ""; } AD.q = adn.value; AD.mus = ""; AD.sec = AD.own = AD.all = AD.cust = false; AD.cn = null; clearTimeout(adTmr); adTmr = setTimeout(adPaint, 70); });
@@ -9242,22 +9237,11 @@ document.getElementById("adc").addEventListener("click", function(){ adn.value =
 adBody.addEventListener("touchmove", function(){ if (document.activeElement === adn) adn.blur(); }, { passive: true });
 document.getElementById("adx").addEventListener("click", closeAdd);
 document.getElementById("addov").addEventListener("click", function(e){ if (e.target === this) closeAdd(); });
-document.getElementById("addf").addEventListener("submit", function(e){
-  e.preventDefault();
-  var v = document.getElementById("addi").value.trim();
-  var dup = S.ex.filter(function(x){ return normKey(x) === normKey(v); })[0];
-  if (dup){ jumpToExercise(dup); return; }
-  openAdd(v);
-});
 document.getElementById("wtb").addEventListener("click", openEnd);
 document.getElementById("startb").addEventListener("click", function(){ startWorkout(false); });
 document.getElementById("sync").addEventListener("click", function(){ setNet(net.state === "off" ? "connecting" : net.state); if (!cfgOk()){ setNet("off"); openWelcome(); return; } flush(); });
 document.addEventListener("visibilitychange", function(){ if (!document.hidden){ render(); flush(); } });
 
-var srchI = document.getElementById("addi");
-var sxEl = document.getElementById("srchx");
-srchI.addEventListener("input", function(){ qSearch = srchI.value; sxEl.hidden = !srchI.value; render(); });
-sxEl.addEventListener("click", function(){ srchI.value = ""; qSearch = ""; sxEl.hidden = true; render(); srchI.focus(); });
 render();
 setInterval(tick, 500);
 setInterval(function(){ var t = document.activeElement && document.activeElement.tagName; if (t !== "INPUT" && t !== "SELECT") render(); else renderRec(); }, 5 * 60000);

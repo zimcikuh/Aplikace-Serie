@@ -1,8 +1,8 @@
 {
- "ver": "4.4",
+ "ver": "4.5",
  "changes": [
-  "Deník: sekce se jmenuje Gym deník a vedle názvu ukazuje počet cviků",
-  "Deník: řádek Přidat cvik má text vlevo a velké plus vpravo pod palcem",
+  "Deník tréninků: nový název sekce a vedle něj počet cviků",
+  "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání",
   "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování",
   "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule",
   "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících",
