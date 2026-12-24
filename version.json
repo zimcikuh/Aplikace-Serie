@@ -1,7 +1,7 @@
 {
- "ver": "4.3",
+ "ver": "4.4",
  "changes": [
-  "Deník: sekce se jmenuje Gym deník a ukazuje počet cviků s proužkem v barvách partií",
+  "Deník: sekce se jmenuje Gym deník a vedle názvu ukazuje počet cviků",
   "Deník: řádek Přidat cvik má text vlevo a velké plus vpravo pod palcem",
   "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování",
   "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule",

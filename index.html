@@ -1710,7 +1710,6 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 /* nadpis Deníku */
 .mx-h{flex-wrap:wrap;align-items:center!important;row-gap:12px!important}.mx-t{flex:1;min-width:0}.mx-t h2{display:inline;margin-right:10px!important}.mx-n{white-space:nowrap;font-size:15px;color:var(--mute)}.mx-n b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .mx-h .mx-add{padding:10px 16px;font-size:14px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);box-shadow:none}
-.mx-b{flex:0 0 100%;display:flex;gap:3px;height:6px}.mx-b i{min-width:5px;border-radius:3px;background:hsl(var(--gh) 60% 52%)}
 /* odcvičené tréninky */
 .hs{scroll-margin-top:calc(74px + env(safe-area-inset-top))}.hs-sh .hs{scroll-margin-top:66px}.hs.open .hs-top{padding-bottom:12px}
 .hs-b .hs-in{display:flex;gap:16px;align-items:center;padding:12px;border-radius:15px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
@@ -2337,7 +2336,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "4.3", APP_CHANGES = ["Deník: sekce se jmenuje Gym deník a ukazuje počet cviků s proužkem v barvách partií", "Deník: řádek Přidat cvik má text vlevo a velké plus vpravo pod palcem", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících", "Trénink ukončený dnes je v seznamu hned", "Historie už není omezená počtem zápisů"];
+var APP_VER = "4.4", APP_CHANGES = ["Deník: sekce se jmenuje Gym deník a vedle názvu ukazuje počet cviků", "Deník: řádek Přidat cvik má text vlevo a velké plus vpravo pod palcem", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících", "Trénink ukončený dnes je v seznamu hned", "Historie už není omezená počtem zápisů"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -6669,8 +6668,7 @@ function renderList(){
   var total = dedupeEx(S.ex).length, fresh = !gl.some(function(g){ return g !== "Kardio"; });
   elList.appendChild(h("div", { class: "mx-h" },
     h("div", { class: "mx-t" }, h("h2", null, "Gym deník"), fresh ? h("p", null, "Vyber partii a přidej svůj první cvik.") : h("span", { class: "mx-n" }, h("b", null, String(total)), " " + pl(total, "cvik", "cviky", "cviků"))),
-    (function(){ var b = h("button", { class: "mx-add", type: "button", onclick: function(){ openAdd(""); } }); b.appendChild(document.createTextNode("Přidat cvik")); return b; })(),
-    fresh ? null : hk("div", { class: "mx-b", "aria-hidden": "true" }, gl.map(function(g){ return h("i", { style: "flex:" + by[g].length + ";--gh:" + (GHUE[g] != null ? GHUE[g] : 200) }); }))));
+    (function(){ var b = h("button", { class: "mx-add", type: "button", onclick: function(){ openAdd(""); } }); b.appendChild(document.createTextNode("Přidat cvik")); return b; })()));
   function bodyOf(g){
     var list = by[g], hue = GHUE[g] != null ? GHUE[g] : 200;
     var bd = h("div", { class: "catbody2", style: "--gh:" + hue },
