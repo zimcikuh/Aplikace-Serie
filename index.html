@@ -1732,18 +1732,22 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .xs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;height:136px}.xs-w{padding-bottom:var(--up)}.xs-w>b{display:block;margin-top:6px;padding-top:6px;border-top:3px solid color-mix(in srgb,var(--xa) 32%,var(--card));font-size:14.5px;font-weight:680;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}.xs-w:first-child>b{border-color:var(--xa);color:var(--xt)}.xs-w:not(:first-child)>b{color:var(--mute)}
 .xs-b{display:flex;align-items:flex-end}.xs-b i{position:relative;flex:1;min-width:0;max-width:22px;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--xa) 20%,var(--card));transform-origin:bottom;animation:xsUp .32s ease-out both}.xs-b{justify-content:center}.xs-b i.on{background:var(--xa)}.xs-b i.cur{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--xa)}
 .xs-b em{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:5px;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);line-height:1}.still .xs-b i{animation:none}@keyframes xsUp{from{transform:scaleY(.1)}to{transform:none}}
-.xs-hero>p{margin:12px 0 14px;font-size:14.5px;line-height:1.45;color:var(--mute);text-wrap:pretty}.xs-hero>p b,.xs-cap b{color:var(--ink);font-weight:650}
+.xs-hero>p{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute);text-wrap:pretty}.xs-hero>p b,.xs-cap b{color:var(--ink);font-weight:650}
 .xs-rr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.xs-rr small{display:block;margin:0 0 5px 4px;font-size:13px;color:var(--mute)}
 .xs-st{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 4px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}.xs-hero .xs-st{background:var(--card)}.xs-st>button{flex:none;width:40px;height:40px;border-radius:12px;font-size:23px;line-height:1;color:var(--xt)}.xs-st>button:active{background:color-mix(in srgb,var(--xa) 18%,transparent)}.xs-st>b{min-width:0;font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.xs-st b small{display:inline;margin:0;font-size:13px;font-weight:500;color:var(--mute)}
 .xs-ch{display:flex;gap:8px;margin:12px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}.xs-ch::-webkit-scrollbar{display:none}.xs-ch.wrap{flex-wrap:wrap;margin:0;padding:0}.xs-ch button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:560;color:var(--ink);white-space:nowrap}.xs-ch button.on{background:var(--xa);border-color:transparent;color:#fff}
 .xs-ch .g{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 11px}.xs-ch .g i{width:10px;height:10px;border-radius:50%;background:hsl(var(--gh) 60% 52%)}.xs-ch .g.on{background:hsl(var(--gh) 60% 40%)}.xs-ch .g.on i{background:#fff}
-.xs-hero .xs-ch{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 0;padding:0}.xs-hero .xs-ch button{padding:0}
-.xs-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.xs-2 .xs-c{position:relative;padding:14px 12px 11px}.xs-2 h3{margin:0 0 14px 3px!important;min-height:34px;align-items:center!important}.xs-pp,.xs-ring{position:absolute;right:13px;top:12px;height:38px;display:flex;align-items:center;gap:4px}.xs-pp i{width:6px;height:26px;border-radius:3px;background:var(--xa)}.xs-pp i:nth-child(n+6){height:16px}
-.xs-au{display:block;width:100%;min-height:26px;margin-top:6px;font-size:13px;color:var(--mute);text-align:center}button.xs-au{font-weight:600;color:var(--xt)}
+.xs-row{display:flex;align-items:center;gap:12px}.xs-row>div:first-child{flex:1;min-width:0}.xs-row>div:first-child>b{display:block;font-size:16px;font-weight:650}.xs-row .xs-st{flex:0 0 164px}.xs-rr+.xs-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.xs-c.slim{padding:12px 14px 12px 16px}
+.xs-lb{display:block;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:16px;font-weight:650}.xs-lb small{float:right;margin-top:2px;font-size:13.5px;font-weight:500;color:var(--mute)}.xs-seg.four{grid-template-columns:repeat(4,auto);margin:10px 0 11px}.xs-seg.four button{padding:0 2px;font-size:14px}
+.xs-why{list-style:none;margin:0;padding:0}.xs-why li{position:relative;padding:0 0 15px 26px}.xs-why li::before{content:"";position:absolute;left:4px;top:5px;width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--xa) 34%,var(--card))}.xs-why li:not(:last-child)::after{content:"";position:absolute;left:8px;top:19px;bottom:-1px;width:2px;border-radius:1px;background:color-mix(in srgb,var(--xa) 24%,var(--card))}.xs-why li.on{padding-bottom:4px}.xs-why li.on::before{background:var(--xa);box-shadow:0 0 0 4px color-mix(in srgb,var(--xa) 20%,transparent)}.xs-why small{display:block;font-size:13.5px;color:var(--mute)}.xs-why b{font-size:16.5px;font-weight:660;font-variant-numeric:tabular-nums}
+.xs-c.list{padding:4px 16px}.list .xs-l{margin:0;min-height:54px}.list .xs-l:first-child{border-top:0}.list .xs-l>span{white-space:nowrap}.list .xs-l b{text-align:right}.xs-in{padding:2px 0 16px}.xs-in>.xs-seg{margin-bottom:0}
+.xs-go{display:flex;align-items:center;width:100%;text-align:left;color:var(--ink);background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 9%,var(--card));border-color:color-mix(in srgb,hsl(var(--gh) 60% 45%) 26%,var(--line))}.xs-go>span{flex:1}.xs-go b{display:block;font-size:16px;font-weight:680}.xs-go small{font-size:14px;color:var(--mute)}.xs-go em{font-style:normal;font-size:22px;color:var(--mute)}
+.goal.tap{cursor:pointer}.goal .gwhy{align-self:flex-end;margin:6px -5px -3px auto;padding:4px 9px;border-radius:99px;font-size:12.5px;font-weight:650;color:#fff;white-space:nowrap;background:rgba(255,255,255,.16)}.gdots .gwhy{margin:-4px -5px -4px auto}
+.xs-au{display:block;margin-top:1px;font-size:13.5px;color:var(--mute);text-align:left}button.xs-au{min-height:28px;font-weight:600;color:var(--xt)}
 .xs-ms{display:grid;grid-template-columns:1fr 1fr;gap:10px}.xs-m{position:relative;padding:9px 0 0}.xs-m>span{display:block;margin:0 34px 6px 4px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xs-mx{position:absolute;right:0;top:0;width:34px;height:34px;font-size:12px;color:var(--mute)}
 .xs-m input,.xs-nw input,.xs-c textarea{width:100%;height:48px;padding:0 14px;border-radius:15px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink)}.xs-c textarea{display:block;height:auto;padding:12px 14px;resize:none;line-height:1.4}.xs-c :is(input,textarea):focus{outline:2px solid var(--xa);outline-offset:-1px}
 .xs-e{margin:-2px 0 0;font-size:14px;line-height:1.4;color:var(--mute)}.xs-nw{display:flex;gap:8px;margin-top:10px}.xs-nw button{flex:none;padding:0 16px;border-radius:15px;background:var(--xa);color:#fff;font-weight:650}
-.xs-l{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin-top:12px;padding:0 2px;border-top:1px solid var(--line);text-align:left;font-size:15px}.xs-l+.xs-l{margin-top:0}.xs-l>span{flex:1}.xs-l b{font-weight:600;color:var(--mute);font-size:14px}.xs-l em{font-style:normal;font-size:20px;color:var(--mute)}.xs-c .xs-l:last-child{margin-bottom:-10px}
+.xs-l{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin-top:12px;padding:0 2px;border-top:1px solid var(--line);text-align:left;font-size:15px}.xs-l+.xs-l{margin-top:0}.xs-l>span{flex:1}.xs-l b{font-weight:600;color:var(--mute);font-size:14px}.xs-l em{font-style:normal;font-size:20px;color:var(--mute)}.xs-why+.xs-l{margin:14px 0 -10px}
 .xs-sw{flex:none;position:relative;width:48px;height:29px;border-radius:15px;background:color-mix(in srgb,var(--ink) 18%,var(--card));transition:background .18s}.xs-sw::after{content:"";position:absolute;left:3px;top:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:transform .18s}.xs-sw.on{background:var(--xa)}.xs-sw.on::after{transform:translateX(19px)}
 .xs-sc{margin:0 -4px}.xs-sc svg{display:block}.xs-cap{margin:4px 0 0;font-size:14.5px;line-height:1.4;color:var(--mute);text-wrap:pretty}.xs-sc+.xs-ch{margin-top:6px}.xs-ch+.xs-rr{margin-top:12px}
 .xs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}.xs-seg button{min-height:40px;border-radius:11px;font-size:14.5px;font-weight:600;color:var(--mute)}.xs-seg .on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
@@ -1751,6 +1755,7 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .xs-ln{display:flex;flex-wrap:wrap;gap:3px 14px;width:100%;margin:-2px 0 11px;padding:10px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:left;font-size:14px;color:var(--mute)}.xs-ln b{color:var(--ink);font-weight:680;font-variant-numeric:tabular-nums}.xs-ln small{flex:1 1 100%;font-size:14px;line-height:1.35;color:var(--ink)}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) #xsov{--xa:hsl(var(--gh) 52% 46%);--xt:hsl(var(--gh) 70% 72%)}}html[data-theme="dark"] #xsov{--xa:hsl(var(--gh) 52% 46%);--xt:hsl(var(--gh) 70% 72%)}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .xs-b i:not(.on){background:color-mix(in srgb,var(--xa) 38%,var(--card))}}html[data-theme="dark"] .xs-b i:not(.on){background:color-mix(in srgb,var(--xa) 38%,var(--card))}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .xs-seg .on{background:color-mix(in srgb,var(--ink) 17%,var(--card))}}html[data-theme="dark"] .xs-seg .on{background:color-mix(in srgb,var(--ink) 17%,var(--card))}
 @media (prefers-reduced-motion:reduce){.xs-b i{animation:none}}
 /* odcvičené tréninky */
 .hs{scroll-margin-top:calc(74px + env(safe-area-inset-top))}.hs-sh .hs{scroll-margin-top:66px}.hs.open .hs-top{padding-bottom:12px}
@@ -2373,7 +2378,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "4.8", APP_CHANGES = ["Nastavení cviku je nová karta: obrázek ukazuje, kdy ti přidám váhu, a mění se podle toho, co nastavíš", "U každého cviku jde zvlášť nastavit rozsah opakování, počet sérií, pauza a poznámka", "Čísla ze stroje (sedák, opěrka, zarážka) se mění plusem a mínusem a u cviku jsou rovnou vidět", "Podržením cviku otevřeš přehlednou nabídku: kladky, nastavení, odstranění. To samé je i pod ozubeným kolem v cviku", "Pod hledáním je každý den jeden tip, klepnutím ukáže další", "Deník tréninků: nový název sekce a vedle něj počet cviků", "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání"];
+var APP_VER = "4.9", APP_CHANGES = ["Nastavení cviku je rozdělené na dvě karty. Ozubené kolo je pro techniku: čísla ze stroje, pauza, závaží, poznámka", "Klepnutím na Dnešní cíl uvidíš, proč je zrovna takový a kdy přidat váhu, a upravíš si opakování i série", "Podržením cviku otevřeš přehlednou nabídku: kladky, nastavení, odstranění. To samé je i pod ozubeným kolem v cviku", "Pod hledáním je každý den jeden tip, klepnutím ukáže další", "Deník tréninků: nový název sekce a vedle něj počet cviků", "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -5583,6 +5588,7 @@ function holdGuard(ov){
 function pulleyOk(name){ if (isCardio(name) || isBW(name)) return false; return mK(name) !== 1 || cableEx(name) || /^[km]?$/.test(kindOf(name) || ""); }
 function machTxt(name){ var r = machRatios(name); return mK(name) !== 1 ? "Teď " + r.r + ":1, váha se přepočítává" : "Když má stroj jiný počet kladek"; }
 var XMI = {
+  goal: '<path d="M4 19h4.5v-4.5H13V10h4.5V5.5H20"/><path d="M4 12.5V6.5M1.8 8.7L4 6.5l2.2 2.2"/>',
   mach: '<circle cx="11.5" cy="7.5" r="4.5"/><path d="M7 7.5V17.5M4.5 17.5h5M16 7.5V13"/><rect x="13" y="13" width="6" height="7" rx="1.4"/>',
   set: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
   del: '<path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2h9.2L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5"/>' };
@@ -5761,7 +5767,8 @@ function openExMenu(name, step, sure){
   if (step === 0){
     card.appendChild(h("h2", null, name));
     if (pulleyOk(name)) card.appendChild(xmRow("mach", "Kladky a přepočet váhy", machTxt(name), function(){ openMach(name); }));
-    card.appendChild(xmRow("set", "Nastavení cviku", isCardio(name) ? "Stroj, poznámka, partie" : "Opakování, série, pauza, stroj", function(){ closeExMenu(); openXs(name); }));
+    card.appendChild(xmRow("set", "Nastavení cviku", isCardio(name) ? "Stroj, poznámka, partie" : "Stroj, pauza, závaží, poznámka", function(){ closeExMenu(); openXs(name); }));
+    if (!isCardio(name)) card.appendChild(xmRow("goal", "Cíl a postup", "Opakování, série, kdy přidat váhu", function(){ closeExMenu(); openXs(name, "g"); }));
     card.appendChild(xmRow("del", "Odstranit cvik", "Záznamy si můžeš nechat", function(){ openExMenu(name, 1); }, "del"));
     card.appendChild(h("button", { type: "button", class: "btn ghost", onclick: closeExMenu }, "Zrušit"));
   } else if (step === 2){
@@ -6325,7 +6332,10 @@ function progBox(name){
   var left = h("div", { class: "pcard" }, pTog(), chart, legend);
   var right = h("div", { class: "goal" });
   if (cs){ goalBox(name, cs, right); }
-  else if (sg){
+  right.classList.add("tap"); right.addEventListener("click", function(e){ if (e.target.closest("button:not(.gwhy)")) return; openXs(name, "g"); });
+  var why = h("button", { type: "button", class: "gwhy", "aria-label": "Proč tenhle cíl a jak ho upravit" }, "Proč? ›");
+  if (cs){ var gd = right.querySelector(".gdots"); if (gd && !right.classList.contains("done")) gd.appendChild(why); else right.appendChild(why); }
+  if (cs) {} else if (sg){
     var up = sg.kind === "up", big;
     if (up) big = kgTxt(name, sg.kg) + " × " + sg.reps;
     else if (sg.kg > 0 || isBW(name)) big = kgTxt(name, sg.kg) + " × " + sg.reps + "+";
@@ -6421,7 +6431,7 @@ function renderCard(name){
   card.appendChild(btn);
   return card;
 }
-/* ---------- nastavení cviku ----------
+/* ---------- karta cviku: „t“ technické nastavení, „g“ cíl a postup ----------
    S.xs[cvik] = { lo: od kolika opakování, n: počet sérií, rest: pauza v sekundách, note: poznámka }; co chybí, řídí se automatikou. */
 function xsOf(n){ return (S.xs && S.xs[n]) || {}; }
 function repHi(n){ return S.top[n] || 12; }
@@ -6465,7 +6475,8 @@ function xsPut(k, v){
 function xsGoal(){ if (!isCardio(XS.n)) try { prefillForce(XS.n); } catch (e) {} xsLater(); xsPaint(); }
 function xsRange(lo, hi){
   hi = Math.max(1, Math.min(30, hi)); lo = Math.max(1, Math.min(hi, lo));
-  if (hi === 12) delete S.top[XS.n]; else S.top[XS.n] = hi; xsPut("lo", lo === Math.max(1, hi - 4) ? null : lo); xsGoal();
+  /* spodní hranice jde s horní sama, dokud na ni člověk nesáhne; 8–12 je zase výchozí stav */
+  var own = xsOf(XS.n).lo || lo !== Math.max(1, hi - 4); if (hi === 12) delete S.top[XS.n]; else S.top[XS.n] = hi; xsPut("lo", own && !(lo === 8 && hi === 12) ? lo : null); xsGoal();
 }
 function xsStep(label, val, dec, inc, cls){
   return h("div", { class: "xs-st" + (cls ? " " + cls : "") }, h("button", { type: "button", "aria-label": label + ": méně", onclick: dec }, "−"), val, h("button", { type: "button", "aria-label": label + ": více", onclick: inc }, "+"));
@@ -6487,26 +6498,43 @@ function xsStairs(){
   });
   var nx = w[0] == null ? "o krok vyšší váhu" : bw && !(w[0] > 0) ? "přidat " + fmtKg(w[1]) + " kg zátěže" : w[1] > w[0] ? lab[1] : "";
   var t = nx ? ["Až dáš ve všech sériích ", h("b", null, String(hi)), ", navrhnu ", h("b", null, nx), " a začneš kolem ", h("b", null, String(lo)), "."] : ["Až dáš ve všech sériích ", h("b", null, String(hi)), ", přidáš opakování. Těžší váha tu už není."];
-  if (now > 0 && c.allTop && nx && CPAR[coachMode()].prog) t = ["Ve všech sériích už máš ", h("b", null, String(hi)), ". Příště navrhnu ", h("b", null, nx), " a začneš kolem ", h("b", null, String(lo)), "."];
+  if (now > 0 && c.allTop && nx && CPAR[coachMode()].prog) t = ["Ve všech sériích už máš ", h("b", null, String(hi)), ", proto navrhuju ", h("b", null, nx), " a začátek kolem ", h("b", null, String(lo)), "."];
   else if (now > 0) t.unshift("Teď jsi na ", h("b", null, String(now)), ". ");
   if (coachMode() === "o") t = ["Dnes máš režim Vlastní, takže cíl nenavrhuji. V ostatních režimech přidám váhu, až dáš ve všech sériích ", h("b", null, String(hi)), "."];
-  return h("div", { class: "xs-c xs-hero" }, h("h3", null, "Kdy přidat váhu"), g, hk("p", null, t),
-    h("div", { class: "xs-rr" },
-      h("div", null, h("small", null, "Od"), xsStep("Od", h("b", null, String(lo)), function(){ xsRange(lo - 1, hi); }, function(){ xsRange(lo + 1, Math.max(hi, lo + 1)); })),
-      h("div", null, h("small", null, "Do"), xsStep("Do", h("b", null, String(hi)), function(){ xsRange(Math.min(lo, hi - 1), hi - 1); }, function(){ xsRange(xsOf(n).lo ? lo : Math.max(1, hi - 3), hi + 1); }))),
-    hk("div", { class: "xs-ch", role: "group", "aria-label": "Rozsah opakování" }, [[4, 6], [6, 8], [8, 12], [12, 15], [15, 20]].map(function(q){ var on = q[0] === lo && q[1] === hi; return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ xsRange(q[0], q[1]); } }, q[0] + "–" + q[1]); })));
+  return h("div", { class: "xs-c xs-hero" }, h("h3", null, "Kdy přidat váhu"), g, hk("p", null, t));
 }
 function xsAuto(on, auto, back){ return on ? h("button", { type: "button", class: "xs-au", onclick: back }, "↺ " + auto) : h("small", { class: "xs-au" }, auto); }
-function xsSets(){
-  var n = XS.n, o = xsOf(n), au = Math.max(2, Math.min(5, coachCtx(n).lastN || 3)), v = o.n || au, d = h("div", { class: "xs-pp", "aria-hidden": "true" });
-  for (var i = 0; i < v; i++) d.appendChild(h("i"));
-  return h("div", { class: "xs-c" }, h("h3", null, "Série"), d, xsStep("Série", h("b", null, String(v)), function(){ xsPut("n", Math.max(1, v - 1)); xsGoal(); }, function(){ xsPut("n", Math.min(8, v + 1)); xsGoal(); }), xsAuto(o.n, "podle minula", function(){ xsPut("n", null); xsGoal(); }));
+function xsRow(t, sub, ctl){ return h("div", { class: "xs-row" }, h("div", null, h("b", null, t), sub), ctl); }
+/* co jde na postupu změnit */
+function xsTune(){
+  var n = XS.n, o = xsOf(n), lo = repLo(n), hi = repHi(n), au = Math.max(2, Math.min(5, coachCtx(n).lastN || 3)), v = o.n || au, cur = coachMode();
+  var box = h("div", { class: "xs-c" }, h("h3", null, "Uprav si to"));
+  box.appendChild(h("div", { class: "xs-rr" },
+    h("div", null, h("small", null, "Opakování od"), xsStep("Opakování od", h("b", null, String(lo)), function(){ xsRange(lo - 1, hi); }, function(){ xsRange(lo + 1, Math.max(hi, lo + 1)); })),
+    h("div", null, h("small", null, "do"), xsStep("Opakování do", h("b", null, String(hi)), function(){ xsRange(o.lo ? Math.min(lo, hi - 1) : Math.max(1, hi - 5), hi - 1); }, function(){ xsRange(o.lo ? lo : Math.max(1, hi - 3), hi + 1); }))));
+  box.appendChild(xsRow("Série", xsAuto(o.n, "podle minula", function(){ xsPut("n", null); xsGoal(); }), xsStep("Série", h("b", null, String(v)), function(){ xsPut("n", Math.max(1, v - 1)); xsGoal(); }, function(){ xsPut("n", Math.min(8, v + 1)); xsGoal(); })));
+  box.appendChild(h("b", { class: "xs-lb" }, "Jak naplno dnes", h("small", null, "pro všechny cviky")));
+  box.appendChild(hk("div", { class: "xs-seg four", role: "group", "aria-label": "Režim dne" }, CMODES.map(function(m){ var on = m[0] === cur; return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ if (on) return; S.coachMode = m[0]; S.coachDay = S.date; xsGoal(); } }, m[1]); })));
+  box.appendChild(h("p", { class: "xs-e" }, { l: "V každé sérii si nech 3 opakování v zásobě, obvykle o sérii míň. Váhu nezvyšuju. Zítra se vrátí Trénink.", n: "V každé sérii si nech 2 opakování v zásobě, v poslední 1.", h: "Skoro na doraz a obvykle o sérii víc. Zítra se vrátí Trénink.", o: "Žádné cíle, jen vidíš, co jsi dal minule. Zůstane, dokud nepřepneš." }[cur]));
+  return box;
+}
+/* proč zrovna tenhle cíl: tři kroky se skutečnými čísly */
+function xsWhy(){
+  var n = XS.n, c = coachCtx(n), cs = coachState(n), all = (histAll[n] || []).filter(function(x){ return x.sets.length; }), l = all[all.length - 1], st = [];
+  if (!l || !cs || cs.own || cs.cold) return null;
+  var nx = cs.next && !cs.next.warm ? cs.next : cs.plan[0], wd = cs.wd, w0 = c.prevW;
+  if (!nx || (wd.length && wd.length >= cs.N)) return null;
+  st.push([pkAgo(l.date).replace(/^./, function(x){ return x.toUpperCase(); }), kgTxt(n, w0) + " × " + l.sets.filter(function(x){ return x.kg === w0; }).map(function(x){ return x.reps; }).join(", ")]);
+  if (wd.length){ var a = wd[wd.length - 1]; st.push(["Poslední série dnes", kgTxt(n, a.kg) + " × " + a.reps + (a.rir != null ? ", rezerva " + a.rir : "")]); }
+  else if (!c.repsOnly && c.eRef > 0) st.push(["Odhad maxima na jedno opakování", "asi " + kgTxt(n, Math.round(c.eRef)) + (c.backW > 0 ? ", po pauze sníženo" : "")]);
+  st.push([wd.length ? "Proto další série" : "Proto dnes", kgTxt(n, nx.kg) + " × " + nx.reps + (nx.rir != null ? ", " + (nx.rir ? "rezerva " + nx.rir : "na doraz") : "")]);
+  return h("div", { class: "xs-c" }, h("h3", null, "Proč zrovna tenhle cíl"), hk("ol", { class: "xs-why" }, st.map(function(x, i){ return h("li", { class: i === st.length - 1 ? "on" : "" }, h("small", null, x[0]), h("b", null, x[1])); })),
+    h("button", { type: "button", class: "xs-l", onclick: function(){ xsClose(); setOpenKey = "coach"; setScrollKey = "coach"; openAppSet(); } }, h("span", null, "Jak to počítám a z čeho vycházím"), h("em", { "aria-hidden": "true" }, "›")));
 }
 function xsRest(){
-  var n = XS.n, o = xsOf(n), v = restOf(n), f = Math.min(1, v / 300), C = 2 * Math.PI * 15, r = h("div", { class: "xs-ring", "aria-hidden": "true" });
-  r.innerHTML = '<svg viewBox="0 0 38 38" width="38" height="38" fill="none" stroke-width="5" stroke-linecap="round"><circle cx="19" cy="19" r="15" stroke="currentColor" opacity=".14"/>' + (f > 0 ? '<circle cx="19" cy="19" r="15" stroke="var(--xa)" stroke-dasharray="' + (C * f).toFixed(1) + " " + C.toFixed(1) + '" transform="rotate(-90 19 19)"/>' : "") + "</svg>";
+  var n = XS.n, o = xsOf(n), v = restOf(n);
   function set(x){ xsPut("rest", Math.max(0, Math.min(600, x))); xsLater(); xsPaint(); }
-  return h("div", { class: "xs-c" }, h("h3", null, "Pauza"), r, xsStep("Pauza", h("b", null, restTxt(v)), function(){ set(v <= 30 ? 0 : v - (v > 180 ? 30 : 15)); }, function(){ set(v < 30 ? 30 : v + (v >= 180 ? 30 : 15)); }), xsAuto(o.rest != null, "jako všude, " + restTxt(S.restLen), function(){ xsPut("rest", null); xsLater(); xsPaint(); }));
+  return h("div", { class: "xs-c slim" }, xsRow("Pauza", xsAuto(o.rest != null, "jako všude, " + restTxt(S.restLen), function(){ xsPut("rest", null); xsLater(); xsPaint(); }), xsStep("Pauza", h("b", null, restTxt(v)), function(){ set(v <= 30 ? 0 : v - (v > 180 ? 30 : 15)); }, function(){ set(v < 30 ? 30 : v + (v >= 180 ? 30 : 15)); })));
 }
 function xsMach(){
   var n = XS.n, it = msParse(S.mset[n]), kd = isCardio(n) ? "c" : isBW(n) ? "v" : kindOf(n) || "m", box = h("div", { class: "xs-c" }), gr = h("div", { class: "xs-ms" });
@@ -6527,8 +6555,6 @@ function xsMach(){
   box.appendChild(ch);
   if (XS.nw){ var inp = h("input", { type: "text", maxlength: "24", placeholder: "Jak se to jmenuje? Třeba Madla", "aria-label": "Název nastavení", autocomplete: "off", enterkeyhint: "done" }), go = function(){ var q = inp.value.replace(/[,;:\d]+/g, " ").replace(/\s+/g, " ").trim(); if (q) add(q, false); };
     inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); go(); } }); box.appendChild(h("div", { class: "xs-nw" }, inp, h("button", { type: "button", onclick: go }, "Přidat"))); }
-  if (pulleyOk(n)){ var mr = machRatios(n); box.appendChild(h("button", { type: "button", class: "xs-l", onclick: function(){ xsClose(); openMach(n); } }, h("span", null, "Kladky"), h("b", null, mK(n) !== 1 ? mr.r + ":1, váha ×" + fmtK(mK(n)) : "jako obvykle"), h("em", { "aria-hidden": "true" }, "›"))); }
-  if (!isCardio(n) && !isBW(n) && (hasTilt(n) || kd === "b" || kd === "d" || kd === "e")){ var tl = hasTilt(n); box.appendChild(h("button", { type: "button", class: "xs-l", role: "switch", "aria-checked": tl ? "true" : "false", onclick: function(){ var by = /sikm|incline|naklon/.test(normKey(n)); if (by === !tl) delete S.tiltEx[n]; else S.tiltEx[n] = !tl; xsLater(); xsPaint(); } }, h("span", null, "Zapisovat náklon lavice"), h("i", { class: "xs-sw" + (tl ? " on" : ""), "aria-hidden": "true" }))); }
   return box;
 }
 /* kotouče na jednu stranu od největšího */
@@ -6554,9 +6580,9 @@ function xsScene(){
   var e = h("div", { class: "xs-sc", "aria-hidden": "true" }); e.innerHTML = '<svg viewBox="0 0 320 96" width="100%">' + s + "</svg>"; return [e, cap];
 }
 function xsLoad(){
-  var n = XS.n, m = S.grid && S.grid[n], g = gridOf(n), box = h("div", { class: "xs-c" }), sc = xsScene();
+  var n = XS.n, m = S.grid && S.grid[n], g = gridOf(n), box = h("div", { class: "xs-in" }), sc = xsScene();
   function put(o){ S.grid = S.grid || {}; if (o) S.grid[n] = o; else delete S.grid[n]; S.exDirty = true; xsGoal(); }
-  box.appendChild(h("h3", null, "Závaží", h("small", null, m ? "" : gridTxt(n)))); box.appendChild(sc[0]); if (sc[1]) box.appendChild(sc[1]);
+  box.appendChild(sc[0]); if (sc[1]) box.appendChild(sc[1]);
   var r = gRecs(n), b = kindOf(n), hf = r.some(function(x){ return x % 1 !== 0; });
   box.appendChild(hk("div", { class: "xs-ch", role: "group", "aria-label": "Druh závaží" }, [["a", "Auto"], ["s", "Stoh"], ["p", "Kotouče"], ["d", "Jednoručky"]].map(function(q){ var on = q[0] === (m ? m.t : "a"); return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){
     if (on) return; put(q[0] === "a" ? null : q[0] === "s" ? { t: "s", u: gFits(r, 5) ? 5 : 2.5, o: 5 } : q[0] === "p" ? { t: "p", u: 2.5, o: b === "b" ? 20 : b === "e" ? 10 : 0 } : { t: "d", u: hf ? 2.5 : 2, o: hf ? 2.5 : 2 }); } }, q[1]); })));
@@ -6573,28 +6599,39 @@ function xsNote(){
   return h("div", { class: "xs-c" }, h("h3", null, "Poznámka"), ta);
 }
 function xsGrp(){
-  var n = XS.n, box = h("div", { class: "xs-c" }), g0 = groupOf(n);
-  box.appendChild(h("h3", null, "Partie"));
+  var n = XS.n, box = h("div", { class: "xs-in" }), g0 = groupOf(n);
   box.appendChild(hk("div", { class: "xs-ch wrap", role: "group", "aria-label": "Partie" }, GROUPS.map(function(g){ var on = g === g0; return h("button", { type: "button", class: "g" + (on ? " on" : ""), style: "--gh:" + (GHUE[g] != null ? GHUE[g] : 200), "aria-pressed": on ? "true" : "false", onclick: function(){ if (on) return; S.grp[n] = g; S.exDirty = true; xsLater(); XS.root.style.setProperty("--gh", String(gHue(n))); xsPaint(); } }, h("i", { "aria-hidden": "true" }), g); })));
   if (!isCardio(n)) box.appendChild(hk("div", { class: "xs-seg", role: "group", "aria-label": "Typ zátěže" }, [[false, "Váha v kg"], [true, "Vlastní tělo"]].map(function(q){ var on = isBW(n) === q[0]; return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ if (on) return; S.bw[n] = q[0]; S.exDirty = true; xsGoal(); } }, q[1]); })));
   return box;
 }
+function xsList(){
+  var n = XS.n, c = isCardio(n), box = h("div", { class: "xs-c list" }), kd = kindOf(n);
+  function fold(k, t, v, fn){ var on = XS.op === k; box.appendChild(h("button", { type: "button", class: "xs-l" + (on ? " on" : ""), "aria-expanded": on ? "true" : "false", onclick: function(){ XS.op = on ? "" : k; xsPaint(); if (!on){ var e = XS.body.querySelector(".xs-in"); if (e) e.scrollIntoView({ block: "nearest", behavior: "smooth" }); } } }, h("span", null, t), h("b", null, v), h("em", { "aria-hidden": "true" }, on ? "▴" : "▾"))); if (on) box.appendChild(fn()); }
+  if (!c && !isBW(n)) fold("load", "Závaží", gridTxt(n), xsLoad);
+  if (pulleyOk(n)){ var mr = machRatios(n); box.appendChild(h("button", { type: "button", class: "xs-l", onclick: function(){ xsClose(); openMach(n); } }, h("span", null, "Kladky"), h("b", null, mK(n) !== 1 ? mr.r + ":1, váha ×" + fmtK(mK(n)) : "jako obvykle"), h("em", { "aria-hidden": "true" }, "›"))); }
+  if (!c && !isBW(n) && (hasTilt(n) || kd === "b" || kd === "d" || kd === "e")){ var tl = hasTilt(n); box.appendChild(h("button", { type: "button", class: "xs-l", role: "switch", "aria-checked": tl ? "true" : "false", onclick: function(){ var by = /sikm|incline|naklon/.test(normKey(n)); if (by === !tl) delete S.tiltEx[n]; else S.tiltEx[n] = !tl; xsLater(); xsPaint(); } }, h("span", null, "Zapisovat náklon lavice"), h("i", { class: "xs-sw" + (tl ? " on" : ""), "aria-hidden": "true" }))); }
+  fold("grp", "Partie", (groupOf(n) || "neurčeno") + (!c && isBW(n) ? ", vlastní tělo" : ""), xsGrp);
+  return box;
+}
 function xsPaint(){
   if (!XS || !XS.root.isConnected && XS.up) return;
-  var b = XS.body, y = XS.card.scrollTop, n = XS.n, c = isCardio(n); b.textContent = "";
-  if (!c){ b.appendChild(xsStairs()); b.appendChild(h("div", { class: "xs-2" }, xsSets(), xsRest())); }
-  b.appendChild(xsMach()); if (!c && !isBW(n)) b.appendChild(xsLoad()); b.appendChild(xsNote()); b.appendChild(xsGrp());
-  b.appendChild(h("button", { type: "button", class: "xs-del", onclick: function(){ xsClose(); openExMenu(n, 1); } }, "Odstranit cvik"));
+  var b = XS.body, y = XS.card.scrollTop, n = XS.n, c = isCardio(n), w; b.textContent = "";
+  if (XS.m === "g"){ b.appendChild(xsStairs()); b.appendChild(xsTune()); w = xsWhy(); if (w) b.appendChild(w); }
+  else {
+    b.appendChild(xsMach()); if (!c) b.appendChild(xsRest()); b.appendChild(xsNote()); b.appendChild(xsList());
+    if (!c) b.appendChild(h("button", { type: "button", class: "xs-c xs-go", onclick: function(){ openXs(n, "g"); } }, h("span", null, h("b", null, "Cíl a postup"), h("small", null, "opakování, série a kdy přidat váhu")), h("em", { "aria-hidden": "true" }, "›")));
+    b.appendChild(h("button", { type: "button", class: "xs-del", onclick: function(){ xsClose(); openExMenu(n, 1); } }, "Odstranit cvik"));
+  }
   if (XS.up) XS.root.classList.add("still"); XS.card.scrollTop = y; XS.up = true;
 }
 function xsClose(){ if (!XS) return; var a = document.activeElement; if (a && XS.root.contains(a)) a.blur(); var r = XS.root; XS = null; r.remove(); xsNow(); }
-function openXs(name){
+function openXs(name, m){
   if (XS) xsClose();
-  var body = h("div", { class: "xs-bd" }), card = h("div", { class: "ovl-card xs", role: "dialog", "aria-modal": "true", "aria-label": "Nastavení cviku" },
-    h("div", { class: "xs-h" }, pkMini(name), h("div", null, h("h2", null, baseOf(name)), h("small", null, "Nastavení" + (placeOf(name) ? ", " + placeOf(name) : ""))), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: xsClose }, "✕")), body);
+  var body = h("div", { class: "xs-bd" }), card = h("div", { class: "ovl-card xs", role: "dialog", "aria-modal": "true", "aria-label": m === "g" ? "Cíl a postup" : "Nastavení cviku" },
+    h("div", { class: "xs-h" }, pkMini(name), h("div", null, h("h2", null, baseOf(name)), h("small", null, (m === "g" ? "Cíl a postup" : "Nastavení") + (placeOf(name) ? ", " + placeOf(name) : ""))), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: xsClose }, "✕")), body);
   var ov = h("div", { class: "ovl", id: "xsov", style: "--gh:" + gHue(name) }, card);
   ov.addEventListener("click", function(e){ if (e.target === ov) xsClose(); });
-  XS = { n: name, root: ov, card: card, body: body, nw: false, up: false }; document.body.appendChild(ov); xsPaint(); pkZoom(card);
+  XS = { n: name, m: m === "g" ? "g" : "t", op: "", root: ov, card: card, body: body, nw: false, up: false }; document.body.appendChild(ov); xsPaint(); pkZoom(card);
 }
 /* ---------- detail cviku na celou obrazovku ---------- */
 /* co si u cviku pamatuju: čísla ze stroje a poznámka rovnou na očích, klepnutím se upraví */
@@ -6881,7 +6918,8 @@ function renderList(){
 var HINTS = ["Otevři partii a podrž prst na cviku. Nastavíš kladky, upravíš ho nebo ho odstraníš.",
   "V Plánu cvik podrž a přetáhni. Změníš tím pořadí.",
   "Pauzu mezi sériemi přeskočíš přejetím doleva.",
-  "Pod ozubeným kolem má každý cvik vlastní opakování, série i pauzu.",
+  "Klepni u cviku na Dnešní cíl. Uvidíš, kdy přidat váhu, a upravíš si opakování i série.",
+  "Pod ozubeným kolem u cviku si uložíš čísla ze stroje, vlastní pauzu a poznámku.",
   "Trénink ukončíš klepnutím na běžící čas nahoře.",
   "Štítek v okénku Dnešní cíl přepíná Pohodičku, Trénink a Limit.",
   "Když cvičíš podle plánu, přejetím do strany přejdeš na další cvik.",
