@@ -1769,12 +1769,15 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .hs-b .hs-k{flex:none;width:auto;height:auto;border-radius:0;background:none;font-style:normal;font-size:12px;color:hsl(145 60% 34%)}.hs-b .hs-k.top{font-size:17px;color:hsl(42 90% 42%)}
 .ovl-card h3.hs-mon{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 8px;font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink)}.ovl-card h3.hs-mon:first-child{margin-top:4px}.hs-mon small{font-size:13px;font-weight:500;color:var(--mute)}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .hs-b .hs-k{color:hsl(145 50% 58%)}html:not([data-theme="light"]) .hs-b .hs-k.top{color:hsl(42 90% 60%)}}html[data-theme="dark"] .hs-b .hs-k{color:hsl(145 50% 58%)}html[data-theme="dark"] .hs-b .hs-k.top{color:hsl(42 90% 60%)}
+.rg-lk{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;font-size:13px;color:var(--mute)}.rg-lk i{width:10px;height:10px;border-radius:50%;background:#9152c4}
+.rk-t em.ls{color:#fff;background:#8446b8}.rg-hero.loss .rg-pt{font-size:14.5px;line-height:1.45}
+#reginfo .ri-tabs{overflow-x:auto;scrollbar-width:none}#reginfo .ri-tabs::-webkit-scrollbar{display:none}#reginfo .ri-tab{flex:1 0 auto;padding:8px 5px}@media (max-width:374px){#reginfo .ri-tab{padding:8px 7px}}
 /* ==T3CSS== */
 .dm.t3{color:var(--ink);background:radial-gradient(82% 74% at 50% 44%,color-mix(in srgb,#fff 82%,var(--card)) 0%,color-mix(in srgb,var(--ink) 7%,var(--card)) 100%);aspect-ratio:1/1;max-height:min(56vh,420px);width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .t3-st{position:absolute;inset:0;cursor:grab}.t3-st:active{cursor:grabbing}.t3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .28s}.t3.ld .t3-cv{opacity:0}
 .t3-bs{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.t3-b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--card) 74%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}.t3-b svg{width:21px;height:21px}
 .t3-lg{position:absolute;left:13px;bottom:12px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.25;color:var(--mute);pointer-events:none}.t3-lg span{display:flex;align-items:center;gap:7px}.t3-lg i{width:9px;height:9px;border-radius:50%;background:hsl(var(--gh,0) 80% 50%)}.t3-lg .s i{background:color-mix(in srgb,hsl(var(--gh,0) 62% 62%) 72%,#d2ccc1)}
-.t3-h{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:6px 13px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--card) 80%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none;transition:opacity .4s}.t3-h.off,.t3.ld .t3-h{opacity:0}
+.t3-h{position:absolute;left:12px;top:12px;padding:6px 13px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--card) 80%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none;transition:opacity .4s}.t3-h.off,.t3.ld .t3-h{opacity:0}
 .t3.ld::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--ink) 14%,transparent);border-top-color:hsl(var(--gh,0) 70% 50%);animation:t3r .8s linear infinite}@keyframes t3r{to{transform:rotate(1turn)}}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .dm.t3{background:radial-gradient(82% 74% at 50% 44%,color-mix(in srgb,var(--ink) 17%,var(--card)) 0%,color-mix(in srgb,var(--ink) 3%,var(--card)) 100%)}}html[data-theme="dark"] .dm.t3{background:radial-gradient(82% 74% at 50% 44%,color-mix(in srgb,var(--ink) 17%,var(--card)) 0%,color-mix(in srgb,var(--ink) 3%,var(--card)) 100%)}
 @media (prefers-reduced-motion:reduce){.t3.ld::after{animation-duration:2.4s}}
@@ -2387,7 +2390,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "5.0", APP_CHANGES = ["Ukázky cviků jsou nově ve 3D: skutečná postava se svaly, náčiním a pohybem u všech 193 cviků", "Barevně vidíš, co cvik zapojuje: sytě hlavní svaly, světleji ty, které pomáhají", "Ukázkou otáčíš prstem, šipkou ji obrátíš na druhou stranu, dá se i zastavit", "Podobné cviky mají vlastní ukázku: sumo tah, trap bar, Arnold press, stroje i Smith"];
+var APP_VER = "5.1", APP_CHANGES = ["Regenerace svalů ví i o úbytku: v záložce Úbytek najdeš, co svaly zmenšuje, za jak dlouho a kolik stačí na udržení, vše ze studií", "Sval, který 4 týdny nezapojí žádný cvik, se na postavě zbarví fialově. Ve škále regenerace fialová není", "Ukázky cviků jsou nově ve 3D: postava se svaly, náčiním a pohybem u všech 193 cviků", "Barevně vidíš, co cvik zapojuje: sytě hlavní svaly, světleji ty, které pomáhají", "Ukázkou otáčíš prstem, šipkou ji obrátíš na druhou stranu"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -3626,6 +3629,9 @@ function fmtAgo(ms){
 var HEAT_A = [[0, [179, 25, 43]], [0.3, [229, 65, 47]], [0.55, [242, 128, 43]], [0.8, [246, 185, 53]], [0.94, [247, 227, 161]], [1, [250, 252, 255]]];
 var HEAT_B = [[0, [251, 253, 255]], [54, [247, 251, 255]], [84, [232, 242, 253]], [150, [201, 224, 249]], [264, [150, 193, 243]], [420, [100, 155, 232]], [672, [54, 114, 208]]];
 var GREY_MIX = "color-mix(in srgb,var(--ink) 17%,var(--card))";
+/* úbytek: 3 týdny bez zátěže studie změnu velikosti neměřily, po 4 týdnech už ano (Rowe 2024, Häkkinen 2022, Räntilä 2025) */
+var LOSS_H = 672, LOSS_C = "#9152c4";
+function lossDay(last){ var d = new Date(last + LOSS_H * 3.6e6); return d.getDate() + ".\u00a0" + (d.getMonth() + 1) + "."; }
 var FADE_FROM = 672, FADE_LEN = 672; /* po 4 týdnech klidu se modrá během dalších 4 týdnů vrací do výchozí šedé */
 function heatFade(hrs, R){ return Math.max(0, Math.min(1, (hrs - R - FADE_FROM) / FADE_LEN)); }
 function heatMix(st, v){
@@ -3651,6 +3657,7 @@ function phaseIdx(hrs, R){ return hrs >= R + 72 ? 4 : hrs >= R ? 3 : hrs < 6 ? 0
 function heat(hrs, R, o){
   o.ph = phaseIdx(hrs, R); o.col = heatCol(hrs, R); o.fade = heatFade(hrs, R);
   if (o.fade > 0) o.col = "color-mix(in srgb," + o.col + " " + Math.round((1 - o.fade) * 100) + "%," + GREY_MIX + ")";
+  if (hrs >= LOSS_H){ o.loss = true; o.title = "Může ubývat"; o.txt = o.sub + " · přes 4 týdny bez zátěže"; o.sub += " · přes 4 týdny bez zátěže"; o.col = "color-mix(in srgb," + LOSS_C + " " + Math.round(56 + 44 * Math.min(1, (hrs - LOSS_H) / 336)) + "%," + GREY_MIX + ")"; }
   return o;
 }
 function recState(g){
@@ -3663,7 +3670,7 @@ function recState(g){
   if (hrs < R) return heat(hrs, R, { k: "amber", ord: 1, pct: pct, title: "Brzy silnější", sub: ago + " · ještě ~" + left + " h" + note, txt: ago + " · brzy silnější (~" + left + " h)" + note });
   if (hrs < R + 72) return heat(hrs, R, { k: "green", ord: 0, pct: 1, title: "V plné síle", sub: ago + " · ideální čas", txt: ago + " · v plné síle, ideální čas na trénink" });
   if (hrs < 14 * 24) return heat(hrs, R, { k: "idle", ord: 0.5, pct: 1, title: "Hladový po zátěži", sub: ago, txt: ago + " · hladový po zátěži" });
-  return heat(hrs, R, { k: "idle", ord: 0.6, pct: 1, title: "Probuď ho", sub: ago, txt: ago + " · dlouho bez zátěže, probuď ho" });
+  return heat(hrs, R, { k: "idle", ord: 0.6, pct: 1, title: "Probuď ho", sub: hrs < LOSS_H ? ago + " · ubývat může asi od " + lossDay(last) : ago, txt: ago + " · dlouho bez zátěže, probuď ho" });
 }
 /* oblasti svalů (nezávislé na kategoriích cviků) */
 var REGIONS = [
@@ -3767,7 +3774,16 @@ function regSchem(ai){
   return box;
 }
 function regTag(x){ var o = phObj(x.ph), c = o.c; return h("em", { class: "rg-tag", style: "color:" + c + ";background:color-mix(in srgb," + c + " 15%,transparent)" }, o.n); }
+function lossHero(sel){
+  var d = recDays(sel), t = recTip(sel.r), bs = [h("button", { type: "button", class: "ri-go", onclick: function(){ openRegInfo({ tab: 5 }); } }, "Co svaly zmenšuje ›")];
+  if (t) bs.unshift(h("button", { type: "button", class: "ri-go", onclick: function(){ closeRec(); if (t.own) jumpToExercise(t.n); else openAdd(t.n, t.g); } }, "Zapojí ho: " + t.n + " ›"));
+  return hk("div", { class: "rg-hero idle loss", style: "--hc:" + LOSS_C }, [
+    h("div", { class: "rg-hh" }, h("span", { class: "rg-ring", style: "--rc:" + LOSS_C + ";--p:100%" }, h("b", null, d), h("small", null, "d")), h("div", { class: "rg-hm" }, h("b", null, sel.r.n), h("em", { class: "rg-tag", style: "color:" + LOSS_C + ";background:color-mix(in srgb," + LOSS_C + " 15%,transparent)" }, "může ubývat"), h("span", null, "Naposledy " + fmtAgo(sel.last)))),
+    h("p", { class: "rg-pt" }, "Ve studiích byl sval po 4 týdnech bez tréninku menší asi o 3 %, po 10 týdnech o 7 až 10 %. Síla klesá pomaleji a obojí se po návratu dá dohnat."),
+    hk("div", null, bs)]);
+}
 function regHero(sel){
+  if (sel.loss) return lossHero(sel);
   var hrs = Math.max(0, (Date.now() - sel.last) / 3.6e6), regen = sel.k === "red" || sel.k === "amber";
   var ring = h("span", { class: "rg-ring", style: "--rc:" + sel.col + ";--p:" + (regen ? Math.round(Math.max(0.03, Math.min(1, sel.left / Math.max(1, sel.R))) * 100) : 100) + "%" },
     regen ? h("b", null, ringTxt(sel.left)[0]) : h("b", null, "✓"), regen ? h("small", null, ringTxt(sel.left)[1]) : null);
@@ -3808,7 +3824,7 @@ function riP(s, cls){
   while ((m = re.exec(s))){
     if (m.index > last) out.push(s.slice(last, m.index));
     var x = RIS[m[1]];
-    if (x) out.push(h("a", { class: "ri-src" + (x[2] === 1 ? " full" : x[2] === 2 ? " part" : ""), href: "https://doi.org/" + x[1], target: "_blank", rel: "noopener" }, x[0]));
+    if (x) out.push(h("a", { class: "ri-src" + (x[2] === 1 ? " full" : x[2] === 2 ? " part" : ""), href: "https://doi.org/" + x[1], target: "_blank", rel: "noopener" }, x[0] + (x[2] ? "" : ", abstrakt")));
     last = re.lastIndex;
   }
   if (last < s.length) out.push(s.slice(last));
@@ -3844,7 +3860,7 @@ var RI_PH = [
     ["Ve zkratce", "Krátká pauza výsledky nesmaže. Objem svalu mizí rychleji než síla a obojí se po návratu dá dohnat."],
     ["Kolik se ztratí", "Po 10 týdnech tréninku a 10 týdnech pauzy klesl průřez stehna o 10 % a bicepsu o 7 %, síla jen o 5 a 4 %. Dalších 10 týdnů tréninku všechno vrátilo nad původní maximum (20 dříve netrénovaných) [[rantila]]. Po 20 týdnech pauzy zůstalo asi 60 % přírůstku síly, přírůstek tloušťky svalu zmizel [[psilander]]. U starších lidí se objem jasně zmenšil až po 31–52 týdnech [[grgic]]."],
     ["Svalová paměť", "Lidé se po pauze často vracejí rychle, proč, se ale neví. Teorie, že ve svalu zůstávají jádra z dřívějška, stojí hlavně na myších. Souhrn lidských studií našel po pauze jader méně [[rahmati]] a přehled Snijders 2020 uzavírá, že u lidí to prokázané není [[snij20]]. V jediné přímé zkoušce rostla dřív trénovaná noha stejně jako netrénovaná [[psilander]]."],
-    ["Barvy na mapě", "Po zhruba 2 měsících bez zátěže se partie vrátí do šedé. Tuhle hranici jsem zvolil já, ze studií neplyne."]
+    ["Barvy na mapě", "Modrá je klid. Když sval 4 týdny nezapojí žádný cvik, zbarví se fialově, protože od té doby ve studiích ubýval. Podrobnosti jsou v záložce Úbytek."]
   ] }
 ];
 var RI_ANA = {
@@ -3933,6 +3949,60 @@ var RIS3 = {
   parr: ["Parr 2014", "10.1371/journal.pone.0088384", 1], lakic: ["Lakićević 2019", "10.3390/jfmk4030041", 1]
 };
 Object.keys(RIS3).forEach(function(k){ RIS[k] = RIS3[k]; });
+var RIS4 = {
+  deload: ["Coleman 2024", "10.7717/peerj.16777", 1], inoue: ["Inoue 2024", "10.3389/fspor.2024.1403215", 1], ogas: ["Ogasawara 2011", "10.1111/j.1475-097X.2011.01031.x", 0],
+  rowe: ["Rowe 2024", "10.1007/s00421-024-05509-z", 1], hakk: ["Häkkinen 2022", "10.52082/jssm.2022.200", 1], halonen: ["Halonen 2024", "10.1111/sms.14739", 0],
+  krogh: ["Krogh-Madsen 2010", "10.1152/japplphysiol.00977.2009", 0], devries: ["Devries 2015", "10.14814/phy2.12493", 1],
+  cuyul: ["Cuyul-Vásquez 2025", "10.3390/jcm14248884", 1], hughes: ["Hughes 2024", "10.1113/EP090434", 1],
+  murphy: ["Murphy 2022", "10.1111/sms.14075", 0], nedel: ["Nedeltcheva 2010", "10.7326/0003-4819-153-7-201010050-00006", 1],
+  parr: ["Parr 2014", "10.1371/journal.pone.0088384", 1], bickel: ["Bickel 2011", "10.1249/MSS.0b013e318207c15d", 0]
+};
+Object.keys(RIS4).forEach(function(k){ RIS[k] = RIS4[k]; });
+var RI_LO = [
+  { t: "Za jak dlouho sval ubývá", sub: "do 3 týdnů skoro nic, pak to jde znát", s: [
+    ["Ve zkratce", "Do 3 týdnů bez posilování se velikost svalu ve studiích skoro nezměnila. Po 4 týdnech už byl sval menší."],
+    ["1 až 3 týdny", "Týden volna uprostřed devítitýdenního plánu růst nohou nezpomalil (39 trénovaných lidí) [[deload]]. Po 2 týdnech pauzy se tloušťka paže změnila jen v jednom ze tří měřených míst, asi o 2 % [[inoue]]. Po 3 týdnech průřez prsou a tricepsu významně neklesl (15 mužů) [[ogas]]."],
+    ["4 až 10 týdnů", "Po 4 týdnech byl průřez ohýbačů lokte asi o 3 % menší, síla zůstala [[rowe]]. Po 5 týdnech ubylo na prsou a tricepsu dohromady asi 6 % a síla na benchi klesla o 7 až 8 % (23 žen) [[hakk]]. Po 10 týdnech byl menší kvadriceps o 10 % a biceps o 7 % [[rantila]]."],
+    ["Ještě déle", "Po 20 týdnech pauzy zmizel celý přírůstek tloušťky z 10 týdnů tréninku. Ze síly zůstalo asi 60 % [[psilander]]."],
+    ["Co s tím", "Dovolená ani dva týdny nemoci ti svaly nevezmou. Když víš, že pauza bude delší než 3 týdny, zařaď aspoň krátký trénink."]
+  ] },
+  { t: "Kolik stačí na udržení", sub: "zlomek běžné dávky, po šedesátce víc", s: [
+    ["Ve zkratce", "Udržet sval je mnohem lehčí než ho vybudovat."],
+    ["Co ukazují studie", "Po 16 týdnech tréninku stačila lidem mezi 20 a 35 lety třetina i devítina původní dávky, aby si velikost svalu udrželi dalších 32 týdnů. Lidem mezi 60 a 75 lety nestačila ani třetina [[bickel]]."],
+    ["Úplná pauza ve vyšším věku", "Metaanalýza 6 studií: po 12–24 týdnech nebyl úbytek průkazný, po 31–52 týdnech ano [[grgic]]."]
+  ] },
+  { t: "Málo pohybu", sub: "sezení, ležení, sádra", s: [
+    ["Ve zkratce", "Nejrychleji mizí sval, který vůbec nepoužíváš."],
+    ["Málo kroků", "Deset mladých mužů snížilo kroky z 10 500 na 1 300 denně. Za 2 týdny jim ubylo libové hmoty na nohou, na rukou a trupu ne [[krogh]]. U 30 mužů kolem sedmdesátky ubylo za stejnou dobu v noze asi 1,3 %. Druhá noha, kterou třikrát týdně lehce posilovali, naopak mírně přibrala [[devries]]."],
+    ["Sádra a ortéza", "Znehybněná ruka ztratila za 3 týdny průměrně 3,4 % svalu, samotná paže 5 %. Jistota těchto čísel je podle autorů velmi nízká [[cuyul]]. Bílkoviny navíc úbytek při znehybnění nezastavily [[hughes]]."],
+    ["Co s tím", "I bez posilovny choď. A když je jedna končetina mimo provoz, zbytek těla trénovat můžeš, pokud s tím lékař souhlasí."]
+  ] },
+  { t: "Přísná dieta", sub: "velký deficit růst zastaví", s: [
+    ["Ve zkratce", "Při hubnutí chrání svaly posilování, dost bílkovin a mírné tempo."],
+    ["Co ukazují studie", "Metaanalýza: kdo posiloval v deficitu, přibral méně libové hmoty než ten, kdo jedl dost. Síla rostla podobně. Deficit kolem 500 kcal denně přírůstek v průměru smazal a autoři radí ho nepřekračovat [[murphy]]."],
+    ["Bílkoviny", "Přínos se zastavuje kolem 1,6 g na kilo a den, u někoho až výš [[morton]]."]
+  ] },
+  { t: "Málo spánku", sub: "při dietě ztratíš víc než tuk", s: [
+    ["Ve zkratce", "Krátký spánek při hubnutí zvýší ztrátu beztukové hmoty."],
+    ["Co ukazují studie", "Deset lidí s nadváhou drželo 2 týdny stejnou dietu. S 8,5 h v posteli ztratili 1,5 kg beztukové hmoty, s 5,5 h 2,4 kg [[nedel]]. Po jedné probdělé noci klesla tvorba svalových bílkovin o 18 % (13 lidí) [[lamon]]."],
+    ["Pozor", "Beztuková hmota není jen sval, patří do ní i voda. A jedna špatná noc neznamená, že sval zmizí."]
+  ] },
+  { t: "Alkohol po tréninku", sub: "brzdí stavbu svalu", s: [
+    ["Ve zkratce", "Velká dávka alkoholu po tréninku stavbu svalu sníží, i když si dáš protein."],
+    ["Co ukazují studie", "Osm aktivních mužů vypilo po tréninku asi 12 drinků. Tvorba svalových bílkovin byla i s proteinem o 24 % nižší než bez alkoholu [[parr]]."],
+    ["Co nevíme", "Šlo o jednu velkou dávku a 8 hodin měření. Kolik udělá jedno pivo, studie neřešila."]
+  ] },
+  { t: "Jak se sval vrátí", sub: "pauza se dá dohnat", s: [
+    ["Ve zkratce", "Po návratu jde sval nahoru rychle, desetitýdenní pauza se v konečném výsledku neprojevila."],
+    ["Co ukazují studie", "Jedna skupina cvičila 20 týdnů v kuse, druhá měla uprostřed 10 týdnů pauzu. V prvních 5 týdnech po pauze rostly svaly rychleji než u těch, kdo cvičili dál, a na konci byly obě skupiny stejné [[halonen]]."],
+    ["Proč to tak je", "Jisté to není. Víc je v záložce Fáze, položka Klid."]
+  ] },
+  { t: "Kdy se sval zbarví", sub: "fialová po 4 týdnech, mimo škálu", s: [
+    ["Ve zkratce", "Sval zfialoví, až když ho 4 týdny nezapojí žádný cvik, ani jako pomocný."],
+    ["Odkud je hranice", "Po 3 týdnech úbytek studie nenašla [[ogas]], po 4 týdnech už ho jiná naměřila [[rowe]]. Je to průměr skupin, u tebe to může být jinak."],
+    ["Omezení", "Studie měřily hlavně paže, prsa a stehna, často u lidí, kteří začali cvičit teprve před pár týdny. Pro ostatní svaly používám stejnou hranici."]
+  ] }
+];
 var RI_RC = [
   { t: "Spánek", sub: "málo spánku brzdí stavbu svalu i výkon", s: [
     ["Ve zkratce", "Nejlevnější regenerace, jakou máš. Studie se shodují, že málo spánku škodí."],
@@ -4085,7 +4155,7 @@ function openRegInfo(o){
   track("info_regenerace");
   o = o || {}; riClose();
   var tab = o.tab || 0, rid = o.rid || null;
-  var names = ["Fáze", "Šlachy", "Růst", "Doplňky", "Zotavení"], tabs = [], panels = [];
+  var names = ["Fáze", "Šlachy", "Růst", "Doplňky", "Zotavení", "Úbytek"], tabs = [], panels = [];
   var phCol = RG_PH.map(function(p){ return p.c; }).concat([RG_PAUSE.c]);
   var accPh, tl = h("div", { class: "ri-tl" }), sgs = [];
   accPh = riAcc(RI_PH, phCol, rid, function(cur){ sgs.forEach(function(b, j){ b.classList.toggle("on", j === cur); }); });
@@ -4098,19 +4168,21 @@ function openRegInfo(o){
   var accGr = riAcc(RI_GR, ["#22c55e", "#84cc16", "#10b981", "#06b6d4", "#94a3b8"], rid);
   var accRc = riAcc(RI_RC, ["#6366f1", "#0ea5e9", "#f97316", "#14b8a6", "#94a3b8", "#ef4444", "#a855f7", "#22c55e"], rid);
   var accSu = riAcc(RI_SU, ["#22c55e", "#84cc16", "#f59e0b", "#f59e0b", "#f97316", "#f59e0b", "#f59e0b", "#94a3b8", "#ef4444", "#6366f1"], rid);
+  var accLo = riAcc(RI_LO, ["#9152c4", "#22c55e", "#f97316", "#f59e0b", "#6366f1", "#ef4444", "#14b8a6", "#9152c4"], rid);
   function kv(t, s){ return h("div", { class: "ri-kv" }, h("b", null, t), s); }
   panels.push(h("div", null, kv("V kostce", "Únava, stavba, návrat síly, sval zotavený a pak klid. Klepni na fázi. Hranice mezi nimi jsou zobecnění, u tebe se můžou lišit."), tl, accPh.el));
-  panels.push(h("div", null, kv("V kostce", "Šlacha sílí pomaleji než sval a potřebuje těžkou zátěž, samotné protahování nestačí."), accTe.el));
+  panels.push(h("div", null, kv("V kostce", "Šlacha potřebuje těžkou zátěž a týdny až měsíce času, samotné protahování nestačí."), accTe.el));
   panels.push(h("div", null, kv("V kostce", "Dost sérií, blízko k selhání, dost bílkovin a čas. Víc v tom není."), accGr.el));
   panels.push(h("div", null, kv("V kostce", "Smysl má hlavně kreatin a trochu kofein. U zbytku je přínos malý nebo nejistý."), accSu.el));
   panels.push(h("div", null, kv("V kostce", "Nejvíc udělá spánek a jídlo. Masáž, válec nebo sauna uleví, ale stavbu svalu nezrychlí."), accRc.el));
+  panels.push(h("div", null, kv("V kostce", "Do 3 týdnů pauzy se skoro nic neděje, od 4. týdne sval ubývá. Rychleji mizí při nehybnosti, přísné dietě a málu spánku."), accLo.el));
   var body = h("div", { class: "ri-body" });
-  function show(t){ riTab = t; tabs.forEach(function(b, j){ b.classList.toggle("on", j === t); b.setAttribute("aria-selected", j === t ? "true" : "false"); }); panels.forEach(function(p, j){ p.hidden = j !== t; }); }
+  function show(t){ riTab = t; tabs.forEach(function(b, j){ b.classList.toggle("on", j === t); b.setAttribute("aria-selected", j === t ? "true" : "false"); if (j === t && b.parentNode) b.parentNode.scrollLeft = Math.max(0, b.offsetLeft - 60); }); panels.forEach(function(p, j){ p.hidden = j !== t; }); }
   names.forEach(function(n, i){ tabs.push(h("button", { type: "button", class: "ri-tab", role: "tab", onclick: function(){ show(i); } }, n)); });
   panels.forEach(function(p){ body.appendChild(p); });
   var top = h("div", { class: "ri-top" }, h("div", { class: "ri-h" }, h("h2", null, "Svaly, zotavení a doplňky"), h("button", { type: "button", class: "ri-x", "aria-label": "Zavřít", onclick: riClose }, "×")), h.apply(null, ["div", { class: "ri-tabs", role: "tablist" }].concat(tabs)));
   var card = h("div", { class: "ovl-card ri-card" }, top, body,
-    h("p", { class: "ri-note" }, "Zdroje jsou z PubMedu, odkaz vede na DOI. U každého článku jsem četl plné znění (metody, výsledky, omezení), ne jen abstrakt. Není to lékařská rada."),
+    h("p", { class: "ri-note" }, "Zdroje jsou z PubMedu, odkaz vede na DOI. Četl jsem plné znění (metody, výsledky, omezení). Kde jsem měl jen shrnutí, je u zdroje napsáno „abstrakt“. Není to lékařská rada."),
     h("button", { type: "button", class: "btn", onclick: riClose }, "Hotovo"));
   var ov = h("div", { class: "ovl", id: "reginfo" }, card);
   ov.addEventListener("click", function(e){ if (e.target === ov) riClose(); });
@@ -4128,7 +4200,7 @@ function stateFrom(last, R, fail){
   if (hrs < R) return heat(hrs, R, { k: "amber", ord: 1, pct: pct, left: left, title: "Brzy silnější", sub: ago + " · ještě ~" + left + " h" + note, txt: ago + " · brzy silnější (~" + left + " h)" + note });
   if (hrs < R + 72) return heat(hrs, R, { k: "green", ord: 0, pct: 1, left: 0, title: "V plné síle", sub: ago + " · ideální čas", txt: ago + " · v plné síle, ideální čas na trénink" });
   if (hrs < 14 * 24) return heat(hrs, R, { k: "idle", ord: 0.5, pct: 1, left: 0, title: "Hladový po zátěži", sub: ago, txt: ago + " · hladový po zátěži" });
-  return heat(hrs, R, { k: "idle", ord: 0.6, pct: 1, left: 0, title: "Probuď ho", sub: ago, txt: ago + " · dlouho bez zátěže, probuď ho" });
+  return heat(hrs, R, { k: "idle", ord: 0.6, pct: 1, left: 0, title: "Probuď ho", sub: hrs < LOSS_H ? ago + " · ubývat může asi od " + lossDay(last) : ago, txt: ago + " · dlouho bez zátěže, probuď ho" });
 }
 function regEvents(){
   var seen = {}, ev = [];
@@ -4297,9 +4369,9 @@ function recTrained(st){
 function recRegen(tr){ return tr.filter(function(x){ return x.left > 0 && (x.k === "red" || x.k === "amber"); }).sort(function(a, b){ return a.left - b.left; }); }
 function recSumm(tr, rg){
   if (!tr.length) return "zatím bez záznamů";
-  if (!rg.length) return "všechny svaly v plné síle";
-  var ok = tr.length - rg.length;
-  return (ok ? ok + " v plné síle, " : "") + rg.length + " " + pl(rg.length, "regeneruje", "regenerují", "regeneruje");
+  if (!rg.length && !tr.some(function(x){ return x.loss; })) return "všechny svaly v plné síle";
+  var ls = tr.filter(function(x){ return x.loss; }).length, ok = tr.length - rg.length - ls;
+  return (ls ? ls + " " + pl(ls, "může", "můžou", "může") + " ubývat, " : "") + (ok ? ok + " v plné síle, " : "") + rg.length + " " + pl(rg.length, "regeneruje", "regenerují", "regeneruje");
 }
 function recHeat(){
   return hk("div", { class: "rg-heat" }, [
@@ -4310,6 +4382,7 @@ function recStage(st, onPick, big){
   var f = regionFig("front", st, !big, onPick), b = regionFig("back", st, !big, onPick);
   var figs = h("div", { class: "rg-figs" }, h("figure", null, f), h("figure", null, b)), view = h("div", { class: "rg-view" }, figs), heat = recHeat();
   var el = h("div", { class: "rg-stage" + (big ? " big" : "") }, view, heat);
+  if (MUSCLES.some(function(m){ return st[m.id] && st[m.id].loss; })) el.appendChild(h("p", { class: "rg-lk" }, h("i", { "aria-hidden": "true" }), "přes 4 týdny bez zátěže, sval může ubývat"));
   el._f = { front: f, back: b }; el._figs = figs; el._view = view; el._heat = heat;
   return el;
 }
@@ -4445,7 +4518,7 @@ function recTiles(list, rdy, st){
     var ld = new Date(g.m[0].last);
     crops.push(svg);
     grid.appendChild(h("button", { type: "button", class: "rk-t" + (g.fit ? " fit" : "") + (gs.length % 2 && !i ? " wide" : "") + (g.m.some(function(x){ return recIsSel(x.r); }) ? " sel" : ""), style: "--hc:" + g.m[0].col, onclick: function(){ recPick(one || !all ? g.m[0].r.id : g.g, null, true); } },
-      svg, g.fit ? h("em", null, "ideální čas") : null,
+      svg, g.fit ? h("em", null, "ideální čas") : g.m.some(function(x){ return x.loss; }) ? h("em", { class: "ls" }, "může ubývat") : null,
       h("span", { class: "rk-b" }, h("b", null, one ? g.m[0].r.n : REG_BY[g.g].n), h("strong", null, a ? (b < a ? b + "–" + a : a) + "\u00a0d" : "dnes")),
       h("small", null, one ? "naposledy " + ld.getDate() + ".\u00a0" + (ld.getMonth() + 1) + "." : g.m.map(function(x){ return MUS_SH[x.r.id] || x.r.n.toLowerCase(); }).join(", "))));
   });
@@ -4457,8 +4530,8 @@ function recMerge(a, key){ var o = []; a.forEach(function(x){ var k = key(x), l 
 /* cvik, který nedotčený sval zapojí: nejdřív z vlastních, pak z nabídky */
 function recTip(r){
   function hit(e, k){ return e && e[k].some(function(c){ return r.c.indexOf(c) >= 0; }); }
-  var own = S.ex.filter(function(n){ return hit(findEntry(n), "p"); })[0]; if (own) return { n: own, own: true };
-  var e = DB.filter(function(x){ return x.p.length < 3 && hit(x, "p"); }).sort(function(a, b){ return (r.c.indexOf(a.p[0]) < 0) - (r.c.indexOf(b.p[0]) < 0) || a.p.length - b.p.length; })[0] || DB.filter(function(x){ return hit(x, "p"); })[0];
+  var own = S.ex.filter(function(n){ return !isCardio(n) && hit(findEntry(n), "p"); })[0]; if (own) return { n: own, own: true };
+  var e = DB.filter(function(x){ return x.g !== "Kardio" && x.p.length < 3 && hit(x, "p"); }).sort(function(a, b){ return (r.c.indexOf(a.p[0]) < 0) - (r.c.indexOf(b.p[0]) < 0) || a.p.length - b.p.length; })[0] || DB.filter(function(x){ return hit(x, "p"); })[0];
   return e ? { n: e.n, g: e.g } : null;
 }
 function paintRecSheet(){
@@ -4501,7 +4574,7 @@ function paintRecSheet(){
   }
   u.foot.appendChild(h("button", { class: "ri-open", type: "button", onclick: function(){ openRegInfo({ tab: 0 }); } },
     h.apply(null, ["i", null].concat(RG_PH.map(function(p){ return h("s", { style: "background:" + p.c }); }))),
-    h("span", null, "Fáze, zotavení, šlachy a doplňky", h("small", null, "Co se ve svalu děje, co zotavení pomáhá a co mu škodí")), h("b", null, "›")));
+    h("span", null, "Fáze, zotavení, úbytek a doplňky", h("small", null, "Co se ve svalu děje, co mu pomáhá a co ho zmenšuje")), h("b", null, "›")));
   if (tr.length){
     u.foot.appendChild(h("button", { class: "link", type: "button", style: "margin-top:12px", onclick: function(){ S.recOpen = !S.recOpen; save(); paintRecSheet(); } }, S.recOpen ? "Skrýt výpočet" : "Jak aplikace počítá"));
     if (S.recOpen) u.foot.appendChild(regCalc(tr));
@@ -6323,7 +6396,7 @@ function demoBox(name, o){
   var pb = t3btn(run ? "pause" : "play", run ? "Pozastavit ukázku" : "Spustit ukázku", function(b){ run = !run; dirty = true; t3ic(b, run ? "pause" : "play"); b.setAttribute("aria-label", run ? "Pozastavit ukázku" : "Spustit ukázku"); });
   var tb = t3btn("turn", "Ukázat z druhé strany", function(){ if (!own){ own = true; yt = yaw; } yt += 180; dirty = true; });
   if (hint) box.appendChild(hint);
-  t3load(sex).then(function(b){ if (me.dead) return; demo = new T3.Demo(b.rig, d); sc = new TGL.Scene(); if (d.e) d.e(sc, d); pts = demo.pts(sc); box.appendChild(hk("div", { class: "t3-bs" }, [tb, pb])); me.box = box; requestAnimationFrame(tick); }).catch(function(){ fall(); });
+  t3load(sex).then(function(b){ if (me.dead) return; demo = new T3.Demo(b.rig, d); sc = new TGL.Scene(); if (d.e) d.e(sc, d); pts = demo.pts(sc); box.appendChild(hk("div", { class: "t3-bs" }, [tb, pb])); if (hint) setTimeout(function(){ if (hint) hint.classList.add("off"); }, 5000); me.box = box; requestAnimationFrame(tick); }).catch(function(){ fall(); });
   return box;
 }
 /* ===/DEMO=== */
