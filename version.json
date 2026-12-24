@@ -1,10 +1,10 @@
 {
- "ver": "5.1",
+ "ver": "5.2",
  "changes": [
-  "Regenerace svalů ví i o úbytku: v záložce Úbytek najdeš, co svaly zmenšuje, za jak dlouho a kolik stačí na udržení, vše ze studií",
-  "Sval, který 4 týdny nezapojí žádný cvik, se na postavě zbarví fialově. Ve škále regenerace fialová není",
-  "Ukázky cviků jsou nově ve 3D: postava se svaly, náčiním a pohybem u všech 193 cviků",
-  "Barevně vidíš, co cvik zapojuje: sytě hlavní svaly, světleji ty, které pomáhají",
-  "Ukázkou otáčíš prstem, šipkou ji obrátíš na druhou stranu"
+  "3D postava v ukázkách má detailní svaly: vidíš průběh vláken, šlachy i hranice jednotlivých svalů",
+  "Lupa v ukázce přiblíží svaly, na které cvik míří",
+  "Barvy na 3D postavě teď přesně odpovídají postavě se svaly u cviku",
+  "U 60 cviků jsem otočil výchozí pohled, aby byly hlavní svaly vidět hned",
+  "Záložka Úbytek se opírá o novější studie a přehledy"
  ]
 }
