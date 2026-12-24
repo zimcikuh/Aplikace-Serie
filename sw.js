@@ -1,6 +1,7 @@
 /* Série – service worker. Každá verze appky má vlastní paměť; nová verze čeká, až uživatel klepne na Aktualizovat. */
-const V = "serie-4.9-46fe663c";
+const V = "serie-5.0-ad3580df";
 const PC = "serie-pauza";
+const TC = "serie-telo-1";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./badge-96.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
@@ -72,13 +73,21 @@ self.addEventListener("notificationclick", (e) => {
   })());
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && k !== PC).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && k !== PC && k !== TC).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
   /* verze a nastavení vždy čerstvé z internetu */
   if (/\/(version|config)\.json$/.test(u.pathname)) return;
+  if (/\/telo-[mf]-\d+\.bin$/.test(u.pathname)) {
+    e.respondWith((async () => {
+      const c = await caches.open(TC), hit = await c.match(e.request, { ignoreSearch: true }); if (hit) return hit;
+      const r = await fetch(e.request); if (r.ok) c.put(e.request, r.clone()).catch(() => {});
+      return r;
+    })());
+    return;
+  }
   if (e.request.mode === "navigate" && !/\/[^\/]+\.html$/.test(u.pathname.replace(/\/index\.html$/, "/"))) {
     e.respondWith(caches.open(V).then((c) => c.match("./index.html")).then((hit) => hit || fetch(e.request)));
     return;

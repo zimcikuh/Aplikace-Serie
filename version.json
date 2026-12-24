@@ -1,11 +1,9 @@
 {
- "ver": "4.9",
+ "ver": "5.0",
  "changes": [
-  "Nastavení cviku je rozdělené na dvě karty. Ozubené kolo je pro techniku: čísla ze stroje, pauza, závaží, poznámka",
-  "Klepnutím na Dnešní cíl uvidíš, proč je zrovna takový a kdy přidat váhu, a upravíš si opakování i série",
-  "Podržením cviku otevřeš přehlednou nabídku: kladky, nastavení, odstranění. To samé je i pod ozubeným kolem v cviku",
-  "Pod hledáním je každý den jeden tip, klepnutím ukáže další",
-  "Deník tréninků: nový název sekce a vedle něj počet cviků",
-  "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání"
+  "Ukázky cviků jsou nově ve 3D: skutečná postava se svaly, náčiním a pohybem u všech 193 cviků",
+  "Barevně vidíš, co cvik zapojuje: sytě hlavní svaly, světleji ty, které pomáhají",
+  "Ukázkou otáčíš prstem, šipkou ji obrátíš na druhou stranu, dá se i zastavit",
+  "Podobné cviky mají vlastní ukázku: sumo tah, trap bar, Arnold press, stroje i Smith"
  ]
 }
