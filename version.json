@@ -1,12 +1,12 @@
 {
- "ver": "4.6",
+ "ver": "4.7",
  "changes": [
+  "Podržením cviku otevřeš přehlednou nabídku: kladky, nastavení, odstranění. To samé je i pod ozubeným kolem v cviku",
+  "Pod hledáním je každý den jeden tip, klepnutím ukáže další",
   "Deník tréninků: nový název sekce a vedle něj počet cviků",
   "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání",
   "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování",
   "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule",
-  "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících",
-  "Trénink ukončený dnes je v seznamu hned",
-  "Historie už není omezená počtem zápisů"
+  "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících"
  ]
 }

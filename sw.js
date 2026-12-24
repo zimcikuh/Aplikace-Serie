@@ -1,5 +1,5 @@
 /* Série – service worker. Každá verze appky má vlastní paměť; nová verze čeká, až uživatel klepne na Aktualizovat. */
-const V = "serie-4.6-0a42bb3c";
+const V = "serie-4.7-febcb070";
 const PC = "serie-pauza";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./badge-96.png"];
 self.addEventListener("install", (e) => {

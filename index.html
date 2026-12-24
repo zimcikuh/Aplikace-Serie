@@ -276,7 +276,7 @@ svg path.nl{stroke:none!important}
 .tipn{display:block;margin-top:4px;font-size:11px;color:var(--mute)}
 @keyframes tipfade{from{opacity:0}to{opacity:1}}@keyframes tipup{from{transform:translateY(26px) scale(.96);opacity:0}to{transform:none;opacity:1}}@keyframes tipdown{to{transform:translateY(20px) scale(.97);opacity:0}}
 @media (prefers-reduced-motion:reduce){.tipov,.tipcard{animation:none!important}}
-.lphint{margin:14px 4px 4px;text-align:center;font-size:11.5px;color:var(--mute)}
+.lphint{display:block;width:100%;max-width:330px;min-height:44px;margin:8px auto 0;padding:8px 6px;text-align:center;font-size:13px;line-height:1.4;color:var(--mute);text-wrap:balance}.lphint b{margin-right:6px;font-weight:650;color:var(--ink)}.lphint span.in{animation:hintIn .25s ease-out}@keyframes hintIn{from{opacity:0}to{opacity:1}}
 .card .head{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .stc{gap:0}
 .pchips{display:flex;gap:5px;overflow-x:auto;margin:6px -2px 0;padding:0 2px 2px;scrollbar-width:none}.pchips::-webkit-scrollbar{display:none}
@@ -1714,6 +1714,13 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .fx{display:flex;align-items:center;height:62px;margin-top:14px;padding-right:7px;border:1px solid var(--line);border-radius:31px;background:var(--card);box-shadow:0 10px 24px -18px rgba(60,40,10,.5)}
 .fx-q{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:13px;padding:0 10px 0 19px;border-radius:31px 0 0 31px;text-align:left;font-size:17px;color:var(--mute)}.fx-q svg{flex:none}.fx-q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fx-p{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink)}.fx-p svg{width:22px;height:22px}.fx-p:active{transform:scale(.93)}
+/* podržení cviku */
+.card:has(>.xh),.card.hold{transition:transform .18s ease-out}.card.hold{transform:scale(.955);transition:transform .42s cubic-bezier(.3,0,.3,1)}.hold-h{margin:2px 0 -2px;font-size:13px;color:var(--mute)}
+.xm{display:flex;align-items:center;gap:13px;width:100%;min-height:64px;padding:9px 4px;text-align:left;border-bottom:1px solid var(--line);color:var(--ink)}.xm:first-of-type{margin-top:8px}.xm.del{border-bottom:0}
+.xm-i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-style:normal;background:color-mix(in srgb,var(--ink) 6%,var(--card))}.xm>span{flex:1;min-width:0}.xm b{display:block;font-size:16px;font-weight:620}.xm small{display:block;margin-top:1px;font-size:13.5px;color:var(--mute)}.xm em{font-style:normal;font-size:20px;color:var(--mute)}
+.xm.del b,.xm.del .xm-i{color:var(--bad)}.xm.del .xm-i{background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.ds-x{display:flex;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ds-x button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--ink)}.ds-x .del{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.card.hold{transition:none;transform:none}.lphint span.in{animation:none}}
 /* odcvičené tréninky */
 .hs{scroll-margin-top:calc(74px + env(safe-area-inset-top))}.hs-sh .hs{scroll-margin-top:66px}.hs.open .hs-top{padding-bottom:12px}
 .hs-b .hs-in{display:flex;gap:16px;align-items:center;padding:12px;border-radius:15px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
@@ -2335,7 +2342,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "4.6", APP_CHANGES = ["Deník tréninků: nový název sekce a vedle něj počet cviků", "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících", "Trénink ukončený dnes je v seznamu hned", "Historie už není omezená počtem zápisů"];
+var APP_VER = "4.7", APP_CHANGES = ["Podržením cviku otevřeš přehlednou nabídku: kladky, nastavení, odstranění. To samé je i pod ozubeným kolem v cviku", "Pod hledáním je každý den jeden tip, klepnutím ukáže další", "Deník tréninků: nový název sekce a vedle něj počet cviků", "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -5541,15 +5548,41 @@ var DB_EN = {}; DB_RAW.forEach(function(r){ DB_EN[r[0]] = r[1].split("|")[0]; })
 /* ---------- podržení cviku: odstranit ---------- */
 var lpFired = 0;
 function attachHold(btn, name){
-  var t = null, x0 = 0, y0 = 0;
-  function stop(){ if (t){ clearTimeout(t); t = null; } }
+  var t = null, tv = null, x0 = 0, y0 = 0;
+  function stop(){ if (t){ clearTimeout(t); t = null; } if (tv){ clearTimeout(tv); tv = null; } (btn.parentNode || btn).classList.remove("hold"); }
+  function fire(){ stop(); lpFired = Date.now(); S.holdN = (S.holdN || 0) + 1; save(); openExMenu(name, 0); holdGuard(document.getElementById("exmenu")); }
   btn.addEventListener("pointerdown", function(e){
     if (e.button > 0) return; x0 = e.clientX; y0 = e.clientY; stop();
-    t = setTimeout(function(){ t = null; lpFired = Date.now(); try { if (navigator.vibrate) navigator.vibrate(18); } catch (er) {} openExMenu(name, 0); }, 550);
+    tv = setTimeout(function(){ tv = null; (btn.parentNode || btn).classList.add("hold"); }, 130);
+    t = setTimeout(function(){ t = null; try { if (navigator.vibrate) navigator.vibrate(18); } catch (er) {} fire(); }, 550);
   });
   btn.addEventListener("pointermove", function(e){ if (t && (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10)) stop(); });
   ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev){ btn.addEventListener(ev, stop); });
-  btn.addEventListener("contextmenu", function(e){ e.preventDefault(); stop(); if (Date.now() - lpFired > 900){ lpFired = Date.now(); openExMenu(name, 0); } });
+  btn.addEventListener("contextmenu", function(e){ e.preventDefault(); stop(); if (Date.now() - lpFired > 900) fire(); });
+}
+/* puštění prstu po podržení není klepnutí: nabídku pod prstem nezavře ani nic nezmáčkne */
+function holdGuard(ov){
+  if (!ov) return; var down = true, up = 0;
+  function rel(){ down = false; up = Date.now(); window.removeEventListener("pointerup", rel, true); window.removeEventListener("pointercancel", rel, true); }
+  window.addEventListener("pointerup", rel, true); window.addEventListener("pointercancel", rel, true);
+  ov.addEventListener("pointerdown", function(){ down = false; up = 0; }, true);
+  ov.addEventListener("click", function(e){ if (down || Date.now() - up < 350){ e.stopPropagation(); e.preventDefault(); } }, true);
+}
+/* kladky dávají smysl u kladek a strojů, ne u činek a vlastní váhy */
+function pulleyOk(name){ if (isCardio(name) || isBW(name)) return false; return mK(name) !== 1 || cableEx(name) || /^[km]?$/.test(kindOf(name) || ""); }
+function machTxt(name){ var r = machRatios(name); return mK(name) !== 1 ? "Teď " + r.r + ":1, váha se přepočítává" : "Když má stroj jiný počet kladek"; }
+var XMI = {
+  mach: '<circle cx="11.5" cy="7.5" r="4.5"/><path d="M7 7.5V17.5M4.5 17.5h5M16 7.5V13"/><rect x="13" y="13" width="6" height="7" rx="1.4"/>',
+  set: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+  del: '<path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2h9.2L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5"/>' };
+function xmRow(ic, t, sub, fn, cls){
+  var i = h("i", { class: "xm-i", "aria-hidden": "true" }); i.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + XMI[ic] + '</svg>';
+  return h("button", { type: "button", class: "xm" + (cls ? " " + cls : ""), onclick: fn }, i, h("span", null, h("b", null, t), h("small", null, sub)), h("em", { "aria-hidden": "true" }, "›"));
+}
+/* spodek nastavení cviku: to samé, co nabízí podržení */
+function setExtra(name){
+  return h("div", { class: "ds-x" }, pulleyOk(name) ? h("button", { type: "button", onclick: function(){ openMach(name); } }, "Kladky") : null,
+    h("button", { type: "button", class: "del", onclick: function(){ openExMenu(name, 1); } }, "Odstranit cvik"));
 }
 function cableEx(name){
   var k = normKey(name);
@@ -5721,8 +5754,9 @@ function openExMenu(name, step, sure){
   var card = h("div", { class: "ovl-card" });
   if (step === 0){
     card.appendChild(h("h2", null, name));
-    if (!isCardio(name) && !isBW(name)) card.appendChild(h("button", { type: "button", class: "btn", onclick: function(){ openMach(name); } }, "Kladky a přepočet váhy" + (mK(name) !== 1 ? " (×" + fmtK(mK(name)) + ")" : "")));
-    card.appendChild(h("button", { type: "button", class: "btn danger", onclick: function(){ openExMenu(name, 1); } }, "Odstranit cvik"));
+    if (pulleyOk(name)) card.appendChild(xmRow("mach", "Kladky a přepočet váhy", machTxt(name), function(){ openMach(name); }));
+    card.appendChild(xmRow("set", "Nastavení cviku", isCardio(name) ? "Partie" : "Partie, krok váhy, stroj, pauza", function(){ closeExMenu(); S.open = name; S.dset = true; prefill(name); save(); render(); }));
+    card.appendChild(xmRow("del", "Odstranit cvik", "Záznamy si můžeš nechat", function(){ openExMenu(name, 1); }, "del"));
     card.appendChild(h("button", { type: "button", class: "btn ghost", onclick: closeExMenu }, "Zrušit"));
   } else if (step === 2){
     card.appendChild(h("h2", null, "Karta pro jiné místo"));
@@ -6412,7 +6446,7 @@ function renderDetail(name){
       h("div", { class: "tgt" }, h("span", null, "Horní hranice opakování"),
         h("button", { type: "button", "aria-label": "Méně", onclick: function(){ S.top[name] = Math.max(5, top - 1); S.exDirty = true; save(); render(); flush(); } }, "−"),
         h("b", null, top + "×"),
-        h("button", { type: "button", "aria-label": "Více", onclick: function(){ S.top[name] = Math.min(30, top + 1); S.exDirty = true; save(); render(); flush(); } }, "+"))));
+        h("button", { type: "button", "aria-label": "Více", onclick: function(){ S.top[name] = Math.min(30, top + 1); S.exDirty = true; save(); render(); flush(); } }, "+")), setExtra(name)));
   }
   if (S.mset[name] && !S.dset){
     var mOpen = S.msOpen === name, parts = S.mset[name].split(/\s*[,;]\s*/).filter(Boolean);
@@ -6661,6 +6695,7 @@ function renderList(){
     var list = by[g], hue = GHUE[g] != null ? GHUE[g] : 200;
     var bd = h("div", { class: "catbody2", style: "--gh:" + hue },
       h("button", { class: "cbh", type: "button", onclick: function(){ S.cat[g] = false; save(); render(); } }, h("b", null, g), h("span", null, list.length + " " + pl(list.length, "cvik", "cviky", "cviků")), h("span", { class: "cbx" }, "sbalit ▴")));
+    if ((S.holdN || 0) < 2) bd.appendChild(h("p", { class: "hold-h" }, "Podrž cvik: " + (list.some(function(n){ return pulleyOk(repOf(n)); }) ? "kladky, nastavení, odstranění" : "nastavení, odstranění")));
     list.forEach(function(n){ bd.appendChild(renderCard(repOf(n))); });
     var un = unownedIn(g), ap = h("span", { class: "ap" }); ap.appendChild(plusIco());
     bd.appendChild(h("button", { class: "cbadd", type: "button", onclick: function(){ openAdd("", g); } }, ap,
@@ -6681,7 +6716,24 @@ function renderList(){
   });
   elList.appendChild(grid);
   elList.appendChild(findBar());
-  if (!fresh) elList.appendChild(h("div", { class: "lphint" }, "Podržením cviku ho můžeš odstranit."));
+  if (!fresh) elList.appendChild(tipLine());
+}
+/* skryté možnosti dotyku; první je podržení a drží se, dokud ho člověk nezkusí */
+var HINTS = ["Otevři partii a podrž prst na cviku. Nastavíš kladky, upravíš ho nebo ho odstraníš.",
+  "V Plánu cvik podrž a přetáhni. Změníš tím pořadí.",
+  "Pauzu mezi sériemi přeskočíš přejetím doleva.",
+  "Trénink ukončíš klepnutím na běžící čas nahoře.",
+  "Štítek v okénku Dnešní cíl přepíná Pohodičku, Trénink a Limit.",
+  "Když cvičíš podle plánu, přejetím do strany přejdeš na další cvik.",
+  "Klepnutím na postavu u cviku ji otočíš.",
+  "Hledat můžeš vlastními slovy, třeba „spodní sval na předloktí“.",
+  "V Plánu klepni na odcvičený trénink. Uvidíš všechny cviky i váhy."];
+function tipLine(){
+  var t = S.hint || (S.hint = { d: S.date, i: 0 });
+  if (t.d !== S.date){ t.d = S.date; t.i = S.holdN ? t.i + 1 : 0; }
+  var tx = h("span", null, HINTS[t.i % HINTS.length]);
+  return h("button", { type: "button", class: "lphint", "aria-label": "Tip. Klepnutím ukážeš další.", onclick: function(){
+    t.i = (t.i + 1) % HINTS.length; save(); tx.textContent = HINTS[t.i]; tx.classList.remove("in"); void tx.offsetWidth; tx.classList.add("in"); } }, h("b", null, "Tip"), tx);
 }
 var TILE_ALL = ["pecS", "pecC", "pecL", "delA", "delL", "delP", "trU", "trM", "sol", "bic", "tri", "rec", "obl", "qua", "lat", "glu", "ham", "gas"];
 var BACK_GROUPS = { "Záda": 1, "Hýždě": 1 };
@@ -7260,7 +7312,7 @@ function renderDetailCardio(name){
   if (S.dset){
     var gs = h("select", { "aria-label": "Svalová partie", onchange: function(e){ setGroup(name, e.target.value); } });
     fillSelect(gs, groupOf(name), "Partie: neurčeno");
-    wrap.appendChild(h("div", { class: "dset" }, h("div", { class: "grpsel" }, h("span", null, "Partie"), gs)));
+    wrap.appendChild(h("div", { class: "dset" }, h("div", { class: "grpsel" }, h("span", null, "Partie"), gs), setExtra(name)));
   }
   var pst = planStrip(name); if (pst) wrap.appendChild(pst);
   var hb = heroBox(name); if (hb) wrap.appendChild(hb);
