@@ -1708,7 +1708,7 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .ad-f{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}.ad-f[hidden]{display:none}.ad-f .btn{width:auto;margin:0;padding:12px 16px}.ad-f small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) :is(.ad-r .pk-mid .ad-has,.pk-tip b){color:hsl(var(--gh) 60% 68%)}}html[data-theme="dark"] :is(.ad-r .pk-mid .ad-has,.pk-tip b){color:hsl(var(--gh) 60% 68%)}
 /* nadpis Deníku */
-.mx-h{flex-wrap:wrap;align-items:center!important;row-gap:12px!important}.mx-t{flex:1;min-width:0}.mx-t h2{display:inline;white-space:nowrap;margin-right:10px!important}.mx-n{white-space:nowrap;font-size:15px;color:var(--mute)}.mx-n b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.mx-h{flex-wrap:wrap;align-items:center!important;row-gap:12px!important}.mx-t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.mx-t h2{white-space:nowrap}.mx-t p{flex:1 1 100%}.mx-n{white-space:nowrap;font-size:15px;color:var(--mute)}.mx-n b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .mx-h .mx-add{padding:10px 16px;font-size:14px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);box-shadow:none}
 /* najít nebo přidat cvik */
 .fx{display:flex;align-items:center;height:62px;margin-top:14px;padding-right:7px;border:1px solid var(--line);border-radius:31px;background:var(--card);box-shadow:0 10px 24px -18px rgba(60,40,10,.5)}
@@ -2335,7 +2335,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "4.5", APP_CHANGES = ["Deník tréninků: nový název sekce a vedle něj počet cviků", "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících", "Trénink ukončený dnes je v seznamu hned", "Historie už není omezená počtem zápisů"];
+var APP_VER = "4.6", APP_CHANGES = ["Deník tréninků: nový název sekce a vedle něj počet cviků", "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících", "Trénink ukončený dnes je v seznamu hned", "Historie už není omezená počtem zápisů"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
