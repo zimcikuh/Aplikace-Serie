@@ -1699,7 +1699,7 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .ad-gt b{font-size:14px;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ad-gt small{font-size:12px;color:var(--mute);padding:0 3px}
 .ad-e{display:flex;flex-wrap:wrap;gap:8px}.ad-e.hscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.ad-e.hscroll::-webkit-scrollbar{display:none}
 .ad-c{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:550}.ad-c i{font-style:normal;font-weight:500;color:var(--mute);margin-left:6px}.ad-c.on{background:var(--ink);border-color:var(--ink);color:var(--card)}.ad-c.on i{color:inherit;opacity:.7}.ad-c.ex{font-weight:500;color:var(--mute);background:var(--bg)}
-.tile.wide{grid-column:1/-1;display:grid;grid-template-columns:calc(50% - 13px) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:2px 14px;padding-bottom:8px}.tile.wide .tfig{grid-row:1/3}.tile.wide .tname{align-self:end}.tile.wide .tst{align-self:start;min-height:0}.tile.addt{grid-column:1/-1;flex-direction:row;justify-content:flex-start;text-align:left;gap:13px;min-height:0;padding:11px 16px;border-radius:18px}.tile.addt .ap{flex:none;width:40px;height:40px}.tile.addt .at{display:block;min-width:0}.tile.addt b{display:block;font-size:16px;line-height:1.25}.tile.addt small{display:block;padding:0;font-size:13px}
+.tile.wide{grid-column:1/-1;display:grid;grid-template-columns:calc(50% - 13px) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:2px 14px;padding-bottom:8px}.tile.wide .tfig{grid-row:1/3}.tile.wide .tname{align-self:end}.tile.wide .tst{align-self:start;min-height:0}.tile.addt{grid-column:1/-1;flex-direction:row-reverse;justify-content:space-between;text-align:left;gap:14px;min-height:0;padding:12px 12px 12px 18px;border:1px solid var(--line);background:var(--card)}.tile.addt .ap{flex:none;width:46px;height:46px;background:var(--acc);color:var(--acc-ink)}.tile.addt .at{display:block;flex:1;min-width:0}.tile.addt b{display:block;font-size:17px;line-height:1.25}.tile.addt small{display:block;margin-top:1px;padding:0;font-size:13.5px}.tile.addt:active .ap{transform:scale(.93)}
 .ad-ef{margin-bottom:6px!important}.ad-n{margin:2px 2px 10px;font-size:14px;color:var(--mute)}
 .ad-m{margin-bottom:12px}.ad-m1{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px 8px 8px;border-radius:18px;background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 11%,var(--card))}.ad-m1 .pk-mini{border-radius:12px;overflow:hidden;background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 10%,var(--card))}.ad-m1 b{display:block;font-size:16px}.ad-m1 small{display:block;font-size:13px;color:var(--mute);line-height:1.35}.ad-m1+.ad-e{margin-top:10px}
 .ad-r{grid-template-columns:52px minmax(0,1fr) 46px}.ad-r .pk-add{width:44px;height:44px;font-size:24px;background:hsl(var(--gh) 55% 40%);color:#fff;border-color:transparent}.ad-r.in .pk-add{background:none;color:var(--ink);border-color:var(--line)}.ad-r .pk-fb{overflow:hidden}.ad-r .pk-mid small{font-size:13px;line-height:1.3}.ad-r .pk-mid .ad-has{color:hsl(var(--gh) 55% 36%);font-weight:650}
@@ -1707,6 +1707,10 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .ad-x{margin-top:16px;padding:14px;border:1.5px dashed var(--line);border-radius:18px}.ad-x>b,.ad-x>small{display:block}.ad-x .pq-i{height:46px;font-size:16px;margin-top:10px}.ad-x>small{margin:12px 0 8px;font-size:13px;color:var(--mute)}.ad-xb{width:100%;min-height:32px;font-size:15px;font-weight:650;color:var(--ink)}.ad-x .btn:disabled{opacity:.45}
 .ad-f{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}.ad-f[hidden]{display:none}.ad-f .btn{width:auto;margin:0;padding:12px 16px}.ad-f small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) :is(.ad-r .pk-mid .ad-has,.pk-tip b){color:hsl(var(--gh) 60% 68%)}}html[data-theme="dark"] :is(.ad-r .pk-mid .ad-has,.pk-tip b){color:hsl(var(--gh) 60% 68%)}
+/* nadpis Deníku */
+.mx-h{flex-wrap:wrap;align-items:center!important;row-gap:12px!important}.mx-t{flex:1;min-width:0}.mx-t h2{display:inline;margin-right:10px!important}.mx-n{white-space:nowrap;font-size:15px;color:var(--mute)}.mx-n b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.mx-h .mx-add{padding:10px 16px;font-size:14px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);box-shadow:none}
+.mx-b{flex:0 0 100%;display:flex;gap:3px;height:6px}.mx-b i{min-width:5px;border-radius:3px;background:hsl(var(--gh) 60% 52%)}
 /* odcvičené tréninky */
 .hs{scroll-margin-top:calc(74px + env(safe-area-inset-top))}.hs-sh .hs{scroll-margin-top:66px}.hs.open .hs-top{padding-bottom:12px}
 .hs-b .hs-in{display:flex;gap:16px;align-items:center;padding:12px;border-radius:15px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
@@ -2333,7 +2337,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "4.2", APP_CHANGES = ["Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících", "Trénink ukončený dnes je v seznamu hned", "Historie už není omezená počtem zápisů"];
+var APP_VER = "4.3", APP_CHANGES = ["Deník: sekce se jmenuje Gym deník a ukazuje počet cviků s proužkem v barvách partií", "Deník: řádek Přidat cvik má text vlevo a velké plus vpravo pod palcem", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících", "Trénink ukončený dnes je v seznamu hned", "Historie už není omezená počtem zápisů"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -6664,8 +6668,9 @@ function renderList(){
   }
   var total = dedupeEx(S.ex).length, fresh = !gl.some(function(g){ return g !== "Kardio"; });
   elList.appendChild(h("div", { class: "mx-h" },
-    h("div", null, h("h2", null, "Moje cviky"), h("p", null, fresh ? "Vyber partii a přidej svůj první cvik." : "Jen cviky, které už máš v deníku (" + total + "). Další přidáš přes ＋.")),
-    (function(){ var b = h("button", { class: "mx-add", type: "button", onclick: function(){ openAdd(""); } }); b.appendChild(plusIco()); b.appendChild(document.createTextNode("Nový cvik")); return b; })()));
+    h("div", { class: "mx-t" }, h("h2", null, "Gym deník"), fresh ? h("p", null, "Vyber partii a přidej svůj první cvik.") : h("span", { class: "mx-n" }, h("b", null, String(total)), " " + pl(total, "cvik", "cviky", "cviků"))),
+    (function(){ var b = h("button", { class: "mx-add", type: "button", onclick: function(){ openAdd(""); } }); b.appendChild(document.createTextNode("Přidat cvik")); return b; })(),
+    fresh ? null : hk("div", { class: "mx-b", "aria-hidden": "true" }, gl.map(function(g){ return h("i", { style: "flex:" + by[g].length + ";--gh:" + (GHUE[g] != null ? GHUE[g] : 200) }); }))));
   function bodyOf(g){
     var list = by[g], hue = GHUE[g] != null ? GHUE[g] : 200;
     var bd = h("div", { class: "catbody2", style: "--gh:" + hue },
