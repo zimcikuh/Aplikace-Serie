@@ -1,12 +1,12 @@
 {
- "ver": "4.7",
+ "ver": "4.8",
  "changes": [
+  "Nastavení cviku je nová karta: obrázek ukazuje, kdy ti přidám váhu, a mění se podle toho, co nastavíš",
+  "U každého cviku jde zvlášť nastavit rozsah opakování, počet sérií, pauza a poznámka",
+  "Čísla ze stroje (sedák, opěrka, zarážka) se mění plusem a mínusem a u cviku jsou rovnou vidět",
   "Podržením cviku otevřeš přehlednou nabídku: kladky, nastavení, odstranění. To samé je i pod ozubeným kolem v cviku",
   "Pod hledáním je každý den jeden tip, klepnutím ukáže další",
   "Deník tréninků: nový název sekce a vedle něj počet cviků",
-  "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání",
-  "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování",
-  "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule",
-  "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících"
+  "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání"
  ]
 }

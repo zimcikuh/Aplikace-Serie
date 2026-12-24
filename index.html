@@ -1721,6 +1721,37 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .xm.del b,.xm.del .xm-i{color:var(--bad)}.xm.del .xm-i{background:color-mix(in srgb,var(--bad) 10%,var(--card))}
 .ds-x{display:flex;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ds-x button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--ink)}.ds-x .del{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){.card.hold{transition:none;transform:none}.lphint span.in{animation:none}}
+/* nastavení cviku */
+#xsov{--xa:hsl(var(--gh) 60% 40%);--xt:hsl(var(--gh) 62% 32%)}
+.ovl-card.xs{height:92vh;height:92dvh;max-height:none;padding:0;background:var(--bg);border-radius:26px 26px 0 0;color:var(--ink)}
+.xs-h{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:13px;padding:14px 16px 12px;background:var(--bg)}.xs-h>div{flex:1;min-width:0}.xs-h h2{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}.xs-h small{font-size:14px;color:var(--mute)}
+.xs-h .pk-mini{flex:none;overflow:hidden;border-radius:14px;background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 15%,var(--card))}.xs-h .pk-mini svg{width:46px;height:54px}.xs-h .plsh-x{flex:none;width:42px;height:42px;background:var(--card);border:1px solid var(--line)}
+.xs-bd{display:flex;flex-direction:column;gap:12px;padding:2px 14px calc(28px + env(safe-area-inset-bottom))}.xs-c{padding:15px 16px 16px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.ovl-card .xs-c h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:16px;font-weight:680;letter-spacing:0;text-transform:none;color:var(--ink)}.xs-c h3 small{font-size:13.5px;font-weight:500;color:var(--mute)}
+.xs-hero{background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 9%,var(--card));border-color:color-mix(in srgb,hsl(var(--gh) 60% 45%) 26%,var(--line))}
+.xs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;height:136px}.xs-w{padding-bottom:var(--up)}.xs-w>b{display:block;margin-top:6px;padding-top:6px;border-top:3px solid color-mix(in srgb,var(--xa) 32%,var(--card));font-size:14.5px;font-weight:680;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}.xs-w:first-child>b{border-color:var(--xa);color:var(--xt)}.xs-w:not(:first-child)>b{color:var(--mute)}
+.xs-b{display:flex;align-items:flex-end}.xs-b i{position:relative;flex:1;min-width:0;max-width:22px;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--xa) 20%,var(--card));transform-origin:bottom;animation:xsUp .32s ease-out both}.xs-b{justify-content:center}.xs-b i.on{background:var(--xa)}.xs-b i.cur{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--xa)}
+.xs-b em{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:5px;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);line-height:1}.still .xs-b i{animation:none}@keyframes xsUp{from{transform:scaleY(.1)}to{transform:none}}
+.xs-hero>p{margin:12px 0 14px;font-size:14.5px;line-height:1.45;color:var(--mute);text-wrap:pretty}.xs-hero>p b,.xs-cap b{color:var(--ink);font-weight:650}
+.xs-rr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.xs-rr small{display:block;margin:0 0 5px 4px;font-size:13px;color:var(--mute)}
+.xs-st{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 4px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}.xs-hero .xs-st{background:var(--card)}.xs-st>button{flex:none;width:40px;height:40px;border-radius:12px;font-size:23px;line-height:1;color:var(--xt)}.xs-st>button:active{background:color-mix(in srgb,var(--xa) 18%,transparent)}.xs-st>b{min-width:0;font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.xs-st b small{display:inline;margin:0;font-size:13px;font-weight:500;color:var(--mute)}
+.xs-ch{display:flex;gap:8px;margin:12px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}.xs-ch::-webkit-scrollbar{display:none}.xs-ch.wrap{flex-wrap:wrap;margin:0;padding:0}.xs-ch button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:560;color:var(--ink);white-space:nowrap}.xs-ch button.on{background:var(--xa);border-color:transparent;color:#fff}
+.xs-ch .g{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 11px}.xs-ch .g i{width:10px;height:10px;border-radius:50%;background:hsl(var(--gh) 60% 52%)}.xs-ch .g.on{background:hsl(var(--gh) 60% 40%)}.xs-ch .g.on i{background:#fff}
+.xs-hero .xs-ch{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 0;padding:0}.xs-hero .xs-ch button{padding:0}
+.xs-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.xs-2 .xs-c{position:relative;padding:14px 12px 11px}.xs-2 h3{margin:0 0 14px 3px!important;min-height:34px;align-items:center!important}.xs-pp,.xs-ring{position:absolute;right:13px;top:12px;height:38px;display:flex;align-items:center;gap:4px}.xs-pp i{width:6px;height:26px;border-radius:3px;background:var(--xa)}.xs-pp i:nth-child(n+6){height:16px}
+.xs-au{display:block;width:100%;min-height:26px;margin-top:6px;font-size:13px;color:var(--mute);text-align:center}button.xs-au{font-weight:600;color:var(--xt)}
+.xs-ms{display:grid;grid-template-columns:1fr 1fr;gap:10px}.xs-m{position:relative;padding:9px 0 0}.xs-m>span{display:block;margin:0 34px 6px 4px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xs-mx{position:absolute;right:0;top:0;width:34px;height:34px;font-size:12px;color:var(--mute)}
+.xs-m input,.xs-nw input,.xs-c textarea{width:100%;height:48px;padding:0 14px;border-radius:15px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink)}.xs-c textarea{display:block;height:auto;padding:12px 14px;resize:none;line-height:1.4}.xs-c :is(input,textarea):focus{outline:2px solid var(--xa);outline-offset:-1px}
+.xs-e{margin:-2px 0 0;font-size:14px;line-height:1.4;color:var(--mute)}.xs-nw{display:flex;gap:8px;margin-top:10px}.xs-nw button{flex:none;padding:0 16px;border-radius:15px;background:var(--xa);color:#fff;font-weight:650}
+.xs-l{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin-top:12px;padding:0 2px;border-top:1px solid var(--line);text-align:left;font-size:15px}.xs-l+.xs-l{margin-top:0}.xs-l>span{flex:1}.xs-l b{font-weight:600;color:var(--mute);font-size:14px}.xs-l em{font-style:normal;font-size:20px;color:var(--mute)}.xs-c .xs-l:last-child{margin-bottom:-10px}
+.xs-sw{flex:none;position:relative;width:48px;height:29px;border-radius:15px;background:color-mix(in srgb,var(--ink) 18%,var(--card));transition:background .18s}.xs-sw::after{content:"";position:absolute;left:3px;top:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:transform .18s}.xs-sw.on{background:var(--xa)}.xs-sw.on::after{transform:translateX(19px)}
+.xs-sc{margin:0 -4px}.xs-sc svg{display:block}.xs-cap{margin:4px 0 0;font-size:14.5px;line-height:1.4;color:var(--mute);text-wrap:pretty}.xs-sc+.xs-ch{margin-top:6px}.xs-ch+.xs-rr{margin-top:12px}
+.xs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}.xs-seg button{min-height:40px;border-radius:11px;font-size:14.5px;font-weight:600;color:var(--mute)}.xs-seg .on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.xs-del{min-height:48px;font-size:15px;font-weight:600;color:var(--bad)}
+.xs-ln{display:flex;flex-wrap:wrap;gap:3px 14px;width:100%;margin:-2px 0 11px;padding:10px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:left;font-size:14px;color:var(--mute)}.xs-ln b{color:var(--ink);font-weight:680;font-variant-numeric:tabular-nums}.xs-ln small{flex:1 1 100%;font-size:14px;line-height:1.35;color:var(--ink)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #xsov{--xa:hsl(var(--gh) 52% 46%);--xt:hsl(var(--gh) 70% 72%)}}html[data-theme="dark"] #xsov{--xa:hsl(var(--gh) 52% 46%);--xt:hsl(var(--gh) 70% 72%)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .xs-b i:not(.on){background:color-mix(in srgb,var(--xa) 38%,var(--card))}}html[data-theme="dark"] .xs-b i:not(.on){background:color-mix(in srgb,var(--xa) 38%,var(--card))}
+@media (prefers-reduced-motion:reduce){.xs-b i{animation:none}}
 /* odcvičené tréninky */
 .hs{scroll-margin-top:calc(74px + env(safe-area-inset-top))}.hs-sh .hs{scroll-margin-top:66px}.hs.open .hs-top{padding-bottom:12px}
 .hs-b .hs-in{display:flex;gap:16px;align-items:center;padding:12px;border-radius:15px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
@@ -2342,7 +2373,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "4.7", APP_CHANGES = ["Podržením cviku otevřeš přehlednou nabídku: kladky, nastavení, odstranění. To samé je i pod ozubeným kolem v cviku", "Pod hledáním je každý den jeden tip, klepnutím ukáže další", "Deník tréninků: nový název sekce a vedle něj počet cviků", "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání", "Plán: klepnutím na odcvičený trénink se rozbalí všechny cviky, váhy a opakování", "U každého tréninku je shrnutí: čas, série na partie, zapojené svaly, rekordy a co bylo lepší než minule", "Všechny tréninky od začátku jsou v jednom okně, seřazené po měsících"];
+var APP_VER = "4.8", APP_CHANGES = ["Nastavení cviku je nová karta: obrázek ukazuje, kdy ti přidám váhu, a mění se podle toho, co nastavíš", "U každého cviku jde zvlášť nastavit rozsah opakování, počet sérií, pauza a poznámka", "Čísla ze stroje (sedák, opěrka, zarážka) se mění plusem a mínusem a u cviku jsou rovnou vidět", "Podržením cviku otevřeš přehlednou nabídku: kladky, nastavení, odstranění. To samé je i pod ozubeným kolem v cviku", "Pod hledáním je každý den jeden tip, klepnutím ukáže další", "Deník tréninků: nový název sekce a vedle něj počet cviků", "Jedno pole „Najít nebo přidat cvik“: nahoře ukáže, co už máš a co jsi dal minule, pod tím nabídku k přidání"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -3360,6 +3391,10 @@ function hdrF(){
   if (S.hdrF || !S.grid || !Object.keys(S.grid).length) return Promise.resolve();
   return call("update_values", { spreadsheetId: SHEET_ID, range: TAB_EX + "!F1", values: [["Závaží"]] }).then(function(){ S.hdrF = true; save(); });
 }
+function hdrG(){
+  if (S.hdrG || !S.xs || !Object.keys(S.xs).length) return Promise.resolve();
+  return call("update_values", { spreadsheetId: SHEET_ID, range: TAB_EX + "!G1", values: [["Další nastavení"]] }).then(function(){ S.hdrG = true; save(); });
+}
 function flushLock(fn){
   var ran = false;
   try { if (navigator.locks && navigator.locks.request) return navigator.locks.request("serie_flush", function(){ ran = true; return fn(); }).catch(function(e){ if (ran) throw e; return fn(); }); } catch (e) {}
@@ -3387,10 +3422,10 @@ function flush(){
   }
   if (exWork){
     chain = chain.then(function(){
-      var vals = S.ex.map(function(n){ return [n, groupOf(n), S.top[n] || "", S.bw[n] === true ? 1 : (S.bw[n] === false ? 0 : ""), S.mset[n] || "", gridStr(n)]; });
-      for (var i = 0; i < 40; i++) vals.push(["", "", "", "", "", ""]);
-      return call("update_values", { spreadsheetId: SHEET_ID, range: TAB_EX + "!A2:F" + (S.ex.length + 41), values: vals });
-    }).then(function(){ S.exDirty = false; save(); return hdrF(); });
+      var vals = S.ex.map(function(n){ return [n, groupOf(n), S.top[n] || "", S.bw[n] === true ? 1 : (S.bw[n] === false ? 0 : ""), S.mset[n] || "", gridStr(n), xsStr(n)]; });
+      for (var i = 0; i < 40; i++) vals.push(["", "", "", "", "", "", ""]);
+      return call("update_values", { spreadsheetId: SHEET_ID, range: TAB_EX + "!A2:G" + (S.ex.length + 41), values: vals });
+    }).then(function(){ S.exDirty = false; save(); return hdrF(); }).then(hdrG);
   }
   var failed = false;
   return chain.then(function(){ setNet("ok"); }, function(e){
@@ -3403,16 +3438,17 @@ function flush(){
 }
 function pullExercises(){
   try { if (niceAll()) save(); } catch (e) {}
-  return call("get_values", { spreadsheetId: SHEET_ID, range: TAB_EX + "!A2:F300" }).then(function(p){
+  return call("get_values", { spreadsheetId: SHEET_ID, range: TAB_EX + "!A2:G300" }).then(function(p){
     var vals = (p && p.values) || [];
-    var list = [], grp = {}, tops = {}, bws = {}, msets = {}, grids = {}, fixd = false;
+    var list = [], grp = {}, tops = {}, bws = {}, msets = {}, grids = {}, xss = {}, fixd = false;
     vals.forEach(function(r){
+      var xp = r && xsParse(r[6]); if (xp) xss[xp[0]] = xp[1];
       var n = r && r[0] ? String(r[0]).trim() : "";
       if (n){ var n1 = nice(n); if (n1 !== n){ n = n1; fixd = true; } }
       if (n && list.indexOf(n) < 0){ list.push(n); if (r[4] && String(r[4]).trim()) msets[n] = String(r[4]).trim(); var gd = gridParse(r[5]); if (gd) grids[n] = gd; var g = r[1] ? ng(String(r[1]).trim()) : ""; if (g) grp[n] = g; var tp = num(r[2]); if (tp) tops[n] = tp; var bv = r[3] === undefined ? "" : String(r[3]).trim(); if (bv === "1") bws[n] = true; else if (bv === "0") bws[n] = false; }
     });
     if (!S.exDirty){
-      if (list.length){ S.ex = list; S.grp = grp; S.top = tops; S.bw = bws; S.mset = msets; S.grid = grids; if (fixd) S.exDirty = true; }
+      if (list.length){ S.ex = list; S.grp = grp; S.top = tops; S.bw = bws; S.mset = msets; S.grid = grids; S.xs = xss; if (fixd) S.exDirty = true; }
       else if (S.ex.length){ S.exDirty = true; }
     }
     if (!S.migAdd){ if (!fixGroups()) S.migAdd = true; }
@@ -4474,7 +4510,7 @@ function toggleOpen(name){
 function stepKg(g){ return (g === "Nohy" || g === "Hýždě" || g === "Celé tělo") ? 5 : 2.5; }
 function suggestion(name){
   var hs = hist[name]; if (!hs || !hs.sets.length) return null;
-  var top = S.top[name] || 12, bottom = Math.max(1, top - 4), bw = isBW(name);
+  var top = repHi(name), bottom = repLo(name), bw = isBW(name);
   var kgMax = Math.max.apply(null, hs.sets.map(function(x){ return x.kg; }));
   var work = hs.sets.filter(function(x){ return x.kg === kgMax; });
   var allTop = work.every(function(x){ return x.reps >= top; });
@@ -4539,33 +4575,6 @@ function gridTxt(name){
   var g = gridOf(name); if (g.u > 0) return ({ s: "stoh", p: "kotouče", d: "jednoručky" }[g.t] || "") + (g.t ? " " : "") + "po " + fmtKg(g.u) + " kg";
   return "jednoručky";
 }
-function gridSet(name){
-  var g = gridOf(name), m = S.grid && S.grid[name], box = h("div", { class: "gset" });
-  function put(o){
-    S.grid = S.grid || {}; if (o) S.grid[name] = o; else delete S.grid[name];
-    S.exDirty = true; prefillForce(name); save(); render(); flush();
-  }
-  var sel = h("select", { "aria-label": "Závaží", onchange: function(e){
-    var t = e.target.value, r = gRecs(name), b = kindOf(name);
-    if (t === "a"){ put(null); return; }
-    if (t === "s") put({ t: "s", u: gFits(r, 5) ? 5 : 2.5, o: 5 });
-    else if (t === "p") put({ t: "p", u: 2.5, o: b === "b" ? 20 : b === "e" ? 10 : 0 });
-    else put({ t: "d", u: r.some(function(x){ return x % 1 !== 0; }) ? 2.5 : 2, o: r.some(function(x){ return x % 1 !== 0; }) ? 2.5 : 2 });
-  } }, h("option", { value: "a", selected: !m }, "Automaticky" + (m ? "" : ": " + gridTxt(name))));
-  Object.keys(GRID_T).forEach(function(k){ sel.appendChild(h("option", { value: k, selected: !!(m && m.t === k) }, GRID_T[k])); });
-  box.appendChild(h("div", { class: "grpsel" }, h("span", null, "Závaží"), sel));
-  if (m){
-    var fld = function(lab, key, min){
-      var inp = h("input", { type: "text", inputmode: "decimal", value: fmtKg(m[key]), "aria-label": lab, onfocus: function(e){ try { e.target.select(); } catch (x) {} } });
-      inp.addEventListener("change", function(){ var v = num(inp.value); if (v == null || v < min || v > 100){ inp.value = fmtKg(m[key]); return; } var o = { t: m.t, u: m.u, o: m.o }; o[key] = Math.round(v * 100) / 100; put(o); });
-      return h("label", null, h("span", null, lab), h("div", null, inp, h("em", null, "kg")));
-    };
-    box.appendChild(h("div", { class: "gset-r" }, fld(m.t === "p" ? "Nejmenší přidání (obě strany)" : m.t === "s" ? "Posun na stohu" : "Rozdíl mezi činkami", "u", 0.25), fld(m.t === "p" ? "Prázdná osa nebo stroj" : "Nejlehčí", "o", 0)));
-  }
-  var v = gridVals(name), r = gRecs(name), c = r.length ? r[r.length - 1] : v[Math.min(3, v.length - 1)], i = v.indexOf(gNr(v, c)), a = v.slice(Math.max(0, i - 2), Math.max(0, i - 2) + 5);
-  box.appendChild(h("p", { class: "gset-p" }, "Navrhnu jen váhy jako ", h("b", null, a.map(function(x){ return fmtKg(x); }).join(" · ") + " kg"), "."));
-  return box;
-}
 /* ---------- trenér: rozcvička a cíl každé série ----------
    Vše se počítá přímo v aplikaci z tvé historie, bez Clauda.
    Odhad síly: e1RM = váha × (1 + (opakování + rezerva) / 30), Epley.
@@ -4593,7 +4602,7 @@ function cRnd(w, u){ return Math.round(w / u * 1000) / 1000 === w / u ? w : Math
 function cE(x, rd){ var r = x.rir != null ? Math.min(10, x.rir) : rd; return x.kg > 0 ? x.kg * (1 + (x.reps + r) / 30) : 0; }
 function coachCtx(name){
   var all = (histAll[name] || []).filter(function(x){ return x.sets.length; }), g = groupOf(name);
-  var top = S.top[name] || 12, bottom = Math.max(1, top - 4), u = S.kgStep > 0 ? S.kgStep : 2.5, v = gridEff(name);
+  var top = repHi(name), bottom = repLo(name), u = S.kgStep > 0 ? S.kgStep : 2.5, v = gridEff(name);
   var c = { v: v, has: all.length > 0, days: all.filter(function(x){ return x.date !== S.date; }).length, backW: 0, top: top, bottom: bottom, u: u, g: g, eRef: null, prevW: 0, allTop: false, lastN: 0, lastReps: [], repsOnly: false, gap: 0 };
   if (!c.has) return c;
   var last = all[all.length - 1], ses = all.slice(-3);
@@ -4657,6 +4666,7 @@ function coachState(name){
   if (!c.has && !wd.length) return { cold: true, mode: mk };
   var N = c.has ? Math.max(2, Math.min(5, c.lastN || 3)) : 3;
   N = Math.max(2, Math.min(5, N + P.setD)); if (mk === "h" && c.lastN >= 4) N = Math.min(N, c.lastN);
+  var xn = xsOf(name).n; if (xn) N = Math.max(1, xn + P.setD);
   /* první dva tréninky úplného začátečníka: dvě série a nikdy ne až do selhání */
   var fi = (S.find && S.find[name]) || null, nov = !!(fi && fi.nov) && c.days < 2;
   if (nov){ N = 2; tM = Math.max(2, tM); tL = Math.max(2, tL); }
@@ -5014,7 +5024,7 @@ function logSet(name, fw){
   S.log.push({ id: ++S.seq, date: S.date, start: hhmm(S.start), ex: name, grp: groupOf(name), n: prev.length + 1, reps: reps, kg: kg, kr: kgR, k: kM, rir: inp.rir == null ? null : inp.rir, sent: false, at: now, place: S.place || "", tilt: tilt, w: isW, rec: recF });
   try { if (variantsOf(name).length > 1){ S.lastVar = S.lastVar || {}; S.lastVar[varKey(name)] = name; } } catch (e) {}
   /* po lehké zkušební sérii stačí minuta */
-  var rl = fw ? Math.min(60, S.restLen) : S.restLen;
+  var rl = restOf(name); if (fw) rl = Math.min(60, rl); S.restTot = rl;
   S.restEx = name;
   if (rl > 0){ S.restEnd = now + rl * 1000; S.restBeeped = false; startAlarm(rl * 1000); } else { S.restEnd = null; stopAlarm(); }
   inp.reps = reps; inp.kg = kgR; S.inputs[name] = inp;
@@ -5125,6 +5135,7 @@ function addVariant(name, place){
   if (g) S.grp[nn] = g;
   if (S.bw[name] === true || S.bw[name] === false) S.bw[nn] = S.bw[name];
   if (S.top[name]) S.top[nn] = S.top[name];
+  if (S.xs && S.xs[name]) S.xs[nn] = JSON.parse(JSON.stringify(S.xs[name]));
   if (S.tiltEx && S.tiltEx[name] != null) S.tiltEx[nn] = S.tiltEx[name];
   S.cat = {}; S.cat[g || "Ostatní"] = true;
   S.exDirty = true; save(); render(); flush();
@@ -5143,7 +5154,7 @@ function repOf(n){
   return vs[0];
 }
 function removeExercise(name){
-  S.ex = S.ex.filter(function(x){ return x !== name; }); delete S.grp[name]; delete S.top[name]; delete S.bw[name]; delete S.mset[name]; if (S.grid) delete S.grid[name]; if (S.find) delete S.find[name];
+  S.ex = S.ex.filter(function(x){ return x !== name; }); delete S.grp[name]; delete S.top[name]; delete S.bw[name]; delete S.mset[name]; if (S.grid) delete S.grid[name]; if (S.xs) delete S.xs[name]; if (S.find) delete S.find[name];
   if (S.open === name) S.open = null;
   S.exDirty = true; save(); render(); flush();
 }
@@ -5579,11 +5590,6 @@ function xmRow(ic, t, sub, fn, cls){
   var i = h("i", { class: "xm-i", "aria-hidden": "true" }); i.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + XMI[ic] + '</svg>';
   return h("button", { type: "button", class: "xm" + (cls ? " " + cls : ""), onclick: fn }, i, h("span", null, h("b", null, t), h("small", null, sub)), h("em", { "aria-hidden": "true" }, "›"));
 }
-/* spodek nastavení cviku: to samé, co nabízí podržení */
-function setExtra(name){
-  return h("div", { class: "ds-x" }, pulleyOk(name) ? h("button", { type: "button", onclick: function(){ openMach(name); } }, "Kladky") : null,
-    h("button", { type: "button", class: "del", onclick: function(){ openExMenu(name, 1); } }, "Odstranit cvik"));
-}
 function cableEx(name){
   var k = normKey(name);
   if (/skakaci|jump rope/.test(k)) return false;
@@ -5755,7 +5761,7 @@ function openExMenu(name, step, sure){
   if (step === 0){
     card.appendChild(h("h2", null, name));
     if (pulleyOk(name)) card.appendChild(xmRow("mach", "Kladky a přepočet váhy", machTxt(name), function(){ openMach(name); }));
-    card.appendChild(xmRow("set", "Nastavení cviku", isCardio(name) ? "Partie" : "Partie, krok váhy, stroj, pauza", function(){ closeExMenu(); S.open = name; S.dset = true; prefill(name); save(); render(); }));
+    card.appendChild(xmRow("set", "Nastavení cviku", isCardio(name) ? "Stroj, poznámka, partie" : "Opakování, série, pauza, stroj", function(){ closeExMenu(); openXs(name); }));
     card.appendChild(xmRow("del", "Odstranit cvik", "Záznamy si můžeš nechat", function(){ openExMenu(name, 1); }, "del"));
     card.appendChild(h("button", { type: "button", class: "btn ghost", onclick: closeExMenu }, "Zrušit"));
   } else if (step === 2){
@@ -6415,8 +6421,189 @@ function renderCard(name){
   card.appendChild(btn);
   return card;
 }
+/* ---------- nastavení cviku ----------
+   S.xs[cvik] = { lo: od kolika opakování, n: počet sérií, rest: pauza v sekundách, note: poznámka }; co chybí, řídí se automatikou. */
+function xsOf(n){ return (S.xs && S.xs[n]) || {}; }
+function repHi(n){ return S.top[n] || 12; }
+function repLo(n){ var hi = repHi(n), l = xsOf(n).lo; return l >= 1 ? Math.min(l, hi) : Math.max(1, hi - 4); }
+function restOf(n){ var r = n ? xsOf(n).rest : null; return r == null ? S.restLen : r; }
+function restTot(){ return S.restTot > 0 ? S.restTot : S.restLen; }
+function restTxt(s){ return s > 0 ? mmss(s) : "bez"; }
+/* do Tabulky jako čitelná věta; začíná názvem cviku, takže se nepomíchá, ani když se řádky posunou */
+function xsStr(n){
+  var o = xsOf(n), p = [];
+  if (o.lo) p.push("od " + o.lo + " opakování"); if (o.n) p.push(o.n + " " + pl(o.n, "série", "série", "sérií"));
+  if (o.rest != null) p.push(o.rest > 0 ? "pauza " + mmss(o.rest) : "bez pauzy"); if (o.note) p.push("poznámka: " + o.note);
+  return p.length ? n + " | " + p.join("; ") : "";
+}
+function xsParse(t){
+  t = String(t == null ? "" : t); var i = t.indexOf(" | "); if (i < 1) return null;
+  var o = {}, b = t.slice(i + 3), j = b.indexOf("poznámka: "), m;
+  if (j >= 0){ o.note = b.slice(j + 10).trim(); b = b.slice(0, j); if (!o.note) delete o.note; }
+  if ((m = /od (\d+) opak/.exec(b))) o.lo = +m[1]; if ((m = /(\d+) séri/.exec(b))) o.n = +m[1];
+  if ((m = /pauza (\d+):(\d\d)/.exec(b))) o.rest = +m[1] * 60 + +m[2]; else if (/bez pauzy/.test(b)) o.rest = 0;
+  return Object.keys(o).length ? [nice(t.slice(0, i).trim()), o] : null;
+}
+/* nastavení stroje „sedák 4, zarážka 3z10“ rozložené na jednotlivé dílky */
+function msParse(t){
+  return String(t || "").split(/\s*[,;]\s*/).filter(Boolean).map(function(x){
+    var m = /^(.*?)[\s:]+(\d+(?:[.,]\d+)?)\s*(.*)$/.exec(x); if (m && m[1]) return { k: m[1].trim(), v: num(m[2]), s: m[3].trim() };
+    m = /^([^\s:]+)[\s:]+(.+)$/.exec(x); return m ? { k: m[1], t: m[2] } : { k: x, t: "" };
+  });
+}
+function msCap(k){ return k.charAt(0).toUpperCase() + k.slice(1); }
+function msItem(x){ return x.k + (x.v != null ? " " + fmtKg(x.v) + (x.s ? (/^[a-zá-ž]\d/i.test(x.s) ? "" : " ") + x.s : "") : x.t ? " " + x.t : ""); }
+function msVal(x){ return x.v != null ? fmtKg(x.v) + (x.s ? " " + x.s.replace(/^z(\d)/, "z $1") : "") : x.t || ""; }
+var MS_PRE = { m: ["Sedák", "Opěrka", "Zarážka", "Válec", "Stupačka", "Rozsah"], k: ["Výška kladky", "Sedák", "Opěrka stehen", "Nástavec"], b: ["Stojan", "Pojistky", "Šířka úchopu"], d: ["Lavice"], v: ["Guma", "Výška"], c: ["Sedlo", "Řídítka", "Odpor"] };
+var XS = null, xsT = null;
+function xsLater(){ save(); clearTimeout(xsT); xsT = setTimeout(xsNow, 450); }
+function xsNow(){ clearTimeout(xsT); xsT = null; render(); if (S.exDirty) flush(); }
+function xsPut(k, v){
+  var n = XS.n; S.xs = S.xs || {}; var o = S.xs[n] || (S.xs[n] = {}); if (v == null || v === "") delete o[k]; else o[k] = v; if (!Object.keys(o).length) delete S.xs[n];
+  S.exDirty = true;
+}
+function xsGoal(){ if (!isCardio(XS.n)) try { prefillForce(XS.n); } catch (e) {} xsLater(); xsPaint(); }
+function xsRange(lo, hi){
+  hi = Math.max(1, Math.min(30, hi)); lo = Math.max(1, Math.min(hi, lo));
+  if (hi === 12) delete S.top[XS.n]; else S.top[XS.n] = hi; xsPut("lo", lo === Math.max(1, hi - 4) ? null : lo); xsGoal();
+}
+function xsStep(label, val, dec, inc, cls){
+  return h("div", { class: "xs-st" + (cls ? " " + cls : "") }, h("button", { type: "button", "aria-label": label + ": méně", onclick: dec }, "−"), val, h("button", { type: "button", "aria-label": label + ": více", onclick: inc }, "+"));
+}
+/* kde teď jsem a co přijde: tři váhy, v každé opakování od spodní po horní hranici */
+function xsStairs(){
+  var n = XS.n, lo = repLo(n), hi = repHi(n), c = coachCtx(n), bw = isBW(n), w = [c.has ? Math.max(0, c.prevW) : null], i, lab;
+  for (i = 1; i < 3; i++) w.push(w[0] == null ? null : gridProg(c.v, w[i - 1], c.g, c.u));
+  lab = w[0] == null ? ["první váha", "o krok víc", "zas o krok"] : w.map(function(x){ return bw ? (x > 0 ? "+" + fmtKg(x) + " kg" : "tělo") : kgTxt(n, x); });
+  var now = 0; if (c.has){ now = Math.min.apply(null, (histAll[n] || []).filter(function(x){ return x.sets.length; }).slice(-1)[0].sets.filter(function(x){ return Math.max(0, x.kg) === w[0]; }).map(function(x){ return x.reps; })); if (!isFinite(now)) now = 0; }
+  var g = h("div", { class: "xs-g", "aria-hidden": "true" }), cnt = hi - lo + 1;
+  w.forEach(function(x, s){
+    var bars = h("div", { class: "xs-b", style: "gap:" + (cnt > 14 ? 1 : cnt > 9 ? 2 : 3) + "px" });
+    for (var r = lo; r <= hi; r++){
+      var on = !s && now >= r, cur = !s && now >= lo && r === Math.min(hi, now);
+      bars.appendChild(h("i", { class: (on ? "on" : "") + (cur ? " cur" : ""), style: "height:" + Math.round(26 + 34 * (cnt > 1 ? (r - lo) / (cnt - 1) : 1)) + "px;animation-delay:" + ((s * cnt + r - lo) * 14) + "ms" }, (r === lo || r === hi) && !(cnt < 2 && r !== hi) ? h("em", null, String(r)) : null));
+    }
+    g.appendChild(h("div", { class: "xs-w", style: "--up:" + (s * 15) + "px" }, bars, h("b", null, lab[s])));
+  });
+  var nx = w[0] == null ? "o krok vyšší váhu" : bw && !(w[0] > 0) ? "přidat " + fmtKg(w[1]) + " kg zátěže" : w[1] > w[0] ? lab[1] : "";
+  var t = nx ? ["Až dáš ve všech sériích ", h("b", null, String(hi)), ", navrhnu ", h("b", null, nx), " a začneš kolem ", h("b", null, String(lo)), "."] : ["Až dáš ve všech sériích ", h("b", null, String(hi)), ", přidáš opakování. Těžší váha tu už není."];
+  if (now > 0 && c.allTop && nx && CPAR[coachMode()].prog) t = ["Ve všech sériích už máš ", h("b", null, String(hi)), ". Příště navrhnu ", h("b", null, nx), " a začneš kolem ", h("b", null, String(lo)), "."];
+  else if (now > 0) t.unshift("Teď jsi na ", h("b", null, String(now)), ". ");
+  if (coachMode() === "o") t = ["Dnes máš režim Vlastní, takže cíl nenavrhuji. V ostatních režimech přidám váhu, až dáš ve všech sériích ", h("b", null, String(hi)), "."];
+  return h("div", { class: "xs-c xs-hero" }, h("h3", null, "Kdy přidat váhu"), g, hk("p", null, t),
+    h("div", { class: "xs-rr" },
+      h("div", null, h("small", null, "Od"), xsStep("Od", h("b", null, String(lo)), function(){ xsRange(lo - 1, hi); }, function(){ xsRange(lo + 1, Math.max(hi, lo + 1)); })),
+      h("div", null, h("small", null, "Do"), xsStep("Do", h("b", null, String(hi)), function(){ xsRange(Math.min(lo, hi - 1), hi - 1); }, function(){ xsRange(xsOf(n).lo ? lo : Math.max(1, hi - 3), hi + 1); }))),
+    hk("div", { class: "xs-ch", role: "group", "aria-label": "Rozsah opakování" }, [[4, 6], [6, 8], [8, 12], [12, 15], [15, 20]].map(function(q){ var on = q[0] === lo && q[1] === hi; return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ xsRange(q[0], q[1]); } }, q[0] + "–" + q[1]); })));
+}
+function xsAuto(on, auto, back){ return on ? h("button", { type: "button", class: "xs-au", onclick: back }, "↺ " + auto) : h("small", { class: "xs-au" }, auto); }
+function xsSets(){
+  var n = XS.n, o = xsOf(n), au = Math.max(2, Math.min(5, coachCtx(n).lastN || 3)), v = o.n || au, d = h("div", { class: "xs-pp", "aria-hidden": "true" });
+  for (var i = 0; i < v; i++) d.appendChild(h("i"));
+  return h("div", { class: "xs-c" }, h("h3", null, "Série"), d, xsStep("Série", h("b", null, String(v)), function(){ xsPut("n", Math.max(1, v - 1)); xsGoal(); }, function(){ xsPut("n", Math.min(8, v + 1)); xsGoal(); }), xsAuto(o.n, "podle minula", function(){ xsPut("n", null); xsGoal(); }));
+}
+function xsRest(){
+  var n = XS.n, o = xsOf(n), v = restOf(n), f = Math.min(1, v / 300), C = 2 * Math.PI * 15, r = h("div", { class: "xs-ring", "aria-hidden": "true" });
+  r.innerHTML = '<svg viewBox="0 0 38 38" width="38" height="38" fill="none" stroke-width="5" stroke-linecap="round"><circle cx="19" cy="19" r="15" stroke="currentColor" opacity=".14"/>' + (f > 0 ? '<circle cx="19" cy="19" r="15" stroke="var(--xa)" stroke-dasharray="' + (C * f).toFixed(1) + " " + C.toFixed(1) + '" transform="rotate(-90 19 19)"/>' : "") + "</svg>";
+  function set(x){ xsPut("rest", Math.max(0, Math.min(600, x))); xsLater(); xsPaint(); }
+  return h("div", { class: "xs-c" }, h("h3", null, "Pauza"), r, xsStep("Pauza", h("b", null, restTxt(v)), function(){ set(v <= 30 ? 0 : v - (v > 180 ? 30 : 15)); }, function(){ set(v < 30 ? 30 : v + (v >= 180 ? 30 : 15)); }), xsAuto(o.rest != null, "jako všude, " + restTxt(S.restLen), function(){ xsPut("rest", null); xsLater(); xsPaint(); }));
+}
+function xsMach(){
+  var n = XS.n, it = msParse(S.mset[n]), kd = isCardio(n) ? "c" : isBW(n) ? "v" : kindOf(n) || "m", box = h("div", { class: "xs-c" }), gr = h("div", { class: "xs-ms" });
+  function put(){ var t = it.map(msItem).join(", ").replace(/\s+/g, " ").trim().slice(0, 160); if (t) S.mset[n] = t; else delete S.mset[n]; S.exDirty = true; xsLater(); }
+  box.appendChild(h("h3", null, { b: "Stojan a úchop", e: "Úchop", d: "Lavice a náčiní", v: "Náčiní" }[kd] || "Nastavení stroje"));
+  it.forEach(function(x, i){
+    var v = x.v != null ? h("b", null, fmtKg(x.v), x.s ? h("small", null, " " + x.s.replace(/^z(\d)/, "z $1")) : null) : null;
+    var tx = x.v == null ? h("input", { type: "text", value: x.t || "", maxlength: "30", placeholder: "napiš", "aria-label": x.k, autocomplete: "off", enterkeyhint: "done", onkeydown: function(e){ if (e.key === "Enter") e.target.blur(); } }) : null;
+    if (tx) tx.addEventListener("change", function(){ var q = tx.value.replace(/[,;]+/g, " ").trim(), m = /^(\d+(?:[.,]\d+)?)\s*(.*)$/.exec(q); if (m){ x.v = num(m[1]); x.s = m[2]; delete x.t; } else x.t = q; put(); xsPaint(); });
+    gr.appendChild(h("div", { class: "xs-m" }, h("span", null, msCap(x.k)), h("button", { type: "button", class: "xs-mx", "aria-label": "Smazat " + x.k, onclick: function(){ it.splice(i, 1); put(); xsPaint(); } }, "✕"),
+      tx || xsStep(x.k, v, function(){ x.v = Math.max(0, x.v - 1); put(); xsPaint(); }, function(){ x.v = Math.min(99, x.v + 1); put(); xsPaint(); })));
+  });
+  if (it.length) box.appendChild(gr); else box.appendChild(h("p", { class: "xs-e" }, kd === "b" || kd === "e" || kd === "d" || kd === "v" ? "Poznamenej si, co si u cviku nastavuješ." : "Zapiš si čísla ze stroje a příště ho máš nastavený hned."));
+  var ch = h("div", { class: "xs-ch" });
+  function add(k, t){ it.push(t ? { k: k, t: "" } : { k: k, v: 1, s: "" }); put(); XS.nw = false; xsPaint(); if (t){ var q = XS.body.querySelectorAll(".xs-m input"); if (q.length) q[q.length - 1].focus(); } }
+  (MS_PRE[kd] || MS_PRE.b).forEach(function(k){ if (!it.some(function(x){ return normKey(x.k) === normKey(k); })) ch.appendChild(h("button", { type: "button", onclick: function(){ add(k, /Nástavec|Guma/.test(k)); } }, "+ " + k)); });
+  if (!XS.nw) ch.appendChild(h("button", { type: "button", onclick: function(){ XS.nw = true; xsPaint(); var q = XS.body.querySelector(".xs-nw input"); if (q) q.focus(); } }, "+ Jiné"));
+  box.appendChild(ch);
+  if (XS.nw){ var inp = h("input", { type: "text", maxlength: "24", placeholder: "Jak se to jmenuje? Třeba Madla", "aria-label": "Název nastavení", autocomplete: "off", enterkeyhint: "done" }), go = function(){ var q = inp.value.replace(/[,;:\d]+/g, " ").replace(/\s+/g, " ").trim(); if (q) add(q, false); };
+    inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); go(); } }); box.appendChild(h("div", { class: "xs-nw" }, inp, h("button", { type: "button", onclick: go }, "Přidat"))); }
+  if (pulleyOk(n)){ var mr = machRatios(n); box.appendChild(h("button", { type: "button", class: "xs-l", onclick: function(){ xsClose(); openMach(n); } }, h("span", null, "Kladky"), h("b", null, mK(n) !== 1 ? mr.r + ":1, váha ×" + fmtK(mK(n)) : "jako obvykle"), h("em", { "aria-hidden": "true" }, "›"))); }
+  if (!isCardio(n) && !isBW(n) && (hasTilt(n) || kd === "b" || kd === "d" || kd === "e")){ var tl = hasTilt(n); box.appendChild(h("button", { type: "button", class: "xs-l", role: "switch", "aria-checked": tl ? "true" : "false", onclick: function(){ var by = /sikm|incline|naklon/.test(normKey(n)); if (by === !tl) delete S.tiltEx[n]; else S.tiltEx[n] = !tl; xsLater(); xsPaint(); } }, h("span", null, "Zapisovat náklon lavice"), h("i", { class: "xs-sw" + (tl ? " on" : ""), "aria-hidden": "true" }))); }
+  return box;
+}
+/* kotouče na jednu stranu od největšího */
+var XS_PL = [25, 20, 15, 10, 5, 2.5, 1.25, 0.5, 0.25], XS_PC = { 25: ["#c0392b", 76, 15], 20: ["#2563b8", 76, 14], 15: ["#d9a514", 72, 13], 10: ["#2f8f4e", 62, 12], 5: ["#8b8f96", 46, 10], 2.5: ["#c0392b", 36, 8], 1.25: ["#6b7078", 28, 7], .5: ["#6b7078", 22, 6], .25: ["#6b7078", 18, 5] };
+function xsPlates(w, base){ var s = Math.round((w - base) / 2 * 1000) / 1000, o = []; if (s < 0) return null; XS_PL.forEach(function(p){ while (s >= p - 1e-6 && o.length < 14){ o.push(p); s = Math.round((s - p) * 1000) / 1000; } }); return { l: o, rest: s }; }
+function xsScene(){
+  var n = XS.n, g = gridOf(n), v = gridVals(n), c0 = coachCtx(n), w = c0.has && c0.prevW > 0 ? toRaw(n, c0.prevW) : num((S.inputs[n] || {}).kg), rc = gRecs(n), t = g.t || "s", s = "", cap = null;
+  if (!(w > 0)) w = rc.length ? rc[rc.length - 1] : v[Math.min(3, v.length - 1)];
+  function txt(x, y, q, on){ return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="13" font-weight="' + (on ? 750 : 550) + '" fill="' + (on ? "var(--xt)" : "var(--mute)") + '">' + q + "</text>"; }
+  if (t === "p"){
+    var base = g.auto && kindOf(n) === "m" ? 0 : g.o, p = xsPlates(w, base), x = 92; if (p && p.rest > 0){ w = gFl(v, w) || w; p = xsPlates(w, base); }
+    s = '<rect x="0" y="45" width="78" height="6" rx="2" fill="#9aa0a8"/><rect x="78" y="36" width="9" height="24" rx="3" fill="#7c828b"/><rect x="87" y="41" width="225" height="14" rx="4" fill="#b9bec5"/>';
+    if (p) p.l.forEach(function(q){ var c = XS_PC[q]; s += '<rect x="' + x + '" y="' + (48 - c[1] / 2) + '" width="' + c[2] + '" height="' + c[1] + '" rx="3.5" fill="' + c[0] + '"/><rect x="' + (x + 2) + '" y="' + (48 - c[1] / 2 + 3) + '" width="1.8" height="' + (c[1] - 6) + '" rx=".9" fill="#fff" opacity=".28"/>'; x += c[2] + 2; });
+    cap = !p ? null : p.l.length ? h("p", { class: "xs-cap" }, h("b", null, fmtKg(w) + " kg"), ": na každou stranu ", h("b", null, p.l.map(fmtKg).join(" + ")), base ? ", osa " + fmtKg(base) + " kg." : ".") : h("p", { class: "xs-cap" }, h("b", null, fmtKg(w) + " kg"), " je prázdná osa.");
+  } else {
+    var ix = v.indexOf(gNr(v, w)), a = Math.max(0, Math.min(v.length - 5, ix - 2)), l = v.slice(a, a + 5), W = 320 / l.length;
+    l.forEach(function(q, k){
+      var on = a + k === ix, cx = W * k + W / 2;
+      if (t === "d"){ var hh = 20 + Math.min(1, q / 45) * 30, hw = 9 + Math.min(1, q / 45) * 5, f = on ? "var(--xa)" : "color-mix(in srgb,var(--ink) 26%,var(--card))"; s += '<rect x="' + (cx - 10) + '" y="' + 34 + '" width="20" height="5" rx="2" fill="#a3a8ae"/>'; [-1, 1].forEach(function(d){ s += '<rect x="' + (cx + d * (9 + hw / 2) - hw / 2) + '" y="' + (36.5 - hh / 2) + '" width="' + hw + '" height="' + hh + '" rx="3.5" fill="' + f + '"/>'; }); s += txt(cx, 84, fmtKg(q), on); }
+      else { s += '<rect x="' + (cx - W / 2 + 3) + '" y="' + (on ? 14 : 22) + '" width="' + (W - 6) + '" height="40" rx="8" fill="' + (on ? "var(--xa)" : "color-mix(in srgb,var(--ink) 13%,var(--card))") + '"/><circle cx="' + cx + '" cy="' + (on ? 45 : 53) + '" r="3.4" fill="var(--card)" opacity="' + (on ? 1 : .8) + '"/><text x="' + cx + '" y="' + (on ? 34 : 42) + '" text-anchor="middle" font-size="15" font-weight="750" fill="' + (on ? "#fff" : "var(--ink)") + '">' + fmtKg(q) + "</text>"; if (on) s += '<path d="M' + cx + ' 45V72" stroke="#e0a21b" stroke-width="4" stroke-linecap="round"/><circle cx="' + cx + '" cy="77" r="6" fill="#e0a21b"/>'; }
+    });
+  }
+  var e = h("div", { class: "xs-sc", "aria-hidden": "true" }); e.innerHTML = '<svg viewBox="0 0 320 96" width="100%">' + s + "</svg>"; return [e, cap];
+}
+function xsLoad(){
+  var n = XS.n, m = S.grid && S.grid[n], g = gridOf(n), box = h("div", { class: "xs-c" }), sc = xsScene();
+  function put(o){ S.grid = S.grid || {}; if (o) S.grid[n] = o; else delete S.grid[n]; S.exDirty = true; xsGoal(); }
+  box.appendChild(h("h3", null, "Závaží", h("small", null, m ? "" : gridTxt(n)))); box.appendChild(sc[0]); if (sc[1]) box.appendChild(sc[1]);
+  var r = gRecs(n), b = kindOf(n), hf = r.some(function(x){ return x % 1 !== 0; });
+  box.appendChild(hk("div", { class: "xs-ch", role: "group", "aria-label": "Druh závaží" }, [["a", "Auto"], ["s", "Stoh"], ["p", "Kotouče"], ["d", "Jednoručky"]].map(function(q){ var on = q[0] === (m ? m.t : "a"); return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){
+    if (on) return; put(q[0] === "a" ? null : q[0] === "s" ? { t: "s", u: gFits(r, 5) ? 5 : 2.5, o: 5 } : q[0] === "p" ? { t: "p", u: 2.5, o: b === "b" ? 20 : b === "e" ? 10 : 0 } : { t: "d", u: hf ? 2.5 : 2, o: hf ? 2.5 : 2 }); } }, q[1]); })));
+  if (m){
+    var f = function(lab, key, l){ var i = 0; l.forEach(function(x, k){ if (Math.abs(x - m[key]) < Math.abs(l[i] - m[key])) i = k; }); function st(x){ var o = { t: m.t, u: m.u, o: m.o }; o[key] = x; put(o); }
+      return h("div", null, h("small", null, lab), xsStep(lab, h("b", null, fmtKg(m[key]), h("small", null, " kg")), function(){ st(l[Math.max(0, m[key] <= l[i] ? i - 1 : i)]); }, function(){ st(l[Math.min(l.length - 1, m[key] >= l[i] ? i + 1 : i)]); })); };
+    box.appendChild(h("div", { class: "xs-rr" }, f(m.t === "p" ? "Nejmenší přidání" : m.t === "s" ? "Krok stohu" : "Krok činek", "u", m.t === "p" ? [.5, 1, 2.5, 5, 10] : [.5, 1, 1.25, 2, 2.5, 3, 4, 5, 7.5, 10, 15, 20]), f(m.t === "p" ? "Prázdná osa, stroj" : "Nejlehčí", "o", m.t === "p" ? [0, 5, 7, 7.5, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50] : [0, 1, 2, 2.5, 3, 4, 5, 6, 7, 7.5, 8, 10, 12.5, 15, 20])));
+  }
+  return box;
+}
+function xsNote(){
+  var n = XS.n, ta = h("textarea", { rows: "2", maxlength: "200", placeholder: "Třeba užší úchop, lokty u těla", "aria-label": "Poznámka ke cviku" }); ta.value = xsOf(n).note || "";
+  ta.addEventListener("change", function(){ xsPut("note", ta.value.replace(/\s+/g, " ").trim()); xsLater(); });
+  return h("div", { class: "xs-c" }, h("h3", null, "Poznámka"), ta);
+}
+function xsGrp(){
+  var n = XS.n, box = h("div", { class: "xs-c" }), g0 = groupOf(n);
+  box.appendChild(h("h3", null, "Partie"));
+  box.appendChild(hk("div", { class: "xs-ch wrap", role: "group", "aria-label": "Partie" }, GROUPS.map(function(g){ var on = g === g0; return h("button", { type: "button", class: "g" + (on ? " on" : ""), style: "--gh:" + (GHUE[g] != null ? GHUE[g] : 200), "aria-pressed": on ? "true" : "false", onclick: function(){ if (on) return; S.grp[n] = g; S.exDirty = true; xsLater(); XS.root.style.setProperty("--gh", String(gHue(n))); xsPaint(); } }, h("i", { "aria-hidden": "true" }), g); })));
+  if (!isCardio(n)) box.appendChild(hk("div", { class: "xs-seg", role: "group", "aria-label": "Typ zátěže" }, [[false, "Váha v kg"], [true, "Vlastní tělo"]].map(function(q){ var on = isBW(n) === q[0]; return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ if (on) return; S.bw[n] = q[0]; S.exDirty = true; xsGoal(); } }, q[1]); })));
+  return box;
+}
+function xsPaint(){
+  if (!XS || !XS.root.isConnected && XS.up) return;
+  var b = XS.body, y = XS.card.scrollTop, n = XS.n, c = isCardio(n); b.textContent = "";
+  if (!c){ b.appendChild(xsStairs()); b.appendChild(h("div", { class: "xs-2" }, xsSets(), xsRest())); }
+  b.appendChild(xsMach()); if (!c && !isBW(n)) b.appendChild(xsLoad()); b.appendChild(xsNote()); b.appendChild(xsGrp());
+  b.appendChild(h("button", { type: "button", class: "xs-del", onclick: function(){ xsClose(); openExMenu(n, 1); } }, "Odstranit cvik"));
+  if (XS.up) XS.root.classList.add("still"); XS.card.scrollTop = y; XS.up = true;
+}
+function xsClose(){ if (!XS) return; var a = document.activeElement; if (a && XS.root.contains(a)) a.blur(); var r = XS.root; XS = null; r.remove(); xsNow(); }
+function openXs(name){
+  if (XS) xsClose();
+  var body = h("div", { class: "xs-bd" }), card = h("div", { class: "ovl-card xs", role: "dialog", "aria-modal": "true", "aria-label": "Nastavení cviku" },
+    h("div", { class: "xs-h" }, pkMini(name), h("div", null, h("h2", null, baseOf(name)), h("small", null, "Nastavení" + (placeOf(name) ? ", " + placeOf(name) : ""))), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: xsClose }, "✕")), body);
+  var ov = h("div", { class: "ovl", id: "xsov", style: "--gh:" + gHue(name) }, card);
+  ov.addEventListener("click", function(e){ if (e.target === ov) xsClose(); });
+  XS = { n: name, root: ov, card: card, body: body, nw: false, up: false }; document.body.appendChild(ov); xsPaint(); pkZoom(card);
+}
 /* ---------- detail cviku na celou obrazovku ---------- */
-function restSeg(){ return segCtl([[0, "Bez"], [60, "1:00"], [90, "1:30"], [120, "2:00"], [180, "3:00"]], S.restLen, function(v){ S.restLen = v; if (!v){ S.restEnd = null; stopAlarm(); } save(); render(); }); }
+/* co si u cviku pamatuju: čísla ze stroje a poznámka rovnou na očích, klepnutím se upraví */
+function xsLine(name){
+  var it = msParse(S.mset[name]), nt = xsOf(name).note; if (!it.length && !nt) return null;
+  var e = h("button", { type: "button", class: "xs-ln", "aria-label": "Upravit nastavení cviku", onclick: function(){ openXs(name); } });
+  it.forEach(function(x){ var v = msVal(x); e.appendChild(h("span", null, msCap(x.k) + (v ? " " : ""), v ? h("b", null, v) : null)); });
+  if (nt) e.appendChild(h("small", null, nt)); return e;
+}
 function renderDetail(name){
   if (isCardio(name)) return renderDetailCardio(name);
   var sets = todaysSets(name), mi = musInfo(name), top = S.top[name] || 12;
@@ -6425,36 +6612,8 @@ function renderDetail(name){
   wrap.appendChild(h("div", { class: "dhead" },
     h("button", { class: "dback", type: "button", "aria-label": "Zpět na seznam cviků", onclick: function(){ toggleOpen(name); } }, "‹"),
     h("div", { class: "dtitle" }, h("span", { class: "dn" }, variantsOf(name).length > 1 ? baseOf(name) : name), grpEl(name)),
-    h("button", { class: "dgear" + (S.dset ? " on" : ""), type: "button", "aria-label": "Nastavení cviku", onclick: function(){ S.dset = !S.dset; render(); } }, "⚙")));
-  if (S.dset){
-    var gs = h("select", { "aria-label": "Svalová partie", onchange: function(e){ setGroup(name, e.target.value); } });
-    fillSelect(gs, groupOf(name), "Partie: neurčeno");
-    var bws = h("select", { "aria-label": "Typ zátěže", onchange: function(e){ S.bw[name] = e.target.value === "1"; S.exDirty = true; save(); render(); flush(); } },
-      h("option", { value: "0", selected: !isBW(name) }, "Činka / stroj (váha v kg)"), h("option", { value: "1", selected: isBW(name) }, "Vlastní váha (+ zátěž navíc)"));
-    wrap.appendChild(h("div", { class: "dset" },
-      h("div", { class: "grpsel" }, h("span", null, "Partie"), gs),
-      h("div", { class: "grpsel" }, h("span", null, "Zátěž"), bws),
-      isBW(name) ? null : gridSet(name),
-      h("div", { class: "grpsel" }, h("span", null, "Lavice"), h("select", { "aria-label": "Náklon lavice", onchange: function(e){ var v = e.target.value; if (v === "auto") delete S.tiltEx[name]; else S.tiltEx[name] = v === "1"; save(); render(); } },
-        h("option", { value: "auto", selected: S.tiltEx[name] == null }, "Náklon: podle názvu cviku"), h("option", { value: "1", selected: S.tiltEx[name] === true }, "Náklon: zapisovat"), h("option", { value: "0", selected: S.tiltEx[name] === false }, "Náklon: nezapisovat"))),
-      h("label", { class: "msf" }, h("span", null, "Nastavení stroje"), (function(){
-        var ta = h("textarea", { rows: "2", maxlength: "160", placeholder: "např. sedák 4, opěrka 2, rozsah 3", "aria-label": "Nastavení stroje" });
-        ta.value = S.mset[name] || "";
-        ta.addEventListener("change", function(){ var v = ta.value.replace(/\s+/g, " ").trim(); if (v) S.mset[name] = v; else delete S.mset[name]; S.exDirty = true; save(); render(); flush(); });
-        return ta; })()),
-      h("div", { class: "dpau" }, h("span", null, "Pauza mezi sériemi"), restSeg()),
-      h("div", { class: "tgt" }, h("span", null, "Horní hranice opakování"),
-        h("button", { type: "button", "aria-label": "Méně", onclick: function(){ S.top[name] = Math.max(5, top - 1); S.exDirty = true; save(); render(); flush(); } }, "−"),
-        h("b", null, top + "×"),
-        h("button", { type: "button", "aria-label": "Více", onclick: function(){ S.top[name] = Math.min(30, top + 1); S.exDirty = true; save(); render(); flush(); } }, "+")), setExtra(name)));
-  }
-  if (S.mset[name] && !S.dset){
-    var mOpen = S.msOpen === name, parts = S.mset[name].split(/\s*[,;]\s*/).filter(Boolean);
-    wrap.appendChild(h("div", { class: "msw" + (mOpen ? " on" : "") },
-      h("button", { type: "button", class: "ms-t", "aria-expanded": mOpen ? "true" : "false", onclick: function(){ S.msOpen = mOpen ? null : name; render(); } },
-        h("i", { "aria-hidden": "true" }), "Nastavení stroje", h("span", { class: "ms-ch", "aria-hidden": "true" }, "›")),
-      mOpen ? hk("div", { class: "ms-v" }, parts.map(function(t){ var m = t.match(/^(.*?)[\s:]+([^\s:]+)$/); return m && /\d/.test(m[2]) ? h("span", null, h("small", null, m[1]), h("b", null, m[2])) : h("span", { class: "tx" }, h("b", null, t)); })) : null));
-  }
+    h("button", { class: "dgear", type: "button", "aria-label": "Nastavení cviku", onclick: function(){ openXs(name); } }, "⚙")));
+  var xl = xsLine(name); if (xl) wrap.appendChild(xl);
   var vsn = variantsOf(name);
   if (vsn.length > 1){
     var vr = h("div", { class: "vsw", role: "group", "aria-label": "Místo" });
@@ -6722,6 +6881,7 @@ function renderList(){
 var HINTS = ["Otevři partii a podrž prst na cviku. Nastavíš kladky, upravíš ho nebo ho odstraníš.",
   "V Plánu cvik podrž a přetáhni. Změníš tím pořadí.",
   "Pauzu mezi sériemi přeskočíš přejetím doleva.",
+  "Pod ozubeným kolem má každý cvik vlastní opakování, série i pauzu.",
   "Trénink ukončíš klepnutím na běžící čas nahoře.",
   "Štítek v okénku Dnešní cíl přepíná Pohodičku, Trénink a Limit.",
   "Když cvičíš podle plánu, přejetím do strany přejdeš na další cvik.",
@@ -6889,7 +7049,7 @@ function nextPlan(s){
     if (isCardio(n)) return;
     var ws = S.log.filter(function(r){ return r.ex === n && r.date === s.date && !r.w && r.start === hhmm(s.startTs); });
     if (!ws.length) return;
-    var top = S.top[n] || 12, bottom = Math.max(1, top - 4), u = S.kgStep > 0 ? S.kgStep : 2.5, mx = 0, minR = 999;
+    var top = repHi(n), bottom = repLo(n), u = S.kgStep > 0 ? S.kgStep : 2.5, mx = 0, minR = 999;
     ws.forEach(function(r){ mx = Math.max(mx, r.kg > 0 ? r.kg : 0); });
     var at = ws.filter(function(r){ return (r.kg > 0 ? r.kg : 0) === mx; });
     at.forEach(function(r){ minR = Math.min(minR, r.reps); });
@@ -7308,12 +7468,8 @@ function renderDetailCardio(name){
     h("button", { class: "dback", type: "button", "aria-label": "Zpět na seznam cviků", onclick: function(){ toggleOpen(name); } }, "‹"),
     h("div", { class: "dtitle" }, h("span", { class: "dn" }, name), grpEl(name)),
     
-    h("button", { class: "dgear" + (S.dset ? " on" : ""), type: "button", "aria-label": "Nastavení cviku", onclick: function(){ S.dset = !S.dset; render(); } }, "⚙")));
-  if (S.dset){
-    var gs = h("select", { "aria-label": "Svalová partie", onchange: function(e){ setGroup(name, e.target.value); } });
-    fillSelect(gs, groupOf(name), "Partie: neurčeno");
-    wrap.appendChild(h("div", { class: "dset" }, h("div", { class: "grpsel" }, h("span", null, "Partie"), gs), setExtra(name)));
-  }
+    h("button", { class: "dgear", type: "button", "aria-label": "Nastavení cviku", onclick: function(){ openXs(name); } }, "⚙")));
+  var xl = xsLine(name); if (xl) wrap.appendChild(xl);
   var pst = planStrip(name); if (pst) wrap.appendChild(pst);
   var hb = heroBox(name); if (hb) wrap.appendChild(hb);
   wrap.appendChild(cardioPlan(name));
@@ -9041,10 +9197,10 @@ function paintRest(){
       h("button", { type: "button", class: "rp-b x", "aria-label": done ? "Zavřít" : "Přeskočit pauzu", onclick: function(){ skipRest(); } }, "✕")));
   }
   var rt = document.getElementById("rt"), rg = document.getElementById("rring");
-  if (!done){ if (rt) rt.textContent = mmss(remain); if (rg) rg.style.setProperty("--rpv", Math.max(0, Math.min(100, remain / Math.max(S.restLen, remain) * 100)).toFixed(1)); }
+  if (!done){ if (rt) rt.textContent = mmss(remain); if (rg) rg.style.setProperty("--rpv", Math.max(0, Math.min(100, remain / Math.max(restTot(), remain) * 100)).toFixed(1)); }
 }
 function skipRest(){ S.restEnd = null; stopAlarm(); save(); paintRest(); paintRestBtn(); }
-function ringPaint(el, rem){ var p = Math.round(Math.min(100, (rem / Math.max(S.restLen, rem)) * 100)); el.style.background = "conic-gradient(#fff " + p + "%, rgba(255,255,255,.22) 0%)"; }
+function ringPaint(el, rem){ var p = Math.round(Math.min(100, (rem / Math.max(restTot(), rem)) * 100)); el.style.background = "conic-gradient(#fff " + p + "%, rgba(255,255,255,.22) 0%)"; }
 function paintRestBtn(){
   var lw = document.getElementById("logw"); if (!lw) return;
   var rem = S.restEnd ? Math.ceil((S.restEnd - Date.now()) / 1000) : 0, on = rem > 0, cur = lw.getAttribute("data-m");
@@ -9065,12 +9221,12 @@ function paintRestBtn(){
       panel.addEventListener("pointerup", function(){ if (x0 == null) return; var go = -dx > panel.offsetWidth * 0.4; x0 = null; skipEl.style.width = "0"; skipEl.classList.remove("go"); panel.classList.remove("drag"); if (go){ if (bon){ S.restEnd = null; stopAlarm(); finishEx(lw._ex); paintRestBtn(); } else skipRest(); } });
       panel.addEventListener("pointercancel", function(){ x0 = null; panel.classList.remove("drag"); skipEl.style.width = "0"; skipEl.classList.remove("go"); });
       var mt = lw.querySelector(".lm") || lw; mt.textContent = ""; mt.appendChild(panel); lw.setAttribute("data-m", "r");
-      fill.style.transition = "none"; fill.style.width = Math.max(0, Math.min(100, 100 - (rem / Math.max(S.restLen, rem)) * 100)) + "%";
+      fill.style.transition = "none"; fill.style.width = Math.max(0, Math.min(100, 100 - (rem / Math.max(restTot(), rem)) * 100)) + "%";
       void fill.offsetWidth; fill.style.transition = "";
     }
     var t = lw.querySelector(".rtm"); if (t) t.textContent = mmss(rem);
     var rg = lw.querySelector(".rring"); if (rg) ringPaint(rg, rem);
-    var f = lw.querySelector(".rfill"); if (f) f.style.width = Math.max(0, Math.min(100, 100 - (rem / Math.max(S.restLen, rem)) * 100)) + "%";
+    var f = lw.querySelector(".rfill"); if (f) f.style.width = Math.max(0, Math.min(100, 100 - (rem / Math.max(restTot(), rem)) * 100)) + "%";
   } else if (cur !== "b"){
     var mt2 = lw.querySelector(".lm") || lw; mt2.textContent = ""; mt2.appendChild(lw._btn); lw.setAttribute("data-m", "b");
     if (cur === "r"){ lw._btn.classList.remove("ready"); void lw._btn.offsetWidth; lw._btn.classList.add("ready"); }
