@@ -1,10 +1,9 @@
 {
- "ver": "5.2",
+ "ver": "5.3",
  "changes": [
-  "3D postava v ukázkách má detailní svaly: vidíš průběh vláken, šlachy i hranice jednotlivých svalů",
-  "Lupa v ukázce přiblíží svaly, na které cvik míří",
-  "Barvy na 3D postavě teď přesně odpovídají postavě se svaly u cviku",
-  "U 60 cviků jsem otočil výchozí pohled, aby byly hlavní svaly vidět hned",
-  "Záložka Úbytek se opírá o novější studie a přehledy"
+  "Kardio se hýbe jako skuteční lidé: běh, chůze, schody i plavání vycházejí ze záznamu pohybu, kolo, veslo a další stroje se řídí jejich mechanikou",
+  "Kalistenika má správnou rovnováhu: těžiště je pod hrazdou nebo nad rukama, nohy jsou natažené a pracují i lopatky",
+  "U všech 193 cviků jsem prošel postoje: osa jde nad středem chodidla, ruce drží správně a u výpadů noha opravdu vykročí",
+  "Svaly se při stahu vyklenou a rozsvítí, při natažení ztmavnou"
  ]
 }
