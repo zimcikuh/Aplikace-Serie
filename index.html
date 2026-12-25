@@ -1781,6 +1781,25 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .t3.ld::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--ink) 14%,transparent);border-top-color:hsl(var(--gh,0) 70% 50%);animation:t3r .8s linear infinite}@keyframes t3r{to{transform:rotate(1turn)}}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .dm.t3{background:radial-gradient(82% 74% at 50% 44%,color-mix(in srgb,var(--ink) 17%,var(--card)) 0%,color-mix(in srgb,var(--ink) 3%,var(--card)) 100%)}}html[data-theme="dark"] .dm.t3{background:radial-gradient(82% 74% at 50% 44%,color-mix(in srgb,var(--ink) 17%,var(--card)) 0%,color-mix(in srgb,var(--ink) 3%,var(--card)) 100%)}
 @media (prefers-reduced-motion:reduce){.t3.ld::after{animation-duration:2.4s}}
+/* ==EQCSS== */
+.eqi{display:inline-grid;place-items:center;flex:none}.eqi svg{display:block}
+.dhead{position:relative}.eqs{flex:none;position:relative;width:42px;height:42px}
+.eqs-t{position:absolute;right:0;top:0;z-index:5;display:flex;justify-content:flex-end;height:42px;width:42px;border-radius:21px;background:var(--card);box-shadow:0 1px 0 var(--line);overflow:hidden;transition:width .26s cubic-bezier(.3,.85,.3,1),box-shadow .2s}
+.eqs-b{flex:0 0 0;width:0;min-width:0;height:42px;padding:0;display:grid;place-items:center;color:var(--ink);opacity:0;transition:flex-basis .26s cubic-bezier(.3,.85,.3,1),opacity .18s;overflow:hidden;border-radius:21px}
+.eqs-b.cur{flex-basis:42px;opacity:1;color:var(--gc)}
+.eqs.on .eqs-t{width:min(calc(var(--n)*46px),calc(100vw - 84px),476px);height:46px;top:-2px;border-radius:23px;box-shadow:0 0 0 1px var(--line),0 14px 30px -12px rgba(0,0,0,.45)}
+.eqs.on .eqs-b{flex:1 1 0;opacity:1;height:46px}.eqs.on .eqs-b.no{color:var(--mute)}.eqs.on .eqs-b.cur{background:var(--gc);color:#fff}
+.eqs-b:focus-visible{outline:2px solid var(--gc);outline-offset:-3px}
+.mvg{display:inline-flex;align-items:center;gap:7px;color:var(--mute);font-style:normal;margin-top:1px}.name .mvg{display:flex;gap:6px;margin:2px 0 1px}.mvg.o .eqi{opacity:.62}.mvg.o .eqi.on{opacity:1;color:var(--ink)}
+.eqp{display:flex;gap:6px;margin:8px 0 4px}.eqp button{flex:1 1 auto;min-width:0;min-height:60px;padding:7px 1px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.eqp small{font-size:11.5px;font-weight:560;line-height:1.1;color:inherit;white-space:nowrap;margin:0}.eqp button.on{background:hsl(var(--gh) 55% 38%);border-color:transparent;color:#fff}
+.ask{margin:0 0 10px;padding:10px 12px 11px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:14px}.ask-h{display:flex;align-items:center;gap:8px}.ask-h b{flex:1;font-size:15px}.ask p{margin:2px 0 9px;color:var(--mute);line-height:1.4}.ask.row{display:flex;align-items:center;gap:8px}.ask.row>span{flex:1;line-height:1.35;color:var(--mute)}
+.ask-x{flex:none;width:36px;height:36px;margin:-6px -6px -6px 0;color:var(--mute);font-size:15px}.ask-r{display:flex;flex-wrap:wrap;gap:8px}.ask-b{flex:none;min-height:42px;padding:0 15px;border-radius:21px;background:hsl(var(--gh) 55% 38%);color:#fff;font-size:14px;font-weight:650}.ask-b.no{background:none;border:1px solid var(--line);color:var(--ink)}
+.detail.fit1 .hero .hr{min-height:0;height:118px}.detail.fit1 .hero .mch.s,.detail.fit1 .hin,.detail.fit1 .hlbl{display:none}.detail.fit1 .hero{padding:10px 12px}
+.detail.fit2 .hero .hr,.detail.fit2 .hin,.detail.fit2 .hlbl,.detail.fit2 .hero .mch.s,.detail.fit3 .hero{display:none}.detail.fit2 .hero{padding:7px 8px 7px 12px}.detail.fit2 .hl{flex:1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.detail.fit2 .hch{margin:0;flex:1;flex-direction:row;flex-wrap:wrap}.detail.fit2 .how-b{margin:0;flex:none}
+.dwrap>.vsw{flex:none}
+.detail.fit3{overflow-y:auto}.detail.fit3 .dwrap{height:auto;min-height:100%}
+.ad-el{flex:none;align-self:center;font-size:14px;color:var(--mute);margin-right:2px}.ad-n a{color:inherit;text-decoration:underline}.xs-in .eqp{margin-bottom:10px}.xs-in .ask-b{margin-top:10px}.xs-in .ask-r .ask-b{margin-top:2px}
+@media (prefers-reduced-motion:reduce){.eqs-t,.eqs-b{transition:none}}
 </style>
 </head>
 <body>
@@ -1947,14 +1966,14 @@ if (!S.plan || !Array.isArray(S.plan.items)) S.plan = { items: [], skip: {}, ski
 if (!S.plan.skip) S.plan.skip = {};
 if (!S.plans || typeof S.plans !== "object") S.plans = {};
 function vib(p){ try { if (S.vib !== false && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
-function effKg(name, kg){ return (S.bodyKg > 0 && isBW(name)) ? S.bodyKg + (kg || 0) : kg; }
+function effKg(name, kg){ return (S.bodyKg > 0 && isBW(name) && !isBand(name)) ? S.bodyKg + (kg || 0) : kg; }
 applyTheme();
 try { if (darkMq){ if (darkMq.addEventListener) darkMq.addEventListener("change", applyTheme); else if (darkMq.addListener) darkMq.addListener(applyTheme); } } catch (e) {}
 if (S.date !== isoDate()){
   S.log = S.log.filter(function(r){ return !r.sent; });
   S.date = isoDate(); S.start = null; S.open = null; S.mark = {}; S.restEnd = null; S.place = "";
 }
-var hist = {}, histLast = {}, histRows = {}, histSets = [], regCache = null;
+var histPl = {}, hist = {}, histLast = {}, histRows = {}, histSets = [], regCache = null;
 var LOG_SHEET_ID = 777189644;          // cvik -> {date, sets:[{reps,kg}]}  (poslední trénink z Tabulky)
 var net = { state: "connecting", msg: "" };   // connecting | ok | off | error
 var flushing = false, confirmEnd = false;
@@ -2171,21 +2190,47 @@ var DB_RAW = [
   ["Air bike (Assault bike)", "assault bike|airdyne|air bike|vzduchove kolo|assault|echo bike", "Kardio", "qua,glu,delA,lat,tri", "ham,gas,bic", "min,km,kcal"],
   ["Šplhací stroj (VersaClimber)", "versaclimber|versa climber|splhaci stroj|jacobs ladder|jakubuv zebrik|vertikalni splhani|zebrik", "Kardio", "delA,lat,qua,glu", "tri,bic,rec", "min,m,lvl"],
   ["Skákací lano", "jump rope|skipping|skakaci lano|lano|preskakovani lana", "Kardio", "gas,sol,delA", "qua,rec,brr", "min,kcal"],
-  ["Plavání", "swimming|plavani|bazen|plavat", "Kardio", "lat,delA,pecS", "tri,qua,rec", "min,m"]
+  ["Plavání", "swimming|plavani|bazen|plavat", "Kardio", "lat,delA,pecS", "tri,qua,rec", "min,m"],
+  ["Bicepsový zdvih s gumou", "band curl|resistance band curl|biceps s gumou", "Ruce", "bic", "bra,fle"],
+  ["Upažování s gumou", "band lateral raise|upazovani s odporovou gumou", "Ruce", "delL", "delA,trU"],
+  ["Tlak na ramena s gumou", "band overhead press|band shoulder press|tlak nad hlavu s gumou", "Ruce", "delA,delL", "tri,trU"],
+  ["Veslování s gumou v předklonu", "band bent over row|band row|veslovani s odporovou gumou", "Záda", "lat,rho,trM", "bic,delP,ere"],
+  ["Rumunský mrtvý tah s gumou", "band rdl|band romanian deadlift|band deadlift|mrtvy tah s gumou", "Nohy", "ham,glu", "ere"],
+  ["Dřep s gumou", "band squat|banded squat|drep s odporovou gumou", "Nohy", "qua,glu", "ham,add"],
+  ["Tlak na prsa s gumou", "band chest press|band press|bench s gumou", "Prsa", "pecS,delA", "tri"],
+  ["Stahování gumy shora", "band lat pulldown|band pulldown|stahovani s gumou", "Záda", "lat", "bic,ter,rho"],
+  ["Rozpažování s gumou", "band pull apart|pull apart|band reverse fly|roztahovani gumy", "Ruce", "delP", "rho,trM"],
+  ["Face pull s gumou", "band face pull", "Ruce", "delP,inf", "rho,trM"],
+  ["Tricepsové stahování s gumou", "band pushdown|band triceps pushdown|triceps s gumou", "Ruce", "tri", ""],
+  ["Zanožování s gumou", "band kickback|band glute kickback|hyzde s gumou", "Hýždě", "glu", "ham"],
+  ["Pallof press s gumou", "band pallof press", "Břicho", "tva,obl", "rec,delA"],
+  ["Úkroky stranou s gumou", "band lateral walk|lateral band walk|monster walk|crab walk|abdukce s gumou", "Hýždě", "gme,glu", ""],
+  ["Shyby s gumou (asistence)", "band assisted pull up|shyby s gumou|pull up s gumou|asistovane shyby s gumou", "Záda", "lat,ter", "bic,bra,trM,rho"],
+  ["Krčení ramen s velkou činkou", "barbell shrug|shrugy s velkou cinkou|krceni ramen s osou", "Ruce", "trU", "fle"],
+  ["Francouzský tlak s jednoručkami", "dumbbell skull crusher|dumbbell skullcrusher|francouzsky tlak s jednoruckami", "Ruce", "tri", ""],
+  ["Scott curl s jednoručkami", "dumbbell preacher curl|scottova lavice s jednoruckou", "Ruce", "bic", "bra"],
+  ["Výpady s velkou činkou", "barbell lunge|vypady s osou|vypady s cinkou na zadech", "Nohy", "qua,glu", "ham,gme"],
+  ["Thruster s jednoručkami", "dumbbell thruster", "Celé tělo", "qua,glu,delA", "tri"],
+  ["Goblet dřep s kettlebellem", "kettlebell goblet squat|drep s kettlebellem", "Nohy", "qua,glu", "tva"],
+  ["Zápěstní zdvihy s jednoručkami (flexory)", "dumbbell wrist curl|zapestni zdvihy s jednoruckou", "Ruce", "fle", ""],
+  ["Zápěstní zdvihy obráceně s jednoručkami (extenzory)", "dumbbell reverse wrist curl|obracene zapestni zdvihy s jednoruckou", "Ruce", "ext", ""],
+  ["Výpony ve Smithově stroji", "smith machine calf raise|vypony smith|lytka smith", "Nohy", "gas", "sol"],
+  ["Výpony ve stoje na stroji", "standing calf raise machine|standing calf machine|stroj na lytka ve stoje", "Nohy", "gas", "sol"],
+  ["Stahování shora na stroji", "lat pulldown machine|vertical traction technogym|stroj na stahovani shora", "Záda", "lat", "bic,ter,rho"]
 ];
 var DB = DB_RAW.map(function(r){
   var n = r[0], al = r[1].split("|").concat([n, n.replace(/\s*\(.*\)/, "")]).map(function(a){ return normKey(a); });
   var seen = {}; al = al.filter(function(a){ if (!a || seen[a]) return false; seen[a] = 1; return true; });
   return { n: n, al: al, g: r[2], p: r[3] ? r[3].split(",") : [], s: r[4] ? r[4].split(",") : [], c: r[5] ? r[5].split(",") : null };
 });
-var BW_NAMES = ["Shyby nadhmatem", "Shyby podhmatem", "Kliky", "Dipy na bradlech", "Zvedání nohou ve visu", "Zkracovačky (crunch)", "Hyperextenze", "Burpees", "Shyby na asistovaném stroji", "Dipy na asistovaném stroji", "Lavičkové dipy", "Zvedání nohou v opoře (captain's chair)", "Obrácené zkracovačky", "Zkracovačky na šikmé lavici", "Dead bug", "Horolezec (mountain climbers)", "V-up (skládačka)", "Bicycle crunch", "Bird dog", "Kliky s nohama na vyvýšení", "Kliky na kolenou", "Kliky širokým úchopem", "Diamantové kliky", "Archer kliky", "Pike kliky (do V)", "Kliky s odrazem", "Kliky ve stojce (handstand push-up)", "Shyby úzkým neutrálním úchopem", "Shyby širokým úchopem", "Australské shyby", "Negativní shyby", "Aktivní vis (lopatkové shyby)", "Muscle-up", "Toes-to-bar (nohy k hrazdě)", "Pistol squat (dřep na jedné noze)", "Dřep s vlastní vahou", "Dřep s výskokem (jump squat)", "Cossack dřep", "Nordic hamstring curl", "Sissy dřep", "Jednonožní most", "Výpony na jedné noze", "Dipy na prsa (s předklonem)", "Reverse hyperextenze", "Superman (extenze na podložce)", "Plavec (swimmers)", "Hyperextenze na lavici 45°"];
+var BW_NAMES = ["Shyby s gumou (asistence)", "Shyby nadhmatem", "Shyby podhmatem", "Kliky", "Dipy na bradlech", "Zvedání nohou ve visu", "Zkracovačky (crunch)", "Hyperextenze", "Burpees", "Shyby na asistovaném stroji", "Dipy na asistovaném stroji", "Lavičkové dipy", "Zvedání nohou v opoře (captain's chair)", "Obrácené zkracovačky", "Zkracovačky na šikmé lavici", "Dead bug", "Horolezec (mountain climbers)", "V-up (skládačka)", "Bicycle crunch", "Bird dog", "Kliky s nohama na vyvýšení", "Kliky na kolenou", "Kliky širokým úchopem", "Diamantové kliky", "Archer kliky", "Pike kliky (do V)", "Kliky s odrazem", "Kliky ve stojce (handstand push-up)", "Shyby úzkým neutrálním úchopem", "Shyby širokým úchopem", "Australské shyby", "Negativní shyby", "Aktivní vis (lopatkové shyby)", "Muscle-up", "Toes-to-bar (nohy k hrazdě)", "Pistol squat (dřep na jedné noze)", "Dřep s vlastní vahou", "Dřep s výskokem (jump squat)", "Cossack dřep", "Nordic hamstring curl", "Sissy dřep", "Jednonožní most", "Výpony na jedné noze", "Dipy na prsa (s předklonem)", "Reverse hyperextenze", "Superman (extenze na podložce)", "Plavec (swimmers)", "Hyperextenze na lavici 45°"];
 DB.forEach(function(e){ e.bw = BW_NAMES.indexOf(e.n) >= 0; });
 var DB_INDEX = {};
 DB.forEach(function(e){ e.al.forEach(function(a){ if (!DB_INDEX[a]) DB_INDEX[a] = e; }); });
 ["izolovane cviceni vnitrni strany stehen", "vnitrni strana stehen", "vnitrni stehna"].forEach(function(a){ if (!DB_INDEX[a]) DB_INDEX[a] = DB_INDEX[normKey("Addukce nohou na stroji")]; });
 function normKey(t){ return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim(); }
 function findEntry(name){
-  var e = DB_INDEX[normKey(name)]; if (e) return e;
+  name = String(name); var a = asOf(name), e = (a && DB_INDEX[normKey(a)]) || DB_INDEX[normKey(name)]; if (e) return e;
   var i = String(name).indexOf(" @ ");
   return i > 0 ? (DB_INDEX[normKey(name.slice(0, i))] || null) : null;
 }
@@ -2224,22 +2269,24 @@ function niceAll(){
   function see(x){ if (typeof x === "string" && x){ var y = nice(x); if (y !== x){ map[x] = y; any = true; } } }
   S.ex.forEach(see); S.log.forEach(function(x){ see(x.ex); }); Object.keys(hist || {}).forEach(see); if (S.open) see(S.open);
   if (!any) return false;
+  renameMap(map); return true;
+}
+function renameMap(map){
   var has = Object.prototype.hasOwnProperty;
   function walk(o){
     if (typeof o === "string") return has.call(map, o) ? map[o] : o;
     if (!o || typeof o !== "object") return o;
     if (Array.isArray(o)){ for (var i = 0; i < o.length; i++) o[i] = walk(o[i]); return o; }
-    Object.keys(o).forEach(function(k){ var v = walk(o[k]); if (has.call(map, k)){ delete o[k]; if (!has.call(o, map[k])) o[map[k]] = v; } else o[k] = v; });
+    Object.keys(o).forEach(function(k){ var v = k === "as" ? o[k] : walk(o[k]); if (has.call(map, k)){ delete o[k]; if (!has.call(o, map[k])) o[map[k]] = v; } else o[k] = v; });
     return o;
   }
   walk(S); S.ex = S.ex.filter(function(x, i){ return S.ex.indexOf(x) === i; }); S.exDirty = true;
-  [hist, histLast, histRows, histMore, histAll, histRuns].forEach(function(o){ if (o) walk(o); });
-  return true;
+  [hist, histLast, histRows, histMore, histAll, histRuns, histPl].forEach(function(o){ if (o) walk(o); });
 }
 function ml(c){ return MU[c] || c; }
 function isBW(name){
   if (S.bw[name] === true || S.bw[name] === false) return S.bw[name];
-  var e = findEntry(name); return !!(e && e.bw);
+  var e = findEntry(name); return !!(e && (e.bw || e.band));
 }
 function mK(name){ var k = S.mach && S.mach[name]; return (k > 0 && k !== 1 && !isBW(name) && !isCardio(name)) ? k : 1; }
 function toRaw(name, eff){ var k = mK(name); return (k === 1 || eff == null) ? eff : Math.round(eff / k * 2) / 2; }
@@ -2247,6 +2294,7 @@ function fmtK(k){ return String(Math.round(k * 1000) / 1000).replace(".", ","); 
 function kgTxt(name, kg){ return kgTxtRaw(name, toRaw(name, kg)); }
 function kgTxtRaw(name, kg){
   if (!isBW(name)) return fmtKg(kg) + " kg";
+  if (isBand(name)) return kg > 0 ? "guma " + fmtKg(kg) + " kg" : "guma";
   if (!kg) return "vlastní váha";
   return kg > 0 ? "+" + fmtKg(kg) + " kg" : "−" + fmtKg(Math.abs(kg)) + " kg (s pomocí)";
 }
@@ -2390,7 +2438,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "5.4", APP_CHANGES = ["3D postavy mají o něco vyvinutější svaly a výraznější rýhy mezi nimi, takže je líp vidět, co cvik zabírá"];
+var APP_VER = "5.5", APP_CHANGES = ["Jeden cvik, víc vybavení: ikonkou vedle názvu přepneš stroj, kladku, činky nebo gumu. Každá možnost má vlastní váhy, graf i cíl", "Když vybereš posilovnu, stroje se samy přepnou na váhy, nastavení a kladky, které tam máš", "Oprava: Shoulder press a podobné názvy ze strojů ukazovaly činky. Appka se jednou zeptá, na čem cvičíš", "V nabídce je 26 nových možností, hlavně s odporovou gumou", "U kalisteniky vidíš, co k cviku potřebuješ", "I na menším telefonu je tlačítko Zapsat vždycky vidět"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -3292,6 +3340,11 @@ function gCall(tool, input){
         var id = meta[d.range.sheetName]; if (id == null) throw gErr("v Tabulce chybí list " + d.range.sheetName);
         return { deleteDimension: { range: { sheetId: id, dimension: d.range.dimension, startIndex: d.range.startIndex, endIndex: d.range.endIndex } } };
       }
+      var f = rq && rq.findReplace;
+      if (f && f.range && f.range.sheetName){
+        var fid = meta[f.range.sheetName]; if (fid == null) throw gErr("v Tabulce chybí list " + f.range.sheetName);
+        return { findReplace: { find: f.find, replacement: f.replacement, matchCase: true, matchEntireCell: true, range: { sheetId: fid, startRowIndex: f.range.startRowIndex, startColumnIndex: f.range.startColumnIndex, endColumnIndex: f.range.endColumnIndex } } };
+      }
       return rq;
     });
     return gFetch("POST", SH_API + GS.sheet + ":batchUpdate", { requests: reqs });
@@ -3439,9 +3492,9 @@ function flush(){
   }
   if (exWork){
     chain = chain.then(function(){
-      var vals = S.ex.map(function(n){ return [n, groupOf(n), S.top[n] || "", S.bw[n] === true ? 1 : (S.bw[n] === false ? 0 : ""), S.mset[n] || "", gridStr(n), xsStr(n)]; });
+      var exl = exSaved(), vals = exl.map(function(n){ return [n, groupOf(n), S.top[n] || "", S.bw[n] === true ? 1 : (S.bw[n] === false ? 0 : ""), S.mset[n] || "", gridStr(n), xsStr(n)]; });
       for (var i = 0; i < 40; i++) vals.push(["", "", "", "", "", "", ""]);
-      return call("update_values", { spreadsheetId: SHEET_ID, range: TAB_EX + "!A2:G" + (S.ex.length + 41), values: vals });
+      return call("update_values", { spreadsheetId: SHEET_ID, range: TAB_EX + "!A2:G" + (exl.length + 41), values: vals });
     }).then(function(){ S.exDirty = false; save(); return hdrF(); }).then(hdrG);
   }
   var failed = false;
@@ -3465,7 +3518,7 @@ function pullExercises(){
       if (n && list.indexOf(n) < 0){ list.push(n); if (r[4] && String(r[4]).trim()) msets[n] = String(r[4]).trim(); var gd = gridParse(r[5]); if (gd) grids[n] = gd; var g = r[1] ? ng(String(r[1]).trim()) : ""; if (g) grp[n] = g; var tp = num(r[2]); if (tp) tops[n] = tp; var bv = r[3] === undefined ? "" : String(r[3]).trim(); if (bv === "1") bws[n] = true; else if (bv === "0") bws[n] = false; }
     });
     if (!S.exDirty){
-      if (list.length){ S.ex = list; S.grp = grp; S.top = tops; S.bw = bws; S.mset = msets; S.grid = grids; S.xs = xss; if (fixd) S.exDirty = true; }
+      if (list.length){ var o0 = { grp: S.grp, top: S.top, xs: S.xs }; S.ex = list; S.grp = grp; S.top = tops; S.bw = bws; S.mset = msets; S.grid = grids; S.xs = xss; vnKeep(o0); asReset(); if (fixd) S.exDirty = true; }
       else if (S.ex.length){ S.exDirty = true; }
     }
     if (!S.migAdd){ if (!fixGroups()) S.migAdd = true; }
@@ -3511,7 +3564,7 @@ function histCache(){
 function pullHistory(){
   return call("get_values", { spreadsheetId: SHEET_ID, range: TAB_LOG + "!A2:O" }).then(function(p){
     var vals = (p && p.values) || [];
-    var byEx = {}, last = {}, rows = {}, daysSeen = {}, byDay = {}, hs = [], runs = {};
+    var byEx = {}, last = {}, rows = {}, daysSeen = {}, byDay = {}, hs = [], runs = {}, lpl = {};
     vals.forEach(function(r){
       if (!r || r.length < 6) return;
       var ex = nice(r[2] || ""); if (!ex) return;
@@ -3519,7 +3572,7 @@ function pullHistory(){
       var day = ts ? isoDate(new Date(ts)) : parseDay(r[0]);
       if (!day) return;
       var di = daysSeen[day] || (daysSeen[day] = { s: 0, g: {}, e: [] }), gg0 = ng(String(r[6] || "").trim()) || guess(ex) || "?";
-      var pl0 = String(r[11] || "").trim(); if (pl0) di.p = pl0;
+      var pl0 = String(r[11] || "").trim(); if (pl0){ di.p = pl0; lpl[ex] = pl0; }
       var isW0 = String(r[13] || "").trim() === "1"; if (!isW0) di.s++; if (!isW0) di.g[gg0] = (di.g[gg0] || 0) + 1; if (di.e.indexOf(ex) < 0 && di.e.length < 14) di.e.push(ex);
       if (!ts){
         var tm = /^(\d{1,2}):(\d{2})/.exec(String(r[7] || r[1] || "")), dm = day.split("-");
@@ -3540,7 +3593,7 @@ function pullHistory(){
       if (!cur || day > cur.date) cur = byEx[ex] = { date: day, sets: [] };
       if (day === cur.date) cur.sets.push({ reps: reps, kg: kg == null ? 0 : kg, cv: cvParse(r[10]), tilt: tl0, rir: rr0 });
     });
-    histOk = true; hist = byEx; histLast = last; histRows = rows; histSets = hs; regCache = null;
+    histOk = true; hist = byEx; histLast = last; histRows = rows; histSets = hs; histPl = lpl; regCache = null;
     histRuns = runDone(runs); histMore = {}; histAll = {};
     Object.keys(byDay).forEach(function(n){ histAll[n] = Object.keys(byDay[n]).sort().map(function(d){ return { date: d, sets: byDay[n][d] }; }); });
     Object.keys(byDay).forEach(function(n){ histMore[n] = Object.keys(byDay[n]).sort().reverse().slice(0, 4).map(function(d){ return { date: d, sets: byDay[n][d] }; }); });
@@ -4602,11 +4655,11 @@ function suggestion(name){
   var kgMax = Math.max.apply(null, hs.sets.map(function(x){ return x.kg; }));
   var work = hs.sets.filter(function(x){ return x.kg === kgMax; });
   var allTop = work.every(function(x){ return x.reps >= top; });
-  if (allTop && (kgMax > 0 || bw)){
+  if (allTop && (kgMax > 0 || (bw && !isBand(name)))){
     var nk = gridProg(gridEff(name), kgMax, groupOf(name), S.kgStep > 0 ? S.kgStep : 2.5);
     return { kind: "up", kg: nk, reps: bottom, txt: "Minule všechny série (" + kgTxt(name, kgMax) + ") dosáhly horní hranice (" + top + "×) → zkus " + kgTxt(name, nk) + " × " + bottom + "." };
   }
-  if (allTop) return { kind: "hold", kg: 0, reps: top, txt: "Minule jsi bez zátěže " + gn("dosáhl", "dosáhla") + " horní hranice (" + top + "×) → zkus přidat zátěž nebo ztížit provedení." };
+  if (allTop) return { kind: "hold", kg: 0, reps: top, txt: "Minule jsi bez zátěže " + gn("dosáhl", "dosáhla") + " horní hranice (" + top + "×) → " + (isBand(name) ? "zkus silnější gumu." : "zkus přidat zátěž nebo ztížit provedení.") };
   return { kind: "hold", kg: kgMax, reps: work[0].reps, txt: "Drž " + kgTxt(name, kgMax) + " a přidávej opakování, dokud se nedostaneš na " + top + "× ve všech sériích." };
 }
 
@@ -4766,13 +4819,13 @@ function coachState(name){
     if (repsOnly){
       if (c.has){
         var base = c.lastReps[Math.min(i, c.lastReps.length - 1)], inc = mk === "h" ? 2 : (mk === "n" ? 1 : 0);
-        if (P.prog && c.allTop && i === 0 && (c.prevW > 0 || isBW(name))) tgt = { kg: gridProg(c.v, Math.max(0, c.prevW), c.g, c.u), reps: c.bottom, rir: t };
+        if (P.prog && c.allTop && i === 0 && (c.prevW > 0 || (isBW(name) && !isBand(name)))) tgt = { kg: gridProg(c.v, Math.max(0, c.prevW), c.g, c.u), reps: c.bottom, rir: t };
         else {
           var rr = Math.min(c.top, base + inc);
           if (i > 0 && plan[i - 1] && wd[i - 1].reps < plan[i - 1].reps) rr = Math.min(rr, wd[i - 1].reps);
           tgt = { kg: i > 0 ? wd[i - 1].kg : Math.max(0, c.prevW), reps: Math.max(1, rr), rir: t };
         }
-      }
+      } else if (i > 0) tgt = { kg: wd[i - 1].kg, reps: wd[i - 1].reps, rir: t };
     } else if (e != null && Wc > 0) { tgt = cPick(e, Wc, t, c.bottom, c.top, c); if (c.backW > 0) tgt.reps = Math.min(tgt.reps, c.top); }
     plan[i] = tgt;
     if (i < wd.length){
@@ -5000,6 +5053,7 @@ function goalBox(name, cs, right){
     return;
   }
   var nx = cs.next, sym = { warm: "◦", up: "▲", down: "▼", hold: "●" }[nx.kind], txt = { warm: "rozcvička", up: "přidej váhu", down: "uber váhu", hold: "drž váhu" }[nx.kind];
+  if (isBand(name) && !(nx.kg > 0)) txt = coachCtx(name).allTop ? "zkus silnější gumu" : "stejná guma";
   if (!nx.warm && cs.wd.length >= cs.N){
     right.classList.add("done");
     right.firstChild.firstChild.nodeValue = "✓ Splněno";
@@ -5088,7 +5142,7 @@ function logSet(name, fw){
   var inp = S.inputs[name] || {};
   var reps = num(inp.reps), kg = num(inp.kg);
   if (!reps || reps <= 0){ flashField(name, "reps"); return; }
-  if (kg == null || (kg < 0 && !isBW(name))) kg = 0;
+  if (kg == null || (kg < 0 && (!isBW(name) || isBand(name)))) kg = 0;
   var kgR = kg, kM = mK(name); kg = Math.round(kgR * kM * 100) / 100;
   var tilt = hasTilt(name) ? num(inp.tilt) : null; if (tilt != null && !(tilt >= 0)) tilt = null;
   var now = Date.now(); ensureStart();
@@ -5110,7 +5164,7 @@ function logSet(name, fw){
     else if (best > 0 && setScore(kg, reps) > best + 0.01) toast("Lepší než minule ▲");
   } catch (e) {}
   S.log.push({ id: ++S.seq, date: S.date, start: hhmm(S.start), ex: name, grp: groupOf(name), n: prev.length + 1, reps: reps, kg: kg, kr: kgR, k: kM, rir: inp.rir == null ? null : inp.rir, sent: false, at: now, place: S.place || "", tilt: tilt, w: isW, rec: recF });
-  try { if (variantsOf(name).length > 1){ S.lastVar = S.lastVar || {}; S.lastVar[varKey(name)] = name; } } catch (e) {}
+  try { if (variantsOf(name).length > 1) setLast(name); } catch (e) {}
   /* po lehké zkušební sérii stačí minuta */
   var rl = restOf(name); if (fw) rl = Math.min(60, rl); S.restTot = rl;
   S.restEx = name;
@@ -5229,18 +5283,233 @@ function addVariant(name, place){
   S.exDirty = true; save(); render(); flush();
   return nn;
 }
-function varKey(n){ return baseOf(n).toLowerCase(); }
+/* jeden pohyb, víc možností vybavení. Každá možnost je samostatný záznam (vlastní váhy, nastavení i graf), v Deníku je to jedna karta s přepínačem. */
+var MOVF = [
+  ["Tlak na prsa", "c:Bench press (činka)|j:Tlak s jednoručkami na rovné lavici|s:Tlak na prsa na stroji|m:Bench press ve Smithově stroji|g:Tlak na prsa s gumou"],
+  ["Tlak na šikmé lavici", "c:Šikmý bench press (činka)|j:Tlak s jednoručkami na šikmé lavici|s:Tlak na šikmém stroji|m:Šikmý tlak ve Smithově stroji"],
+  ["Tlak na záporné lavici", "c:Bench press na záporné lavici|j:Tlak s jednoručkami na záporné lavici"],
+  ["Rozpažky", "s:Pec deck (motýlek)|k:Rozpažky na kladkách (kříže)|j:Rozpažky s jednoručkami"],
+  ["Rozpažky na horní prsa", "j:Rozpažky na šikmé lavici|k:Rozpažky na kladkách zdola nahoru"],
+  ["Stahování shora", "k:Stahování horní kladky k hrudi|s:Stahování shora na stroji|g:Stahování gumy shora"],
+  ["Veslování v předklonu", "c:Veslování s činkou v předklonu|j:Veslování s jednoručkou|g:Veslování s gumou v předklonu"],
+  ["Veslování vsedě", "k:Veslování na kladce vsedě|s:Veslování na stroji s oporou hrudi"],
+  ["Pullover", "j:Pullover|s:Pullover na stroji"],
+  ["Shyby nadhmatem", "h:Shyby nadhmatem|s:Shyby na asistovaném stroji|g:Shyby s gumou (asistence)"],
+  ["Rumunský mrtvý tah", "c:Rumunský mrtvý tah|j:Rumunský mrtvý tah s jednoručkami|g:Rumunský mrtvý tah s gumou"],
+  ["Tlak na ramena", "s:Tlak na ramena na stroji|j:Tlak s jednoručkami na ramena|c:Tlak nad hlavu (činka)|m:Tlak na ramena ve Smithově stroji|g:Tlak na ramena s gumou"],
+  ["Upažování", "j:Upažování s jednoručkami|k:Upažování na kladce|s:Boční zdvihy na stroji|g:Upažování s gumou"],
+  ["Zadní ramena", "s:Zadní deltoidy na pec decku (reverse fly)|j:Zadní deltoidy v předklonu|k:Zadní deltoidy na kladkách|g:Rozpažování s gumou"],
+  ["Face pull", "k:Face pull|g:Face pull s gumou"],
+  ["Krčení ramen", "j:Krčení ramen (shrugy)|c:Krčení ramen s velkou činkou"],
+  ["Bicepsový zdvih", "j:Bicepsový zdvih s jednoručkami|c:Bicepsový zdvih s činkou|z:Bicepsový zdvih s EZ činkou|k:Bicepsový zdvih na kladce|s:Bicepsový zdvih na stroji|g:Bicepsový zdvih s gumou"],
+  ["Kladivový zdvih", "j:Kladivové zdvihy|k:Kladivový zdvih na kladce s lanem"],
+  ["Scott curl", "z:Scott curl (na lavici)|j:Scott curl s jednoručkami"],
+  ["Tricepsové stahování", "k:Tricepsové stahování na kladce|g:Tricepsové stahování s gumou"],
+  ["Francouzský tlak", "z:Francouzský tlak|j:Francouzský tlak s jednoručkami"],
+  ["Tricepsová extenze nad hlavou", "j:Tricepsová extenze nad hlavou|k:Tricepsová extenze nad hlavou na kladce"],
+  ["Dipy", "r:Dipy na bradlech|s:Dipy na asistovaném stroji"],
+  ["Zápěstní zdvihy (flexory)", "c:Zápěstní zdvihy (flexory)|j:Zápěstní zdvihy s jednoručkami (flexory)"],
+  ["Zápěstní zdvihy obráceně (extenzory)", "c:Zápěstní zdvihy obráceně (extenzory)|j:Zápěstní zdvihy obráceně s jednoručkami (extenzory)"],
+  ["Dřep", "c:Dřep s činkou|m:Smithův dřep|s:Dřep na stroji|g:Dřep s gumou"],
+  ["Goblet dřep", "j:Goblet dřep|b:Goblet dřep s kettlebellem"],
+  ["Výpady", "j:Výpady|c:Výpady s velkou činkou"],
+  ["Výpony ve stoje", "s:Výpony ve stoje na stroji|j:Výpony ve stoje|m:Výpony ve Smithově stroji"],
+  ["Hip thrust", "c:Hip thrust|s:Hip thrust na stroji"],
+  ["Zanožování", "k:Kickback na kladce (hýždě)|s:Zanožování na stroji (glute machine)|g:Zanožování s gumou"],
+  ["Abdukce nohou", "s:Abdukce nohou na stroji|g:Úkroky stranou s gumou"],
+  ["Zkracovačky", "v:Zkracovačky (crunch)|s:Břišní stroj (abdominal)|k:Kladkový crunch"],
+  ["Pallof press", "k:Pallof press|g:Pallof press s gumou"],
+  ["Thruster", "c:Thruster|j:Thruster s jednoručkami"]
+];
+var EQN = { s: "Stroj", k: "Kladka", j: "Jednoručky", c: "Velká činka", z: "EZ činka", m: "Smithův stroj", v: "Vlastní váha", h: "Hrazda", r: "Bradla", b: "Kettlebell", g: "Guma", t: "Kruhy, TRX" };
+/* znaky vybavení, jednotná linka 24 × 24 */
+var EQI = {
+  s: '<path d="M4 21V3.4h15.4v5"/><path d="M12.4 3.4V21"/><path d="M4 10.4h8.4M4 14h8.4M4 17.600h8.4M4 21h8.4"/><path d="M16.6 8.4h5.6"/><path d="M12.4 14h3.4"/>',
+  k: '<circle cx="12" cy="6.4" r="3.9"/><path d="M12 6.4v.01"/><path d="M8.1 6.4v7M15.9 6.4v6.4"/><rect x="5.2" y="13.4" width="5.8" height="7.2" rx="1.2"/><path d="M15.9 12.8l-3 5.6h6z"/>',
+  j: '<path d="M9.2 12h5.6"/><rect x="5.6" y="6.6" width="3.6" height="10.8" rx="1.3"/><rect x="14.8" y="6.6" width="3.6" height="10.8" rx="1.3"/><path d="M3.2 9.8v4.4M20.8 9.8v4.4"/>',
+  c: '<path d="M1.4 12h21.2"/><rect x="4" y="4.6" width="2.9" height="14.8" rx="1.1"/><rect x="17.1" y="4.6" width="2.9" height="14.8" rx="1.1"/><path d="M9.1 8.4v7.2M14.9 8.4v7.2"/>',
+  z: '<path d="M1.6 12h4.6l2.4 2.9 3.4-5.8 3.4 5.8 2.4-2.9h4.6"/><path d="M4 7.6v8.8M20 7.6v8.8"/>',
+  m: '<path d="M6.4 2.8v18.4M17.6 2.8v18.4M4 21.2h4.8M15.2 21.2H20"/><path d="M1.6 11h20.8"/><path d="M3.4 7.6v6.8M20.6 7.6v6.8"/>',
+  v: '<circle cx="12" cy="4.7" r="2.2"/><path d="M4.8 9.2c2.6.5 4.6.6 7.2.6s4.6-.1 7.2-.6"/><path d="M12 9.8v5l-3.2 6.4M12 14.8l3.2 6.4"/>',
+  h: '<path d="M2.4 2.8h19.2"/><circle cx="12" cy="6.8" r="1.9"/><path d="M6.6 2.8L8.8 10.4h6.400L17.4 2.8"/><path d="M12 10.4v5l-2.2 6M12 15.4l2.2 6"/>',
+  r: '<circle cx="12" cy="4.4" r="2"/><path d="M2.8 11.4h5.400M5.5 11.4V21.200M15.8 11.4h5.400M18.5 11.4V21.2"/><path d="M6.4 11.2C8 9 9.6 8.6 12 8.600s4 .4 5.6 2.6"/><path d="M12 8.600v6l-1.8 5M12 14.600l1.8 5"/>',
+  b: '<path d="M8.7 10.2C6.9 5.8 8.5 3.4 12 3.4s5.1 2.4 3.3 6.8"/><path d="M8.7 10.2a6.3 6.3 0 0 0-.9 10.2h8.4a6.3 6.3 0 0 0-.9-10.2c-1.9-1.3-4.7-1.3-6.6 0z"/>',
+  g: '<path d="M6 8.6c0 16 12 16 12 0"/><path d="M6 8.6L3.2 3.4h5.6zM18 8.6l-2.8-5.2h5.6z"/>',
+  t: '<path d="M7.4 2.6v7M16.6 2.6v7"/><circle cx="7.4" cy="13.4" r="3.8"/><circle cx="16.6" cy="13.4" r="3.8"/>'
+};
+/* názvy ze štítků strojů: ukáže se stroj a appka se jednou zeptá */
+var MOV_LAB = { "shoulder press": "Tlak na ramena na stroji", "reverse fly": "Zadní deltoidy na pec decku (reverse fly)", "seated row": "Veslování na stroji s oporou hrudi", "rear deltoid": "Zadní deltoidy na pec decku (reverse fly)", "rear delt": "Zadní deltoidy na pec decku (reverse fly)", "rear delts": "Zadní deltoidy na pec decku (reverse fly)", "chest press": "Tlak na prsa na stroji", "vertical traction": "Stahování shora na stroji", "lat machine": "Stahování horní kladky k hrudi", "arm curl": "Bicepsový zdvih na stroji", "arm extension": "Tricepsová extenze na stroji" };
+/* co je k cviku s vlastní vahou potřeba; co tu není, řídí se hrazdou a bradly z názvu */
+var NEED = { "Kliky s nohama na vyvýšení": "lavičku nebo schod", "Kliky ve stojce (handstand push-up)": "zeď", "Stojka u zdi (výdrž)": "zeď", "Sed u zdi (wall sit)": "zeď", "Dragon flag": "lavičku", "Nordic hamstring curl": "něco, co podrží nohy", "Sissy dřep": "oporu pro ruku", "Výpony na jedné noze": "schod", "Lavičkové dipy": "lavičku", "Zkracovačky na šikmé lavici": "šikmou lavici", "Australské shyby": "nízkou hrazdu, kruhy nebo TRX", "Human flag (progrese)": "svislou tyč nebo žebřiny", "Hyperextenze": "lavici na hyperextenze", "Hyperextenze na lavici 45°": "lavici na hyperextenze", "Reverse hyperextenze": "vyšší lavici", "Zvedání nohou v opoře (captain's chair)": "oporu pro předloktí", "Shyby s gumou (asistence)": "hrazdu a gumu", "Kolečko na břicho": "posilovací kolečko" };
+/* ---------- jeden pohyb, víc vybavení ---------- */
+var MOV_ASK = { "shoulder press": 1, "reverse fly": 1, "seated row": 1, "rear deltoid": 1, "rear delt": 1, "rear delts": 1, "chest press": 1 };
+var EQL2 = { s: "na stroji", k: "na kladce", j: "s jednoručkami", c: "s velkou činkou", z: "s EZ činkou", m: "ve Smithově stroji", v: "s vlastní vahou", h: "na hrazdě", r: "na bradlech", b: "s kettlebellem", g: "s gumou", t: "na kruzích" };
+MOVF = MOVF.map(function(r){
+  var f = { t: r[0], o: [], m: {} };
+  r[1].split("|").forEach(function(x){ var k = x.charAt(0), e = DB_INDEX[normKey(x.slice(2))]; if (!e) return; f.o.push([k, e.n]); f.m[k] = e.n; e.fm = f; e.fk = k; });
+  return f;
+});
+Object.keys(MOV_LAB).forEach(function(a){ var e = DB_INDEX[normKey(MOV_LAB[a])]; if (e) DB_INDEX[a] = e; });
+DB.forEach(function(e){ e.band = e.fk === "g" && !e.bw; });
+function baseKey(n){ return normKey(baseOf(n)); }
+/* u vlastního názvu si člověk mohl určit, který cvik z nabídky to je */
+function asOf(name){ var x = S && S.xs; if (!x) return ""; var o = x[name]; if (o && o.as) return o.as; var i = name.indexOf(" @ "); o = i > 0 ? x[name.slice(0, i)] : null; return (o && o.as) || ""; }
+function needAsk(name){ var b = baseKey(name); return !!MOV_ASK[b] && !asOf(name) && !(S.askNo && S.askNo[b]); }
+function famRaw(n){ var e = findEntry(n); return (e && e.fm) || null; }
+function famOf(n){ return needAsk(n) ? null : famRaw(n); }
+function eqKey(n){ var e = findEntry(n); return (e && e.fk) || ""; }
+function isBand(n){ var e = findEntry(n); return !!(e && e.band && S.bw[n] !== false); }
+function eqSvg(k, sz){ var e = h("span", { class: "eqi" }); e.innerHTML = '<svg viewBox="0 0 24 24" width="' + (sz || 24) + '" height="' + (sz || 24) + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (EQI[k] || "") + "</svg>"; return e; }
+/* klíč karty: všechny možnosti jednoho pohybu mají stejný. Když jsou na stejném vybavení dva cviky s různým názvem, ke společné kartě patří první z nich a druhý má vlastní. */
+var VK = { s: "", m: {} };
+function vkMap(){
+  var s = "", i, n, x; for (i = 0; i < S.ex.length; i++){ n = S.ex[i]; s += n + "\u0001" + asOf(n) + (needAsk(n) ? "?" : "") + "\u0002"; }
+  if (VK.s === s) return VK.m;
+  var m = {}, first = {};
+  S.ex.forEach(function(n){
+    var f = famOf(n), b = baseOf(n).toLowerCase(); if (!f){ m[n] = b; return; }
+    var q = f.t + "|" + eqKey(n); if (first[q] == null) first[q] = b;
+    m[n] = first[q] === b ? "f:" + f.t : b;
+  });
+  VK = { s: s, m: m }; return m;
+}
+function varKey(n){ var m = vkMap(); if (m[n] != null) return m[n]; var f = famOf(n); return f ? "f:" + f.t : baseOf(n).toLowerCase(); }
 function placeOf(n){ var i = String(n).indexOf(" @ "); return i > 0 ? n.slice(i + 3) : ""; }
-function variantsOf(n){ var k = varKey(n); return S.ex.filter(function(x){ return varKey(x) === k; }); }
+function variantsOf(n){ var m = vkMap(), k = varKey(n); return S.ex.filter(function(x){ return m[x] === k; }); }
+function sameEq(n){ var k = eqKey(n); return variantsOf(n).filter(function(x){ return eqKey(x) === k; }); }
 function dedupeEx(list){ var seen = {}, out = []; list.forEach(function(n){ var k = varKey(n); if (seen[k]) return; seen[k] = 1; out.push(n); }); return out; }
+function eqsOf(vs){ var o = []; vs.forEach(function(v){ var k = eqKey(v); if (k && o.indexOf(k) < 0) o.push(k); }); return o; }
+function titleOf(n){ var vs = variantsOf(n); if (vs.length < 2) return n; return eqsOf(vs).length > 1 ? famOf(n).t : baseOf(n); }
+function curPlace(){ return S.start && S.placeOn ? String(S.place || "").trim() : ""; }
+function lastAt(n){ var t = 0; S.log.forEach(function(r){ if (r.ex === n && r.at > t) t = r.at; }); if (t) return t; var x = hist[n]; return x && x.date ? new Date(x.date + "T12:00").getTime() : 0; }
+function lastUsed(vs){ var b = vs[0], t = lastAt(b); vs.slice(1).forEach(function(v){ var q = lastAt(v); if (q > t){ t = q; b = v; } }); return b; }
+/* stejné vybavení, ale karta pro místo, kde teď cvičím */
+function atPlace(n){
+  var p = curPlace().toLowerCase(), q = placeOf(n).toLowerCase(); if (!p || p === q) return n;
+  var b = baseOf(n).toLowerCase(), l = S.ex.filter(function(x){ return baseOf(x).toLowerCase() === b; });
+  return l.filter(function(x){ return placeOf(x).toLowerCase() === p; })[0] || (q ? l.filter(function(x){ return !placeOf(x); })[0] : null) || n;
+}
 function repOf(n){
   var vs = variantsOf(n); if (vs.length < 2) return n;
   if (S.open && vs.indexOf(S.open) >= 0) return S.open;
-  var pl0 = S.start ? String(S.place || "").trim().toLowerCase() : "";
-  if (pl0){ for (var i = 0; i < vs.length; i++) if (placeOf(vs[i]).toLowerCase() === pl0) return vs[i]; }
-  var lv = S.lastVar && S.lastVar[varKey(n)]; if (lv && vs.indexOf(lv) >= 0) return lv;
-  return vs[0];
+  var lv = S.lastVar && S.lastVar[varKey(n)];
+  return atPlace(lv && vs.indexOf(lv) >= 0 ? lv : lastUsed(vs));
 }
+function setLast(n){ S.lastVar = S.lastVar || {}; S.lastVar[varKey(n)] = n; var f = famOf(n); if (f){ S.lastEq = S.lastEq || {}; S.lastEq[f.t + "|" + eqKey(n)] = n; } }
+/* plán jde s přepnutím: co je odcvičené, zůstane; zbytek sérií přejde na novou možnost */
+function planSwap(a, b){
+  var it = planItem(a); if (!it || a === b || planItem(b)) return;
+  var d = workToday(a).length, l = S.plan.items;
+  if (!d) it.ex = b; else if (d < it.sets){ l.splice(l.indexOf(it) + 1, 0, { ex: b, sets: it.sets - d, ss: !!it.ss }); it.sets = d; it.ss = false; }
+}
+function planPlace(){ S.plan.items.forEach(function(it){ var t = atPlace(it.ex); if (t !== it.ex && !workToday(it.ex).length && !planItem(t)) it.ex = t; }); }
+/* možnost, kterou jsem jen otevřel a nic do ní nezapsal, po odchodu zase zmizí */
+function vnClean(){
+  if (!S.vNew) return; var ch = false;
+  Object.keys(S.vNew).forEach(function(n){
+    var saved = Object.keys(S.plans || {}).some(function(k){ return (S.plans[k] || []).some(function(x){ return x.ex === n; }); });
+    if (S.ex.indexOf(n) < 0 || saved || lastAt(n) || histAll[n] || S.mset[n] || (S.grid && S.grid[n]) || (S.mach && S.mach[n]) || xsOf(n).note){ if (S.ex.indexOf(n) >= 0) S.exDirty = true; delete S.vNew[n]; ch = true; return; }
+    if (n === S.open || planItem(n)) return;
+    S.ex = S.ex.filter(function(x){ return x !== n; }); delete S.vNew[n]; delete S.grp[n]; delete S.top[n]; if (S.xs) delete S.xs[n]; if (S.find) delete S.find[n]; ch = true;
+  });
+  if (ch) save();
+}
+/* dokud je nová možnost prázdná, do Tabulky se nepíše a načtení seznamu cviků ji nesmí zahodit */
+function exSaved(){ return S.ex.filter(function(n){ return !(S.vNew && S.vNew[n]); }); }
+function vnKeep(o){ Object.keys(S.vNew || {}).forEach(function(n){ if (S.ex.indexOf(n) >= 0) return; S.ex.push(n); if (o.grp[n]) S.grp[n] = o.grp[n]; if (o.top[n]) S.top[n] = o.top[n]; if (o.xs && o.xs[n]) S.xs[n] = o.xs[n]; }); }
+function swGo(from, t){ planSwap(from, t); setLast(t); S.open = t; S.dset = false; prefill(t); save(); render(); }
+function swTo(name, k){
+  var f = famOf(name); if (!f || !f.m[k] || eqKey(name) === k) return;
+  var c = S.ex.filter(function(x){ return famOf(x) === f && eqKey(x) === k; }), le = S.lastEq && S.lastEq[f.t + "|" + k], t;
+  if (c.length) t = atPlace(c.indexOf(le) >= 0 ? le : lastUsed(c));
+  else {
+    t = f.m[k]; S.ex.splice(S.ex.indexOf(name) + 1, 0, t); var g = groupOf(name); if (g) S.grp[t] = g;
+    if (S.top[name]) S.top[t] = S.top[name];
+    var o = xsOf(name), q = {}; ["lo", "n", "rest"].forEach(function(z){ if (o[z] != null) q[z] = o[z]; }); if (Object.keys(q).length){ S.xs = S.xs || {}; S.xs[t] = q; }
+    S.vNew = S.vNew || {}; S.vNew[t] = 1;
+  }
+  swGo(name, t); vib(12);
+  var l = todaysSets(t).length ? "" : pkLast(t); toast(EQN[k] + (l ? ": naposledy " + l : todaysSets(t).length ? "" : ": tady začínáš od nuly"));
+}
+/* malá ikonka vedle názvu, která se rozvalí do řady znaků */
+function eqBtn(name){
+  var f = famOf(name); if (!f) return null;
+  var cur = eqKey(name), have = eqsOf(S.ex.filter(function(x){ return famOf(x) === f; })), w = h("div", { class: "eqs", style: "--n:" + f.o.length }), tr = h("div", { class: "eqs-t", role: "group", "aria-label": "Na čem cvičíš" });
+  function set(on){ w.classList.toggle("on", on); [].forEach.call(tr.children, function(b){ var c = b.getAttribute("data-k") === cur; b.tabIndex = on || c ? 0 : -1; if (c) b.setAttribute("aria-expanded", on ? "true" : "false"); }); if (on){ var ts = document.getElementById("toast"); if (ts) ts.remove(); } if (on) setTimeout(function(){ document.addEventListener("pointerdown", out, true); }, 0); else document.removeEventListener("pointerdown", out, true); }
+  function out(e){ if (!w.contains(e.target)) set(false); }
+  f.o.forEach(function(x){
+    var k = x[0], c = k === cur, b = h("button", { type: "button", class: "eqs-b" + (c ? " cur" : "") + (have.indexOf(k) < 0 ? " no" : ""), "data-k": k, "aria-label": c ? EQN[k] + ", změnit vybavení" : EQN[k] + (have.indexOf(k) < 0 ? ", zatím bez záznamu" : ""), onclick: function(){
+      if (c){ set(!w.classList.contains("on")); return; } document.removeEventListener("pointerdown", out, true); swTo(name, k); } }, eqSvg(k, 25));
+    tr.appendChild(b);
+  });
+  w.appendChild(tr); set(false); return w;
+}
+/* znaky s popiskem: otázka „na čem to děláš“, výběr v nabídce a oprava v nastavení */
+function eqPick(f, cur, fn){
+  return hk("div", { class: "eqp", role: "group", "aria-label": "Vybavení" }, f.o.map(function(x){ var on = x[0] === cur; return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ fn(x[0], x[1]); } }, eqSvg(x[0], 27), h("small", null, EQN[x[0]].replace("Velká činka", "Činka").replace("Smithův stroj", "Smith").replace("Vlastní váha", "Tělo").replace(" činka", ""))); }));
+}
+function asReset(){ QDOC = {}; QVOC = null; QLAST = null; regCache = null; ADT = {}; }
+function setAs(name, en){
+  var b = baseOf(name).toLowerCase(), e = DB_INDEX[normKey(en)]; if (!e) return; S.xs = S.xs || {};
+  S.ex.forEach(function(n){ if (baseOf(n).toLowerCase() !== b) return; (S.xs[n] = S.xs[n] || {}).as = e.n; S.grp[n] = e.g; delete S.bw[n]; });
+  asReset(); S.exDirty = true; save();
+}
+/* přesun záznamů z jednoho cviku na jiný, v telefonu i v Tabulce; dělá se jen na výslovné potvrzení */
+function renameEx(name, en, done){
+  var b = baseOf(name).toLowerCase(), map = {}, e = DB_INDEX[normKey(en)];
+  S.ex.concat(Object.keys(histAll)).forEach(function(n){ if (baseOf(n).toLowerCase() === b) map[n] = e.n + (placeOf(n) ? " @ " + placeOf(n) : ""); });
+  setNet("connecting");
+  return flush0().then(function(){ return call("get_values", { spreadsheetId: SHEET_ID, range: TAB_LOG + "!C2:C" }); }).then(function(p){
+    var raw = {}; ((p && p.values) || []).forEach(function(v){ var q = v && v[0] != null ? String(v[0]) : ""; if (q && map[nice(q)]) raw[q] = map[nice(q)]; });
+    var l = Object.keys(raw); if (!l.length) return null;
+    return call("update_spreadsheet", { spreadsheetId: SHEET_ID, requests: l.map(function(q){ return { findReplace: { find: q, replacement: raw[q], matchCase: true, matchEntireCell: true, range: { sheetId: LOG_SHEET_ID, sheetName: TAB_LOG, startRowIndex: 1, startColumnIndex: 2, endColumnIndex: 3 } } }; }) });
+  }).then(function(){
+    renameMap(map); Object.keys(map).forEach(function(k){ S.grp[map[k]] = e.g; delete S.bw[map[k]]; });
+    asReset(); S.exDirty = true; setNet("ok"); save(); render(); flush(); if (done) done();
+    pullHistory().then(function(){ render(); }, function(){});
+  }, function(er){ setNet(er && er.message === "nomcp" ? "off" : "error", errText(er)); toast("Teď to nejde. Zkus to, až budeš připojený."); });
+}
+function flush0(){ return S.log.some(function(r){ return !r.sent; }) ? Promise.resolve(flush()) : Promise.resolve(); }
+function fixEx(name, en){ var c = DB_INDEX[baseKey(name)]; if (c && normKey(c.n) === baseKey(name)) return renameEx(name, en, function(){ toast("Přesunuto: " + en); }); setAs(name, en); render(); flush(); toast("Hotovo, tenhle cvik už poznám."); }
+function askNo(name){ S.askNo = S.askNo || {}; S.askNo[baseKey(name)] = 1; save(); render(); }
+/* jednorázové otázky na kartě cviku; naráz nejvýš jedna */
+function askBox(name){
+  var x = h("button", { type: "button", class: "ask-x", "aria-label": "Neptat se", onclick: function(){ askNo(name); } }, "✕");
+  if (needAsk(name) && famRaw(name)) return h("div", { class: "ask" }, h("div", { class: "ask-h" }, h("b", null, "Na čem to děláš?"), x), eqPick(famRaw(name), "", function(k, en){
+    var o = S.ex.filter(function(n){ return famOf(n) === famRaw(name) && baseOf(n) !== baseOf(name); })[0]; setAs(name, en); setLast(name); render(); flush();
+    toast(o && varKey(o) === varKey(name) ? "Uloženo. Je pod jednou kartou s „" + o + "“." : "Uloženo. Ukázka i svaly teď sedí."); }));
+  if (!findEntry(name) && !isCardio(name) && !(S.askNo && S.askNo[baseKey(name)])) return h("div", { class: "ask row" }, h("span", null, "Tenhle název neznám, proto chybí ukázka a svaly jen odhaduju."), h("button", { type: "button", class: "ask-b", onclick: function(){ openAssign(name); } }, "Určit cvik"), x);
+  var p = curPlace(), lp = histPl[name], kd = kindOf(name);
+  if (p && lp && lp.toLowerCase() !== p.toLowerCase() && !placeOf(name) && /^[mk]$/.test(kd) && !isBW(name) && !todaysSets(name).length && !(S.plSame && S.plSame[name + "|" + p])) return h("div", { class: "ask" },
+    h("div", { class: "ask-h" }, h("b", null, "Má tu stroj jiné váhy?")), h("p", null, "Naposledy to bylo v „" + lp + "“, teď jsi v „" + p + "“."),
+    h("div", { class: "ask-r" }, h("button", { type: "button", class: "ask-b", onclick: function(){ var r = addVariant(name, p); if (!r || r === "exists") return; swGo(name, r); toast("Hotovo, příště se tu otevře samo."); } }, "Ano, vést zvlášť"), h("button", { type: "button", class: "ask-b no", onclick: function(){ S.plSame = S.plSame || {}; S.plSame[name + "|" + p] = 1; save(); render(); } }, "Ne, je stejný")));
+  return null;
+}
+/* oprava v nastavení cviku */
+function xsEq(){
+  var n = XS.n, f = famRaw(n), cur = needAsk(n) ? "" : eqKey(n), box = h("div", { class: "xs-in" }), own = !(DB_INDEX[baseKey(n)] && normKey(DB_INDEX[baseKey(n)].n) === baseKey(n));
+  if (XS.fx){
+    var c = 0; Object.keys(histAll).forEach(function(k){ if (baseOf(k).toLowerCase() === baseOf(n).toLowerCase()) histAll[k].forEach(function(q){ c += q.sets.length; }); }); c += todaysSets(n).length;
+    box.appendChild(h("p", { class: "xs-e" }, (c ? (c > 4 ? "Všech " : "") + c + " " + pl(c, "série", "série", "sérií") + " z „" + baseOf(n) + (c > 1 && c < 5 ? "“ přejdou pod „" : "“ přejde pod „") : "„" + baseOf(n) + "“ se změní na „") + XS.fx + "“, i v Tabulce."));
+    box.appendChild(h("div", { class: "ask-r" }, h("button", { type: "button", class: "ask-b", onclick: function(){ var t = XS.fx; xsClose(); fixEx(n, t); } }, "Přesunout"), h("button", { type: "button", class: "ask-b no", onclick: function(){ XS.fx = ""; xsPaint(); } }, "Zrušit")));
+    return box;
+  }
+  if (f) box.appendChild(eqPick(f, cur, function(k, en){ if (k === cur) return; if (own){ setAs(n, en); xsLater(); xsPaint(); } else { XS.fx = en; xsPaint(); } }));
+  box.appendChild(h("p", { class: "xs-e" }, f ? "Tady opravíš, na čem sis cvik zapisoval doteď. Když chceš dnes jen změnu, klepni na ikonku vedle názvu cviku." : "Vyber, který cvik z nabídky to je. Doplní se ukázka a svaly."));
+  if (own) box.appendChild(h("button", { type: "button", class: "ask-b no", onclick: function(){ xsClose(); openAssign(n); } }, f ? "Je to jiný cvik" : "Vybrat z nabídky"));
+  return box;
+}
+function openAssign(name){ openAdd("", groupOf(name) === "Kardio" ? "" : groupOf(name), false, name); }
+/* ---------- nabídka cviků složená po pohybech ---------- */
+function famOwn(f){ var o = S.ex.filter(function(x){ return famRaw(x) === f; }); return o.length ? o : null; }
+function mvGlyphs(f, own){ var k = own ? eqsOf(own) : [], w = h("span", { class: "mvg" + (k.length ? " o" : ""), role: "img", "aria-label": f.o.map(function(x){ return EQN[x[0]].toLowerCase(); }).join(", ") }); f.o.forEach(function(x){ var g = eqSvg(x[0], 19); if (k.indexOf(x[0]) >= 0) g.classList.add("on"); w.appendChild(g); }); return w; }
+/* při prohlížení zůstane z každého pohybu jeden řádek; ve výsledcích hledání nejlepší shoda, a co už člověk má, zvlášť */
+function mvFold(l, own){ var seen = {}; return l.filter(function(n){ var e = DB_INDEX[normKey(n)], f = e && e.fm; if (!f) return true; var k = (own && own[n] ? "o" : "") + f.t; if (seen[k]) return false; seen[k] = 1; return true; }); }
+function needOf(e){
+  if (!e || e.g === "Kardio") return ""; if (NEED[e.n]) return NEED[e.n]; var q = eqOf(e); if (!/^[vhrt]+$/.test(q)) return "";
+  return q.indexOf("h") >= 0 && q.indexOf("r") >= 0 ? "hrazdu nebo bradla" : q.indexOf("h") >= 0 ? "hrazdu" : q.indexOf("r") >= 0 ? "bradla" : q.indexOf("t") >= 0 ? "kruhy nebo TRX" : "nic";
+}
+function needCat(e){ var q = eqOf(e); return /tyč/.test(NEED[e.n] || "") ? "x" : q.indexOf("h") >= 0 ? "h" : q.indexOf("r") >= 0 ? "r" : "0"; }
 function removeExercise(name){
   S.ex = S.ex.filter(function(x){ return x !== name; }); delete S.grp[name]; delete S.top[name]; delete S.bw[name]; delete S.mset[name]; if (S.grid) delete S.grid[name]; if (S.xs) delete S.xs[name]; if (S.find) delete S.find[name];
   if (S.open === name) S.open = null;
@@ -5251,6 +5520,7 @@ function removeExercise(name){
 var TIP_RAW = [["Bench press (činka)","Hlavní tlak na prsa, přední ramena a triceps. Ukazuje sílu horní půlky těla.","Lehni si, stáhni lopatky k sobě a dolů, chodidla zapři do země. Tyč spusť ke spodní části hrudi a vytlač zpět.","Zápěstí drž rovně nad loktem. Lokty nerozhazuj do široka, drž je asi 45° od těla.","Zatlač chodidla do země a zatni hýždě. Tělo je pak pevná podlaha, od které tlačíš."],["Šikmý bench press (činka)","Zaměřuje se na horní část prsou a přední ramena.","Lavice nastav na 30–45°. Tyč spouštěj na horní část hrudi pod klíční kosti a vytlač šikmo nahoru.","Strmější lavice už z cviku dělá tlak na ramena. Lopatky drž staženě.","Hlavu a ramena nech opřené o lavici, jako bys do ní zapustil kotvu."],["Bench press na záporné lavici","Zaměřuje se na spodní část prsou a triceps.","Nohy pevně zajisti. Tyč spouštěj na spodní hrudník a vytlač nahoru, lokty lehce od těla.","S hlavou dole stoupá tlak v hlavě. Těžké série dělej jen s jistícím parťákem.","Dole se na chvilku zastav. Tyč pak vytlačíš silou prsou, ne odrazem."],["Tlak s jednoručkami na rovné lavici","Prsa a přední ramena. Každá ruka pracuje zvlášť, takže se srovnají rozdíly mezi stranami.","Jednoručky drž nad hrudí, spusť je k bokům hrudníku a vytlač k sobě nahoru. Dlaně dopředu nebo mírně k sobě.","Lokty nepouštěj hluboko za linii těla, jinak přetěžuješ přední rameno.","Nahoře si představ, že chceš jednoručky sevřít k sobě, prsa se tím napnou víc."],["Tlak s jednoručkami na šikmé lavici","Horní prsa a přední ramena, každá strana zvlášť.","Lavice 30–45°. Jednoručky spusť ke hrudi a vytlač šikmo nahoru před ramena.","Zůstaň u mírného sklonu. U strmého sklonu tlačí hlavně ramena.","Dolů jdi pomalu, 2–3 sekundy. Dolní fáze dělá víc práce, než se zdá."],["Rozpažky s jednoručkami","Natahují a stahují prsa jako objetí. Doplněk k tlakům.","Lokty drž lehce pokrčené a po celou dobu stejně. Ruce jdou do stran a zpět jako při objetí velkého stromu.","Nejdi hluboko pod úroveň lavice, těžké váhy zatěžují přední rameno.","Dole chvilku zadrž napětí v natažených prsou a nahoře krátce stiskni."],["Rozpažky na kladkách (kříže)","Prsa pracují po celou dobu pohybu, protože kladka netahne jen dole.","Udělej krok vpřed, lehce se předkloň a veď ruce od boků k sobě v širokém oblouku.","Netlač rukama jako při tlaku, je to objetí. Trup nehoupej.","Na konci ruce lehce zkřiž a prsa stlač na 1 sekundu."],["Pec deck (motýlek)","Práce prsou bez nároku na stabilitu. Dobrý na dotažení po tlacích.","Sedátko nastav tak, aby lokty byly v úrovni ramen. Hrudník vzhůru, paže se spojují před tebou.","Ramena nezvedej k uším a netahej do bolestivého natažení.","V poslední části pohybu zadrž stisk a vracej se pomalu."],["Tlak na prsa na stroji","Prsa, přední ramena a triceps v pevné dráze. Bezpečný způsob, jak zatížit prsa až do vyčerpání.","Rukojeti nastav do výšky prsou, lopatky opři o opěrku a tlač dopředu.","Lokty nezamykej úplně a hýždě nezvedej ze sedátka.","Návrat dělej 2–3 sekundy. Pomalý návrat stojí stejně síly jako tlak."],["Kliky","Prsa, ramena, triceps a trup naráz. Učí tělo držet jednu pevnou linii.","Tělo drž jako prkno od hlavy po paty. Lokty asi 45° od těla, hrudník jde k zemi.","Nepropadávej v bedrech a neshrbuj ramena k uším.","Zlehči: ruce na vyšší podložku. Ztěžuj: nohy na vyvýšení nebo pomalé spouštění."],["Shyby nadhmatem","Zaměřují se na široký sval zádový, biceps a úchop. Klíčová síla pro tah.","Začni ve visu, stáhni lopatky dolů a hrudník táhni k tyči. Lokty míří dolů a k tělu.","Nehoupej se a nehoď hlavu dopředu. Ve visu nenech ramena jen viset u uší.","Představ si, že lokty táhneš do kapes kalhot."],["Shyby podhmatem","Záda a hodně biceps. Podhmat zapojí biceps víc než nadhmat.","Úchop na šířku ramen. Hrudník táhni k tyči, lokty jdou dolů.","Nevytahuj se do záklonu. Dole plný vis, ale kontrolovaně.","Spouštěj se 2–3 sekundy. Pomalý návrat je dobrý podnět pro biceps i šlachy."],["Stahování horní kladky k hrudi","Zaměřuje se na široký sval zádový. Dobrá příprava na shyby.","Hrudník vzhůru, tyč táhni k horní části hrudi, lokty dolů a k tělu.","Nezaklánět se příliš a netáhnout tyč za krk.","Mysli na lokty, ne na ruce. Dole krátce stáhni lopatky."],["Veslování s činkou v předklonu","Střed zad, lopatky a zadní ramena. Zpevňuje celou zadní stranu těla.","Předklon asi 45°, záda rovná jako prkno. Tyč táhni k pupku, ne k hrudi.","Nekulat bedra a nehoupat trupem. Pohyb dělají záda, ne švih.","Nahoře stáhni lopatky k sobě, jako bys mezi nimi chtěl sevřít tužku, a drž 1 sekundu."],["Veslování s jednoručkou","Široký sval a střed zad jedné strany. Vyrovnává rozdíl mezi stranami.","Jedna ruka a koleno na lavici, záda rovná. Loket jde podél těla ke kyčli.","Netoč trup. Zátěž nezdvihej ramenem.","Táhni loket k boku, ne ruku k rameni. Pak pracují záda, ne biceps."],["Veslování na kladce vsedě","Střed zad a lopatky. Dobře dá cítit stažení lopatek.","Hrudník vzpřímeně, lopatky stáhni dozadu a lokty vedou dozadu. Pak vrať ruce pomalu.","Nezaklánět se při tahu. Dole nezakulacuj záda.","Na konci stažení krátce zadrž a pak teprve vracej."],["T-bar veslování","Střed zad, trapézy a lopatky. Těžký tah s pevnou dráhou.","Předklon, záda rovná. Táhni ke hrudi, lokty blízko těla.","Neodrážej se z kyčlí. Hlavu drž v prodloužení páteře.","Dole jdi do plného natažení, ale bez zakulacení zad."],["Pullover","Natahuje a posiluje široký sval zádový a hrudník.","Lokty lehce pokrčené, zátěž veď obloukem za hlavu jen tak daleko, jak je pohodlné.","Žebra nepropínej a bedra drž pevně. Ramena se nesmí zaseknout.","Dole se nadechni, při návratu nad hrudník vydechni."],["Mrtvý tah","Celá zadní strana těla a úchop. Největší test celkové síly.","Tyč je nad středem chodidla, záda rovná. Zatlač nohy do země a pak natáhni kyčle.","Tyč veď těsně u těla. Nekulat bedra a nahoře se nepředklánět do záklonu.","Před tahem vyber vůli: stáhni lopatky a napni tyč dřív, než se pohne."],["Hyperextenze","Spodní záda a hýždě. Vytrvalost, která drží páteř pevnou.","Pohyb vychází z kyčlí. Nahoře je tělo v jedné rovné linii.","Nepřepínej bedra nad rovnou linii.","Nahoře stlač hýždě a zadrž na chvilku."],["Tlak nad hlavu (činka)","Ramena a triceps. Čistá síla tlaku nad hlavu.","Žebra dolů, hýždě a břicho zatnout. Tyč tlač svisle nad střed chodidla a hlavu protáhni před ni.","Nepropínej bedra. Z kolen se neodrážej, pokud to není záměr.","Zatnutý trup je jako pevná věž. Bez něj tlak odchází do prázdna."],["Tlak s jednoručkami na ramena","Přední a boční ramena. Každá ruka pracuje zvlášť.","Sedni vzpřímeně, jednoručky v úrovni uší. Tlač mírně k sobě nad hlavu.","Bedra nepropínej. Lokty nesmí klesat pod úroveň ramen.","Nahoře jednoručky nenaráž o sebe, nech mezi nimi pár centimetrů."],["Arnold press","Ramena s otáčením dlaní. Protahuje přední ramena a zapojuje víc svalových hlav.","Začni s dlaněmi k sobě před hrudí. Při tlaku nad hlavu dlaně otoč ven.","Lehčí váha a pomalé tempo, ať se ramena nezaseknou.","Otáčej plynule a sestup stejnou cestou zpět."],["Upažování s jednoručkami","Boční část ramen. Dělá ramena širší.","Lokty lehce pokrčené, vede loket, nahoře zastav v úrovni ramen.","Bez švihu a bez krčení ramen k uším.","Lehčí váha a návrat 2–3 sekundy. Boční ramena si na pomalé tempo potrpí."],["Upažování na kladce","Boční ramena s napětím po celou dobu, i dole.","Kladka je dole a ruka jde přes tělo. Vede loket.","Netoč trup a nezvedej rameno.","Lano nenech dole povolit, napětí drží po celou dobu."],["Předpažování","Přední ramena.","Ruce před tělem zvedej do úrovně ramen, trup drž pevně.","Přední ramena dostávají hodně práce už z tlaků, nepřeháněj objem.","Jen jako doplněk, pokud přední ramena zaostávají."],["Zadní deltoidy v předklonu","Zadní část ramen. Pomáhá držení těla a zdraví ramen.","V předklonu rozevírej lokty do stran, malý a čistý rozsah.","Netahej lopatky k sobě, ať to není veslování. Žádný švih.","Představ si, že rozevíráš lokty od sebe jako křídla."],["Face pull","Zadní ramena a svaly kolem lopatek. Vyvažuje tlaky.","Lano táhni ke tvářím, lokty vysoko, na konci dlaně otoč ven.","Lehčí váha, trup se nezaklání.","Na konci zadrž 1–2 sekundy se staženými lopatkami."],["Krčení ramen (shrugy)","Horní část trapézu, tedy sval mezi krkem a rameny.","Ramena zvedej svisle nahoru k uším, bez kroužení.","Hlavu nepředsouvej dopředu. Žádné kroužení rameny.","Nahoře zadrž 1–2 sekundy."],["Bicepsový zdvih s činkou","Biceps. Síla tahu a ohýbání lokte.","Lokty drž u těla. Dole plné natažení, nahoře stisk.","Nehoupej zády. Lokty neutíkají dopředu.","Nahoře silně stiskni, dolů se spouštěj 2–3 sekundy. Pomalý sestup je dobrý vklad i pro šlachu bicepsu."],["Bicepsový zdvih s jednoručkami","Biceps s otáčením předloktí.","Střídavě nebo obě ruce. Dlaň se během zdvihu otáčí nahoru.","Neloktuj dopředu. Dole nepouštěj zátěž volně.","Nahoře otoč dlaň ven, jako bys chtěl ukázat biceps."],["Kladivové zdvihy","Brachialis a brachioradialis. Dělají paži tlustší a podporují sílu úchopu.","Palce míří nahoru (neutrální úchop), lokty u těla.","Žádný švih. Zápěstí drž rovně.","Mohou jít těžší než klasický zdvih. Dobré pro úchop."],["Scott curl (na lavici)","Izolace bicepsu bez švihu. Paže leží na opěrce a nemá kde ošidit.","Paže pevně na opěrce, dole kontrolované natažení.","Dole nenech zátěž volně spadnout do natažení. Namáhá to šlachu bicepsu.","U těžkých sérií zastav těsně před úplným natažením."],["Šikmý bicepsový zdvih","Biceps v natažené poloze, zejména dlouhá hlava.","Lavice 45–60°, ramena dozadu, paže visí svisle.","Ramena nezakulacuj dopředu. Použij lehčí váhu.","Dole protažení prodluž na 1 sekundu."],["Bicepsový zdvih na kladce","Biceps s napětím po celou dobu pohybu.","Lokty u těla, kladka dole.","Žádné houpání. Netlač lokty dopředu.","Napětí z kladky využij pro pomalé tempo."],["Tricepsové stahování na kladce","Triceps a koncový stisk lokte.","Lokty drž u těla. Tlač dolů do plného natažení.","Lokty nesmí cestovat dopředu. Ramena dolů.","Dole stiskni na 1 sekundu. Nahoru jdi jen do pravého úhlu v lokti."],["Francouzský tlak","Triceps, hlavně jeho dlouhá hlava.","Lokty míří ke stropu a nevlají do stran. Zátěž jde za hlavu.","Těžká zátěž za hlavou zatěžuje loket, začni lehčí.","Použij EZ tyč nebo jednoručku, ať zápěstí necítí tlak."],["Tricepsová extenze nad hlavou","Triceps v natažené poloze, dlouhá hlava.","Lokty u uší, zátěž spouštěj za hlavu a nahoře plně natáhni.","Bedra nepropínej. Lokty nevlají do stran.","Natažená poloha je pro dlouhou hlavu tricepsu silný podnět."],["Bench press úzkým úchopem","Triceps a vnitřní část hrudníku, silné dotažení tlaku.","Úchop asi na šířku ramen, lokty u těla.","Úchop nezužuj víc, než unesou zápěstí.","Tyč spouštěj na spodní hrudník, ne ke krku."],["Dipy na bradlech","Triceps, dolní prsa a ramena. Těžký tlak s vlastním tělem.","Mírný předklon zapojí víc prsa, vzpřímeně víc triceps. Spusť se jen do pohodlného protažení.","Nepropadávej hluboko, pokud přední rameno bolí.","Ztěžuj závažím na pásu, zlehči gumou."],["Kickback na triceps","Triceps a dotažení lokte.","Horní paže pevně u trupu a narovnej jen loket.","Nehoupej celou paží, hýbe jen loket.","Na vrcholu zadrž 1 sekundu."],["Zápěstní zdvihy (flexory)","Předloktí, síla úchopu a zdraví lokte.","Předloktí ulož na lavici a hýbej malým, pomalým rozsahem.","Lehčí váha a víc opakování. Netrhej.","Dole nech prsty skoro vyklouznout, jdi do plného rozsahu."],["Zápěstní zdvihy obráceně (extenzory)","Zadní strana předloktí. Pomáhá proti přetížení lokte.","Hřbet ruky nahoru, malá váha, plný rozsah.","Hodně lehce. Šlachy zápěstí jsou citlivé.","Pomalé tempo: 2 sekundy nahoru, 2 sekundy dolů."],["Farmářská chůze","Úchop, trapézy a celé tělo. Chůze s těžkými závažími v rukou.","Chod vzpřímeně, ramena dolů a dozadu, kroky krátké a pevné.","Nepředkláněj se a nenaklánej se do strany.","Stiskni držadla co nejpevněji. Je to trénink šlach i úchopu."],["Dřep s činkou","Přední i zadní strana nohou, hýždě a trup. Král síly dolní půlky těla.","Chodidla na šířku ramen, kolena míří po směru špiček, tlač středem chodidla.","Nezvedej paty. Dole nepřetáčej pánev.","Nadechni se do břicha a zpevni trup, jako bys čekal úder."],["Čelní dřep","Přední strana stehen a vzpřímený trup.","Lokty vysoko, tyč leží na předních ramenou, trup vzpřímeně.","Nepropadávej v hrudi. Tyč nese rameno, zápěstí ji jen přidržují.","Lokty drž pořád vysoko, jinak tyč sjede."],["Goblet dřep","Dřep s lehkou zátěží. Učí techniku a pohyblivost kyčlí.","Závaží drž u hrudi a lokty spouštěj mezi kolena.","Trup vzpřímeně, paty na zemi.","Dole se na sekundu zastav a v kyčlích se protáhni."],["Bulharský dřep","Přední strana stehen a hýždě po jedné noze. Odhalí rozdíly mezi stranami.","Zadní noha leží na lavici, přední je dost daleko, trup lehce předkloněný pro hýždě.","Přední koleno míří po směru špičky. Pánev nepřeklápěj.","Klesej pomalu a udrž rovnováhu."],["Výpady","Nohy a hýždě s důrazem na rovnováhu.","Dlouhý krok, trup vzpřímeně, zadní koleno klesá k zemi.","Koleno nepadá dovnitř. Krok ne příliš krátký.","Tlač přední patou, ne špičkou."],["Leg press (tlak nohama)","Přední strana stehen a hýždě bez zátěže na páteř.","Bedra zůstávají na opěrce, kolena míří po směru špiček.","Nezvedej pánev ze sedáku a nezamykej kolena nahoře.","Chodidla výš = víc hýždě a zadní stehna, níž = víc přední stehna."],["Hack dřep","Přední strana stehen v pevné dráze.","Záda a pánev na opěrce, kolena po směru špiček.","Nezvedej paty. Kolena nezamykej.","Níže nastavená chodidla zatíží víc přední stranu stehen."],["Extenze nohou (leg extension)","Izolace přední strany stehen, dobrá na dotažení.","Osa kolene je proti ose stroje a nahoře stisk.","Žádný švih. Těžké nahoře zatěžují koleno, drž kontrolu.","Nahoře zadrž 1 sekundu a dolů pomalu."],["Výstupy na bednu (step-up)","Nohy a hýždě po jedné noze.","Celé chodidlo na bednu, tlač přední nohou.","Zadní noha nepomáhá odrazem.","Střední výška bedny, kolena zhruba v pravém úhlu."],["Rumunský mrtvý tah","Zadní strana stehen a hýždě v natažené poloze.","Kyčle jdou dozadu, kolena mírně pokrčená, tyč klouže po stehnech.","Zastav, když se začnou kulatit záda.","Představ si, že zadkem zavíráš dveře za sebou."],["Leg curl (flexe nohou)","Izolace zadní strany stehen.","Boky přitisknuté, nohy ohýbej a pomalu vracej 2–3 sekundy.","Nezvedej boky. Pomalu, bez trhání.","Nahoře stiskni, dole nech sval protáhnout."],["Prone leg curl (ležmo)","Cílí na zadní stranu stehen a jde na ni čistě, bez pomoci zad.","Lehni si na břicho, válec opři o dolní část lýtek těsně nad patami. Kolena mají být těsně za okrajem lavice. Patami táhni k hýždím a dolů vracej pomalu, 2–3 sekundy.","Neodlepuj boky od lavice a nehoupej se. Špičky drž uvolněně, ať netaháš lýtky místo stehen.","Nahoře krátce stiskni, dole nenech závaží spadnout. Když ti boky odskakují, ubereš závaží a cvik tím zlepšíš."],["Good morning","Spodní záda, zadní strana stehen a hýždě.","Tyč leží na zádech, kyčle jdou dozadu, záda zůstávají rovná.","Jen lehčí váha. Nekulat bedra.","Jdi jen tak hluboko, kam udržíš rovná záda."],["Hip thrust","Hýždě a síla natažení kyčlí.","Brada k hrudi, žebra dolů, nahoře plné natažení bez prohnutí bedra.","Nepropínej bedra místo kyčlí. Kolena nespadnou dovnitř.","Nahoře stiskni hýždě a zadrž 1–2 sekundy."],["Kickback na kladce (hýždě)","Izolace hýždí.","Pánev drž stabilně a nohu veď dozadu bez záklonu.","Nezaklánět se. Nehoupat.","Nahoře krátce stiskni."],["Abdukce nohou na stroji","Boční hýždě a stabilita pánve.","Trup lehce předkloněný, tlač koleny ven.","Nehoupat. Neodlepovat záda.","Lehčí váha a pomalé tempo."],["Addukce nohou na stroji","Vnitřní strana stehen a stabilita pánve.","Nohy sevři kontrolovaně, bez trhání.","Nerozevírej prudce na maximum.","Pomalý návrat dává vnitřním stehnům nejvíc."],["Výpony ve stoje","Lýtka (gastrocnemius).","Dole plné protažení, nahoře co nejvíc na špičky.","Žádné odrážení v dolní poloze. Kolena narovnaná.","Dole 1–2 sekundy protažení a pomalu dolů. Achillovka to ocení."],["Výpony vsedě","Hluboké lýtko (soleus).","Kolena v pravém úhlu, plný rozsah, pomalé tempo.","Nezkracuj rozsah.","Delší série a pomalé tempo. Soleus má víc pomalých vláken."],["Plank (prkno)","Trup a stabilita páteře.","Tělo v jedné linii, žebra dolů, hýždě zatnout.","Bedra neprohýbat, boky nezvedat.","Zatni všechno: hýždě, břicho i pěsti. Kratší a tvrdší je lepší než dlouhý ochablý."],["Boční plank","Šikmé svaly břicha a stabilita trupu.","Tělo v jedné linii, pánev nahoru, loket pod ramenem.","Neprohýbej se v pase. Pánev nepropadá.","Zvedni horní ruku nebo nohu, pokud je to moc lehké."],["Zvedání nohou ve visu","Spodní část břicha, kyčelní ohybače a úchop.","Pánev podsaď a nohy zvedej bez houpání.","Nehoupat. Ramena aktivní, nevis jen na šlachách.","Zakulať pánev nahoře, ať pracuje břicho, ne jen kyčle."],["Zkracovačky (crunch)","Přímý sval břišní, tedy „sixpack“.","Žebra se zkracují k pánvi, bedra zůstávají na zemi.","Netahej se za krk. Rozsah je malý.","Výdech nahoře a stisk 1 sekundu."],["Ruské twisty","Šikmé svaly břicha, rotace trupu.","Trup vzpřímeně, otáčej trup, ne jen ruce.","Nekulat záda. Lehká zátěž.","Zpomal a otoč i pohled."],["Kolečko na břicho","Přímý sval břišní a stabilita trupu.","Pánev podsazená, jeď pomalu dopředu a zpět.","Zastav, kdyby se začala propadat bedra.","Začni v krátkém rozsahu a prodlužuj."],["Kladkový crunch","Přímý sval břišní se zátěží.","Zakulacuj trup, neohýbej se z kyčlí.","Žádný tah rukama. Kyčle zůstávají.","Dole stiskni a plně vydechni."],["Břišní stroj (abdominal)","Přímý sval břišní.","Zakulacuj trup, netlač nohama.","Nepomáhej rukama. Kontrolovaný návrat.","Výdech a stisk dole."],["Kettlebell swing","Hýždě, zadní strana stehen a výbušnost. Celá zadní strana těla.","Pohyb vychází z kyčlí, ruce jsou jen lana, ne zdvih rukama.","Nahoře nepropínej bedra. Není to dřep.","Nahoře prudce zavři kyčle a zatni hýždě."],["Burpees","Celé tělo, kondice.","Tempo, které zvládneš čistě. Kliky bez propadnutí.","Nepropadávat v bedrech při kliku.","Rozlož si síly na celý set, ne sprint na začátku."],["Thruster","Dřep s tlakem, celé tělo.","Dřep plynule přejde do tlaku nad hlavu.","Trup vzpřímeně, kolena po směru špiček.","Využij výbušnost nohou k vyhození tyče nahoru."],["Fitify – břicho","Břicho podle aplikace Fitify.","Řiď se cviky v aplikaci a zapiš jen čas.","Kvalita před počtem opakování.","Zapiš celkový čas, ať se zahrne do regenerace."],["Fitify – nohy","Nohy podle aplikace Fitify.","Řiď se cviky v aplikaci a zapiš jen čas.","Kvalita před počtem opakování.","Zapiš celkový čas, ať se zahrne do regenerace."],["Fitify – horní část těla","Horní tělo podle aplikace Fitify.","Řiď se cviky v aplikaci a zapiš jen čas.","Kvalita před počtem opakování.","Zapiš celkový čas, ať se zahrne do regenerace."],["Tlak na šikmém stroji","Horní část prsou a přední ramena na vedeném stroji. Dobré, když chceš zatížit horní prsa bez držení činek.","Nastav sedák tak, aby madla byla zhruba ve výšce horní části hrudi. Lopatky opři o opěrku, madla tlač dopředu a nahoru a pomalu vrať.","Ramena nezvedej k uším a lokty na konci nepropínej úplně do zámku.","Drž lopatky stažené k opěrce po celou sérii, zátěž pak jde do prsou a ne do ramen."],["Tlak na prsa na stroji s nezávislými rameny","Tlak na prsa na stroji, kde každá paže pracuje zvlášť (kotouče na stroji, např. Technogym Pure Strength). Vyrovnává sílu pravé a levé strany.","Sedni si, lopatky opři o opěrku a uchop madla. Tlač dopředu až těsně před propnutí loktů, pomalu vrať a ramena nech vzadu.","Nehoupej trupem a obě paže veď stejně rychle. Silnější strana nesmí převzít práci.","Čas od času zkus každou paži zvlášť, hned uvidíš, jestli není jedna slabší."],["Tlak s jednoručkami na záporné lavici","Zdůrazňuje spodní část prsou. Jednoručky dovolí přirozenější dráhu než tyč.","Lehni si na mírně zápornou lavici, činky drž nad hrudí. Spouštěj je k bokům hrudi a vytlač zpět nahoru.","Sklon lavice nepřeháněj, stačí mírný. Těžké činky si do pozice dostaň pomocí kolen nebo s parťákem.","Spouštěj 2–3 sekundy. Spodní prsa dobře reagují na kontrolovaný pohyb dolů."],["Rozpažky na šikmé lavici","Izolace horní části prsou s protažením.","Na šikmé lavici (asi 30°) drž činky nad hrudí s lehce pokrčenými lokty. Rozevři ruce do oblouku, dokud necítíš protažení v prsou, a vrať je nahoru.","Lokty drž stále stejně pokrčené, jinak se z rozpažek stane tlak. Nejdi příliš hluboko, předek ramene se zbytečně zatíží.","Představ si, že objímáš velký strom. Pohyb vychází z prsou, ne z loktů."],["Rozpažky na kladkách zdola nahoru","Horní prsa se stálým napětím díky kladce. Dobrý doplněk po tlacích.","Kladky nastav dole a stoupni si mezi ně, mírně předkloněný. Z úchopu u boků zvedej ruce dopředu a nahoru před obličej, na konci krátce stiskni a pomalu vrať.","Nehoupej trupem a ramena nezvedej k uším.","Na konci pohybu ruce lehce zkříž, prsa dostanou plný stisk."],["Bench press ve Smithově stroji","Tlak na prsa na vedené tyči. Hodí se, když cvičíš sám a chceš jistotu stabilní dráhy.","Lavici postav tak, aby tyč při spuštění mířila ke spodní části hrudi. Stáhni lopatky, odjisti tyč, spusť ji pomalu a vytlač nahoru.","Vedená dráha není tvoje přirozená. Když tě tlačí zápěstí nebo rameno, posuň lavici o kousek dopředu nebo dozadu.","Po sérii tyč vždy zajisti otočením zápěstí, ať máš kdykoli únik."],["Šikmý tlak ve Smithově stroji","Horní prsa na vedené tyči, stabilní dráha.","Lavici nastav na 30° a posuň ji tak, aby tyč klesala k horní části hrudi. Odjisti tyč, spusť ji a vytlač.","Při příliš strmém sklonu přebírají práci ramena, zůstaň kolem 30°.","Zkus krátkou pauzu dole, tyč se pak netlačí odrazem."],["Floor press s jednoručkami","Tlak vleže na zemi s krátkým rozsahem. Šetří ramena a procvičí triceps.","Lehni si na zem s pokrčenými koleny, činky drž nad hrudí. Spouštěj je, dokud se lokty lehce nedotknou země, krátce vydrž a vytlač.","Na loktech nezapadej do země, zastav se lehce nad ní. Ramena drž dole.","Když ti vadí ramena u klasického bench pressu, je floor press přívětivější varianta."],["Shyby na asistovaném stroji","Shyby s pomocí protizávaží. Ideální, dokud ještě nejde shyb s vlastní vahou.","Na stroji nastav pomoc, klekni nebo stoupni na plošinu a uchop madla. Stáhni lopatky dolů a přitáhni bradu nad úchop, pomalu spusť.","Čím větší pomoc, tím lehčí cvik. Pomoc snižuj po malých krocích. Nehoupej se a ve spodní poloze nevis jen na ramenou.","Pohyb začni stažením lopatek dolů, teprve pak ohýbej lokty."],["Stahování horní kladky úzkým neutrálním úchopem","Spodní část širokého zádového svalu a silnější zapojení bicepsu. Neutrální úchop je šetrný k ramenům.","Nasaď V-madlo, sedni si a stehna opři pod válce. Stáhni madlo ke hrudi, lokty veď dolů podél těla, a pomalu vrať.","Nehoupej trupem. Stačí mírný záklon.","Lokty jdou do kapes, ne za záda. Tím se víc zapojí široký sval zádový a méně biceps."],["Stahování horní kladky podhmatem","Záda s větším podílem bicepsu. Hodí se, když ti podhmat sedí lépe než nadhmat.","Uchop tyč podhmatem na šířku ramen. Hrudník vzpřímený, stáhni tyč ke hrudi a lokty veď dolů, pomalu vrať.","Biceps pomáhá víc než u nadhmatu, proto veď tah hlavně lokty dolů.","Na konci tahu stáhni lopatky dolů, ne k uším."],["Stahování horní kladky jednoruč","Každá strana zvlášť, delší dráha a lepší pocit v zádovém svalu.","Uchop madlo jednou rukou a stáhni loket k boku. Pomalu vrať a nech lopatku povolit nahoře.","Trup neotáčej, ať tah dělají záda a ne rotace.","Na konci tahu krátce stiskni, jako by sis chtěl loket zasunout do kapsy."],["Stahování rovných paží na kladce","Izolace širokého zádového svalu bez práce bicepsu. Dobrý předúnavový cvik před shyby.","Stoupni před horní kladku, tyč nebo lano drž s rovnými pažemi, trup mírně předkloněný. Stahuj paže v oblouku dolů ke stehnům, krátce stiskni a vrať.","Lokty zůstávají skoro natažené, nezačni to dělat jako tricepsové stahování. Trup nehoupej.","Hrudník drž vysoko a lopatky dole. Pracuje pak záda, ne ramena."],["Veslování na stroji s oporou hrudi","Veslování s opřeným hrudníkem, nezatěžuje bedra. Vhodné pro objem a čistou práci zad.","Nastav sedák tak, aby se hruď opírala o polštář a madla byla ve výšce hrudi. Přitáhni madla k trupu, stáhni lopatky k sobě a pomalu vrať.","Při návratu nenech ramena propadnout dopředu a neodlepuj se zády od opěrky.","Na konci přitažení se na chvilku zastav. Rombické svaly potřebují krátký stisk."],["Veslování na stroji s nezávislými rameny","Veslovací stroj s kotouči, kde každá paže pracuje zvlášť (např. Technogym Pure Strength). Vyrovnává strany.","Opři hruď o polštář, uchop madla a přitahuj lokty podél trupu. Na konci stáhni lopatky a pomalu vrať.","Nenatahuj se rameny dopředu, ať si lopatky držíš u sebe. Obě paže vedeš stejnou rychlostí.","Můžeš střídat paže pro lepší soustředění, nebo tahat obě naráz."],["Veslování s oporou o šikmou lavici","Veslování s jednoručkami, hrudí ležíš na šikmé lavici. Bedra odpočívají a záda pracují čistě.","Lehni si hrudí na lavici nastavenou na 30–45°, činky visí dolů. Přitáhni lokty nahoru a dozadu, stáhni lopatky a pomalu spusť.","Hlavu drž v prodloužení páteře a trup neotáčej.","Dlaně můžeš otočit k sobě (neutrálně), bývá to šetrnější k ramenům."],["Pendlay row","Explozivní veslování z podlahy. Rozvíjí sílu zad a držení trupu.","Předkloň se s rovnými zády, tyč leží na zemi před tebou. Přitáhni ji k dolní části hrudi a pak ji nech ustálit na zemi před dalším opakováním.","Trup drž skoro vodorovně a záda neprohýbej. Když se v bedrech kolébáš, sniž váhu.","Každé opakování začíná z klidu na zemi, nemáš tedy žádný švih."],["Veslování jednoruč na kladce","Jednostranné veslování s plynulým odporem po celou dráhu.","Postav se nebo sedni ke spodní kladce a drž madlo jednou rukou. Přitáhni loket k boku, pomalu vrať a nech lopatku přirozeně popustit.","Trup neotáčej a nehoupej se. Ramenem na konci nepropadej dopředu.","Můžeš sledovat pohledem loket, pomáhá to udržet dráhu."],["Pullover na stroji","Izolovaný tah širokého zádového svalu s opřenými lokty.","Nastav sedák, lokty opři o polštáře a ruce drž u madla. Zatlač lokty dolů a dopředu k pasu a pomalu vrať.","Nezvedej ramena a neprohýbej bedra. Nahoře nepřeháněj rozsah.","Mysli na to, že lokty míří k pasu. Zapojí se pak nejvíc široký sval zádový."],["Bederní extenze na stroji","Posiluje vzpřimovače trupu v bederní oblasti. Pomáhá stabilitě při dřepech a mrtvých tazích.","Nastav opěradlo a opěrku nohou, vsedě se opři o polštář a plynule se zakloň do rovného trupu. Pomalu se vrať.","Nezakláněj se do přepětí a nepracuj prudce. Začni lehčí zátěží, bedra se unaví rychle.","Pohyb veď pomalu a plynule. Bedra mají být unavená, ne bolavá."],["Mrtvý tah z podstavců (rack pull)","Mrtvý tah z výšky kolen. Zaměřuje se na horní část zad a úchop a dovolí větší váhu.","Tyč polož na podstavce zhruba ve výšce kolen. Uchop ji, zpevni záda, zatlač nohy do země a narovnej se. Pomalu ji spusť zpět.","Záda drž rovná a tyč veď těsně u nohou. Nahoře se nezakláněj.","Úchop si můžeš zlepšit magnéziem, ať nelimituje předloktí."],["Tlak na ramena na stroji","Tlak nad hlavu na vedeném stroji. Bezpečný způsob, jak zatížit ramena.","Nastav sedák tak, aby madla byla zhruba ve výšce ramen. Zády se opři, madla vytlač nahoru a pomalu spusť zpět do úrovně uší.","Hlavu nezakláněj a bedra nepropínej. Lokty netlač příliš dozadu.","Sedák nastav tak, aby loket ve spodní poloze byl zhruba pod madlem, ne za ním."],["Boční zdvihy na stroji","Boční ramena s plynulým odporem po celé dráze (např. Technogym Lateral Raise).","Sedni si, lokty opři o polštáře a zvedej paže do stran zhruba do výšky ramen, pomalu vrať.","Nepomáhej si rameny nahoru k uším. Zvedá se loket, ne ruka.","Návrat zpomal. Boční ramena dobře reagují na pomalý návrat."],["Tlak na ramena ve Smithově stroji","Tlak nad hlavu na vedené tyči. Dobrý, když cvičíš sám.","Sedni pod tyč na lavici s opěradlem. Tyč spusť k bradě a vytlač nad hlavu, zády zůstaň opřený.","Tyč spouštěj před obličejem, ne za hlavou. Bedra drž při opěradle.","Nastav lavici tak, aby tyč při spuštění mířila k bradě, ne ke hrudi."],["Zadní deltoidy na kladkách","Zadní ramena se stálým napětím kladky.","Kladky nastav ve výšce ramen, každou rukou drž opačné madlo (zkříženě). S mírně pokrčenými lokty rozpaž dozadu do stran a pomalu vrať.","Netáhni zády, vede loket. Ramena nezvedej.","Lehká váha a čisté provedení. Zadní ramena jsou malý sval."],["Přitahování činky k bradě (upright row)","Boční ramena a horní trapézy. Vhodné pro objem ramen.","Drž tyč nebo činky před stehny, úchop zhruba na šířku ramen. Přitahuj lokty nahoru a do stran, tyč jde těsně u těla. Pomalu vrať.","Když tě tlačí rameno, zvedej lokty maximálně do výšky ramen, nebo úchop rozšiř. Trup nenaklánej.","Širší úchop bývá pro ramena a zápěstí příjemnější."],["Zadní deltoidy na pec decku (reverse fly)","Zadní ramena a horní záda na pec-deck stroji obráceně.","Sedni čelem k opěradlu, hrudník opři, madla v rovině ramen. S mírně pokrčenými lokty rozpaž dozadu a pomalu vrať.","Nehoupej se a netlač lopatky na doraz k sobě, pracovat mají hlavně zadní ramena.","Dlaně nech neutrálně k sobě, bývá to šetrné k loktům."],["Bicepsový zdvih s EZ činkou","Biceps se šetrnějším úchopem pro zápěstí než rovná tyč.","Drž EZ tyč za vnitřní zahnuté části nebo za vnější, lokty u těla. Zvedej tyč k ramenům a pomalu spusť.","Lokty nepouštěj dopředu a trup nehoupej.","Spouštěj 2–3 sekundy. Biceps dobře reaguje na pomalý návrat."],["Bicepsový zdvih na stroji","Izolace bicepsu s opřenými lokty (např. Technogym Arm Curl). Žádný švih.","Sedák nastav tak, aby lokty byly na polštáři a v ose stroje. Zvedej madla k ramenům a pomalu spusť skoro do natažení.","Lokty nezvedej z polštáře a ramena nepřitahuj k uším.","Nahoře krátce stiskni, dole nenatahuj do zámku."],["Koncentrační curl","Izolace bicepsu s pevně opřeným loktem.","Vsedě opři loket o vnitřní stranu stehna, ruka s činkou visí. Zvedej činku k rameni, krátce stiskni a pomalu spusť.","Neotáčej trup a rameno nepomáhej pohybu.","Nahoře dlaň mírně otoč ven, biceps se stáhne víc."],["Spider curl","Biceps s lokty před tělem, kde není možný švih. Pracuje hlavně krátká hlava bicepsu.","Lehni si hrudí na šikmou lavici (asi 45°), paže visí dolů. Zvedej činky k ramenům a pomalu spusť.","Ramena nepouštěj dopředu a trup nezvedej z lavice.","Použij lehčí váhu než u normálního curlu, cvik je těžší, než vypadá."],["Obrácený bicepsový zdvih (reverse curl)","Brachioradialis a pažní sval, silnější předloktí a úchop.","Drž tyč nadhmatem na šířku ramen, lokty u těla. Zvedej tyč k ramenům s rovnými zápěstími a pomalu spusť.","Zápěstí drž rovně, nenech je propadnout. Začni lehčí váhou než u klasického curlu.","EZ tyč bývá pro zápěstí příjemnější."],["Kladivový zdvih na kladce s lanem","Pažní sval a předloktí se stálým odporem kladky.","Spodní kladku vybav lanem a drž ho neutrálně (dlaně k sobě). Zvedej lano k ramenům, lokty drž u těla, a pomalu spusť.","Lokty nepouštěj dopředu a trup nehoupej.","Lano drž pevně a zápěstí rovně."],["Tricepsová extenze na stroji","Izolace tricepsu s opřenými lokty (např. Technogym Arm Extension).","Nastav sedák tak, aby lokty byly v ose stroje a opřené. Natáhni paže dolů do propnutí a pomalu vrať.","Lokty nezvedej a ramena nepřitahuj nahoru. Nahoře netlač do zámku.","Dole krátký stisk, triceps se naplno zapojí až při propnutí."],["Tricepsové stahování s lanem","Triceps s možností rozevřít lano na konci pohybu.","Stoupni k horní kladce a drž lano s lokty u těla. Natáhni paže dolů, na konci rozevři lano do stran, stiskni a pomalu vrať.","Lokty drž u těla, nepřikláněj trup dopředu a nepracuj švihem.","Zkus pomalý návrat. Triceps pracuje i při pohybu zpět."],["Tricepsové stahování obráceným úchopem","Triceps s podhmatem, jiný podnět pro hlavy tricepsu.","Drž rovnou nebo EZ tyč podhmatem u horní kladky, lokty u těla. Natáhni paže dolů a pomalu vrať.","Zápěstí drž rovně a lokty nepouštěj dopředu. Začni lehčí váhou.","Podhmat je citlivější na zápěstí, zvol raději lehčí váhu a víc opakování."],["Tricepsová extenze nad hlavou na kladce","Dlouhá hlava tricepsu v protažené poloze.","Otoč se zády ke kladce, lano drž za hlavou s lokty ukazujícími dopředu. Natáhni paže dopředu a nahoru a pomalu vrať za hlavu.","Lokty nerozhazuj do stran a neprohýbej bedra.","Stoupni si do kroku a napni trup, bedra tak zůstanou v klidu."],["Dipy na stroji vsedě","Dipy s vedenou dráhou a nastavitelnou zátěží. Zvládne je i ten, kdo ještě neudělá dipy na bradlech.","Sedni si, nastav sedák tak, aby madla byla u boků hrudi. Zatlač madla dolů do propnutí loktů a pomalu vrať.","Ramena nezvedej k uším a lokty nezavírej příliš dovnitř.","Mírný předklon zapojí víc prsa, vzpřímený trup víc triceps."],["Dipy na asistovaném stroji","Dipy s pomocí protizávaží. Dobrá cesta k dipům s vlastní vahou.","Nastav pomoc stroje, klekni na plošinu a uchop madla. Spusť se do úhlu zhruba 90° v loktech a vytlač zpět.","Čím větší pomoc, tím lehčí cvik. Pomoc snižuj po malých krocích. Nepropadej ve spodní poloze v ramenou.","Pomalé spouštění (2–3 s) je dobrá příprava na dipy bez pomoci."],["Lavičkové dipy","Triceps s vlastní vahou a s oporou o lavici.","Dlaně opři o okraj lavice za zády, nohy před sebou. Spusť tělo s lokty dozadu do úhlu asi 90° a vytlač zpět.","Ramena nepropadej dopředu a neklesej příliš hluboko. Zápěstí a ramena snášejí hluboký rozsah hůř.","Pokrčená kolena cvik zlehčí, natažené nohy ho ztíží."],["Smithův dřep","Dřep na vedené tyči. Dobrý, když chceš cvičit sám a zaměřit se na čtyřhlavý sval.","Tyč polož na horní záda, nohy postav lehce před tělo. Spouštěj se do dřepu, dokud stehna nejsou aspoň rovnoběžně se zemí, a vytlač.","Dráha je pevná, takže nohy postav tak, aby ti byly pohodlné a záda zůstala rovná.","Větší krok před tělo víc zapojí hýždě, užší postoj pod tělem víc kvadricepsy."],["Dřep na stroji","Dřep s opěrkou na zádech a vedenou dráhou. Šetří záda a udrží stabilitu.","Nastav ramenní polštáře a postav se na plošinu. Zpevni trup, spusť se do dřepu a vytlač zpět.","Paty nezvedej a kolena veď po směru špiček.","Postavení nohou na plošině mění důraz mezi kvadricepsy a hýžděmi."],["Pendulum dřep","Dřep na stroji s kyvadlovou dráhou. Silně zatíží čtyřhlavý sval a šetří bedra.","Opři záda a ramena o opěrky, nohy postav na plošinu. Spusť se do hlubokého dřepu a vytlač zpět.","Paty nezvedej a kolena veď po směru špiček. Nespouštěj se hlouběji, než zvládáš kontrolovat.","Využij hluboký rozsah, ale jen když to tvoje kolena a kyčle dovolují."],["Vertikální leg press","Tlak nohama ve svislé dráze. Silně zatíží nohy a hýždě.","Lehni si pod stroj, chodidla na plošině. Odjisti a spusť plošinu k hrudníku a vytlač zpět.","Pánev drž na opěradle a kolena nepropínej do zámku. Neklesej tak hluboko, aby se ti zvedla pánev.","Začni lehčí váhou, dráha je netypická a váha působí těžší."],["Leg curl ve stoje","Zadní strana stehen vestoje, každá noha zvlášť.","Postav se u stroje, jednu nohu opři o válec za kotníkem. Ohni koleno a pata míří k hýždím, pomalu vrať.","Kyčel nezvedej a trup nepřeklápěj. Kontrolovaný návrat.","Tempo drž pomalé, pohyb nemá vznikat švihem."],["Rumunský mrtvý tah s jednoručkami","Zadní strana stehen a hýždě. Jednoručky se lépe drží u těla a dají se použít doma i v menší posilovně.","S jednoručkami před stehny tlač pánev dozadu a nech činky sklouznout podél nohou, kolena mírně pokrčená. Když cítíš protažení v zadní straně stehen, narovnej se.","Záda nezakulacuj a činky drž těsně u nohou. Hloubka je dána pohyblivostí, ne tím, jak nízko dosáhneš.","Představ si, že zavíráš dveře zadkem."],["Rumunský mrtvý tah na jedné noze","Zadní strana stehen a hýždě s tréninkem rovnováhy.","Stoj na jedné noze s lehce pokrčeným kolenem, druhou nohu zvedni dozadu. Trup předkloň v kyčli a nech činku klesnout dolů, narovnej se.","Pánev drž vodorovně a neotáčej ji nahoru. Záda zůstávají rovná.","Dotkni se druhou rukou zdi nebo stojanu, když se ti rovnováha nedaří."],["Ustupující výpady","Výpady vzad. Šetrnější ke kolenům než výpady vpřed.","Ze vzpřímeného stoje udělej krok vzad a spusť koleno zadní nohy k zemi. Přední chodidlo zůstává na místě. Vytlač se zpět.","Přední koleno nepadá dovnitř a trup zůstává vzpřímený.","Na začátku se pro jistotu přidrž opory. Rovnováha se s opakováním zlepšuje."],["Boční výpady","Vnitřní stehna a hýždě v rovině do strany, kterou běžné cviky často míjejí.","Ze vzpřímeného stoje udělej krok do strany, pokrč tu nohu a druhou nech nataženou. Pánev tlač dozadu a vytlač se zpět do stoje.","Chodidlo drž celé na zemi, koleno míří po směru špičky.","Činku drž u hrudi (goblet), pomůže ti udržet trup vzpřímený."],["Výpony na leg pressu","Lýtka na leg pressu s velkou zátěží a bez zatížení páteře.","Lehni si do leg pressu, přední částí chodidel se opři o spodní okraj plošiny. Natáhni kolena a tlač špičkami dopředu, pomalu vrať paty.","Kolena nepropínej do zámku a nevyskakuj. Dole využij plný rozsah.","Nahoře krátký stisk, dole 1–2 sekundy protažení."],["Zanožování na stroji (glute machine)","Hýždě s vedenou dráhou. Dobré, když chceš izolovat velký sval hýžďový.","Nastav opěrku, opři hruď a jednu nohu s patou o plošinu. Zatlač nohu dozadu a nahoru, krátce stiskni hýždě a pomalu vrať.","Nepřeklápěj pánev a neprohýbej bedra. Pohyb dělají hýždě.","Na konci pohybu stiskni hýždě a spočítej do jedné."],["Hip thrust na stroji","Hip thrust s pohodlným nastavením zátěže bez tyče na kyčlích.","Sedni si, lopatky opři o opěrku a pás zajisti popruhem. Zvedni pánev, dokud tělo nevytvoří rovnou linku, krátce stiskni a pomalu spusť.","Bedra nepřepínej a dívej se před sebe. Špičky nezvedej, tlač celým chodidlem.","Žebra drž dole, tím se hýždě zapojí víc než bedra."],["Pull-through na kladce","Zadní řetězec s kladkou. Učí pohyb v kyčlích (hip hinge) bez velké zátěže páteře.","Otoč se zády ke spodní kladce, lano drž mezi nohama. Z předklonu se v kyčlích narovnej a zatni hýždě. Pomalu se vrať do předklonu.","Záda drž rovná, pohyb jde z kyčlí, ne z beder. Ruce jen drží lano.","Na konci pohybu narovnej kyčle úplně a stiskni hýždě."],["Mrtvý tah s trap bar","Mrtvý tah se šestihrannou tyčí. Šetrnější k zádům než klasika a víc zapojí nohy.","Stoupni doprostřed tyče, chyť madla po stranách, zpevni trup a zatlač nohy do země. Narovnej kyčle a kolena zároveň, pomalu spusť.","Záda neprohýbej a tyč netahej rukama. Úchop jen drží.","Madla mají dvě výšky. Vyšší poloha je pro začátek snazší."],["Sumo mrtvý tah","Mrtvý tah se širokým postojem. Víc zatěžuje hýždě a vnitřní stehna a zkracuje dráhu tyče.","Postav se široce, špičky mírně ven, chyť tyč mezi koleny. Zpevni záda, zatlač podlahu od sebe a vzpřimuj se. Tyč spusť stejnou cestou.","Kolena veď po směru špiček a nenech je padat dovnitř. Záda drž rovná.","Před zdvihem si představ, že roztahuješ podlahu nohama od sebe."],["Rotační stroj na trup (rotary torso)","Šikmé břišní svaly při otáčení trupu.","Sedni si, nastav polštáře a uchop madla. Otáčej trup na jednu stranu v rozsahu, který ti sedí, a pomalu vrať. Pak druhá strana.","Nepřenášej pohyb do beder a neotáčej se prudce. Pohyb má vést trup, ne ruce.","Použij malou až střední váhu a pomalé tempo, šikmé svaly nepotřebují velkou zátěž."],["Woodchopper na kladce","Rotace trupu po diagonále, zapojí šikmé břišní svaly a stabilitu trupu.","Postav se bokem ke kladce a drž lano oběma rukama. Z horní polohy táhni diagonálně dolů před sebe s rotací trupu, pomalu vrať.","Pohyb veď z trupu, ne jen z paží. Bedra nepřepínej.","Zkus také opačný směr zdola nahoru, zatíží trup trochu jinak."],["Pallof press","Stabilita trupu proti rotaci. Učí držet trup rovně pod tlakem.","Postav se bokem ke kladce, lano drž u hrudi. Natáhni paže dopředu, chvíli vydrž a vrať, aniž by se trup otočil.","Neotáčej se a nepropadej v bocích. Žebra dolů.","Zkus držet natažené paže 3–5 sekund, zátěž je tak pro trup větší."],["Zvedání nohou v opoře (captain's chair)","Spodní část břicha a flexory kyčle bez nutnosti držet se ve visu.","Opři předloktí o polštáře a záda o opěradlo. Zvedej kolena k hrudi s pánví nakloněnou nahoru a pomalu spusť.","Nehoupej se a nepracuj hlavně nohama. Pánev musí jít nahoru, jinak pracují jen flexory kyčle.","Natažené nohy jsou těžší, zkus je až později."],["Obrácené zkracovačky","Spodní část přímého břišního svalu.","Lehni si na záda s pokrčenými koleny nad boky. Zvedej pánev od země směrem ke hrudi a pomalu spusť.","Nehoupej nohama a nezvedej bedra švihem. Pohyb vychází z břicha.","Ruce drž u těla nebo za hlavou, ať se nepodepíráš."],["Zkracovačky na šikmé lavici","Těžší varianta zkracovaček, sklon lavice zvyšuje zátěž.","Zafixuj nohy pod válce na záporné lavici, ruce zkříž na hrudi. Zvedni trup stáčením páteře a pomalu spusť.","Nezvedej se jen v kyčlích a nepoužívej švih. Krk nechej uvolněný.","Pro více zátěže drž kotouč u hrudi."],["Dead bug","Stabilita trupu při pohybu končetin. Dobrý základ pro jiná břišní cvičení.","Lehni si na záda, kolena nad boky, paže natažené nahoru. Pomalu natáhni protilehlou ruku a nohu a vrať. Střídej strany.","Bedra zůstávají přitisknutá k zemi. Když se prohnou, zmenši rozsah.","Při natažení vydechni, trup se pak zpevní."],["Horolezec (mountain climbers)","Core a kondice v jednom. Břicho drží trup v pozici kliku a nohy střídavě pracují.","V pozici kliku střídavě přitahuj kolena k hrudi. Tempo uprav podle sebe, trup zůstává rovný.","Pánev nezvedej a ramena nezapadej. Bedra neprohýbej.","Zpomal tempo a každé koleno přitáhni až pod hruď, zapojí se víc břicho."],["Hollow hold","Základ gymnastiky a kalisteniky. Zpevní celé břicho a naučí tě držet trup pod napětím. Do opakování zapiš sekundy.","Lehni si na záda, bedra přitiskni k zemi. Zvedni nohy a ramena od země, paže natažené za hlavou nebo u těla. Vydrž.","Pokud se ti bedra odlepí od země, zvedni nohy výš nebo pokrč kolena.","Těžší: natažené paže i nohy. Lehčí: pokrčená kolena a ruce u těla."],["V-up (skládačka)","Dynamická břišní s plným rozsahem, zapojí horní i dolní část břicha.","Lehni si na záda s nataženýma rukama za hlavou. Zvedni zároveň trup a natažené nohy a dotkni se špiček. Pomalu spusť.","Neodrážej se švihem a bedra neprohýbej. Nejprve zvládni zkracovačky.","Zkus kolena pokrčit (tuck up), když rovné nohy nezvládáš."],["Boční úklony s jednoručkou","Šikmé břišní svaly a stabilita boků.","Postav se s jednoručkou v jedné ruce. Pomalu se skloň do strany a vrať se zpět, neotáčej se.","Pohyb jen do strany, ne dopředu ani dozadu. Nepřeháněj váhu.","Lehčí váha a pomalé tempo stačí."],["Bicycle crunch","Přímý i šikmý sval břišní v jednom pohybu.","Lehni si na záda, ruce za hlavou. Střídavě přitahuj kolena a otáčej trup lokty k opačnému kolenu, druhou nohu natahuj.","Netahej se za krk a nehoupej se. Otáčí se trup, ne jen lokty.","Pomalé tempo je účinnější než rychlé."],["Bird dog","Stabilita trupu a bederní oblast. Šetrný cvik na zpevnění středu těla.","Klekni na čtyřech a pomalu natáhni protilehlou ruku a nohu do roviny s tělem. Chvíli vydrž a vrať. Střídej strany.","Pánev nenech rotovat a bedra neprohýbej. Pohyb je pomalý.","Na bedra si představ položenou sklenici vody, která nesmí vylít."],["Kliky s nohama na vyvýšení","Těžší varianta kliků, víc zatíží horní prsa a ramena.","Nohy polož na lavici nebo bednu, dlaně na zem pod rameny. Tělo drž v rovné linii, spusť hrudník k zemi a vytlač.","Bedra neprohýbej a hlavu nenech propadnout. Čím výš nohy, tím větší zátěž ramen.","Výšku opory zvyšuj postupně, cvik se tím plynule ztěžuje."],["Kliky na kolenou","Lehčí varianta kliků, dobrá jako začátek nebo na dokončení série.","Opři se o dlaně a kolena, tělo drž v linii od kolen k hlavě. Spusť hrudník k zemi a vytlač.","Pánev nezvedej ani nepropadej. Rozsah drž stejně jako u klasických kliků.","Až zvládneš 15 čistých opakování, přejdi na klasické kliky."],["Kliky širokým úchopem","Kliky se šířeji rozloženýma rukama kladou větší důraz na prsa.","Dlaně polož širší než ramena, tělo v rovné linii. Spusť hrudník k zemi a vytlač.","Příliš široký úchop zatěžuje ramena. Stačí dlaně o dlaň až dvě šířeji než ramena.","Lokty drž v úhlu asi 45–60° od těla, ne rozhozené do stran."],["Diamantové kliky","Kliky s úzce postavenými rukama, hlavně triceps.","Dlaně polož pod hrudník tak, aby se prsty a palce dotýkaly. Spusť hrudník k rukám a vytlač.","Lokty veď podél těla a nerozhazuj je do stran. Když tě bolí zápěstí, rozšiř postoj dlaní.","Prsty nemusí tvořit pevný diamant, stačí dlaně blízko u sebe."],["Archer kliky","Kliky s přenesením váhy na jednu stranu. Příprava na kliky na jedné ruce.","Dlaně polož výrazně šířeji než ramena. Spusť se nad jednu ruku, druhá paže zůstává natažená. Vytlač se a změň stranu.","Natažená paže jen lehce pomáhá a neohýbá se. Pohyb vedeš pomalu a pod kontrolou.","Jak zesílíš, opírej nataženou paži jen o konečky prstů, aby pomáhala co nejméně."],["Pike kliky (do V)","Základ tlaku nad hlavu s vlastní váhou. Příprava na kliky ve stojce.","Postav se do V s pánví vysoko, dlaně i chodidla na zemi. Spusť hlavu mezi ruce k zemi a vytlač zpět.","Lokty veď podél těla a rozsah nezkracuj. Hlava míří mezi ruce, ne před ně.","Když nohy položíš na lavici, cvik se ztíží a přiblížíš se klikům ve stojce."],["Kliky s odrazem","Výbušná síla horní části těla.","Z pozice kliku se spusť a vytlač se tak silně, aby ruce opustily zem. Měkce dopadni a plynule přejdi do dalšího opakování.","Dopadni na mírně pokrčené lokty a hlídej zápěstí. Zkoušej to až poté, co zvládáš klasické kliky čistě.","Pár kvalitních opakování je lepší než dlouhá série, výbušnost klesá s únavou."],["Kliky ve stojce (handstand push-up)","Tlak nad hlavu s vlastní váhou. Náročný cvik na ramena a triceps.","Stoupni si do stojky čelem ke zdi. Spusť hlavu k zemi nebo na podložku a vytlač zpět.","Nezačínej, dokud nezvládáš pike kliky a výdrž ve stojce. Krk drž neutrálně.","Složená podložka pod hlavou zkrátí dráhu, takže rozsah můžeš zvětšovat postupně."],["Stojka u zdi (výdrž)","Základ pro kliky ve stojce a stojku bez opory. Do opakování zapiš sekundy.","Nakopni nohy ke zdi a zůstaň stát na rukou. Prsty drž široce, tělo rovné, hlavu neutrálně.","Bedra neprohýbej a žebra stáhni dolů. Když se ti motá hlava, vrať se dolů.","Stojka čelem ke zdi vyžaduje rovnější tělo než zády ke zdi."],["Shyby úzkým neutrálním úchopem","Shyby s dlaněmi k sobě. Přirozená poloha, šetrnější k ramenům a loktům.","Uchop rovnoběžná madla, stáhni lopatky dolů a přitáhni hrudník k madlům. Pomalu spusť.","Nehoupej se a ve spodní poloze nevis jen na ramenou.","Na konci tahu zkus lokty stáhnout dolů do kapes."],["Shyby širokým úchopem","Shyby se širokým nadhmatem kladou větší důraz na šířku zad.","Uchop hrazdu nadhmatem znatelně šířeji než ramena. Stáhni lopatky a přitáhni hrudník k tyči, pak pomalu spusť.","Příliš široký úchop zkracuje dráhu a zatěžuje ramena. Nepřitahuj hlavu před tyč.","Mysli na to, že táhneš lokty dolů k boku."],["Australské shyby","Veslování s vlastní vahou pod hrazdou nebo na TRX. Dobrá příprava na shyby.","Lehni si pod nízkou tyč nebo TRX, tělo drž v rovné linii a přitáhni hrudník k tyči. Pomalu spusť.","Pánev nepropadej a hlavu nezakláněj. Čím víc vodorovně, tím těžší cvik.","Pokrč kolena pro lehčí variantu, zvedni nohy na lavici pro těžší."],["Negativní shyby","Pomalé spouštění ze shybu. Nejrychlejší cesta k prvnímu shybu.","Vyskoč nebo vystoupej do horní polohy s bradou nad tyčí. Spouštěj se co nejpomaleji (3–5 s) do plného visu.","Spouštěj plynule a nepropadej se do ramen. Když se unavíš, skonči.","Spouštěj se pomalu, 3–5 sekund. Pár takových opakování je základ pro první shyb."],["Aktivní vis (lopatkové shyby)","Cvičení pro ovládnutí lopatek ve visu. Příprava na shyby a pomoc ramenům.","Vis na hrazdě s nataženými pažemi. Stáhni lopatky dolů a mírně se zvedni, aniž bys ohýbal lokty. Pomalu povol.","Lokty zůstávají propnuté a pohyb dělají jen lopatky.","Zvládnutý aktivní vis zlepší i tvoje klasické shyby."],["Vis na hrazdě (dead hang)","Úchop a předloktí, zároveň uvolnění ramen a páteře. Do opakování zapiš sekundy.","Uchop hrazdu a vis s nataženými pažemi. Chceš-li, lehce zapoj lopatky a vydrž.","Když tě tlačí v ramenou, lehce zapoj lopatky, nebo si pomoz nohama o lavici.","Postupně prodlužuj čas. Cílem může být 30–60 sekund."],["Muscle-up","Pokročilý cvik, přechod ze shybu do vzporu nad hrazdou.","Z visu se výbušně přitáhni tak, aby hrudník dosáhl k tyči. Přenes trup nad tyč a vytlač se do vzporu. Pomalu se spusť zpět.","Nejdřív zvládni silné shyby a dipy. Při přechodu jsou ramena i lokty hodně zatížené, proto cvik opakuj jen s dobrou technikou.","Dokud cvik nezvládáš, pomůže pryžový odporový pás přes hrazdu."],["Toes-to-bar (nohy k hrazdě)","Pokročilé zvedání nohou ve visu. Zvedáš nohy až k hrazdě.","Z visu se stáhnutými lopatkami zvedni natažené nohy až k tyči a pomalu je spusť. Pohyb vychází z břicha.","Nehoupej se přehnaně. Nejdřív zvládni zvedání kolen a nohou ve visu.","Lehčí varianta: zvedání kolen. Kontrolovaný návrat dolů je klíč."],["L-sit","Výdrž ve vzporu s nohama před sebou. Břicho, flexory kyčle a triceps. Do opakování zapiš sekundy.","Vzepři se na bradlech nebo na rukou na podlaze. Tlač ramena dolů a zvedni natažené nohy rovnoběžně se zemí. Vydrž.","Ramena stlačuj dolů a paže drž natažené. Když nohy nezvedneš, pokrč kolena.","Začni s pokrčenými koleny (tuck) a postupně nohy natahuj."],["Dragon flag","Pokročilé břišní cvičení z kalisteniky. Celé tělo drží jako pevná páka.","Lehni si na záda a chyť se pevného bodu za hlavou. Celé tělo zvedni z ramen do rovné linie a velmi pomalu spusť dolů.","Bedra a krk nezatěžuj nadměrně. Začni se zkrácenou pákou (pokrčená kolena).","Nejprve zvládni hollow hold a zvedání nohou, ať se naučíš zpevnit trup."],["Front lever (progrese)","Pokročilá výdrž ve visu, kdy tělo drží vodorovně pod tyčí. Do opakování zapiš sekundy.","Z visu stáhni lopatky a zvedni tělo do vodorovné polohy. Začni s pokrčenými koleny (tuck) a pomalu prodlužuj páku.","Nejdřív ovládni shyby a vis. Ramena a lokty zatěžuj postupně, zbytečný spěch vede ke zranění.","Delší páka je těžší. Postupuj tuck → advanced tuck → straddle → plný."],["Planche (progrese)","Pokročilá výdrž v podporu, kdy tělo drží vodorovně nad rukama. Do opakování zapiš sekundy.","Z pozice kliku se naklánej dopředu, dokud se ramena nedostanou před dlaně. Postupně ztěžuj páku a zvedej nohy.","Zápěstí a lokty jsou zatížené, proto se pořádně rozcvič a postupuj pomalu. Pánev drž v jedné linii s trupem.","Planche lean je dobrý první krok, začni s malým náklonem."],["Human flag (progrese)","Pokročilá boční výdrž na svislé tyči. Šikmé břišní svaly a široký sval zádový. Do opakování zapiš sekundy.","Uchop svislou tyč jednou rukou nahoře a druhou dole. Zatlač dolní rukou a zatáhni horní, tělo zvedni do vodorovné polohy.","Ramena a lokty jsou zatížené, postupuj pomalu přes boční plank a pokrčené nohy. Cvik zkoušej, až máš silný trup a stabilní ramena.","Boční plank a pokrčené nohy jsou dobrý začátek progrese."],["Pistol squat (dřep na jedné noze)","Dřep na jedné noze. Síla, rovnováha a mobilita kyčle i kotníku.","Stoj na jedné noze, druhou drž nataženou před sebou. Dřepni do hloubky a vytlač se zpět.","Kotníky a kolena si dobře zahřej a postupuj po částech. Pata zůstává na zemi, koleno míří po směru špičky.","Použij oporu (TRX, zábradlí) nebo sedni na lavici, než zvládneš plný rozsah."],["Dřep s vlastní vahou","Základní pohybový vzor. Zahřátí nebo základ, když nemáš činky.","Nohy na šířku ramen, špičky mírně ven. Spusť pánev dolů a dozadu, hrudník vzpřímený. Vytlač celým chodidlem.","Kolena míří po směru špiček a paty zůstávají na zemi.","Paže drž před sebou pro rovnováhu a hloubku."],["Dřep s výskokem (jump squat)","Výbušná síla nohou a kondice.","Dřepni do poloviny a prudce vyskoč nahoru. Dopadni měkce zpět do dřepu a plynule opakuj.","Dopadni měkce na celé chodidlo a vyhni se nárazu v kolenou. Neopakuj při únavě.","Pár kvalitních výskoků má větší účinek než dlouhá série."],["Cossack dřep","Hluboký dřep do strany. Vnitřní stehna, hýždě a pohyblivost kyčlí.","Postav se široce. Přenes váhu na jednu nohu a dřepni, druhou nohu nech nataženou s patou na zemi. Vrať se a změň stranu.","Pata dřepové nohy zůstává na zemi a koleno míří po směru špičky.","Když ti hloubka nejde, drž se opory nebo zmenši rozsah."],["Nordic hamstring curl","Zadní strana stehen s vlastní vahou. Velmi náročné, silně zatíží hamstringy v prodloužené poloze.","Klekni, kotníky zajisti pod pevnou oporou. Tělo drž rovné od kolen po hlavu a pomalu se nech padat dopředu. Zachyť se rukama a vytlač zpět.","Tělo drž v jedné linii a nezlom se v kyčlích. Zpočátku zvládneš jen malý rozsah, a to je v pořádku. Svalová bolest druhý den je normální.","Pro začátek se spouštěj jen do části rozsahu a pomáhej si rukama."],["Sissy dřep","Izolace čtyřhlavého svalu s důrazem na jeho přední část. Zatěžuje kolena, proto opatrně.","Stoj na špičkách, přidrž se opory. Pokrč kolena dopředu a trup nakloň dozadu v jedné linii. Pomalu se vrať.","Pohyb dělej jen v rozsahu, který tvoje kolena snášejí. Nepřepínej bedra.","Začni s oporou a malým rozsahem."],["Jednonožní most","Hýždě s vlastní vahou a tréninkem stability pánve.","Lehni si na záda, jedno chodidlo na zemi a druhou nohu natáhni vzhůru. Zvedni pánev, stiskni hýždě a pomalu spusť.","Pánev drž vodorovně a bedra nepřepínej.","Těžší je s nohama na vyvýšení, lehčí s oběma nohama na zemi."],["Výpony na jedné noze","Lýtka s vlastní vahou a každá strana zvlášť.","Stoj na jedné noze na okraji stupně, přidrž se opory. Vyjdi nahoru na špičku a pomalu spusť pod úroveň stupně.","Neodráž se a nepřeklápěj kotník do strany. Dole využij plný rozsah.","Nahoře krátký stisk, dole 1–2 sekundy protažení."],["Sed u zdi (wall sit)","Izometrická výdrž pro čtyřhlavý sval. Do opakování zapiš sekundy.","Opři záda o zeď a sjeď do dřepu, stehna rovnoběžně se zemí. Kolena nad kotníky, vydrž.","Kolena nepropadej dovnitř a záda drž opřená celou plochou.","Pro ztížení drž kotouč v rukou, pro zlehčení zvedni pozici o kus výš."],["Dipy na prsa (s předklonem)","Dipy s předkloněným trupem. Víc zatíží spodní část prsou.","Vzepři se na bradlech, trup nakloň dopředu, nohy pokrčené. Spusť hrudník mezi madla a vytlač zpět.","Ramena nezvedej k uším a nepoklesni příliš hluboko, předek ramene je citlivý.","Lokty drž mírně do stran, předklon zvyšuje podíl prsou."],["Hyperextenze s kotoučem","Těžší hyperextenze pro bederní svaly a hýždě, když už vlastní váha nestačí.","Nastav lavici tak, aby opěrka končila pod kyčlemi. Kotouč drž u hrudi, tělo spusť v rovné linii a zvedni zpět do prodloužení těla.","Nahoře se nezakláněj a nepřepínej bedra. Dolů jdi jen do rozsahu, kde zůstává záda rovná.","Chceš-li víc zapojit hýždě, otoč špičky mírně ven a nahoře hýždě stiskni."],["Reverse hyperextenze","Cvik na bederní svaly a hýždě, při kterém se páteř protahuje a zatěžuje jen málo. Dobrý doplněk po těžkých tazích.","Lehni si břichem na lavici nebo stroj, trup opři a nohy nech viset dolů. Zvedni natažené nohy do roviny s tělem a pomalu spusť.","Nohy nezvedej nad úroveň těla a nehoupej se. Bedra drž v neutrální poloze.","Nahoře nohy na chvíli zastav a stiskni hýždě. Bez švihu je pohyb účinnější."],["Superman (extenze na podložce)","Jednoduchý cvik na bederní svaly a hýždě bez vybavení. Dobrý jako rozcvička nebo zakončení tréninku.","Lehni si na břicho s nataženými pažemi. Zvedni zároveň paže, hrudník a nohy kousek nad zem, krátce vydrž a pomalu spusť.","Hlavu drž v prodloužení páteře a nezaklánej krk. Zvedej jen tak vysoko, aby bedra zůstala příjemná.","Zkus držet nahoře 2–3 sekundy. Pomalé tempo je účinnější než rychlé."],["Plavec (swimmers)","Střídavé zvedání protilehlé ruky a nohy. Bedra a hýždě při jemnějším zatížení než superman.","Lehni si na břicho s nataženými pažemi. Zvedni protilehlou ruku a nohu, vyměň a plynule střídej pomalým tempem.","Trup se nemá kývat ze strany na stranu. Krk drž v prodloužení páteře.","Zpomal a na chvíli zastav v horní poloze, ať se bederní svaly opravdu zapojí."],["Good morning vsedě","Bederní svaly s menším zapojením nohou než klasický good morning. Zátěž je dobře pod kontrolou.","Sedni si na lavici, tyč polož na horní záda. Se zpevněným trupem se předkloň v kyčlích s rovnými zády a vrať se zpět.","Záda drž rovná a nesvěšuj hrudník. Začni lehčí tyčí, bedra reagují na zátěž rychle.","Předklon veď jako zaklánění v kyčlích dozadu, ne jako ohnutí zad."],["Hyperextenze na lavici 45°","Klasická hyperextenze na šikmé lavici. Bederní svaly, hýždě a zadní strana stehen.","Zajisti kotníky a opři kyčle o polštář. Spusť trup v rovné linii dolů a vrať se do prodloužení těla.","Nahoře se nezakláněj. Pohyb vychází z kyčlí a hýždí, ne z prohýbání beder.","Ruce zkříž na hrudi, zátěž přidávej postupně."],["Hyperextenze na podlaze se zátěží","Mírně zatížená extenze na podlaze, když už samotný superman nestačí.","Lehni si na břicho, lehkou činku nebo kotouč drž u hrudi. Zvedni hrudník od země, krátce vydrž a pomalu spusť.","Zvedej jen tolik, aby bedra zůstala příjemná. Vol lehkou zátěž.","Spouštěj pomalu, bederní svaly pracují i při návratu dolů."]];
 var TIPG = {"Prsa":["Prsa a přední ramena.","Lopatky stáhni a opři, chodidla zapři do země.","Ramena nepřetáčej dopředu.","Dole krátká kontrola, pak plynule nahoru."],"Záda":["Záda a tah.","Začni stažením lopatek, pak teprve ohýbej lokty.","Nehoupej trupem.","Mysli na lokty, ne na ruce."],"Ruce":["Ramena a paže.","Lokty u těla, bez švihu.","Nezvedej zbytečně ramena.","Pomalý návrat 2–3 sekundy."],"Předloktí":["Předloktí a úchop.","Malý rozsah, pomalé tempo.","Zápěstí jsou citlivá, začni lehčí.","Hodně opakování a stálé napětí."],"Nohy":["Nohy a hýždě.","Kolena míří po směru špiček, tlač celým chodidlem.","Nezvedej paty a nekulat záda.","Zpevni trup nádechem do břicha."],"Hamstringy":["Zadní strana stehen.","Kyčle dozadu, záda neutrální.","Nekulat bedra.","Pomalý návrat 2–3 sekundy."],"Hýždě":["Hýždě.","Pánev drž pevně, tlač z kyčlí.","Nepropínej bedra.","Nahoře stisk 1–2 sekundy."],"Lýtka":["Lýtka.","Plný rozsah dole i nahoře.","Žádný odraz.","Dole 1–2 sekundy protažení."],"Břicho":["Břicho a stabilita trupu.","Žebra dolů, pánev podsazená.","Neprohýbej bedra.","Výdech při práci."],"Celé tělo":["Celé tělo.","Plynulé tempo, čistá technika.","Neztrať držení trupu.","Kvalita před rychlostí."]};
 TIPG["Kalistenika"] = ["Cvičení s vlastní vahou.","Drž tělo v pevné linii a pohybuj se plynule.","Technika je důležitější než počet opakování. Postupuj po malých krocích.","U výdrží zapiš do opakování počet sekund."];
+TIP_RAW = TIP_RAW.concat([["Bicepsový zdvih s gumou", "Biceps na konci pohybu, kde guma táhne nejvíc.", "Stoupni si na gumu, konce drž dlaněmi nahoru. Ohni lokty a pomalu vrať.", "Lokty drž u těla a nezakláněj se.", "Širší postoj na gumě znamená větší odpor."], ["Upažování s gumou", "Boční část ramen.", "Stoupni si na gumu a zvedej mírně pokrčené paže do stran, jen do výšky ramen.", "Netahej ramena k uším.", "Nahoře na chvilku zastav, tam guma táhne nejvíc."], ["Tlak na ramena s gumou", "Přední a boční ramena, pomáhá triceps.", "Stoupni si na gumu, konce drž u ramen a vytlač nad hlavu.", "Neprohýbej se v bedrech, zatni břicho a zadek.", "Tlač rovně nahoru, ne před sebe."], ["Veslování s gumou v předklonu", "Celá záda, pomáhá biceps.", "Stoupni si na gumu, předkloň se s rovnými zády a táhni konce k pasu.", "Nekulať záda a nepomáhej si trupem.", "Začni stažením lopatek, lokty jdou podél těla."], ["Rumunský mrtvý tah s gumou", "Zadní strana stehen a hýždě.", "Stoupni si na gumu, konce drž před stehny. Tlač zadek dozadu a s rovnými zády se zase narovnej.", "Pohyb jde z kyčlí, kolena jsou jen lehce pokrčená.", "Dole hledej protažení zadních stehen, ne podlahu."], ["Dřep s gumou", "Přední stehna a hýždě.", "Stoupni si na gumu a konce drž u ramen. Dřepni a tlač celým chodidlem nahoru.", "Kolena drž nad špičkami, paty na zemi.", "Guma přidává nahoře, proto se pohyb dotahuje až do narovnání."], ["Tlak na prsa s gumou", "Prsa a přední ramena, pomáhá triceps.", "Gumu veď za zády pod lopatkami nebo ji uchyť za sebou. Tlač konce dopředu.", "Ramena nepouštěj dopředu ani k uším.", "Čím dál od úchytu stojíš, tím víc guma táhne."], ["Stahování gumy shora", "Šířka zad.", "Gumu uchyť nad sebou a stahuj konce k hrudi, lokty jdou dolů a k tělu.", "Nezakláněj se a nehoupej trupem.", "Mysli na lokty, ne na ruce."], ["Rozpažování s gumou", "Zadní ramena a svaly mezi lopatkami.", "Drž gumu před sebou ve výšce ramen a roztahuj ji do stran, až se dotkne hrudi.", "Lokty jen lehce pokrčené, ramena dole.", "Na konci stáhni lopatky k sobě."], ["Face pull s gumou", "Zadní ramena a zevní rotátory.", "Gumu uchyť ve výšce očí. Táhni ji k obličeji, lokty míří do stran.", "Neprohýbej se v bedrech.", "Na konci ukaž biceps: ruce jdou nad lokty."], ["Tricepsové stahování s gumou", "Triceps.", "Gumu uchyť nahoře a tlač ji dolů, až se lokty narovnají.", "Lokty drž na místě u těla.", "Dole na chvilku zastav, tam guma táhne nejvíc."], ["Zanožování s gumou", "Hýždě.", "Guma kolem kotníku, uchycená nízko před tebou. Zanožuj nataženou nohou dozadu.", "Neprohýbej bedra, pohyb jde z kyčle.", "Drž se opory a vracej nohu pomalu."], ["Pallof press s gumou", "Střed těla, který brání otočení.", "Gumu uchyť z boku ve výšce hrudi. Natáhni ruce před sebe a chvilku vydrž.", "Nenech trup otočit k úchytu.", "Čím dál od úchytu, tím těžší."], ["Úkroky stranou s gumou", "Boční strana hýždí.", "Gumu dej kolem kotníků nebo nad kolena, mírně podřepni a dělej úkroky do strany.", "Kolena nepouštěj dovnitř.", "Guma má být napnutá celou dobu."], ["Shyby s gumou (asistence)", "Šířka zad. Guma pomáhá hlavně dole.", "Gumu přehoď přes hrazdu a opři se do ní kolenem nebo chodidlem. Přitáhni bradu nad hrazdu.", "Nehoupej se a dolů jdi pomalu.", "Postupně ber slabší gumu, ta pomáhá méně."], ["Krčení ramen s velkou činkou", "Horní trapézy.", "Drž osu před stehny a zvedni ramena rovně nahoru k uším.", "Ramena nekruž a lokty neohýbej.", "Nahoře vydrž vteřinu."], ["Francouzský tlak s jednoručkami", "Triceps, každá ruka zvlášť.", "Lehni si, jednoručky nad hrudí, dlaně k sobě. Ohýbej jen lokty a spouštěj činky vedle hlavy.", "Lokty drž na místě a u sebe.", "Nadloktí nakloň mírně dozadu, napětí pak nepovolí ani nahoře."], ["Scott curl s jednoručkami", "Biceps bez pomoci těla.", "Opři nadloktí o lavici a zvedej jednoručky pomalu nahoru.", "Dole nepouštěj váhu prudce do natažení.", "Vlož celé nadloktí na opěrku, ať se loket nehne."], ["Výpady s velkou činkou", "Přední stehna a hýždě.", "Osa leží na trapézech. Udělej krok, spusť se dolů a odtlač se zpátky.", "Trup drž vzpřímený, přední koleno nad chodidlem.", "Delší krok víc zapojí hýždě."], ["Thruster s jednoručkami", "Nohy a ramena v jednom pohybu.", "Jednoručky u ramen, dřepni a při vstávání je rovnou vytlač nad hlavu.", "Tlak navazuje na nohy, nezastavuj mezi nimi.", "Nahoru vydechni."], ["Goblet dřep s kettlebellem", "Přední stehna a hýždě, trup drží váhu vpředu.", "Kettlebell drž u hrudi za ucho. Dřepni mezi kolena a vstaň.", "Lokty dolů, hrudník nahoru.", "Dole se lokty dostanou mezi kolena."], ["Zápěstní zdvihy s jednoručkami (flexory)", "Spodní strana předloktí a stisk.", "Předloktí opři o stehna nebo lavici, dlaně nahoru. Zvedej jen zápěstí.", "Začni lehkou vahou a nedělej to švihem.", "Dole nech činku sjet do prstů a zase ji sevři."], ["Zápěstní zdvihy obráceně s jednoručkami (extenzory)", "Horní strana předloktí.", "Předloktí opři o stehna, dlaně dolů. Zvedej hřbet ruky nahoru.", "Tady stačí mnohem menší váha než u ohýbání.", "Dolů jdi pomalu, 2–3 sekundy."], ["Výpony ve Smithově stroji", "Lýtka.", "Špičky na podložce, osa na trapézech. Vystup co nejvýš a pomalu dolů.", "Kolena nech skoro natažená.", "Dole se na chvilku zastav v protažení."], ["Výpony ve stoje na stroji", "Lýtka, hlavně jejich horní část.", "Ramena pod opěrky, špičky na hraně. Vystup co nejvýš a pomalu dolů.", "Nepružit, dole krátce zastav.", "Plný rozsah dá víc než větší váha."], ["Stahování shora na stroji", "Šířka zad. Stroj vede dráhu za tebe.", "Zajisti stehna, stáhni lopatky dolů a táhni madla k ramenům.", "Nezakláněj se a nahoru vracej pomalu.", "Mysli na lokty, které jdou dolů do kapes."]]);
 var TIPS = {}; TIP_RAW.forEach(function(r){ TIPS[r[0]] = { w: r[1], h: r[2], c: r[3], t: r[4] }; });
 
 function tipOf(name){
@@ -5601,6 +5871,7 @@ var DEMO_MAP = {
   run: "Běh na pásu|Venkovní běh", walkinc: "Chůze do kopce", bike: "Rotoped|Air bike (Assault bike)", ellip: "Orbitrek (eliptický trenažér)", stairs: "Schodový stroj (Stairmaster)", row2: "Veslovací trenažér", ski: "SkiErg", climb: "Šplhací stroj (VersaClimber)", rope: "Skákací lano", swim: "Plavání"
 };
 var DEMO_OF = {}; Object.keys(DEMO_MAP).forEach(function(k){ DEMO_MAP[k].split("|").forEach(function(n){ DEMO_OF[n] = k; }); });
+Object.assign(DEMO_OF, {"Bicepsový zdvih s gumou": "curl", "Upažování s gumou": "lateral", "Tlak na ramena s gumou": "ohp", "Veslování s gumou v předklonu": "row", "Rumunský mrtvý tah s gumou": "rdldb", "Dřep s gumou": "fsquat", "Tlak na prsa s gumou": "cablefly", "Stahování gumy shora": "pulldown", "Rozpažování s gumou": "revcable", "Face pull s gumou": "facepull", "Tricepsové stahování s gumou": "pushdown", "Zanožování s gumou": "kickback", "Pallof press s gumou": "pallof", "Úkroky stranou s gumou": "abduct", "Shyby s gumou (asistence)": "pullup", "Krčení ramen s velkou činkou": "shrug", "Francouzský tlak s jednoručkami": "skull", "Scott curl s jednoručkami": "scott", "Výpady s velkou činkou": "lunge", "Thruster s jednoručkami": "thruster", "Goblet dřep s kettlebellem": "goblet", "Zápěstní zdvihy s jednoručkami (flexory)": "wrist", "Zápěstní zdvihy obráceně s jednoručkami (extenzory)": "wrist", "Výpony ve Smithově stroji": "calf", "Výpony ve stoje na stroji": "calf", "Stahování shora na stroji": "pulldown"});
 function demoOf(name){ var e = findEntry(name); return e && DEMOS[DEMO_OF[e.n]] ? DEMO_OF[e.n] : null; }
 /* přehrávač: jen když je vidět; při omezeném pohybu ukáže krajní polohy vedle sebe */
 var DM_VW = { S: "z boku", F: "zepředu", T: "shora" };
@@ -5869,7 +6140,7 @@ function upload(b){
 function lin(c){ return c.map(function(x){ return Math.pow(x, 2.2); }); }
 function hsl(h, s, l){ var f = function(n){ var k = (n + h / 30) % 12; return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [f(0), f(8), f(4)]; }
 /* ---- scéna = nářadí ---- */
-var MAT = { steel: [.74, .74, .76, .55], black: [.2, .2, .21, .22], pad: [.27, .25, .24, .1], frame: [.5, .49, .47, .2], gold: [.8, .6, .23, .5], wood: [.66, .54, .4, .08], mat: [.42, .47, .5, .03], rope: [.62, .55, .44, .05], wall: [.78, .76, .73, .02], glass: [.45, .66, .78, .3] };
+var MAT = { steel: [.74, .74, .76, .55], black: [.2, .2, .21, .22], pad: [.27, .25, .24, .1], frame: [.5, .49, .47, .2], gold: [.8, .6, .23, .5], wood: [.66, .54, .4, .08], mat: [.42, .47, .5, .03], rope: [.62, .55, .44, .05], band: [.13, .5, .47, .12], wall: [.78, .76, .73, .02], glass: [.45, .66, .78, .3] };
 function Scene(){ this.st = {}; this.dy = []; this.up = []; this.bb = []; this.far = []; }
 Scene.prototype.put = function(mat, mesh, m){ (this.st[mat] = this.st[mat] || new Mesh()).add(mesh, m); return this; };
 Scene.prototype.dyn = function(mat, mesh){ var d = { mat: mat, mesh: mesh, m: M(), on: true }; this.dy.push(d); return d; };
@@ -6703,6 +6974,59 @@ set("sideplank", { b: b("sideplank", { H: [-.5, 1.185, .0] }) }); set("benchdip"
 set("kickback", { p: [mk(X.kickback.p[0], { F: [.09, .13, .1], fa: -4 }), X.kickback.p[1]] });
 set("legpress", { b: b("legpress", { H: [.27, .375, -.38] }) }); set("calfpress", { b: b("calfpress", { H: [.27, .375, -.38] }) });
 })();
+(function(){
+"use strict";
+/* další možnosti vybavení: odporové gumy, jednoručky, Smith a stroje */
+var X = T3.X, N = T3.N, V = T3.V, G = T3.G, M = T3.M, Q = T3.Q, D = T3.D, mk = T3.mk, bar = T3.bar, dbs = T3.dbs, kb = T3.kb, pad = T3.pad, fr = T3.fr, foot = T3.foot, mat = T3.mat, bench = T3.bench, line = T3.line, dH = T3.dHandle, seat = T3.seat, grp = T3.grp, ax = T3.ax, UP = T3.UP, FW = T3.FW, arms = T3.arms;
+function add(n, d){ N[n] = d; }
+function vary(d, b, x){ return mk(mk(d, { b: mk(d.b, b || {}) }), x || {}); }
+/* ---- guma ---- */
+function sole(q, i){ return q.pt("foot" + (i ? "_l" : "_r"), [0, -.052, .06]); }
+function gum(s, i, a, r){ dH(s, i, a); line(s, a, function(q){ var d = a(q); return V.add(q.g[i], V.mul(V.nrm(V.sub(d, q.g[i])), .1)); }, r || .0095, "band"); }
+function feet(s){ [0, 1].forEach(function(i){ gum(s, i, function(q){ return sole(q, i); }); }); line(s, function(q){ return sole(q, 0); }, function(q){ return sole(q, 1); }, .0095, "band"); }
+/* sloupek, na kterém guma drží (doma třeba dveře) */
+function post(s, x, y, z, H){ H = H || Math.max(1.2, y + .25); fr(s, [[x, .03, z], [x, H, z]], .03); fr(s, [[x - .24, .024, z], [x + .24, .024, z]], .026); fr(s, [[x, .024, z - .24], [x, .024, z + .24]], .026); s.put("black", G.cyl(.042, .05, .006, 24), M(UP, [x, y, z])); s.bb.push([x, H, z, .05]); }
+function hooks(s, a){ [0, 1].forEach(function(i){ gum(s, i, function(){ return a; }); }); }
+add("Bicepsový zdvih s gumou", vary(X.curl, { th: "u" }, { ld: null, y: -44, e: feet }));
+add("Upažování s gumou", vary(X.lateral, {}, { e: feet }));
+add("Tlak na ramena s gumou", vary(X.ohp, {}, { ld: null, y: -34, p: X.ohp.p.map(function(p, i){ return mk(p, { H: [[.25, 1.37, .17], [.27, 1.6, .15], [.25, 1.9, .05]][i] }); }), e: feet }));
+add("Veslování s gumou v předklonu", vary(X.row, { th: "n" }, { ld: null, p: [{ H: [.2, .455, .2], ep: [.5, .4, -1], pr: 8, el: -4 }, { H: [.2, .78, -.02], ep: [.35, 1, -.75], pr: -12, el: -4, h: [.772, 0], t: 61 }], e: feet }));
+add("Rumunský mrtvý tah s gumou", vary(X.rdldb, {}, { ld: null, e: feet }));
+add("Dřep s gumou", vary(X.fsquat, { C: [.23, 1.39, .2], th: "n", ep: [.35, -1, .7], fd: [0, 1, .1], op: 0 }, { ld: null, e: feet }));
+add("Tlak na prsa s gumou", { y: -42, b: { h: [.86, -.02], t: 6, F: [.1, .064, .2], F2: [.1, .1, -.24], fa2: -26, tx2: 22, to: 4, kx: .08, th: "o", ep: [1, -.35, -.5] }, p: [{ H: [.29, 1.2, .16], pr: -8 }, { H: [.17, 1.27, .56], pr: 8, ep: [1, -.5, 0] }], e: function(s){ var a = [0, 1.25, -.95]; post(s, 0, 1.25, -.98); hooks(s, a); } });
+add("Stahování gumy shora", { y: -140, b: { F: [.1, .07, -.42], fa: -170, to: 0, kx: .05, t: 2, th: "o", h: [.49, 0], ep: [.8, -.7, .1] }, p: [{ H: [.27, 1.5, .16], t: 2, el: 12 }, { H: [.3, 1.06, .17], t: -8, n: -2, el: -8, pr: -8, ep: [.7, -1, -.1] }], e: function(s){ mat(s, -.6, .4); post(s, 0, 2.02, .62, 2.15); hooks(s, [0, 2.02, .6]); } });
+add("Rozpažování s gumou", vary(X.revcable, { th: "v" }, { y: -30, p: [{ A: [.02, .02, 1, 8] }, { A: [1, .0, .2, 10], ep: [0, -.5, -1], pr: -10 }], e: function(s){ var c = s.dyn("band", G.cyl(.0095, 1, 0, 8)); s.each(function(q){ c.m = T3.seg(q.g[0], q.g[1]); }); [0, 1].forEach(function(i){ grp(s, [["band", G.cyl(.013, .1, .005, 14)]], function(q){ return ax(q.th[i], q.g[i]); }); }); } }));
+add("Face pull s gumou", vary(X.facepull, {}, { e: function(s){ post(s, 0, 1.5, 1.08, 1.75); hooks(s, [0, 1.5, 1.05]); } }));
+add("Tricepsové stahování s gumou", vary(X.pushdown, { th: "n" }, { p: [{ A: [.04, -1, .12, 112] }, { A: [.08, -1, .03, 5] }], e: function(s){ post(s, 0, 2.0, .53, 2.12); hooks(s, [0, 2.0, .5]); } }));
+add("Zanožování s gumou", mk(X.kickback, { e: function(s){ var a = [0, .12, .88]; post(s, 0, .12, .92, 1.25); line(s, function(){ return a; }, function(q){ return q.pt("shin_r", [0, -.36, .05]); }, .0095, "band"); grp(s, [["band", G.lathe([[-.02, .05], [-.02, .056], [.02, .056], [.02, .05]], 24)]], function(q){ return ax(V.sub(q.j("foot_r"), q.j("shin_r")), q.pt("shin_r", [0, -.36, 0])); }); fr(s, [[-.24, 1.12, .54], [-.2, 1.12, .92]], .013); fr(s, [[.24, 1.12, .54], [.2, 1.12, .92]], .013); fr(s, [[-.24, 1.12, .54], [.24, 1.12, .54]], .016); fr(s, [[-.22, 1.12, .92], [.22, 1.12, .92]], .02); } }));
+add("Pallof press s gumou", mk(X.pallof, { e: function(s){ var a = [1.0, 1.18, .3]; post(s, 1.03, 1.18, .3, 1.4); line(s, function(){ return a; }, function(q){ return q.mid; }, .0095, "band"); grp(s, [["band", G.cyl(.014, .16, .005, 14)]], function(q){ return ax([0, 0, 1], q.mid); }); } }));
+/* úkroky: noha vykročí stranou proti gumě nad koleny a zase se vrátí */
+(function(){ var st = { F: [.15, .064, 0], F2: [.15, .064, 0], hx: 0, h: [.74, 0] };
+  function out(o, side){ var r = {}, a = side ? "F2" : "F", b = side ? "F" : "F2"; r[a] = o.a; r[b] = [.15, .064, 0]; r.hx = side ? -o.x : o.x; r.h = [o.h, 0]; r.cx = side ? -o.c : o.c; return mk(st, r); }
+  add("Úkroky stranou s gumou", { y: -14, cyc: 1, dur: 3.2, bal: "f", kt: [0, .09, .17, .25, .33, .41, .5, .59, .67, .75, .83, .91], b: { t: 24, n: -12, to: 6, kx: .25, op: 1, th: [-.3, 1, 0], ep: [.6, -1, 0], C: [.06, 1.2, .3], cz: .05 }, p: (function(){ var z = mk(st, { cx: 0 }), P = [z];
+    [0, 1].forEach(function(s){ P.push(out({ a: [.24, .13, 0], x: -.05, h: .74, c: -.1 }, s), out({ a: [.4, .066, 0], x: -.02, h: .725, c: -.02 }, s), out({ a: [.42, .064, 0], x: .13, h: .71, c: .13 }, s), out({ a: [.4, .066, 0], x: -.02, h: .725, c: -.02 }, s), out({ a: [.24, .13, 0], x: -.05, h: .74, c: -.1 }, s)); if (!s) P.push(z); }); return P; })(),
+    e: function(s){ var P = [[-.03, .075], [-.075, .02], [-.05, -.055]], l = []; function k(q, i, p){ return q.pt("shin" + (i ? "_l" : "_r"), [i ? -p[0] : p[0], .075, p[1]]); }
+      function seg(a, b){ line(s, a, b, .0115, "band"); } [0, 1].forEach(function(i){ seg(function(q){ return k(q, i, P[0]); }, function(q){ return k(q, i, P[1]); }); seg(function(q){ return k(q, i, P[1]); }, function(q){ return k(q, i, P[2]); }); }); seg(function(q){ return k(q, 0, P[0]); }, function(q){ return k(q, 1, P[0]); }); seg(function(q){ return k(q, 0, P[2]); }, function(q){ return k(q, 1, P[2]); }); } }); })();
+add("Shyby s gumou (asistence)", vary(X.pullup, {}, { y: -140, p: X.pullup.p.map(function(p){ return mk(p, { cz: -.05, K: [.03, -1, .14, 4], pf: 12 }); }), e: function(s){ X.pullup.e(s); [-1, 1].forEach(function(i){ line(s, function(q){ return [i * .02, 2.19, .02]; }, function(q){ var a = V.mul(V.add(sole(q, 0), sole(q, 1)), .5); return [a[0] + i * .06, a[1], a[2]]; }, .0095, "band"); }); line(s, function(q){ return sole(q, 0); }, function(q){ return sole(q, 1); }, .0105, "band"); } }));
+/* ---- činky a jednoručky ---- */
+add("Krčení ramen s velkou činkou", vary(X.shrug, { th: "o", ep: [.8, 0, -1] }, { p: X.shrug.p.map(function(p, i){ return mk(p, { H: [.27, i ? .88 : .785, .13] }); }), e: function(s){ bar(s, { pl: [[.225, .05]], len: 1.7, sl: .24 }); } }));
+add("Francouzský tlak s jednoručkami", vary(X.skull, { th: "n" }, { p: [{ A: [.0, 1, -.16, 10], th: [0, .3, -1] }, { A: [.03, 1, -.24, 108], th: [0, -1, 0] }], e: function(s){ dbs(s); bench(s, {}); } }));
+add("Scott curl s jednoručkami", mk(X.scott, { e: function(s){ dbs(s); seat(s, { y: .46, z: -.14, d: .32 }); pad(s, .58, .07, .36, Q([1, 0, 0], 42), [0, .795, .235]); fr(s, [[0, .74, .22], [0, .03, .34]], .032); fr(s, [[0, .03, -.2], [0, .03, .46]], .03); foot(s, .44, .24); } }));
+var BK = { C: [.37, 1.405, -.05], th: "o", ep: [.35, -1, -.45], fd: [.2, 1, .1], A: null };
+add("Výpady s velkou činkou", vary(X.lunge, BK, { e: function(s){ bar(s, { pl: [[.2, .045]], len: 1.66, sl: .22 }); } }));
+add("Thruster s jednoručkami", vary(X.thruster, { th: "n" }, { p: X.thruster.p.map(function(p){ return mk(p, p.C ? { th: [0, .2, -1] } : {}); }), e: function(s){ dbs(s); } }));
+add("Goblet dřep s kettlebellem", vary(X.goblet, { C: [.06, 1.2, .28], th: "n", ep: [.45, -1, .2], fd: [.2, -.2, 1] }, { e: function(s){ kb(s); } }));
+function wrdb(d){ return mk(d, { b: mk(d.b, {}), e: function(s){ dbs(s, 0, { r: .05, w: .06 }); bench(s, { z0: -.62, z1: .1 }); } }); }
+add("Zápěstní zdvihy s jednoručkami (flexory)", wrdb(X.wrist));
+add("Zápěstní zdvihy obráceně s jednoručkami (extenzory)", wrdb(N["Zápěstní zdvihy obráceně (extenzory)"]));
+/* ---- stroje ---- */
+add("Výpony ve Smithově stroji", vary(X.calf, BK, { ld: null, e: function(s){ var o = new G.Scene(); X.calf.e(o, null); Object.keys(o.st).forEach(function(k){ if (k === "wood") s.put(k, o.st[k]); }); bar(s, { pl: [[.2, .045]], len: 1.62, sl: .2, r: .015 }); T3.smithF(s, .03); } }));
+add("Výpony ve stoje na stroji", vary(X.calf, { C: [.235, 1.44, .12], th: [0, .2, 1], ep: [.7, -1, .5], A: null }, { ld: null, y: -132, e: function(s){ var o = new G.Scene(); X.calf.e(o, null); Object.keys(o.st).forEach(function(k){ if (k === "wood") s.put(k, o.st[k]); }); T3.side2(s, 0, .62, .3, 2.0); fr(s, [[-.3, .024, -.3], [-.3, .024, .8]], .028); fr(s, [[.3, .024, -.3], [.3, .024, .8]], .028); for (var i = 0; i < 12; i++) s.put("black", G.box(.3, .052, .1, .006), M(null, [0, .1 + i * .058, .66])); s.put("steel", G.cyl(.008, 1.9, 0, 8), M(UP, [-.08, 1.0, .66])); s.put("steel", G.cyl(.008, 1.9, 0, 8), M(UP, [.08, 1.0, .66]));
+  grp(s, [["pad", G.caps(.05, .2, 18), M(FW, [-.115, .1, .0])], ["pad", G.caps(.05, .2, 18), M(FW, [.115, .1, .0])]], function(q){ return M(null, q.pt("spine_05", [0, .02, -.02])); });
+  [-1, 1].forEach(function(i){ var d = s.dyn("frame", G.cyl(.02, 1, 0, 14)), e = s.dyn("frame", G.cyl(.02, 1, 0, 14)); s.each(function(q){ var p = q.pt("spine_05", [0, .12, .16]); d.m = T3.seg([i * .3, p[1], .62], [i * .3, p[1], p[2]]); e.m = T3.seg([i * .3, p[1], p[2]], [i * .115, p[1], p[2]]); }); }); } }));
+add("Stahování shora na stroji", mk(X.pulldown, { y: -132, p: X.pulldown.p.map(function(p, i){ return mk(p, { H: i ? [.33, 1.17, .17] : [.3, 1.6, .13] }); }), e: function(s){ seat(s, { y: .46, z: -.02, d: .36 }); [-1, 1].forEach(function(i){ s.put("pad", G.caps(.055, .18, 18), M(null, [i * .13, .66, .2])); }); fr(s, [[-.24, .66, .2], [.24, .66, .2]], .016); fr(s, [[0, .66, .2], [0, .52, .5], [0, .03, .5]], .026); fr(s, [[0, .03, -.62], [0, .03, .58]], .03); foot(s, .54, .3); foot(s, -.6, .4);
+  fr(s, [[-.2, .03, .62], [-.2, 2.0, .62]], .03); fr(s, [[.2, .03, .62], [.2, 2.0, .62]], .03); fr(s, [[-.36, 2.0, .62], [.36, 2.0, .62]], .03); for (var i = 0; i < 12; i++) s.put("black", G.box(.3, .052, .1, .006), M(null, [0, .1 + i * .058, .66])); [-1, 1].forEach(function(i){ s.put("frame", G.cyl(.055, .07, .006, 24), M(null, [i * .36, 1.86, .62])); fr(s, [[i * .36, 2.0, .62], [i * .36, 1.86, .62]], .026); }); arms(s, function(q, sg){ return [sg * .36, 1.86, .62]; }); s.bb.push([0, 2.02, .62, .05]); } }));
+})();
 /* ---- 3D přehrávač ukázek: nahrazuje kreslenou figurínu, když telefon umí WebGL2 ---- */
 var T3P = { cur: null, n: 0, get: {}, body: {}, dm: {} };
 var T3LOW = { fly: 1, legpress: 1 };
@@ -7071,7 +7395,7 @@ function startWorkout(usePlan){
 }
 function doStart(usePlan){
   if (S.start) return;
-  S.start = Date.now();
+  S.start = Date.now(); placeApply();
   if (usePlan) planOpenFirst(false);
   save(); render();
 }
@@ -7277,7 +7601,7 @@ function stepper(name, key, step, label, mode){
     var cur = num(S.inputs[name][key]) || 0;
     var nv = Math.round((cur + d) * 100) / 100;
     if (key === "kg" && !isBW(name)){ var gv = gridVals(name); nv = d > 0 ? gUp(gv, cur) : cur > gv[0] ? gDn(gv, cur) : 0; }
-    if (nv < 0 && !(key === "kg" && isBW(name))) nv = 0;
+    if (nv < 0 && !(key === "kg" && isBW(name) && !isBand(name))) nv = 0;
     S.inputs[name][key] = nv; input.value = String(nv).replace(".", ","); save();
   }
   return h("div", { class: "fld" }, h("label", null, label),
@@ -7544,7 +7868,7 @@ function progBox(name){
   if (cs && cs.next && !cs.next.warm) sg = { kind: cs.next.kind === "up" ? "up" : "hold", kg: cs.next.kg, reps: cs.next.reps };
   if (cs && cs.own) sg = null;
   var n = Math.min(6, Math.max(last.length, today.length + 1, 3));
-  var maxR = 8; last.forEach(function(x){ maxR = Math.max(maxR, x.reps); }); today.forEach(function(x){ maxR = Math.max(maxR, x.reps); }); if (sg) maxR = Math.max(maxR, sg.reps);
+  var maxR = !sg && !last.length ? 10 : 8; last.forEach(function(x){ maxR = Math.max(maxR, x.reps); }); today.forEach(function(x){ maxR = Math.max(maxR, x.reps); }); if (sg) maxR = Math.max(maxR, sg.reps);
   var anyKg = false; last.concat(today).forEach(function(x){ if (x.kg > 0) anyKg = true; }); if (sg && sg.kg > 0) anyKg = true;
   var chart = h("div", { class: "pch" }), legend;
   if (S.pmode === "trend"){
@@ -7592,8 +7916,8 @@ function icon(svg, cls){ var e = h("span", { class: "ic " + (cls || "") }); e.in
 function planNote(name, sg){
   var top = S.top[name] || 12;
   if (sg.kind === "up") return "Všechny série minule dosáhly " + top + "×, čas přidat váhu.";
-  if (sg.kg > 0 || isBW(name)) return "Drž váhu a přidávej opakování až na " + top + "× ve všech sériích.";
-  return "Horní hranice splněna, zkus přidat zátěž nebo ztížit provedení.";
+  if (sg.kg > 0 || (isBW(name) && !isBand(name))) return "Drž váhu a přidávej opakování až na " + top + "× ve všech sériích.";
+  return isBand(name) ? "Horní hranice splněna, zkus silnější gumu." : "Horní hranice splněna, zkus přidat zátěž nebo ztížit provedení.";
 }
 function planBox(name){
   var hs = hist[name], box = h("div", { class: "plan" });
@@ -7641,7 +7965,7 @@ function editorLi(r){
   var tI = hasTilt(r.ex) ? h("input", { type: "text", inputmode: "numeric", value: r.tilt == null ? "" : String(r.tilt).replace(".", ",") }) : null;
   var wv = !!r.w, wb = h("button", { type: "button", class: "chip" + (wv ? " on" : ""), "aria-pressed": wv ? "true" : "false", style: "margin-top:8px", onclick: function(){ wv = !wv; wb.className = "chip" + (wv ? " on" : ""); wb.setAttribute("aria-pressed", wv ? "true" : "false"); } }, "Rozcvička (nepočítá se do statistik)");
   return h("li", { class: "edit" },
-    h("div", { class: "edrow" }, h("div", { class: "fld" }, h("label", null, "Opakování"), ri), h("div", { class: "fld" }, h("label", null, isBW(r.ex) ? "Zátěž navíc (kg)" : "Váha (kg)"), ki), tI ? h("div", { class: "fld" }, h("label", null, "Náklon (°)"), tI) : null),
+    h("div", { class: "edrow" }, h("div", { class: "fld" }, h("label", null, "Opakování"), ri), h("div", { class: "fld" }, h("label", null, isBand(r.ex) ? "Síla gumy (kg)" : isBW(r.ex) ? "Zátěž navíc (kg)" : "Váha (kg)"), ki), tI ? h("div", { class: "fld" }, h("label", null, "Náklon (°)"), tI) : null),
     wb,
     h("div", { class: "edbtn" },
       h("button", { type: "button", class: "btn", onclick: function(){ saveEdit(r, ri.value, ki.value, tI ? tI.value : undefined, wv); } }, "Uložit"),
@@ -7649,14 +7973,14 @@ function editorLi(r){
       h("button", { type: "button", class: "btn ghost", onclick: function(){ S.editSet = null; S.confirmDel = false; render(); } }, "Zrušit")));
 }
 function renderCard(name){
-  var vs = variantsOf(name), multi = vs.length > 1, open = false, sets = [], mi = musInfo(name);
+  var vs = variantsOf(name), multi = vs.length > 1, ks = eqsOf(vs), open = false, sets = [], mi = musInfo(name);
   vs.forEach(function(v){ sets = sets.concat(todaysSets(v)); });
   if (!multi) sets = todaysSets(name);
   var x = isCardio(name) ? null : exState(name), td = sets.filter(function(r){ return !r.w; }).length;
   var last = vs.slice().sort(function(a, b){ var p = hist[a] ? hist[a].date : "", q = hist[b] ? hist[b].date : ""; return p < q ? 1 : p > q ? -1 : 0; })[0] || name;
   var btn = h("button", { class: "head xh", type: "button", "aria-expanded": open ? "true" : "false", onclick: function(){ if (Date.now() - lpFired < 900) return; toggleOpen(name); } },
     mi ? pkMini(name) : h("span", { class: "pk-mini" }),
-    h("span", { class: "name" }, h("span", { class: "nm" }, multi ? baseOf(name) : name, multi ? h("em", { class: "vplc" }, vs.length + " " + pl(vs.length, "místo", "místa", "míst")) : null),
+    h("span", { class: "name" }, h("span", { class: "nm" }, titleOf(name), ks.length > 1 ? hk("em", { class: "mvg o", "aria-label": ks.map(function(k){ return EQN[k].toLowerCase(); }).join(", ") }, ks.map(function(k){ var g = eqSvg(k, 19); if (k === eqKey(name)) g.classList.add("on"); return g; })) : multi ? h("em", { class: "vplc" }, vs.length + " " + pl(vs.length, "místo", "místa", "míst")) : null),
       td ? h("span", { class: "xl td" }, "teď " + td + " " + (isCardio(name) ? pl(td, "blok", "bloky", "bloků") : pl(td, "série", "série", "sérií"))) : h("span", { class: "xl" }, exLast(last)),
       x ? h("span", { class: "xs" }, stTxt(x)) : null),
     x ? stRing(x) : h("span", { class: "chev" }, "›"));
@@ -7676,6 +8000,7 @@ function restTxt(s){ return s > 0 ? mmss(s) : "bez"; }
 /* do Tabulky jako čitelná věta; začíná názvem cviku, takže se nepomíchá, ani když se řádky posunou */
 function xsStr(n){
   var o = xsOf(n), p = [];
+  if (o.as) p.push("cvik: " + o.as);
   if (o.lo) p.push("od " + o.lo + " opakování"); if (o.n) p.push(o.n + " " + pl(o.n, "série", "série", "sérií"));
   if (o.rest != null) p.push(o.rest > 0 ? "pauza " + mmss(o.rest) : "bez pauzy"); if (o.note) p.push("poznámka: " + o.note);
   return p.length ? n + " | " + p.join("; ") : "";
@@ -7684,6 +8009,7 @@ function xsParse(t){
   t = String(t == null ? "" : t); var i = t.indexOf(" | "); if (i < 1) return null;
   var o = {}, b = t.slice(i + 3), j = b.indexOf("poznámka: "), m;
   if (j >= 0){ o.note = b.slice(j + 10).trim(); b = b.slice(0, j); if (!o.note) delete o.note; }
+  if ((m = /(?:^|; )cvik: ([^;]+)/.exec(b))){ var ae = DB_INDEX[normKey(m[1])]; if (ae) o.as = ae.n; b = b.replace(m[0], ""); }
   if ((m = /od (\d+) opak/.exec(b))) o.lo = +m[1]; if ((m = /(\d+) séri/.exec(b))) o.n = +m[1];
   if ((m = /pauza (\d+):(\d\d)/.exec(b))) o.rest = +m[1] * 60 + +m[2]; else if (/bez pauzy/.test(b)) o.rest = 0;
   return Object.keys(o).length ? [nice(t.slice(0, i).trim()), o] : null;
@@ -7720,6 +8046,7 @@ function xsStairs(){
   var n = XS.n, lo = repLo(n), hi = repHi(n), c = coachCtx(n), bw = isBW(n), w = [c.has ? Math.max(0, c.prevW) : null], i, lab;
   for (i = 1; i < 3; i++) w.push(w[0] == null ? null : gridProg(c.v, w[i - 1], c.g, c.u));
   lab = w[0] == null ? ["první váha", "o krok víc", "zas o krok"] : w.map(function(x){ return bw ? (x > 0 ? "+" + fmtKg(x) + " kg" : "tělo") : kgTxt(n, x); });
+  if (isBand(n)) lab = ["tahle guma", "silnější", "ještě silnější"];
   var now = 0; if (c.has){ now = Math.min.apply(null, (histAll[n] || []).filter(function(x){ return x.sets.length; }).slice(-1)[0].sets.filter(function(x){ return Math.max(0, x.kg) === w[0]; }).map(function(x){ return x.reps; })); if (!isFinite(now)) now = 0; }
   var g = h("div", { class: "xs-g", "aria-hidden": "true" }), cnt = hi - lo + 1;
   w.forEach(function(x, s){
@@ -7730,7 +8057,7 @@ function xsStairs(){
     }
     g.appendChild(h("div", { class: "xs-w", style: "--up:" + (s * 15) + "px" }, bars, h("b", null, lab[s])));
   });
-  var nx = w[0] == null ? "o krok vyšší váhu" : bw && !(w[0] > 0) ? "přidat " + fmtKg(w[1]) + " kg zátěže" : w[1] > w[0] ? lab[1] : "";
+  var nx = isBand(n) ? "silnější gumu" : w[0] == null ? "o krok vyšší váhu" : bw && !(w[0] > 0) ? "přidat " + fmtKg(w[1]) + " kg zátěže" : w[1] > w[0] ? lab[1] : "";
   var t = nx ? ["Až dáš ve všech sériích ", h("b", null, String(hi)), ", navrhnu ", h("b", null, nx), " a začneš kolem ", h("b", null, String(lo)), "."] : ["Až dáš ve všech sériích ", h("b", null, String(hi)), ", přidáš opakování. Těžší váha tu už není."];
   if (now > 0 && c.allTop && nx && CPAR[coachMode()].prog) t = ["Ve všech sériích už máš ", h("b", null, String(hi)), ", proto navrhuju ", h("b", null, nx), " a začátek kolem ", h("b", null, String(lo)), "."];
   else if (now > 0) t.unshift("Teď jsi na ", h("b", null, String(now)), ". ");
@@ -7835,7 +8162,7 @@ function xsNote(){
 function xsGrp(){
   var n = XS.n, box = h("div", { class: "xs-in" }), g0 = groupOf(n);
   box.appendChild(hk("div", { class: "xs-ch wrap", role: "group", "aria-label": "Partie" }, GROUPS.map(function(g){ var on = g === g0; return h("button", { type: "button", class: "g" + (on ? " on" : ""), style: "--gh:" + (GHUE[g] != null ? GHUE[g] : 200), "aria-pressed": on ? "true" : "false", onclick: function(){ if (on) return; S.grp[n] = g; S.exDirty = true; xsLater(); XS.root.style.setProperty("--gh", String(gHue(n))); xsPaint(); } }, h("i", { "aria-hidden": "true" }), g); })));
-  if (!isCardio(n)) box.appendChild(hk("div", { class: "xs-seg", role: "group", "aria-label": "Typ zátěže" }, [[false, "Váha v kg"], [true, "Vlastní tělo"]].map(function(q){ var on = isBW(n) === q[0]; return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ if (on) return; S.bw[n] = q[0]; S.exDirty = true; xsGoal(); } }, q[1]); })));
+  if (!isCardio(n) && !isBand(n)) box.appendChild(hk("div", { class: "xs-seg", role: "group", "aria-label": "Typ zátěže" }, [[false, "Váha v kg"], [true, "Vlastní tělo"]].map(function(q){ var on = isBW(n) === q[0]; return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ if (on) return; S.bw[n] = q[0]; S.exDirty = true; xsGoal(); } }, q[1]); })));
   return box;
 }
 function xsList(){
@@ -7844,7 +8171,8 @@ function xsList(){
   if (!c && !isBW(n)) fold("load", "Závaží", gridTxt(n), xsLoad);
   if (pulleyOk(n)){ var mr = machRatios(n); box.appendChild(h("button", { type: "button", class: "xs-l", onclick: function(){ xsClose(); openMach(n); } }, h("span", null, "Kladky"), h("b", null, mK(n) !== 1 ? mr.r + ":1, váha ×" + fmtK(mK(n)) : "jako obvykle"), h("em", { "aria-hidden": "true" }, "›"))); }
   if (!c && !isBW(n) && (hasTilt(n) || kd === "b" || kd === "d" || kd === "e")){ var tl = hasTilt(n); box.appendChild(h("button", { type: "button", class: "xs-l", role: "switch", "aria-checked": tl ? "true" : "false", onclick: function(){ var by = /sikm|incline|naklon/.test(normKey(n)); if (by === !tl) delete S.tiltEx[n]; else S.tiltEx[n] = !tl; xsLater(); xsPaint(); } }, h("span", null, "Zapisovat náklon lavice"), h("i", { class: "xs-sw" + (tl ? " on" : ""), "aria-hidden": "true" }))); }
-  fold("grp", "Partie", (groupOf(n) || "neurčeno") + (!c && isBW(n) ? ", vlastní tělo" : ""), xsGrp);
+  if (!c) fold("eq", "Na čem cvičíš", needAsk(n) ? "neurčeno" : EQN[eqKey(n)] || adEqTxt(n) || (findEntry(n) ? "beze změny" : "neurčeno"), xsEq);
+  fold("grp", "Partie", (groupOf(n) || "neurčeno") + (!c && isBW(n) && !isBand(n) ? ", vlastní tělo" : ""), xsGrp);
   return box;
 }
 function xsPaint(){
@@ -7862,10 +8190,10 @@ function xsClose(){ if (!XS) return; var a = document.activeElement; if (a && XS
 function openXs(name, m){
   if (XS) xsClose();
   var body = h("div", { class: "xs-bd" }), card = h("div", { class: "ovl-card xs", role: "dialog", "aria-modal": "true", "aria-label": m === "g" ? "Cíl a postup" : "Nastavení cviku" },
-    h("div", { class: "xs-h" }, pkMini(name), h("div", null, h("h2", null, baseOf(name)), h("small", null, (m === "g" ? "Cíl a postup" : "Nastavení") + (placeOf(name) ? ", " + placeOf(name) : ""))), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: xsClose }, "✕")), body);
+    h("div", { class: "xs-h" }, pkMini(name), h("div", null, h("h2", null, baseOf(name)), h("small", null, (m === "g" ? "Cíl a postup" : "Nastavení") + (eqsOf(variantsOf(name)).length > 1 ? ", " + EQN[eqKey(name)].toLowerCase() : "") + (placeOf(name) ? ", " + placeOf(name) : ""))), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: xsClose }, "✕")), body);
   var ov = h("div", { class: "ovl", id: "xsov", style: "--gh:" + gHue(name) }, card);
   ov.addEventListener("click", function(e){ if (e.target === ov) xsClose(); });
-  XS = { n: name, m: m === "g" ? "g" : "t", op: "", root: ov, card: card, body: body, nw: false, up: false }; document.body.appendChild(ov); xsPaint(); pkZoom(card);
+  XS = { n: name, m: m === "g" ? "g" : "t", op: "", fx: "", root: ov, card: card, body: body, nw: false, up: false }; document.body.appendChild(ov); xsPaint(); pkZoom(card);
 }
 /* ---------- detail cviku na celou obrazovku ---------- */
 /* co si u cviku pamatuju: čísla ze stroje a poznámka rovnou na očích, klepnutím se upraví */
@@ -7882,29 +8210,30 @@ function renderDetail(name){
   /* hlavička: zpět, název, nastavení cviku */
   wrap.appendChild(h("div", { class: "dhead" },
     h("button", { class: "dback", type: "button", "aria-label": "Zpět na seznam cviků", onclick: function(){ toggleOpen(name); } }, "‹"),
-    h("div", { class: "dtitle" }, h("span", { class: "dn" }, variantsOf(name).length > 1 ? baseOf(name) : name), grpEl(name)),
+    h("div", { class: "dtitle" }, h("span", { class: "dn" }, titleOf(name)), grpEl(name)), eqBtn(name),
     h("button", { class: "dgear", type: "button", "aria-label": "Nastavení cviku", onclick: function(){ openXs(name); } }, "⚙")));
   var xl = xsLine(name); if (xl) wrap.appendChild(xl);
-  var vsn = variantsOf(name);
+  var vsn = sameEq(name), ab = askBox(name); if (vsn.indexOf(name) < 0) vsn = [name];
   if (vsn.length > 1){
     var vr = h("div", { class: "vsw", role: "group", "aria-label": "Místo" });
     vsn.forEach(function(v){
       vr.appendChild(h("button", { type: "button", class: "vsw-b" + (v === name ? " on" : ""), "aria-pressed": v === name ? "true" : "false", onclick: function(){
         if (v === name) return;
-        S.lastVar = S.lastVar || {}; S.lastVar[varKey(v)] = v; S.open = v; S.dset = false; prefill(v); save(); render();
-      } }, placeOf(v) || "Původní"));
+        swGo(name, v);
+      } }, placeOf(v) || (histPl[v] && !vsn.some(function(z){ return placeOf(z).toLowerCase() === histPl[v].toLowerCase(); }) ? histPl[v] : "Původní")));
     });
     wrap.appendChild(vr);
   }
+  if (ab) wrap.appendChild(ab);
   var pst = planStrip(name); if (pst) wrap.appendChild(pst);
-  var ff = findState(name), hb = ff ? null : heroBox(name); if (hb) wrap.appendChild(hb);
+  var ff = findState(name), hb = ff || ab ? null : heroBox(name); if (hb) wrap.appendChild(hb);
   if (ff) wrap.appendChild(findBox(name, ff));
   else {
   wrap.appendChild(progBox(name));
-  wrap.appendChild(h("div", { class: "fields" }, stepper(name, "reps", 1, "Opakování", "numeric"), stepper(name, "kg", S.kgStep > 0 ? S.kgStep : 2.5, isBW(name) ? "Zátěž navíc (kg)" : "Váha (kg)", "decimal")));
+  wrap.appendChild(h("div", { class: "fields" }, stepper(name, "reps", 1, "Opakování", "numeric"), stepper(name, "kg", S.kgStep > 0 ? S.kgStep : 2.5, isBand(name) ? "Síla gumy (kg)" : isBW(name) ? "Zátěž navíc (kg)" : "Váha (kg)", "decimal")));
   }
   if (hasTilt(name) && (!ff || ff.st === "q" || ff.st === "lift")) wrap.appendChild(h("div", { class: "fields tilt1" }, stepper(name, "tilt", 5, "Náklon lavice (°)", "numeric")));
-  if (isBW(name)) wrap.appendChild(h("p", { class: "last", style: "margin:6px 0 0" }, "0 = čistě vlastní váha, mínus = s pomocí (guma, stroj)."));
+  if (isBW(name)) wrap.appendChild(h("p", { class: "last", style: "margin:6px 0 0" }, isBand(name) ? "Sílu gumy vyplň, jen když ji znáš z obalu. Jinak nech 0 a hlídej opakování." : "0 = čistě vlastní váha, mínus = s pomocí (guma, stroj)."));
   if (!ff && !isBW(name) && !isCardio(name) && (cableEx(name) || mK(name) !== 1)){
     var mk = mK(name);
     var mr = machRatios(name);
@@ -7936,6 +8265,12 @@ function renderDetail(name){
   wrap.appendChild(sa);
   return h("div", { class: "detail", id: "detail", style: "--gh:" + gHue(name) }, wrap);
 }
+function fitDetail(dv){
+  var w = dv.querySelector(".dwrap"), l = dv.querySelector("#logw"), c = ["", "fit1", "fit2", "fit3"], i; if (!w || !l) return;
+  var pad = parseFloat(getComputedStyle(w).paddingBottom) || 0, need = dv.querySelector(".dsets li") ? 74 : 0;
+  for (i = 1; i < 4; i++){ if (l.getBoundingClientRect().bottom + need <= w.getBoundingClientRect().bottom - pad + 2) return; if (i === 1 && !dv.querySelector(".hero")) i = 3; if (c[i - 1]) dv.classList.remove(c[i - 1]); dv.classList.add(c[i]); }
+}
+window.addEventListener("resize", function(){ var d = document.getElementById("detail"); if (!d) return; var a = document.activeElement; if (a && a.tagName === "INPUT") return; d.classList.remove("fit1", "fit2", "fit3"); fitDetail(d); zoomHero(); });
 function paintDetail(){
   var old = document.getElementById("detail"), keep = old ? old.querySelector(".dsets") : null, ks = keep ? keep.scrollTop : 0;
   if (old) old.remove();
@@ -7943,7 +8278,7 @@ function paintDetail(){
   if (on){
     var dv = renderDetail(S.open); if (paintDetail.prev !== S.open) dv.className += paintDetail.dir ? (paintDetail.dir > 0 ? " enter enterR" : " enter enterL") : " enter"; paintDetail.dir = 0;
     swipeOn(dv, function(d){ if (planOn() && planItem(S.open)) planStep(S.open, d); });
-    document.body.appendChild(dv); zoomHero(); var ns = document.querySelector("#detail .dsets"); if (ns) ns.scrollTop = ks;
+    document.body.appendChild(dv); fitDetail(dv); zoomHero(); var ns = document.querySelector("#detail .dsets"); if (ns) ns.scrollTop = ks;
   }
   paintRestBtn();
   paintDetail.prev = on ? S.open : null;
@@ -7953,21 +8288,21 @@ function paintDetail(){
 
 /* ---------- hledání a kategorie ---------- */
 /* ---------- hledání: název, partie, sval lidově i odborně, vybavení ---------- */
-var EQ = { s: "stroj", k: "kladka", j: "jednoručky", c: "velká činka", m: "Smithův stroj", v: "vlastní váha", h: "hrazda", r: "bradla", b: "kettlebell", t: "kruhy, TRX", x: "kardio" };
-var EQF = [["s", "Stroje", "smx"], ["k", "Kladky", "k"], ["j", "Jednoručky", "jb"], ["c", "Velká činka", "c"], ["v", "Vlastní váha", "v"], ["h", "Hrazda a bradla", "hrt"]];
+var EQ = { s: "stroj", k: "kladka", j: "jednoručky", c: "velká činka", m: "Smithův stroj", v: "vlastní váha", h: "hrazda", r: "bradla", b: "kettlebell", t: "kruhy, TRX", x: "kardio", g: "guma", z: "EZ činka" };
+var EQF = [["s", "Stroje", "smx"], ["k", "Kladky", "k"], ["j", "Jednoručky", "jb"], ["c", "Velká činka", "cz"], ["g", "Odporové gumy", "g"], ["v", "Vlastní váha", "v"], ["h", "Hrazda a bradla", "hrt"]];
 var EQW = {
   s: "stroj stroje stroji strojich masina masine masiny machine posilovaci trenazer trenazeru selektorovy technogym matrix precor", k: "kladka kladky kladce kladku kladkou kladkach kladkovy cable cables protismerne lano lanko",
   j: "jednorucky jednoruckami jednorucni jednorucka dumbbell dumbbells db cinky cinkami", c: "cinka cinky cinkou cinku velkacinka osa osou tyc tyci barbell obourucni obourucka", m: "smith smithuv smithove multipress stroj stroje",
-  v: "vlastnivaha bodyweight doma domaci", h: "hrazda hrazde hrazdu hrazdy tyc", r: "bradla bradlech", b: "kettlebell kettlebelly kettlebellem kettle girja", t: "trx kruhy kruzich zavesny", x: "trenazer stroj stroje"
+  v: "vlastnivaha bodyweight doma domaci", h: "hrazda hrazde hrazdu hrazdy tyc", r: "bradla bradlech", b: "kettlebell kettlebelly kettlebellem kettle girja", t: "trx kruhy kruzich zavesny", g: "guma gumy gumou gume gumu gumami odporova odporovou odporove expander expandery band bands theraband", z: "ez lomena cinka cinky cinkou osa osou barbell", x: "trenazer stroj stroje"
 };
 /* výjimky z pravidel v eqOf */
-var EQX = { "Pullover": "j", "Hyperextenze": "v", "Předpažování": "j", "Zadní deltoidy v předklonu": "j", "Krčení ramen (shrugy)": "jc", "Scott curl (na lavici)": "cj", "Šikmý bicepsový zdvih": "j", "Francouzský tlak": "cj", "Tricepsová extenze nad hlavou": "j",
-  "Dipy na bradlech": "rv", "Dipy na prsa (s předklonem)": "rv", "Zápěstní zdvihy (flexory)": "jc", "Zápěstní zdvihy obráceně (extenzory)": "jc", "Farmářská chůze": "jb", "Čelní dřep": "c", "Goblet dřep": "jb", "Bulharský dřep": "jv", "Výpady": "jv", "Výstupy na bednu (step-up)": "jv",
-  "Výpony ve stoje": "sjv", "Výpony vsedě": "s", "Plank (prkno)": "v", "Boční plank": "v", "Ruské twisty": "v", "Hollow hold": "v", "T-bar veslování": "cs", "Thruster": "cj", "Kettlebell swing": "b", "Rozpažky na šikmé lavici": "j", "Bench press ve Smithově stroji": "m", "Šikmý tlak ve Smithově stroji": "m", "Tlak na ramena ve Smithově stroji": "m", "Smithův dřep": "m",
+var EQX = { "Pullover": "j", "Hyperextenze": "v", "Předpažování": "j", "Zadní deltoidy v předklonu": "j", "Krčení ramen (shrugy)": "j", "Scott curl (na lavici)": "z", "Šikmý bicepsový zdvih": "j", "Francouzský tlak": "z", "Tricepsová extenze nad hlavou": "j",
+  "Dipy na bradlech": "rv", "Dipy na prsa (s předklonem)": "rv", "Zápěstní zdvihy (flexory)": "c", "Zápěstní zdvihy obráceně (extenzory)": "c", "Farmářská chůze": "jb", "Čelní dřep": "c", "Goblet dřep": "j", "Bulharský dřep": "jv", "Výpady": "jv", "Výstupy na bednu (step-up)": "jv",
+  "Výpony ve stoje": "jv", "Výpony ve Smithově stroji": "m", "Bicepsový zdvih s EZ činkou": "z", "Shyby s gumou (asistence)": "gh", "Face pull s gumou": "g", "Pallof press s gumou": "g", "Výpony vsedě": "s", "Plank (prkno)": "v", "Boční plank": "v", "Ruské twisty": "v", "Hollow hold": "v", "T-bar veslování": "cs", "Thruster": "c", "Kettlebell swing": "b", "Rozpažky na šikmé lavici": "j", "Bench press ve Smithově stroji": "m", "Šikmý tlak ve Smithově stroji": "m", "Tlak na ramena ve Smithově stroji": "m", "Smithův dřep": "m",
   "Shyby na asistovaném stroji": "s", "Dipy na asistovaném stroji": "s", "Dipy na stroji vsedě": "s", "Veslování s oporou o šikmou lavici": "j", "Koncentrační curl": "j", "Spider curl": "cj", "Obrácený bicepsový zdvih (reverse curl)": "cj", "Tricepsové stahování obráceným úchopem": "k",
   "Rumunský mrtvý tah s jednoručkami": "j", "Rumunský mrtvý tah na jedné noze": "jv", "Ustupující výpady": "jv", "Boční výpady": "jv", "Hip thrust na stroji": "s", "Zvedání nohou v opoře (captain's chair)": "rv", "Stojka u zdi (výdrž)": "v", "Australské shyby": "htv", "L-sit": "v", "Dragon flag": "v", "Front lever (progrese)": "hv", "Planche (progrese)": "v", "Human flag (progrese)": "hv", "Vis na hrazdě (dead hang)": "hv", "Sed u zdi (wall sit)": "v",
   "Hyperextenze s kotoučem": "", "Hyperextenze na podlaze se zátěží": "", "Kolečko na břicho": "", "Venkovní běh": "", "Plavání": "", "Skákací lano": "" };
-var EQR = [["m", /smith/], ["k", /kladk|kladek|kladce|pull-through|pallof|lanem|face pull/], ["b", /kettlebell/], ["h", /shyb|hrazd|visu|muscle-up/], ["s", /stroj|leg press|hack|pendulum|leg extension|leg curl|pec deck|decku/], ["j", /jednoruck|arnold|kladivove zdvihy|kickback na triceps/], ["c", /cink|bench press|mrtvy tah|good morning|pendlay|hip thrust/]];
+var EQR = [["m", /smith/], ["g", /\bgum/], ["k", /kladk|kladek|kladce|pull-through|pallof|lanem|face pull/], ["b", /kettlebell/], ["h", /shyb|hrazd|visu|muscle-up/], ["s", /stroj|leg press|hack|pendulum|leg extension|leg curl|pec deck|decku/], ["j", /jednoruck|arnold|kladivove zdvihy|kickback na triceps/], ["c", /cink|bench press|mrtvy tah|good morning|pendlay|hip thrust/]];
 function eqOf(e){
   if (e.eq != null) return e.eq;
   if (EQX[e.n] != null) return (e.eq = EQX[e.n]);
@@ -8110,7 +8445,7 @@ function renderList(){
   var gl = GROUPS.concat(["Ostatní"]).filter(function(g){ return by[g] && by[g].length; });
   var grid = h("div", { class: "tiles" });
   var plusIco = function(){ var w = document.createElement("span"); w.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'; return w.firstChild; };
-  function unownedIn(g){ var have = {}; S.ex.forEach(function(n){ var e = findEntry(n); if (e) have[e.n] = 1; }); return DB.filter(function(e){ return e.g === g && !have[e.n]; }).length; }
+  function unownedIn(g){ var have = {}; S.ex.forEach(function(n){ var e = findEntry(n); if (e) have[e.fm ? e.fm.t : e.n] = 1; }); return DB.filter(function(e){ var k = e.fm ? e.fm.t : e.n; if (e.g !== g || have[k]) return false; have[k] = 1; return true; }).length; }
   function findBar(){
     var q = h("button", { type: "button", class: "fx-q", onclick: function(){ openAdd("", "", true); } });
     q.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Najít nebo přidat cvik</span>';
@@ -8150,6 +8485,7 @@ function renderList(){
 }
 /* skryté možnosti dotyku; první je podržení a drží se, dokud ho člověk nezkusí */
 var HINTS = ["Otevři partii a podrž prst na cviku. Nastavíš kladky, upravíš ho nebo ho odstraníš.",
+  "Ikonka vedle názvu cviku přepíná stroj, činky nebo gumu. Každá možnost má vlastní váhy.",
   "V Plánu cvik podrž a přetáhni. Změníš tím pořadí.",
   "Pauzu mezi sériemi přeskočíš přejetím doleva.",
   "Klepni u cviku na Dnešní cíl. Uvidíš, kdy přidat váhu, a upravíš si opakování i série.",
@@ -8207,7 +8543,7 @@ function zoomTiles(){
   } catch (e) {}
 }
 function render(){
-  var y = window.scrollY; regCache = null;
+  var y = window.scrollY; regCache = null; vnClean();
   elList.textContent = "";
   if (!S.ex.length){
     elList.appendChild(h("div", { class: "empty" }, "Klepni na dlaždici Přidat cvik a vytvoř první cvik.", h("br"), "Pak ho rozklikneš a čas se rozběhne sám."));
@@ -8401,7 +8737,7 @@ function buildInfoView(){
     st.appendChild(s.cKm > 0 ? stat(fmtN(s.cKm) + " km", "vzdálenost celkem") : stat(String((s.cEx || []).length), pl((s.cEx || []).length, "stroj", "stroje", "strojů")));
   }
   w.appendChild(st);
-  if (S.bodyKg > 0 && s.exs.some(function(n){ return isBW(n); })) w.appendChild(h("div", { class: "s-fine", style: "margin:-4px 4px 10px" }, "U cviků s vlastní váhou je do objemu započtená tvoje hmotnost."));
+  if (S.bodyKg > 0 && s.exs.some(function(n){ return isBW(n) && !isBand(n); })) w.appendChild(h("div", { class: "s-fine", style: "margin:-4px 4px 10px" }, "U cviků s vlastní váhou je do objemu započtená tvoje hmotnost."));
   if (s.recs && s.recs.length){
     var rl = h("div", { class: "np-l" });
     s.recs.forEach(function(r){ rl.appendChild(hk("div", { class: "np" }, [h("i", { class: "rk" }, "★"), h("b", null, r.ex), h("span", null, kgTxt(r.ex, r.kg) + " × " + r.reps + " · odhad 1RM " + pf(r.e) + " kg")])); });
@@ -9864,16 +10200,17 @@ function openPlanPicker(){
       else planAdd(n);
       save(); paintAll();
     }
-    function row(n, isNew, g, sub){
+    function row(n, isNew, g, sub, fam){
+      var fe = fam && DB_INDEX[normKey(n)], ff = fe && fe.fm, nm = ff ? ff.t : n; function det1(){ pkDet = { n: n, isNew: isNew, g: g }; paintDet(); }
       var inP = !isNew && !!planItem(n), rg = pkRegen(n, st), last = isNew ? null : pkLast(n);
       var meta = h("small", null, isNew ? "z nabídky aplikace" : last || "zatím nezapsáno");
       var el = h("div", { class: "pk-row" + (inP ? " in" : "") + (isNew ? " new" : ""), style: "--gh:" + (g && GHUE[g] != null ? GHUE[g] : hue(n)) },
         h("button", { type: "button", class: "pk-fb", "aria-label": "Detail cviku " + n, onclick: function(){ pkDet = { n: n, isNew: isNew, g: g }; paintDet(); } }, pkMini(n), h("i", { "aria-hidden": "true" }, "i")),
-        h("button", { type: "button", class: "pk-mid", onclick: function(){ toggle(n, isNew, g); } },
-          h("b", null, n), meta,
+        h("button", { type: "button", class: "pk-mid", onclick: function(){ if (ff) det1(); else toggle(n, isNew, g); } },
+          h("b", null, nm), ff ? mvGlyphs(ff) : meta,
           rg ? h("em", { style: "--rc:" + rg.col }, rg.r.n.toLowerCase() + " " + pkVerb(rg.r) + " ještě " + fmtLeft(rg.left)) : null,
           sub ? h("em", { class: "aux" }, "sval zapojuje pomocně") : null),
-        h("button", { type: "button", class: "pk-add", "aria-label": inP ? "Odebrat z plánu" : "Přidat do plánu", "aria-pressed": inP ? "true" : "false", onclick: function(){ toggle(n, isNew, g); } }, inP ? "✓" : "+"));
+        h("button", { type: "button", class: "pk-add", "aria-label": inP ? "Odebrat z plánu" : "Přidat do plánu", "aria-pressed": inP ? "true" : "false", onclick: function(){ if (ff) det1(); else toggle(n, isNew, g); } }, inP ? "✓" : "+"));
       return el;
     }
     function matchReg(n){ if (!pkReg) return 0; var c = pkCodes(n); if (pkRegs(c.p).indexOf(pkReg) >= 0) return 1; if (pkRegs(c.s).indexOf(pkReg) >= 0) return 2; return -1; }
@@ -9899,13 +10236,14 @@ function openPlanPicker(){
       body.textContent = "";
       var nq = normQ(planQ).trim(), shown = 0, hitM = {}, hitN = {};
       if (nq){ exSearch(S.ex, planQ).forEach(function(n){ hitM[n] = 1; }); exSearch(DB.map(function(e){ return e.n; }), planQ).forEach(function(n){ hitN[n] = 1; }); }
-      var mine = {}; S.ex.forEach(function(n){ var e = findEntry(n); if (e) mine[e.n] = 1; });
+      var mine = {}, mf = {}; S.ex.forEach(function(n){ var e = findEntry(n); if (e){ mine[e.n] = 1; if (e.fm) mf[e.fm.t] = 1; } });
       GROUPS.concat(["Ostatní"]).forEach(function(g){
         if (planG && planG !== g) return;
         var ex = S.ex.filter(function(n){ return (g === "Ostatní" ? !groupOf(n) : groupOf(n) === g) && (!nq || hitM[n]) && matchReg(n) !== -1; });
         ex.sort(function(a, b){ return matchReg(a) - matchReg(b); });
-        var cat = g === "Ostatní" ? [] : DB.filter(function(e){ return e.g === g && !mine[e.n] && S.ex.indexOf(e.n) < 0 && (!nq || hitN[e.n]) && matchReg(e.n) !== -1; });
+        var cat = g === "Ostatní" ? [] : DB.filter(function(e){ return e.g === g && !mine[e.n] && S.ex.indexOf(e.n) < 0 && (nq || !e.fm || !mf[e.fm.t]) && (!nq || hitN[e.n]) && matchReg(e.n) !== -1; });
         cat.sort(function(a, b){ return matchReg(a.n) - matchReg(b.n); });
+        cat = mvFold(cat.map(function(e){ return e.n; })).map(function(n){ return DB_INDEX[normKey(n)]; });
         if (!ex.length && !cat.length) return;
         var c = g !== "Ostatní" && GHUE[g] != null ? GHUE[g] : 200;
         body.appendChild(h("div", { class: "pk-gh", style: "--gh:" + c }, h("b", null, g), h("span", null, ex.length ? ex.length + " " + pl(ex.length, "tvůj cvik", "tvoje cviky", "tvých cviků") : "zatím žádný tvůj cvik")));
@@ -9913,7 +10251,7 @@ function openPlanPicker(){
         if (cat.length){
           var lim = pkMore[g] || nq || pkReg ? cat.length : 3;
           var box = h("div", { class: "pk-cat", style: "--gh:" + c }, h("span", { class: "pk-ct" }, "Další cviky z nabídky"));
-          cat.slice(0, lim).forEach(function(e){ shown++; box.appendChild(row(e.n, true, e.g, matchReg(e.n) === 2)); });
+          cat.slice(0, lim).forEach(function(e){ shown++; box.appendChild(row(e.n, true, e.g, matchReg(e.n) === 2, !nq)); });
           if (cat.length > lim) box.appendChild(h("button", { type: "button", class: "pk-more", onclick: function(){ pkMore[g] = true; paintList(); } }, "Ukázat dalších " + (cat.length - lim)));
           body.appendChild(box);
         }
@@ -9932,12 +10270,14 @@ function openPlanPicker(){
         h("small", null, its.length ? sets + " " + pl(sets, "série", "série", "sérií") + " · asi " + mins + " min" : "Přidané cviky se tu vybarví na postavě.")));
       bar.appendChild(h("button", { type: "button", class: "btn pk-done", onclick: shut }, "Hotovo"));
     }
+    function mine1(x){ return S.ex.some(function(n){ var e = findEntry(n); return e && e.n === x; }); }
     function paintDet(){
       det.textContent = ""; det.classList.toggle("on", !!pkDet);
       if (!pkDet) return;
       var n = pkDet.n, c = pkCodes(n), mi = musInfo(n), t = tipOf(n), inP = !pkDet.isNew && !!planItem(n), rg = pkRegen(n, st), last = pkDet.isNew ? null : lastText(n);
       var card2 = h("div", { class: "pk-dc", style: "--gh:" + (pkDet.g && GHUE[pkDet.g] != null ? GHUE[pkDet.g] : hue(n)) });
       card2.appendChild(h("div", { class: "pk-dh" }, h("button", { type: "button", class: "pk-back", "aria-label": "Zpět", onclick: function(){ pkDet = null; paintDet(); } }, "‹"), h("h3", null, n)));
+      var fz = pkDet.isNew && DB_INDEX[normKey(n)]; if (fz && fz.fm) card2.appendChild(eqPick(fz.fm, fz.fk, function(k, x){ if (mine1(x)) return; pkDet.n = x; paintDet(); }));
       var dmb = demoBox(n); if (dmb) card2.appendChild(dmb);
       card2.appendChild(bodyMap(c.p, c.s));
       if (mi){
@@ -10068,7 +10408,14 @@ function setPlace(name){
   S.place = name;
   if (name){ delete S.hidePlaces[name]; if (!S.places[name]) S.places[name] = { ms: false }; }
   S.log.forEach(function(r){ if (!r.sent && r.date === S.date) r.place = name; });
-  save();
+  placeApply(); save();
+}
+/* posilovna přinese vlastní váhy, nastavení i kladky strojů: v plánu i na otevřené kartě */
+function placeApply(){
+  var p = curPlace(); if (!p) return; planPlace();
+  if (S.open && S.ex.indexOf(S.open) >= 0){ var t = atPlace(S.open); if (t !== S.open){ S.open = t; S.dset = false; prefill(t); } }
+  var c = S.ex.filter(function(n){ return placeOf(n).toLowerCase() === p.toLowerCase(); }).length;
+  if (c) setTimeout(function(){ toast(p + ": " + c + " " + pl(c, "cvik má", "cviky mají", "cviků má") + " tady vlastní váhy"); }, 300);
 }
 function closePlace(){ var o = document.getElementById("placeov"); if (o) o.remove(); }
 function openPlace(after, starting){
@@ -10534,8 +10881,9 @@ var MLAY = { pecC: ["horní část hrudníku, pod klíční kostí", "m. pectora
 /* svaly, které v odpočtu regenerace patří k jinému, ale lidé je hledají zvlášť */
 var MALT = { bra: ["Pažní sval (brachialis)", "paže pod bicepsem", "m. brachialis"], brr: ["Vřetenní sval (brachioradialis)", "předloktí na straně palce", "m. brachioradialis"], ter: ["Velký oblý sval", "zadní okraj podpaží", "m. teres major"], rho: ["Rombické svaly", "mezi lopatkami a páteří", "mm. rhomboidei"], tva: ["Příčný břišní sval", "hluboký sval kolem pasu", "m. transversus abdominis"], pecL: ["Prsa, spodek", "spodní část hrudníku", "m. pectoralis major"] };
 function mName(c){ return MALT[c] ? MALT[c][0] : MUS_BY["_" + c] ? MUS_BY["_" + c].n : ml(c); }
-var AD = { q: "", g: "", mus: "", eq: "", sec: false, own: false, all: false, cust: false, cg: "", added: [], det: "" }, ADT = {}, adn = document.getElementById("adn"), adBody = document.getElementById("adb"), adTmr = null;
+var AD = { q: "", g: "", mus: "", eq: "", sec: false, own: false, all: false, cust: false, cg: "", added: [], det: "", as: "" }, ADT = {}, adn = document.getElementById("adn"), adBody = document.getElementById("adb"), adTmr = null;
 function adNames(){
+  if (AD.as) return { l: DB.map(function(e){ return e.n; }), own: {} };
   var o = [], seen = {}, own = {};
   S.ex.forEach(function(n){ var e = findEntry(n); if (e){ if (!own[e.n]) own[e.n] = n; } });
   DB.forEach(function(e){ seen[e.n] = 1; o.push(e.n); });
@@ -10549,29 +10897,32 @@ function adEqTxt(n){ var e = findEntry(n), o = []; if (!e || e.g === "Kardio") r
 function adSub(n, q){
   var e = findEntry(n), c = musCodes(n) || { p: [] }, m = [];
   c.p.forEach(function(k){ if ((k === "pecL" && c.p.indexOf("pecS") >= 0) || (k === "rho" && c.p.indexOf("trM") >= 0)) return; var t = mName(k).replace(/ \(.*\)/, ""); if (m.indexOf(t) < 0) m.push(t); });
-  var t = m.slice(0, 2).join(", ") || groupOf(n) || "Vlastní cvik", eq = adEqTxt(n), al = "";
+  var t = m.slice(0, 2).join(", ") || groupOf(n) || "Vlastní cvik", eq = adEqTxt(n), al = "", nd = needOf(e); if (nd) eq = nd === "nic" ? "bez vybavení" : "potřebuješ " + nd;
   if (e && q && q.length > 2 && normKey(n).indexOf(q) < 0) e.al.some(function(a){ if (a.indexOf(q) >= 0 && a.length > q.length - 1 && !isMusW(q.split(" ")[0]) && !isEqW(q.split(" ")[0])){ al = a; return true; } return false; });
   return [t + (eq ? " · " + eq : ""), al];
 }
-function adEqHit(n, k){ var e = findEntry(n), set = EQF.filter(function(f){ return f[0] === k; })[0]; return !!(e && set && eqOf(e).split("").some(function(c){ return set[2].indexOf(c) >= 0; })); }
+function adEqHit(n, k){ if (k.length > 1){ var q = findEntry(n); return !!q && needCat(q) === k.charAt(1); } var e = findEntry(n), set = EQF.filter(function(f){ return f[0] === k; })[0]; return !!(e && set && eqOf(e).split("").some(function(c){ return set[2].indexOf(c) >= 0; })); }
 function adMusCodes(id){ return id.charAt(0) === "_" ? (MUS_BY[id] ? MUS_BY[id].c : [id.slice(1)]) : REG_BY[id].c; }
 function adAdd(n, g){
+  if (AD.as){ var a0 = AD.as; closeAdd(); setAs(a0, n); setLast(a0); render(); flush(); toast("Hotovo, „" + a0 + "“ už poznám."); return; }
   var e = findEntry(n); addExercise(n, g || (e ? "" : groupOf(n))); QVOC = null; QLAST = null;
-  AD.added.push(e ? e.n : nice(n)); adPaint(true);
+  if (e && e.fm) setLast(nice(n)); AD.added.push(e ? e.n : nice(n)); adPaint(true);
 }
 function adOpenEx(n){ closeAdd(); jumpToExercise(n); }
-function adRow(n, own, q){
-  var has = own[n], s = adSub(n, q), hs = hist[n];
+function adRow(n, own, q, fold){
+  var e = DB_INDEX[normKey(n)], f = (e && e.fm) || null, fo = f && !AD.as ? famOwn(f) : null, has = own[n], s = adSub(n, q), hs = hist[n], fam = !!(fold && f), nm = fam ? f.t : n, go = function(){ if (has) adOpenEx(has); else adDetail(n); };
+  if (fam && fo) has = repOf(fo[0]);
   return h("div", { class: "pk-row ad-r" + (has ? " in" : ""), style: "--gh:" + adHue(n) },
     h("button", { type: "button", class: "pk-fb", tabindex: "-1", "aria-hidden": "true", onclick: function(){ adDetail(n); } }, adThumb(n)),
-    h("button", { type: "button", class: "pk-mid", onclick: function(){ if (has) adOpenEx(has); else adDetail(n); } }, h("b", null, n), has ? null : h("small", null, s[0]),
-      has ? h("small", { class: "ad-has" }, pkLast(has) || "zatím bez záznamu") : s[1] ? h("small", { class: "ad-al" }, "Jinak také: " + s[1]) : hs && !findEntry(n) ? h("small", { class: "ad-al" }, "Dříve zapsáno") : null),
-    has ? h("button", { type: "button", class: "pk-add", "aria-label": "Otevřít " + n, onclick: function(){ adOpenEx(has); } }, "›")
-        : h("button", { type: "button", class: "pk-add", "aria-label": "Přidat " + n, onclick: function(){ adAdd(n); } }, "+"));
+    h("button", { type: "button", class: "pk-mid", onclick: go }, h("b", null, nm), has ? null : h("small", null, fam ? s[0].split(" · ")[0] : s[0]), fam ? mvGlyphs(f, fo) : null,
+      has ? h("small", { class: "ad-has" }, pkLast(has) || "zatím bez záznamu") : fo ? h("small", { class: "ad-al" }, "Přidá se na kartu „" + titleOf(repOf(fo[0])) + "“") : s[1] ? h("small", { class: "ad-al" }, "Jinak také: " + s[1]) : hs && !findEntry(n) ? h("small", { class: "ad-al" }, "Dříve zapsáno") : null),
+    has ? h("button", { type: "button", class: "pk-add", "aria-label": "Otevřít " + nm, onclick: function(){ adOpenEx(has); } }, "›")
+        : h("button", { type: "button", class: "pk-add", "aria-label": AD.as ? "Vybrat " + nm : "Přidat " + nm, onclick: function(){ if (fam) adDetail(n); else adAdd(n); } }, AD.as ? "✓" : "+"));
 }
+function adOwned(n, N, fold){ var e = DB_INDEX[normKey(n)], f = fold && !AD.as && e && e.fm; if (!f) return !!N.own[n] && AD.added.indexOf(n) < 0; return !!famOwn(f) && !f.o.some(function(x){ return AD.added.indexOf(x[1]) >= 0; }); }
 function adFold(label, open, fn){ return h("button", { type: "button", class: "ad-fold", "aria-expanded": open ? "true" : "false", onclick: fn }, h("span", null, label), h("i", { "aria-hidden": "true" }, open ? "▴" : "▾")); }
 function adHome(N){
-  var cnt = {}, eqc = {}; N.l.forEach(function(n){ if (N.own[n]) return; var g = groupOf(n); if (g) cnt[g] = (cnt[g] || 0) + 1; EQF.forEach(function(f){ if (adEqHit(n, f[0])) eqc[f[0]] = (eqc[f[0]] || 0) + 1; }); });
+  var cnt = {}, eqc = {}, sf = {}; N.l.forEach(function(n){ if (N.own[n]) return; var g = groupOf(n), e = DB_INDEX[normKey(n)], f = e && e.fm; if (g && !(f && (sf[f.t] || (!AD.as && famOwn(f))))){ cnt[g] = (cnt[g] || 0) + 1; if (f) sf[f.t] = 1; } EQF.forEach(function(f){ if (adEqHit(n, f[0])) eqc[f[0]] = (eqc[f[0]] || 0) + 1; }); });
   var gr = h("div", { class: "ad-g" });
   GROUPS.forEach(function(g){
     if (!cnt[g]) return;
@@ -10618,6 +10969,7 @@ function adMusCard(mus){
   return box;
 }
 function adCustom(q, open, plain){
+  if (AD.as) return h("span");
   var box = h("div", { class: "ad-x" }), nm = nice(q);
   if (!open){ box.appendChild(h("button", { type: "button", class: "ad-xb", onclick: function(){ AD.cust = true; AD.cn = plain ? "" : nm; AD.cg = AD.g || (plain ? "" : guess(q)); adPaint(true); requestAnimationFrame(function(){ var b = adBody.querySelector(".ad-x"); if (b) b.scrollIntoView({ block: "nearest" }); }); } }, plain ? "+ Vlastní cvik" : "+ Přidat „" + nm + "“ jako vlastní cvik")); return box; }
   if (AD.cn == null) AD.cn = plain ? "" : nm;
@@ -10636,7 +10988,8 @@ function adCustom(q, open, plain){
 }
 function adPaint(keep){
   var y = keep ? adBody.scrollTop : 0, N = adNames(), q = AD.q.trim(), nq = normKey(q), F = null, main = [], sec = [], own = [], i;
-  document.getElementById("adc").hidden = !adn.value; adBody.textContent = "";
+  document.getElementById("adc").hidden = !adn.value; adBody.textContent = ""; document.getElementById("adt").textContent = AD.as ? "Který cvik je „" + baseOf(AD.as) + "“?" : "Najít nebo přidat cvik";
+  if (AD.eq && (AD.eq.length > 1) !== (AD.g === "Kalistenika")) AD.eq = "";
   if (q.length >= 2){ F = qFind(N.l, q); main = F.r.filter(function(x){ return !x.sec; }).map(function(x){ return x.n; }); sec = F.r.filter(function(x){ return x.sec; }).map(function(x){ return x.n; }); }
   else if (AD.g || AD.eq) main = N.l.slice();
   /* partie: jen ty, kde něco je */
@@ -10652,14 +11005,19 @@ function adPaint(keep){
   function flt(n){ return (!AD.g || groupOf(n) === AD.g) && (!AD.mus || (musCodes(n) || { p: [] }).p.some(function(c){ return adMusCodes(AD.mus).indexOf(c) >= 0; })); }
   main = main.filter(flt); sec = AD.mus ? [] : sec.filter(flt);
   /* vybavení jako druhý filtr */
-  var ef = EQF.map(function(f){ return [f[0], f[1], main.filter(function(n){ return adEqHit(n, f[0]); }).length]; }).filter(function(f){ return f[2] || AD.eq === f[0]; });
+  var kl = AD.g === "Kalistenika", ef = (kl ? [["n0", "Nic"], ["nh", "Hrazdu"], ["nr", "Bradla"]] : EQF).map(function(f){ return [f[0], f[1], main.filter(function(n){ return adEqHit(n, f[0]); }).length]; }).filter(function(f){ return f[2] || AD.eq === f[0]; });
   if ((ef.length > 1 && main.length > 5) || AD.eq){
-    var er = h("div", { class: "ad-e hscroll ad-ef" }); ef.forEach(function(f){ er.appendChild(h("button", { type: "button", class: "ad-c" + (AD.eq === f[0] ? " on" : ""), "aria-pressed": AD.eq === f[0] ? "true" : "false", onclick: function(){ AD.eq = AD.eq === f[0] ? "" : f[0]; AD.all = false; adPaint(); } }, f[1], h("i", null, String(f[2])))); }); adBody.appendChild(er);
+    var er = h("div", { class: "ad-e hscroll ad-ef" }, kl ? h("span", { class: "ad-el" }, "Potřebuju:") : null); ef.forEach(function(f){ er.appendChild(h("button", { type: "button", class: "ad-c" + (AD.eq === f[0] ? " on" : ""), "aria-pressed": AD.eq === f[0] ? "true" : "false", onclick: function(){ AD.eq = AD.eq === f[0] ? "" : f[0]; AD.all = false; adPaint(); } }, f[1], h("i", null, String(f[2])))); }); adBody.appendChild(er);
   }
   if (AD.eq){ main = main.filter(function(n){ return adEqHit(n, AD.eq); }); sec = sec.filter(function(n){ return adEqHit(n, AD.eq); }); }
+  if (AD.eq === "g") adBody.appendChild(hk("p", { class: "ad-n" }, ["Podle souhrnu 8 studií roste síla s gumami podobně jako s jednoručkami a na strojích. ", h("a", { href: "https://doi.org/10.1177/2050312119831116", target: "_blank", rel: "noopener" }, "Lopes 2019")]));
+  /* z každého pohybu jeden řádek; při prohlížení s názvem pohybu, jinak s názvem konkrétní možnosti */
+  var fd = !F && !AD.eq, so0 = {};
+  main = mvFold(main, F ? N.own : null); sec = mvFold(sec, N.own);
+  if (F && !AD.as) main = main.filter(function(n){ var e = DB_INDEX[normKey(n)], f = e && e.fm; if (!f) return true; if (N.own[n]){ so0[f.t] = 1; return true; } return !so0[f.t]; });
   /* při psaní jsou nahoře cviky z Deníku; při prohlížení nabídky nezdržují a čekají sbalené dole */
   var mine = F ? main.filter(function(n){ return N.own[n] && AD.added.indexOf(n) < 0; }) : [];
-  own = F ? [] : main.filter(function(n){ return N.own[n] && AD.added.indexOf(n) < 0; }); main = main.filter(function(n){ return own.indexOf(n) < 0 && mine.indexOf(n) < 0; });
+  own = F ? [] : main.filter(function(n){ return adOwned(n, N, fd); }); main = main.filter(function(n){ return own.indexOf(n) < 0 && mine.indexOf(n) < 0; });
   sec = sec.filter(function(n){ return !N.own[n] || AD.added.indexOf(n) >= 0; });
   if (mine.length){
     adBody.appendChild(h("h3", null, "Máš v deníku"));
@@ -10670,9 +11028,9 @@ function adPaint(keep){
   var lim = AD.all ? 1e9 : 24, last = null, by = null;
   if (!F && main.length > 6) by = AD.g ? function(n){ var c = musCodes(n), r = c && REG_OF[c.p[0]]; return r ? r.n : ""; } : function(n){ return groupOf(n); };
   if (by){ var ord = []; main.forEach(function(n){ var k = by(n); if (ord.indexOf(k) < 0) ord.push(k); }); if (!AD.g) ord.sort(function(a, b){ return GROUPS.indexOf(a) - GROUPS.indexOf(b); }); if (ord.length < 2) by = null; else main = main.map(function(n, j){ return [ord.indexOf(by(n)), j, n]; }).sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; }).map(function(x){ return x[2]; }); }
-  main.slice(0, lim).forEach(function(n){ if (by && by(n) !== last){ last = by(n); adBody.appendChild(h("h3", null, last)); } adBody.appendChild(adRow(n, N.own, nq)); });
+  main.slice(0, lim).forEach(function(n){ if (by && by(n) !== last){ last = by(n); adBody.appendChild(h("h3", null, last)); } adBody.appendChild(adRow(n, N.own, nq, fd)); });
   if (main.length > lim) adBody.appendChild(h("button", { type: "button", class: "ad-fold", onclick: function(){ AD.all = true; adPaint(true); } }, h("span", null, "Ukázat dalších " + (main.length - lim)), h("i", null, "▾")));
-  if (own.length){ var so = AD.own || (!main.length && !sec.length); adBody.appendChild(adFold("Už máš v deníku (" + own.length + ")", so, function(){ AD.own = !AD.own; adPaint(true); })); if (so) own.forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); }); }
+  if (own.length){ var so = AD.own || (!main.length && !sec.length); adBody.appendChild(adFold("Už máš v deníku (" + own.length + ")", so, function(){ AD.own = !AD.own; adPaint(true); })); if (so) own.forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq, fd)); }); }
   if (sec.length){ var ss = AD.sec || (!main.length && !own.length && !mine.length); adBody.appendChild(adFold("Zapojují sval jen pomocně (" + sec.length + ")", ss, function(){ AD.sec = !AD.sec; adPaint(true); })); if (ss) sec.slice(0, 40).forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); }); }
   var none = !main.length && !own.length && !mine.length && !sec.length;
   if (none) adBody.appendChild(h("p", { class: "ad-n" }, F && F.r.length ? "S tímhle filtrem tu nic není." : F ? "„" + q + "“ v nabídce není. Můžeš si ho přidat jako vlastní cvik." : "Tady už máš všechno přidané."));
@@ -10691,23 +11049,24 @@ function adFoot(){
 }
 function adDetail(n){
   AD.det = n; adn.blur();
-  var d = document.getElementById("addet"), N = adNames(), has = N.own[n], c = musCodes(n) || { p: [], s: [] }, t = tipOf(n), eq = adEqTxt(n), card = h("div", { class: "pk-dc", style: "--gh:" + adHue(n) });
+  var d = document.getElementById("addet"), N = adNames(), has = N.own[n], c = musCodes(n) || { p: [], s: [] }, t = tipOf(n), eq = adEqTxt(n), card = h("div", { class: "pk-dc", style: "--gh:" + adHue(n) }), en = DB_INDEX[normKey(n)], f = en && en.fm, fo = f && !AD.as ? famOwn(f) : null, nd = needOf(en);
   function shut(){ AD.det = ""; d.classList.remove("on"); d.textContent = ""; }
   d.textContent = "";
   card.appendChild(h("div", { class: "pk-dh" }, h("button", { type: "button", class: "pk-back", "aria-label": "Zpět", onclick: shut }, "‹"), h("h3", null, n)));
+  if (f) card.appendChild(eqPick(f, en.fk, function(k, x){ if (x !== n) adDetail(x); }));
   var dm = demoBox(n); if (dm) card.appendChild(dm);
   if (c.p.length){
     card.appendChild(bodyMap(c.p, c.s));
     var mw = h("div", { class: "pk-mus" }), fs = figSplit(c.p, c.s); fs.p.forEach(function(k){ mw.appendChild(h("span", { class: "p" }, ml(k))); }); fs.m.forEach(function(k){ mw.appendChild(h("span", { class: "m" }, ml(k))); }); c.s.forEach(function(k){ mw.appendChild(h("span", { class: "s" }, ml(k))); }); card.appendChild(mw);
   }
-  if (eq) card.appendChild(h("p", { class: "pk-dl" }, h("b", null, "Vybavení: "), eq));
+  if (nd) card.appendChild(h("p", { class: "pk-dl" }, h("b", null, nd === "nic" ? "Bez vybavení" : "Potřebuješ: "), nd === "nic" ? ", stačí vlastní tělo" : nd)); else if (eq && !f) card.appendChild(h("p", { class: "pk-dl" }, h("b", null, "Vybavení: "), eq));
   if (t && !t.gen) [["Provedení", t.h], ["Pozor na", t.c]].forEach(function(r){ if (r[1]) card.appendChild(h("div", { class: "pk-tip" }, h("b", null, r[0]), h("p", null, r[1]))); });
   card.appendChild(h("a", { class: "how-v", href: demoVideo(n), target: "_blank", rel: "noopener" }, h("i", { "aria-hidden": "true" }, "▶"), h("span", null, "Najít video na YouTube")));
-  card.appendChild(h("button", { type: "button", class: "btn pk-dadd", onclick: function(){ shut(); if (has) adOpenEx(has); else adAdd(n); } }, has ? "Otevřít v Deníku" : "+ Přidat cvik"));
+  card.appendChild(h("button", { type: "button", class: "btn pk-dadd", onclick: function(){ shut(); if (has) adOpenEx(has); else adAdd(n); } }, AD.as ? "Tohle je ono" : has ? "Otevřít v Deníku" : f ? "+ Přidat " + EQL2[en.fk] + (fo ? " na kartu „" + titleOf(repOf(fo[0])) + "“" : "") : "+ Přidat cvik"));
   d.appendChild(card); d.classList.add("on"); d.onclick = function(e){ if (e.target === d) shut(); };
 }
-function openAdd(v, g, kb){
-  AD = { q: v || "", g: g || "", mus: "", eq: "", sec: false, own: false, all: false, cust: false, cn: null, cg: "", added: [], det: "" }; QVOC = null; QLAST = null; ADT = {};
+function openAdd(v, g, kb, as){
+  AD = { q: v || "", g: g || "", mus: "", eq: "", sec: false, own: false, all: false, cust: false, cn: null, cg: "", added: [], det: "", as: as || "" }; QVOC = null; QLAST = null; ADT = {};
   adn.value = v || ""; document.getElementById("addov").hidden = false; adPaint();
   if (kb) try { adn.focus({ preventScroll: true }); } catch (e) { adn.focus(); }
 }

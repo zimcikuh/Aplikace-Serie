@@ -1,6 +1,11 @@
 {
- "ver": "5.4",
+ "ver": "5.5",
  "changes": [
-  "3D postavy mají o něco vyvinutější svaly a výraznější rýhy mezi nimi, takže je líp vidět, co cvik zabírá"
+  "Jeden cvik, víc vybavení: ikonkou vedle názvu přepneš stroj, kladku, činky nebo gumu. Každá možnost má vlastní váhy, graf i cíl",
+  "Když vybereš posilovnu, stroje se samy přepnou na váhy, nastavení a kladky, které tam máš",
+  "Oprava: Shoulder press a podobné názvy ze strojů ukazovaly činky. Appka se jednou zeptá, na čem cvičíš",
+  "V nabídce je 26 nových možností, hlavně s odporovou gumou",
+  "U kalisteniky vidíš, co k cviku potřebuješ",
+  "I na menším telefonu je tlačítko Zapsat vždycky vidět"
  ]
 }
