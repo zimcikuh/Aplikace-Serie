@@ -2390,7 +2390,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "5.3", APP_CHANGES = ["Kardio se hýbe jako skuteční lidé: běh, chůze, schody i plavání vycházejí ze záznamu pohybu, kolo, veslo a další stroje se řídí jejich mechanikou", "Kalistenika má správnou rovnováhu: těžiště je pod hrazdou nebo nad rukama, nohy jsou natažené a pracují i lopatky", "U všech 193 cviků jsem prošel postoje: osa jde nad středem chodidla, ruce drží správně a u výpadů noha opravdu vykročí", "Svaly se při stahu vyklenou a rozsvítí, při natažení ztmavnou"];
+var APP_VER = "5.4", APP_CHANGES = ["3D postavy mají o něco vyvinutější svaly a výraznější rýhy mezi nimi, takže je líp vidět, co cvik zabírá"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -6710,12 +6710,12 @@ function t3b64(t){ var b = atob(t.replace(/\s+/g, "")), n = b.length, a = new Ui
 function t3load(sex){
   if (T3P.get[sex]) return T3P.get[sex];
   var el = document.getElementById("telo-" + sex);
-  var p = el ? Promise.resolve(t3b64(el.textContent)) : fetch("telo-" + sex + "-3.bin").then(function(r){ if (!r.ok) throw new Error("telo " + r.status); return r.arrayBuffer(); }).then(function(b){ return new Uint8Array(b); });
+  var p = el ? Promise.resolve(t3b64(el.textContent)) : fetch("telo-" + sex + "-4.bin").then(function(r){ if (!r.ok) throw new Error("telo " + r.status); return r.arrayBuffer(); }).then(function(b){ return new Uint8Array(b); });
   T3P.get[sex] = p = p.then(function(u){ return TGL.parse(u); }).then(function(b){ return T3P.body[sex] = b; }); p.catch(function(){ T3P.get[sex] = null; }); return p;
 }
 function t3dark(){ var t = document.documentElement.getAttribute("data-theme"); if (t) return t === "dark"; try { return window.matchMedia("(prefers-color-scheme:dark)").matches; } catch (e) { return false; } }
 /* model stáhnout v klidu dopředu, ať ukázka běží i bez internetu */
-function t3warm(){ try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {} var s = S.gender === "f" ? "f" : "m"; if (document.getElementById("telo-m") || T3P.get[s]) return; fetch("telo-" + s + "-3.bin").catch(function(){}); }
+function t3warm(){ try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {} var s = S.gender === "f" ? "f" : "m"; if (document.getElementById("telo-m") || T3P.get[s]) return; fetch("telo-" + s + "-4.bin").catch(function(){}); }
 var T3IC = { zin: '<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5M10.500 8v5M8 10.500h5"/>', zout: '<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5M8 10.500h5"/>', pause: '<path d="M8 6v12M16 6v12"/>', play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>', turn: '<path d="M4 12c0-2.6 3.6-4.6 8-4.6s8 2 8 4.6-3.600 4.600-8 4.600h-1.500"/><path d="M13.200 13.600l-3 3 3 3"/>' };
 setTimeout(t3warm, 8000);
 function t3btn(ic, lb, fn){ var b = h("button", { type: "button", class: "t3-b", "aria-label": lb, onclick: function(e){ e.stopPropagation(); fn(b); } }); t3ic(b, ic); return b; }

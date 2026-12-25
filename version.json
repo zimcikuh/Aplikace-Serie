@@ -1,9 +1,6 @@
 {
- "ver": "5.3",
+ "ver": "5.4",
  "changes": [
-  "Kardio se hýbe jako skuteční lidé: běh, chůze, schody i plavání vycházejí ze záznamu pohybu, kolo, veslo a další stroje se řídí jejich mechanikou",
-  "Kalistenika má správnou rovnováhu: těžiště je pod hrazdou nebo nad rukama, nohy jsou natažené a pracují i lopatky",
-  "U všech 193 cviků jsem prošel postoje: osa jde nad středem chodidla, ruce drží správně a u výpadů noha opravdu vykročí",
-  "Svaly se při stahu vyklenou a rozsvítí, při natažení ztmavnou"
+  "3D postavy mají o něco vyvinutější svaly a výraznější rýhy mezi nimi, takže je líp vidět, co cvik zabírá"
  ]
 }
