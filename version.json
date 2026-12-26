@@ -1,9 +1,10 @@
 {
- "ver": "6.0",
+ "ver": "6.1",
  "changes": [
-  "Dvě nové cesty na nohy: k pistolu (dřep na jedné noze) a k nordicu, obě po 5 krocích",
-  "Šest nových cviků s 3D ukázkou, třeba pistol na lavičku, klouzání patami v mostu nebo nordic s gumou",
-  "Nordic hamstring curl je teď celý pohyb dolů i nahoru, samotné spouštění najdeš jako Nordic jen dolů",
-  "Do cesty k muscle-upu se počítají i shyby s gumou a na stroji, kde zapisuješ pomoc se znaménkem mínus"
+  "Šest nových cest: dipy, front lever, planche, human flag, dragon flag a volná stojka",
+  "Výběr cest je rozdělený podle toho, co chceš umět: tah, tlak, stojka, břicho, nohy a celé tělo",
+  "21 nových cviků s 3D ukázkou a radami, třeba skrčený front lever, žába nebo svislá vlajka",
+  "Front lever, planche a human flag mají zpřesněné zapojené svaly",
+  "Stojka u zdi je teď břichem ke zdi, tělo se v ní naučí rovnější tvar"
  ]
 }
