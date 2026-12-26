@@ -1,11 +1,6 @@
 {
- "ver": "6.2",
+ "ver": "6.3",
  "changes": [
-  "Úchopy ve všech 3D ukázkách odpovídají tomu, co zápěstí a rameno opravdu dovolí",
-  "Gumy a lana jsou napnuté a obtékají tělo, už neprochází postavou ani se nelámou",
-  "Činky a tyče míjejí nohy, hlavu i trup",
-  "Stroje mají pevná ramena na správných čepech a závaží se zvedá s cvikem",
-  "Pendulum dřep a stroje s nezávislými rameny mají vlastní ukázku",
-  "Dřep na stroji je teď pod Smithovým dřepem, šlo o stejný cvik"
+  "Otáčení 3D ukázky prstem už nepřehodí na další kartu ani nezavře okno"
  ]
 }

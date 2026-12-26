@@ -2527,7 +2527,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "6.2", APP_CHANGES = ["Úchopy ve všech 3D ukázkách odpovídají tomu, co zápěstí a rameno opravdu dovolí", "Gumy a lana jsou napnuté a obtékají tělo, už neprochází postavou ani se nelámou", "Činky a tyče míjejí nohy, hlavu i trup", "Stroje mají pevná ramena na správných čepech a závaží se zvedá s cvikem", "Pendulum dřep a stroje s nezávislými rameny mají vlastní ukázku", "Dřep na stroji je teď pod Smithovým dřepem, šlo o stejný cvik"];
+var APP_VER = "6.3", APP_CHANGES = ["Otáčení 3D ukázky prstem už nepřehodí na další kartu ani nezavře okno"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -7923,7 +7923,7 @@ function demoBox(name, o){
   var mc = musCodes(name) || { p: [], s: [] }, hl = null, me = { n: ++T3P.n }, sex = S.gender === "f" ? "f" : "m", still = false;
   try { still = window.matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) {}
   var stage = h("div", { class: "t3-st" }), hint = S.t3h ? null : h("span", { class: "t3-h" }, "Otáčej prstem");
-  var box = h("div", { class: "dm t3 ld" + (o.cls ? " " + o.cls : ""), style: "--gh:" + gHue(name), role: "img", "aria-label": "Animovaná 3D ukázka cviku " + name }, stage,
+  var box = h("div", { class: "dm t3 noswipe ld" + (o.cls ? " " + o.cls : ""), style: "--gh:" + gHue(name), role: "img", "aria-label": "Animovaná 3D ukázka cviku " + name }, stage,
     hk("span", { class: "t3-lg", "aria-hidden": "true" }, [hk("span", null, [h("i", null), "hlavní svaly"]), mc.s.length ? hk("span", { class: "s" }, [h("i", null), "pomáhají"]) : null]));
   me.box = box;
   var near = false, mpts = null, tap = 0, run = !still, yaw = d.y, yt = d.y, own = false, demo, sc, pts, cam, t0 = 0, last = 0, seen = false, eff = .5, dpr = Math.min(2, window.devicePixelRatio || 1), slow = 0, cnt = 0, dirty = true, sPrev = 0, camT = 0;
