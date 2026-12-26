@@ -1,11 +1,11 @@
 {
- "ver": "5.5",
+ "ver": "5.6",
  "changes": [
-  "Jeden cvik, víc vybavení: ikonkou vedle názvu přepneš stroj, kladku, činky nebo gumu. Každá možnost má vlastní váhy, graf i cíl",
-  "Když vybereš posilovnu, stroje se samy přepnou na váhy, nastavení a kladky, které tam máš",
-  "Oprava: Shoulder press a podobné názvy ze strojů ukazovaly činky. Appka se jednou zeptá, na čem cvičíš",
-  "V nabídce je 26 nových možností, hlavně s odporovou gumou",
-  "U kalisteniky vidíš, co k cviku potřebuješ",
-  "I na menším telefonu je tlačítko Zapsat vždycky vidět"
+  "Nový cvik se ptá jen na jedno: znáš ho? Pak ti appka navrhne váhu a nejvýš třemi zkouškami najdeš tu svoji",
+  "Chytřejší cíl: pokaždé o kousek víc, váha až po splnění opakování a nikdy zbytečně míň než minule",
+  "Opakování podle cviku: velké cviky 6 až 10, leg press 8 až 12, malé 10 až 15",
+  "Po delší pauze je první série zlehka a podle ní se hned vrátíš na svou váhu",
+  "Když se cvik 5 tréninků nehne, appka přidá jednu sérii",
+  "Plank, vis, L-sit a další výdrže měříš stopkami přímo na kartě cviku"
  ]
 }
