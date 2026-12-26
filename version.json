@@ -1,10 +1,9 @@
 {
- "ver": "5.8",
+ "ver": "5.9",
  "changes": [
-  "Dvě nové cesty: ke kliku na jedné ruce (7 kroků) a ke klikům ve stojce (5 kroků)",
-  "V Kalistenice si pod „Nauč se něco nového“ vybereš, co se chceš naučit. Cest může běžet víc naráz",
-  "Šest nových cviků s 3D ukázkou, třeba kliky s rukama na vyvýšení, klik na jedné ruce nebo pike kliky s nohama na vyvýšení",
-  "Na postavě i v regeneraci přibyl pilovitý sval, který u kliků a ve stojce drží lopatky",
-  "U pike kliků a kliků ve stojce jsme opravili popis: hlava jde kousek před dlaně"
+  "Dvě nové cesty: k toes-to-bar (nohy k hrazdě) a k L-situ, obě po 4 krocích",
+  "Pět nových cviků s 3D ukázkou: zvedání kolen ve visu, zvedání nohou vsedě a tři přípravy na L-sit",
+  "Výdrže v cestách se počítají na vteřiny, u L-situ s jednou nohou na každou stranu",
+  "U zvedání nohou ve visu teď svítí i ohýbače kyčle, předloktí a záda, u L-situ i prsa a záda"
  ]
 }
