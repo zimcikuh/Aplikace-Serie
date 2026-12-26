@@ -2456,7 +2456,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "5.6", APP_CHANGES = ["Nový cvik se ptá jen na jedno: znáš ho? Pak ti appka navrhne váhu a nejvýš třemi zkouškami najdeš tu svoji", "Chytřejší cíl: pokaždé o kousek víc, váha až po splnění opakování a nikdy zbytečně míň než minule", "Opakování podle cviku: velké cviky 6 až 10, leg press 8 až 12, malé 10 až 15", "Po delší pauze je první série zlehka a podle ní se hned vrátíš na svou váhu", "Když se cvik 5 tréninků nehne, appka přidá jednu sérii", "Plank, vis, L-sit a další výdrže měříš stopkami přímo na kartě cviku"];
+var APP_VER = "5.6", APP_CHANGES = ["Nový cvik se ptá jen na jedno: znáš ho? Pak ti appka navrhne váhu a nejvýš třemi zkouškami najdeš tu svoji", "Chytřejší cíl: pokaždé o kousek víc, váha až po splnění opakování a nikdy zbytečně míň než minule", "Opakování podle cviku: velké cviky 6 až 10, leg press 8 až 12, malé 10 až 15", "Po delší pauze je první série zlehka a podle ní se hned vrátíš na svou váhu", "Když se cvik 5 tréninků nehne, appka přidá jednu sérii", "Po splněném plánu ti nabídne dobrovolnou lehčí sérii na výdrž", "Plank, vis, L-sit a další výdrže měříš stopkami přímo na kartě cviku"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -4762,6 +4762,8 @@ function cWork(sets, lo){
   var best = ws[0], bn = 0; ws.forEach(function(w){ var n = sets.filter(function(x){ return x.kg === w; }).length; if (n > bn){ bn = n; best = w; } });
   return best;
 }
+/* kolik bylo pracovních sérií: lehčí série na výdrž se do plánu dalšího tréninku nepočítá */
+function cCnt(sets, lo){ var w = cWork(sets, lo); return w > 0 ? sets.filter(function(x){ return x.kg >= w * 0.7; }).length : sets.length; }
 function cMed(a){ a = a.slice().sort(function(x, y){ return x - y; }); return a[Math.floor(a.length / 2)]; }
 function cStall(all, lo){
   var mx = null, sum = {}, eB = 0, st = 0, mn = 0, prev = null;
@@ -4770,7 +4772,7 @@ function cStall(all, lo){
     at.forEach(function(x){ t += x.reps; }); s.sets.forEach(function(x){ e = Math.max(e, cE(x, 1.5)); });
     if (mx == null || w > mx || (sum[k] != null && t > sum[k]) || e > eB * 1.01) up = 1;
     else up = sum[k] == null || (prev && dayDiff(prev.date, s.date) >= CGAP) ? 0 : -1;
-    if (up > 0) st = 0; else if (up < 0){ st++; mn = st === 1 ? s.sets.length : Math.min(mn, s.sets.length); }
+    if (up > 0) st = 0; else if (up < 0){ st++; var q = cCnt(s.sets, lo); mn = st === 1 ? q : Math.min(mn, q); }
     mx = mx == null ? w : Math.max(mx, w); sum[k] = Math.max(sum[k] || 0, t); eB = Math.max(eB, e); prev = s;
   });
   return { n: st, sets: mn };
@@ -4784,14 +4786,14 @@ function coachCtx(name){
   if (!c.has) return c;
   var last = all[all.length - 1], ses = all.slice(-3);
   c.lastReps = last.sets.map(function(x){ return x.reps; });
-  c.lastN = cMed(ses.map(function(x){ return x.sets.length; }));
+  c.lastN = cMed(ses.map(function(x){ return cCnt(x.sets, bottom); }));
   c.prevW = cWork(last.sets, bottom);
   var work = last.sets.filter(function(x){ return x.kg === c.prevW; }); c.at = work.map(function(x){ return x.reps; });
   c.repsOnly = !ses.some(function(sx){ return sx.sets.some(function(x){ return x.kg > 0; }); });
   c.next = gridProg(v, Math.max(0, c.prevW), g, u); if (c.prevW > 0) c.need = repNeed(name, c.prevW, c.next);
-  c.allTop = work.length >= Math.min(2, last.sets.length) && work.every(function(x){ return x.reps >= c.need; });
+  c.allTop = work.length >= Math.min(2, cCnt(last.sets, bottom)) && work.every(function(x){ return x.reps >= c.need; });
   /* ve všech sériích zbývalo hodně opakování: váha je lehká, není proč čekat na horní hranici */
-  c.easy = c.prevW > 0 && work.length >= Math.min(2, last.sets.length) && work.every(function(x){ return x.rir != null && x.rir >= 4 && x.reps >= bottom; });
+  c.easy = c.prevW > 0 && work.length >= Math.min(2, cCnt(last.sets, bottom)) && work.every(function(x){ return x.rir != null && x.rir >= 4 && x.reps >= bottom; });
   /* zbývala aspoň tři: příště o jedno víc v každé sérii, ne jen v jedné */
   c.fast = work.every(function(x){ return x.rir != null && x.rir >= 3; });
   c.gap = dayDiff(last.date, S.date);
@@ -4866,6 +4868,10 @@ function cBase(c, N, P, mk, tM, tL){
   for (i = 0; i < N; i++) out.push({ kg: W, reps: b[i], rir: T(i) });
   return { l: out, k: kind };
 }
+function cLight(c, e){
+  var w = e / 1.63, W = c.v ? gFl(c.v, w) : Math.floor(w / c.u) * c.u; if (!(W > 0)) return null;
+  var r = Math.floor(30 * (e / W - 1)) - 2; return r < 13 ? null : { kg: W, reps: Math.max(15, Math.min(20, r)), rir: 2, light: true };
+}
 function coachState(name){
   if (isCardio(name)) return null;
   if (isHold(name)) return holdState(name);
@@ -4909,6 +4915,8 @@ function coachState(name){
     }
     /* třetí zkouška byla pořád lehká: druhá série jde o krok výš */
     if (i === 1 && fi && fi.d === S.date && fi.nx > pa.kg && !repsOnly) tgt = { kg: fi.nx, reps: c.bottom, rir: t };
+    /* po splněném plánu dobrovolná lehčí série na výdrž, 15 až 20 opakování */
+    if (i >= Math.max(N, (planItem(name) || {}).sets || 0) && !repsOnly && e > 0){ var lt = cLight(c, e); if (lt) tgt = lt; }
     plan[i] = tgt;
     if (i < wd.length){
       var a = wd[i], rd;
@@ -4932,7 +4940,7 @@ function coachState(name){
       else if (pz.reps <= pt.reps - 2) hint = " · upraveno podle síly dnes";
       else if (pz.reps >= pt.reps + 2) hint = " · jde ti to líp, upraveno";
     }
-    next = { warm: false, kg: cur.kg, reps: cur.reps, idx: wd.length + 1, of: N, kind: kind, rir: cur.rir, why: B.k,
+    next = { warm: false, kg: cur.kg, reps: cur.reps, idx: wd.length + 1, of: N, kind: kind, rir: cur.rir, why: B.k, light: !!cur.light,
       note: wd.length >= N ? "Plán hotový · bonusová série" : !wd.length && mk === "n" ? cNote(name, c, B, xtra) : "Série " + (wd.length + 1) + "/" + N + " · " + (cur.rir === 0 ? "až do selhání" : "rezerva " + cur.rir) + (xtra && wd.length === N - 1 ? " · ta navíc" : "") + hint };
   }
   return { cold: false, mode: mk, N: N, plan: plan, base: base, warm: warm, wd: wd, wm: wm, next: next, xtra: xtra, stall: c.stall, W1: plan[0] ? plan[0].kg : null };
@@ -5266,7 +5274,7 @@ function goalBox(name, cs, right){
     right.appendChild(dd);
     if (S.bonusOff && S.bonusOff[name] === S.date) return;
     right.appendChild(h("div", { class: "gbonus" },
-      h("span", { class: "gbl" }, "Chceš pokračovat?"),
+      h("span", { class: "gbl" }, nx.light ? "Lehčí série na výdrž?" : "Chceš pokračovat?"),
       h("b", null, h("i", null, sym), goalTxt(name, nx.kg, nx.reps))));
     return;
   }
@@ -10883,6 +10891,7 @@ function openAppSet(){
   if ((box = setSec(card, "coach", "Jak se počítá dnešní cíl", "Režimy, odhad síly, rozcvička"))){
     [["Režim dne", "Klepnutím na štítek v okénku Dnešní cíl přepneš Pohodičku, Trénink, Limit a Vlastní. Pohodička: zbývají 3 opakování v zásobě a o sérii méně, bez zvyšování váhy. Trénink: rezerva 2, u poslední série 1. Limit: rezerva 1, u poslední série 0 (u činkových cviků 1) a o sérii víc. Další den se vrací Trénink. Vlastní: trenér je vypnutý, žádné cíle ani rozcvičky, jen vidíš minulou váhu a opakování. Zůstane zapnutý, dokud ho nepřepneš."],
      ["Kdy přidat", "Pokaždé o kousek víc: nejdřív opakování, a až dáš horní hranici ve všech sériích, přidá se váha a začneš zase dole. Velké cviky jedou 6 až 10 opakování, leg press 8 až 12, malé cviky 10 až 15, kalistenika 8 až 12. Když je další krok víc než 10 %, nejdřív na staré váze přibudou opakování. Rozmezí si u cviku můžeš změnit."],
+     ["Lehčí série na výdrž", "Když máš plán hotový, nabídnu ještě jednu dobrovolnou lehčí sérii na 15 až 20 opakování, hlavně na nohy se hodí. Do plánu dalšího tréninku se nepočítá. Důkazy, že víc opakování zlepší výdrž, jsou zatím slabé (Schoenfeld 2021)."],
      ["Když se to nehýbe", "Po 5 trénincích beze změny přidám jednu sérii. Když ani dalších 5 nic nezmění, poradím jinou variantu cviku. Zpomalování je přitom normální, čím jsi silnější, tím menší kroky přicházejí."],
      ["Odhad síly", "Z posledního tréninku se odhadne maximum jako váha × (1 + (opakování + rezerva) / 30). Bez zapsané rezervy se počítá 1,5. Starší tréninky odhad jen podrží po slabším dni."],
      ["Nový cvik a návrat po pauze", "U nového cviku navrhnu váhu a nejvýš třemi zkouškami najdeš tu svoji. Od 10 dní pauzy je první série o krok lehčí a podle ní se hned vrátíš. Po 4 týdnech začneme o 10 % níž, po 12 týdnech od poloviny."],
