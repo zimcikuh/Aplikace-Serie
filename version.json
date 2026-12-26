@@ -1,9 +1,9 @@
 {
- "ver": "5.9",
+ "ver": "6.0",
  "changes": [
-  "Dvě nové cesty: k toes-to-bar (nohy k hrazdě) a k L-situ, obě po 4 krocích",
-  "Pět nových cviků s 3D ukázkou: zvedání kolen ve visu, zvedání nohou vsedě a tři přípravy na L-sit",
-  "Výdrže v cestách se počítají na vteřiny, u L-situ s jednou nohou na každou stranu",
-  "U zvedání nohou ve visu teď svítí i ohýbače kyčle, předloktí a záda, u L-situ i prsa a záda"
+  "Dvě nové cesty na nohy: k pistolu (dřep na jedné noze) a k nordicu, obě po 5 krocích",
+  "Šest nových cviků s 3D ukázkou, třeba pistol na lavičku, klouzání patami v mostu nebo nordic s gumou",
+  "Nordic hamstring curl je teď celý pohyb dolů i nahoru, samotné spouštění najdeš jako Nordic jen dolů",
+  "Do cesty k muscle-upu se počítají i shyby s gumou a na stroji, kde zapisuješ pomoc se znaménkem mínus"
  ]
 }
