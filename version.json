@@ -1,10 +1,11 @@
 {
- "ver": "6.1",
+ "ver": "6.2",
  "changes": [
-  "Šest nových cest: dipy, front lever, planche, human flag, dragon flag a volná stojka",
-  "Výběr cest je rozdělený podle toho, co chceš umět: tah, tlak, stojka, břicho, nohy a celé tělo",
-  "21 nových cviků s 3D ukázkou a radami, třeba skrčený front lever, žába nebo svislá vlajka",
-  "Front lever, planche a human flag mají zpřesněné zapojené svaly",
-  "Stojka u zdi je teď břichem ke zdi, tělo se v ní naučí rovnější tvar"
+  "Úchopy ve všech 3D ukázkách odpovídají tomu, co zápěstí a rameno opravdu dovolí",
+  "Gumy a lana jsou napnuté a obtékají tělo, už neprochází postavou ani se nelámou",
+  "Činky a tyče míjejí nohy, hlavu i trup",
+  "Stroje mají pevná ramena na správných čepech a závaží se zvedá s cvikem",
+  "Pendulum dřep a stroje s nezávislými rameny mají vlastní ukázku",
+  "Dřep na stroji je teď pod Smithovým dřepem, šlo o stejný cvik"
  ]
 }
