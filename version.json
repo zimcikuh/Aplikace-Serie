@@ -1,10 +1,10 @@
 {
- "ver": "5.7",
+ "ver": "5.8",
  "changes": [
-  "Cesta k muscle-upu: 9 kroků od prvního visu, začneš tam, kde teď jsi, a vždycky vidíš jeden cíl",
-  "Pět nových cviků s 3D ukázkou: shyby k hrudníku, dipy na rovné hrazdě, přechod na nízké hrazdě, muscle-up s gumou a negativní muscle-up",
-  "Nový cvik s vlastní vahou se zeptá, jestli ho znáš. Když ještě ne, navrhne lehčí cvik nebo ti ho ukáže",
-  "Splněný krok poznáš hned po zapsání série, proužek na kartě cviku ukazuje, kolik zbývá",
-  "U shybů se teď počítá i zadní rameno jako pomocný sval"
+  "Dvě nové cesty: ke kliku na jedné ruce (7 kroků) a ke klikům ve stojce (5 kroků)",
+  "V Kalistenice si pod „Nauč se něco nového“ vybereš, co se chceš naučit. Cest může běžet víc naráz",
+  "Šest nových cviků s 3D ukázkou, třeba kliky s rukama na vyvýšení, klik na jedné ruce nebo pike kliky s nohama na vyvýšení",
+  "Na postavě i v regeneraci přibyl pilovitý sval, který u kliků a ve stojce drží lopatky",
+  "U pike kliků a kliků ve stojce jsme opravili popis: hlava jde kousek před dlaně"
  ]
 }
