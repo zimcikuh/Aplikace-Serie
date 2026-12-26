@@ -1,12 +1,10 @@
 {
- "ver": "5.6",
+ "ver": "5.7",
  "changes": [
-  "Nový cvik se ptá jen na jedno: znáš ho? Pak ti appka navrhne váhu a nejvýš třemi zkouškami najdeš tu svoji",
-  "Chytřejší cíl: pokaždé o kousek víc, váha až po splnění opakování a nikdy zbytečně míň než minule",
-  "Opakování podle cviku: velké cviky 6 až 10, leg press 8 až 12, malé 10 až 15",
-  "Po delší pauze je první série zlehka a podle ní se hned vrátíš na svou váhu",
-  "Když se cvik 5 tréninků nehne, appka přidá jednu sérii",
-  "Po splněném plánu ti nabídne dobrovolnou lehčí sérii na výdrž",
-  "Plank, vis, L-sit a další výdrže měříš stopkami přímo na kartě cviku"
+  "Cesta k muscle-upu: 9 kroků od prvního visu, začneš tam, kde teď jsi, a vždycky vidíš jeden cíl",
+  "Pět nových cviků s 3D ukázkou: shyby k hrudníku, dipy na rovné hrazdě, přechod na nízké hrazdě, muscle-up s gumou a negativní muscle-up",
+  "Nový cvik s vlastní vahou se zeptá, jestli ho znáš. Když ještě ne, navrhne lehčí cvik nebo ti ho ukáže",
+  "Splněný krok poznáš hned po zapsání série, proužek na kartě cviku ukazuje, kolik zbývá",
+  "U shybů se teď počítá i zadní rameno jako pomocný sval"
  ]
 }
