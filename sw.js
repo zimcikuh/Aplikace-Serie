@@ -1,5 +1,5 @@
 /* Série – service worker. Každá verze appky má vlastní paměť; nová verze čeká, až uživatel klepne na Aktualizovat. */
-const V = "serie-3.5.7-060c4320";
+const V = "serie-3.6.0-63b6f956";
 const PC = "serie-pauza";
 const TC = "serie-telo-4";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./badge-96.png"];
@@ -80,7 +80,7 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
   /* verze a nastavení vždy čerstvé z internetu */
   if (/\/(version|config)\.json$/.test(u.pathname)) return;
-  if (/\/telo-[mf]-\d+\.bin$/.test(u.pathname)) {
+  if (/\/(telo-[mf]-\d+\.bin|odpocet-\d+\.mp4)$/.test(u.pathname)) {
     e.respondWith((async () => {
       const c = await caches.open(TC), hit = await c.match(e.request, { ignoreSearch: true }); if (hit) return hit;
       const r = await fetch(e.request); if (r.ok) c.put(e.request, r.clone()).catch(() => {});

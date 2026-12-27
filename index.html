@@ -702,6 +702,7 @@ body.hasrest:not(.dopen):not(.sopen):not(.wopen) .nt-wrap{bottom:calc(138px + en
 .ng-l{margin:0;padding:0 0 0 22px;display:grid;gap:8px;font-size:14.5px;line-height:1.42}
 .ng-r{display:flex;align-items:flex-start;gap:10px}.ng-r i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff;background:#b45309}.ng-r.ok i{background:#15803d}
 .ng-r b{display:block;font-size:15px;line-height:1.6}.ng-r small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+.pipv{position:fixed;left:0;bottom:0;width:2px;height:1px;opacity:.01;pointer-events:none;z-index:-1}
 .musb{font-size:13px;color:var(--mute);margin:0 0 10px;line-height:1.45}
 .musb b{color:var(--ink);font-weight:600}
 .rir{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
@@ -1583,6 +1584,7 @@ body.dopen .rest.top{display:block}
 .gset-r label>div{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px 0 4px}.gset-r input{flex:1;min-width:0;width:100%;border:0;background:transparent;padding:10px 6px;font-size:17px;font-weight:700;text-align:center;color:var(--ink)}.gset-r input:focus{outline:none}.gset-r label>div:focus-within{border-color:var(--gc)}.gset-r em{font-style:normal;font-size:13px}
 .gset-p{margin:0;font-size:12.5px;line-height:1.4;color:var(--mute)}.gset-p b{color:var(--ink);font-variant-numeric:tabular-nums}
 .fd-src a,.setp a{color:inherit}
+.nsv{position:fixed;inset:0;width:100%;height:100%;object-fit:fill;opacity:.004;pointer-events:none;z-index:-1}
 /* ztlumený displej */
 #dim{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease}
 #dim.on{opacity:.38;transition:opacity 1.6s ease}
@@ -2544,7 +2546,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.5.7", APP_CHANGES = ["Ramena strojů v ukázkách jsou pevná a jen se otáčejí kolem osy, nikde se už neohýbají", "Displej se během pauzy neztlumí a jindy jen mírně. V Nastavení uvidíš, jestli ho telefon opravdu drží", "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní", "Stahování shora na stroji (Vertical traction) má stroj, jaký znáš z posilovny: lomená ramena, šikmá madla a zakryté závaží", "Mezi rozcvičkami je pauza jen 30 s, po poslední minuta. Změníš ji v Nastavení", "Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky", "Karta společná pro víc strojů ukáže, který cvik na ní právě je"];
+var APP_VER = "3.6.0", APP_CHANGES = ["Nové plovoucí okénko s odpočtem pauzy zůstane i nad jinou aplikací. Zapneš ho v Nastavení, Průběh tréninku", "Displej během tréninku drží rozsvícený i druhá cesta, protože v některých telefonech první nestačila", "Ramena strojů v ukázkách jsou pevná a jen se otáčejí kolem osy, nikde se už neohýbají", "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní", "Stahování shora na stroji (Vertical traction) má stroj, jaký znáš z posilovny: lomená ramena, šikmá madla a zakryté závaží", "Mezi rozcvičkami je pauza jen 30 s, po poslední minuta. Změníš ji v Nastavení", "Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -3175,6 +3177,61 @@ function notiUi(again){
   if (on) box.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ notiOpenGuide("test"); } }, "Vyzkoušet nebo opravit"));
   return box;
 }
+/* ---------- plovoucí okénko s odpočtem ----------
+   Webová appka nesmí kreslit přes jiné aplikace. Jediné, co prohlížeč dovolí, je okénko s videem (obraz v obraze).
+   Odpočet je proto hotové video: 0–660 s ubíhá od 11:00 k nule, do 680 s bliká „Jedeme!“, pak klid. Běží samo, i když telefon stránku na pozadí uspí.
+   Otevřít ho jde jen klepnutím, proto se otvírá spolu se zapsáním série. */
+var PIP_END = 660, PIP_OUT = 680, PIP = { v: null, ready: null, tm: null, demo: 0 };
+function pipCan(){ return !!(document.pictureInPictureEnabled && window.HTMLVideoElement && HTMLVideoElement.prototype.requestPictureInPicture); }
+function pipOn(){ return pipCan() && NOTI.pip === true; }
+function pipShown(){ return !!PIP.v && document.pictureInPictureElement === PIP.v; }
+function pipRem(){ var e = PIP.demo || S.restEnd; return e ? (e - Date.now()) / 1000 : null; }
+function pipLoad(){
+  if (PIP.ready) return PIP.ready;
+  PIP.ready = fetch("odpocet-1.mp4").then(function(r){ if (!r.ok) throw new Error("video " + r.status); return r.blob(); }).then(function(b){
+    return new Promise(function(res, rej){
+      var v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.className = "pipv"; v.tabIndex = -1; v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+      v.addEventListener("loadedmetadata", function(){ PIP.v = v; res(v); }); v.addEventListener("error", function(){ v.remove(); rej(new Error("video")); });
+      v.addEventListener("enterpictureinpicture", function(){ clearInterval(PIP.tm); PIP.tm = setInterval(pipSync, 1000); pipSync(); });
+      v.addEventListener("leavepictureinpicture", function(){ clearInterval(PIP.tm); PIP.tm = null; PIP.demo = 0; try { v.pause(); } catch (e) {} });
+      v.src = URL.createObjectURL(b); document.body.appendChild(v);
+    });
+  });
+  PIP.ready.catch(function(){ PIP.ready = null; }); return PIP.ready;
+}
+function pipAt(){ var r = pipRem(); return r == null || r < PIP_END - PIP_OUT ? PIP_OUT + 2 : Math.max(0, PIP_END - r); }
+/* video se srovná s hodinami; po konci pauzy se okénko zavře, jakmile jsi zpátky v appce */
+function pipSync(){
+  var v = PIP.v; if (!v || !pipShown()) return; var r = pipRem(), t = pipAt(), idle = t > PIP_OUT + 1;
+  if (!document.hidden && (r == null || r < -4)){ pipClose(); return; }
+  try { if (Math.abs(v.currentTime - t) > .8) v.currentTime = t; if (idle || r > PIP_END){ if (!v.paused) v.pause(); } else if (v.paused){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } } catch (e) {}
+}
+function pipClose(){ PIP.demo = 0; if (pipShown()) try { var p = document.exitPictureInPicture(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+function pipReq(){
+  var v = PIP.v; if (!v) return Promise.reject(new Error("video")); if (pipShown()){ pipSync(); return Promise.resolve(); }
+  try { v.currentTime = pipAt(); var p = v.play(); if (p && p.catch) p.catch(function(){}); return v.requestPictureInPicture(); } catch (e) { return Promise.reject(e); }
+}
+/* volá se rovnou z klepnutí na zapsání série */
+function pipStart(){ if (!pipOn()) return; PIP.demo = 0; (PIP.v ? pipReq() : pipLoad().then(pipReq)).catch(function(){}); }
+function pipTry(){
+  PIP.demo = Date.now() + 20000;
+  (PIP.v ? pipReq() : pipLoad().then(pipReq)).then(function(){ toast("Okénko běží 20 vteřin. Přepni se do jiné aplikace, má zůstat vidět."); }, function(){ PIP.demo = 0; toast("Tenhle prohlížeč okénko neotevřel. Zůstává upozornění na konec pauzy."); });
+}
+function pipUi(again){
+  var on = pipOn(), box = h("div", { class: "noti-set" });
+  box.appendChild(swRow("Plovoucí okénko s odpočtem", on ? "Otevře se po zapsání série a zůstane i nad jinou aplikací. Na konci pauzy bliká." : "Malé okénko s pauzou zůstane vidět i nad jinou aplikací.", on, function(v){ NOTI.pip = !!v; notiSave(); if (v) pipTry(); else pipClose(); again(); }));
+  if (on) box.appendChild(h("button", { type: "button", class: "btn ghost", onclick: pipTry }, "Vyzkoušet okénko"));
+  return box;
+}
+function pipInit(){
+  if (!pipCan() || !PAUSE) return;
+  var st = PAUSE.start, sp = PAUSE.stop, ui = PAUSE.ui;
+  PAUSE.start = function(){ try { pipStart(); } catch (e) {} return st.apply(this, arguments); };
+  PAUSE.stop = function(){ if (!document.hidden) setTimeout(function(){ if (!S.restEnd && !PIP.demo) pipClose(); }, 60); return sp.apply(this, arguments); };
+  PAUSE.ui = function(again){ var w = h("div", null, ui(again)); w.appendChild(pipUi(again)); return w; };
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) setTimeout(pipSync, 250); });
+  if (pipOn()) setTimeout(function(){ pipLoad().catch(function(){}); }, 2500);
+}
 function notiInit(){
   PAUSE = {
     /* false = ať se spustí ještě zkratka Pauza na iPhonu */
@@ -3185,6 +3242,7 @@ function notiInit(){
     fire: function(){ if (!notiOn() || !document.hidden) return false; notiSw({ type: "PAUZA" }); return true; },
     ui: notiUi
   };
+  pipInit();
   if (!notiCan()) return;
   navigator.serviceWorker.addEventListener("message", function(e){
     if (!e.data) return;
@@ -10963,21 +11021,40 @@ function wakeSync(){
     } else if (!want && wlock){ var l0 = wlock; wlock = null; try { l0.release(); } catch (e) {} }
   } catch (e) { wlBusy = false; }
 }
+/* druhá cesta: přehrávané video drží displej jako film. Bez zvukové stopy, takže nepřeruší hudbu; přes celou plochu, malé video prohlížeč nepočítá. */
+var nsV = null, nsOk = false, wlHad = false;
+function noSleep(on){
+  if (!/Android/.test(navigator.userAgent || "")) return;
+  try {
+    if (!on){ if (nsV && !nsV.paused) nsV.pause(); return; }
+    if (!nsV){
+      nsV = document.createElement("video"); nsV.muted = true; nsV.loop = true; nsV.playsInline = true; nsV.setAttribute("playsinline", ""); nsV.setAttribute("muted", ""); nsV.setAttribute("aria-hidden", "true"); nsV.tabIndex = -1; nsV.className = "nsv"; nsV.disablePictureInPicture = true;
+      nsV.addEventListener("playing", function(){ nsOk = true; }); ["pause", "error", "emptied"].forEach(function(t){ nsV.addEventListener(t, function(){ nsOk = false; }); });
+      nsV.src = "data:video/mp4;base64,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"; document.body.appendChild(nsV);
+    }
+    if (nsV.paused){ var p = nsV.play(); if (p && p.catch) p.catch(function(){}); }
+  } catch (e) {}
+}
 function dimSet(on){
   if (on === wlDim) return; wlDim = on;
   var d = document.getElementById("dim"); if (!d){ d = h("div", { id: "dim", "aria-hidden": "true" }); document.body.appendChild(d); void d.offsetWidth; }
   d.classList.toggle("on", on);
 }
 /* dotyk, návrat do appky nebo konec pauzy */
-function wakeUp(){ wlTouch = Date.now(); dimSet(false); if (!wlock) wakeSync(); }
+function wakeUp(){ wlTouch = Date.now(); dimSet(false); if (!wlock) wakeSync(); noSleep(wakeWant()); }
 function wakeTick(){
   var now = Date.now();
   if (wlock ? !wakeWant() : wakeWant() && now - wlTry > 5000) wakeSync();
-  dimSet(!!wlock && !(S.restEnd && S.restEnd > now) && now - wlTouch > (document.getElementById("tipov") ? 150000 : 60000));
+  noSleep(wakeWant()); wlHad = !!wlock || nsOk;
+  dimSet((!!wlock || nsOk) && !(S.restEnd && S.restEnd > now) && now - wlTouch > (document.getElementById("tipov") ? 150000 : 60000));
 }
 ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function(t){ document.addEventListener(t, wakeUp, { passive: true, capture: true }); });
 document.addEventListener("scroll", function(){ if (Date.now() - wlTouch > 1000) wakeUp(); }, { passive: true, capture: true });
-document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") wakeUp(); });
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState === "visible"){ wakeUp(); return; }
+  /* stránka zmizela dlouho po posledním doteku: nejspíš zhasl displej, zapíše se to pro hledání příčiny */
+  var idle = Math.round((Date.now() - wlTouch) / 1000); if (S.awake !== false && idle >= 15){ S.wlOff = { at: Date.now(), s: idle, h: wlHad ? 1 : 0 }; try { save(); } catch (e) {} }
+});
 
 /* ---------- týdenní cíl ---------- */
 function weekRange(){
@@ -12375,7 +12452,7 @@ function openAppSet(){
 
   if ((box = setSec(card, "train", "Průběh tréninku", "Pauza, zvuk, krok váhy, týdenní cíl"))){
     var wlOk = !!(navigator.wakeLock && navigator.wakeLock.request);
-    box.appendChild(swRow("Displej nezhasíná", !wlOk ? "Tenhle prohlížeč to neumí." : S.awake === false ? "Vypnuto, displej zhasne podle nastavení telefonu." : wlock ? "Telefon displej drží. Když na něj minutu nesáhneš, jen se trochu ztlumí." : wlErr ? "Telefon to teď odmítá. Nejčastěji kvůli spořiči baterie, zkus ho vypnout." : "Dokud máš Sérii na obrazovce. Po minutě se jen trochu ztlumí, dotykem ho rozjasníš.", S.awake !== false, function(v){ S.awake = v; wakeSync(); again(); setTimeout(again, 400); }));
+    box.appendChild(swRow("Displej nezhasíná", !wlOk && !nsOk ? "Tenhle prohlížeč to neumí." : S.awake === false ? "Vypnuto, displej zhasne podle nastavení telefonu." : wlock || nsOk ? "Zapnuto, prohlížeč to přijal. Když na displej minutu nesáhneš, jen se trochu ztlumí." + (S.wlOff && Date.now() - S.wlOff.at < 864e5 ? " Naposledy zhasl (nebo jsi odešel z appky) po " + (S.wlOff.s < 120 ? S.wlOff.s + " s" : Math.round(S.wlOff.s / 60) + " min") + " bez doteku." : "") : wlErr ? "Telefon to teď odmítá. Nejčastěji kvůli spořiči baterie, zkus ho vypnout." : "Dokud máš Sérii na obrazovce. Po minutě se jen trochu ztlumí, dotykem ho rozjasníš.", S.awake !== false, function(v){ S.awake = v; wakeSync(); again(); setTimeout(again, 400); }));
     box.appendChild(h("div", { class: "lbl" }, "Obvyklý krok váhy u činek (u stroje se nastavuje na kartě cviku ⚙)"));
     box.appendChild(segCtl([[1, "1 kg"], [1.25, "1,25"], [2.5, "2,5 kg"], [5, "5 kg"]], S.kgStep, function(v){ S.kgStep = v; again(); render(); }));
     box.appendChild(h("div", { class: "lbl" }, "Výchozí pauza mezi sériemi"));
