@@ -1585,7 +1585,7 @@ body.dopen .rest.top{display:block}
 .fd-src a,.setp a{color:inherit}
 /* ztlumený displej */
 #dim{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease}
-#dim.on{opacity:.55;transition:opacity 1.6s ease}
+#dim.on{opacity:.38;transition:opacity 1.6s ease}
 /* Deník: regenerace je samostatná karta, stejný rám jako dlaždice cviků pod ní */
 .rec:not(.slim){margin:16px 0 8px;padding:16px 16px 13px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 30px -26px rgba(60,40,10,.5)}
 .rec:not(.slim) .rg-h{padding:0 0 6px}.rec:not(.slim) .rg-next{margin:11px 0 0;padding-top:11px;border-top:1px solid var(--line)}
@@ -2544,7 +2544,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.5.6", APP_CHANGES = ["Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní", "Stahování shora na stroji (Vertical traction) má stroj, jaký znáš z posilovny: lomená ramena, šikmá madla a zakryté závaží", "Mezi rozcvičkami je pauza jen 30 s, po poslední minuta. Změníš ji v Nastavení", "Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky", "Karta společná pro víc strojů ukáže, který cvik na ní právě je", "Rezerva u série je zase jednoduchá: ?, selhání, 1, 2, 3+", "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg"];
+var APP_VER = "3.5.7", APP_CHANGES = ["Ramena strojů v ukázkách jsou pevná a jen se otáčejí kolem osy, nikde se už neohýbají", "Displej se během pauzy neztlumí a jindy jen mírně. V Nastavení uvidíš, jestli ho telefon opravdu drží", "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní", "Stahování shora na stroji (Vertical traction) má stroj, jaký znáš z posilovny: lomená ramena, šikmá madla a zakryté závaží", "Mezi rozcvičkami je pauza jen 30 s, po poslední minuta. Změníš ji v Nastavení", "Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky", "Karta společná pro víc strojů ukáže, který cvik na ní právě je"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -6812,7 +6812,14 @@ function around(rig, q, a, t1, b, t2, r){ var A = frame(rig, q, a), B = b && fra
   /* stejně vzdálené body, ať má pás pořád stejný počet dílků */ var n = 64, S = [0], o = []; for (i = 0; i < C.length; i++) S.push(S[i] + V.len(V.sub(C[(i + 1) % C.length], C[i]))); var T = S[C.length], j = 0; for (i = 0; i < n; i++){ var x = i / n * T; while (S[j + 1] < x) j++; o.push(V.lrp(C[j], C[(j + 1) % C.length], (x - S[j]) / (S[j + 1] - S[j] || 1))); } return o; }
 /* chodidlo: bod v průřezu t (0 = kotník, 1 = prsty), strana x (−1 vnitřní … 1 vnější), výška nad podrážkou */
 function sole(rig, q, i, t, x, y){ var S = i ? "l" : "r", F = frame(rig, q, "fo" + S), c = cut(F.z, t), sd = i ? 1 : -1, o = V.add(F.o, V.mul(F.u, F.z.L * t)); var up = F.f[1] > 0 ? 1 : -1, p = V.add(o, V.add(V.mul(F.e, c[0] + sd * x * c[2]), V.mul(F.f, c[1] - up * c[3]))); return V.add(p, V.mul(F.f, up * (y || 0))); }
-T3.fyz = { secs: secs, frame: frame, taut: taut, soft: soft, hose: hose, strap: strap, belt: belt, around: around, sole: sole, len: lenOf, cut: cut, out: out };
+/* pevná trubka na čepu: tvar se vezme z prostřední polohy a dál se jen otáčí, nikdy se neohne; fn(q) dá body, první je čep */
+function rod(s, mat, r, fn){
+  if (!s.dm) return hose(s, mat, r, fn);
+  var L = [0, .5, .99999].map(function(t){ var P = fn(s.dm.at(t)); return { P: P, u: V.nrm(V.sub(P[P.length - 1], P[0])) }; }), c = V.cross(L[0].u, L[2].u), a = V.len(c) > .04 ? V.nrm(c) : Math.abs(L[1].u[0]) > .9 ? [0, 1, 0] : [1, 0, 0], u0 = L[1].u, p0 = L[1].P[0];
+  var d = s.dyn(mat, G.tube(L[1].P.map(function(p){ return V.sub(p, p0); }), r, 0, 12));
+  s.each(function(q){ var P = fn(q); d.m = T3.M(V.q2(u0, a, V.nrm(V.sub(P[P.length - 1], P[0])), a), P[0]); }); return d;
+}
+T3.fyz = { rod: rod, secs: secs, frame: frame, taut: taut, soft: soft, hose: hose, strap: strap, belt: belt, around: around, sole: sole, len: lenOf, cut: cut, out: out };
 })();
 /* ===TELO-S=== stah svalů: délka svalu = vzdálenost začátku a úponu na pohybující se kostře; zkrácený sval se vyklene.
    body jsou v klidové póze (metry, podlaha 0, pravá strana x < 0) */
@@ -7818,7 +7825,7 @@ function hub(s, p, axis, r, w){ var m = axis === "y" ? UP : axis === "z" ? FW : 
 /* rukojeť v dlani */
 function grip(s, i, L){ grp(s, [["black", G.cyl(.0175, L || .15, .006, 18)], ["steel", G.cyl(.0125, (L || .15) + .03, .003, 14)]], function(q){ return ax(q.th[i], q.g[i]); }); }
 /* ohnuté rameno z čepu P k vnějšímu konci rukojeti */
-function lever(s, i, P, o){ o = o || {}; var sg = i ? 1 : -1; Z.hose(s, "frame", o.r || .021, function(q){ var p = typeof P === "function" ? P(q) : P, g = q.g[i], t = q.th[i], e = V.add(g, V.mul(t, (o.up ? (t[1] > 0 ? 1 : -1) : t[0] * sg > 0 ? 1 : -1) * (o.off == null ? .085 : o.off))), m = V.lrp(p, e, o.k || .78); m = [o.x == null ? p[0] : sg * o.x, m[1], m[2]]; return Z.soft([p, V.lrp(p, m, .5), m, e], 3); }); }
+function lever(s, i, P, o){ o = o || {}; var sg = i ? 1 : -1; Z.rod(s, "frame", o.r || .021, function(q){ var p = typeof P === "function" ? P(q) : P, g = q.g[i], t = q.th[i], e = V.add(g, V.mul(t, (o.up ? (t[1] > 0 ? 1 : -1) : t[0] * sg > 0 ? 1 : -1) * (o.off == null ? .085 : o.off))), m = V.lrp(p, e, o.k || .78); m = [o.x == null ? p[0] : sg * o.x, m[1], m[2]]; return Z.soft([p, V.lrp(p, m, .5), m, e], 3); }); }
 /* zdvih závaží podle toho, jak daleko je bod od začátku */
 function rise(s, fn, k){ var a = null; return function(q){ if (!a) a = fn(s.dm.at(0)); return V.len(V.sub(fn(q), a)) * (k || .5); }; }
 function hand(q){ return q.g[0]; }
@@ -7848,24 +7855,25 @@ function cx(k){ return k == null ? .5 : k; }
   [0, 2, 4, 2].forEach(function(j){ out.push(mk(alt(P[j], S), { st: j ? -j * 1.5 : 0 })); }); [0, 2, 4, 2].forEach(function(j){ out.push(mk(alt(S, P[j]), { st: j * 1.5 })); });
   N["Veslování na stroji s nezávislými rameny"] = mk(d2, { p: out, cyc: 1, dur: 5.2, kt: [0, .12, .24, .37, .5, .62, .74, .87], e: build(1) }); })();
 (function(){ var n = "Stahování shora na stroji", d = N[n], A = [1.62, .14], B = [1.15, .1], c = pivot(A, B, .72, [0, -1]); N[n] = mk(d, { y: -40, p: arc(mk(d, { p: [mk(d.p[0], { H: [.32, A[0], A[1]] }), mk(d.p[1], { H: [.34, B[0], B[1]] })] }), c), e: function(s){ seat(s, { y: .46, z: -.02, d: .36 }); side(function(i){ s.put("pad", G.caps(.055, .18, 18), M(null, [i * .13, .632, .22])); }); s.tp = [0, .632, .22]; fr(s, [[-.24, .632, .22], [.24, .632, .22]], .016); fr(s, [[0, .628, .22], [0, .5, .5], [0, .03, .5]], .028); s.put("gold", G.cyl(.014, .034, .005, 16), M(null, [.05, .4, .5])); beam(s, [0, .03, -.85], [0, .03, .55]); foot(s, .53, .28); tow(s, { z: -.95, H: 1.6, lift: rise(s, hand, .6) }); side(function(i){ fr(s, [[i * .42, .03, -.72], [i * .42, c[0], c[1]]], .03); hub(s, [i * .42, c[0], c[1]]); }); s.put("dark", G.tube([[-.44, .026, -.72], [.44, .026, -.72]], .026, 1)); fr(s, [[-.42, 1.1, -.67], [.42, 1.1, -.67]], .026); [0, 1].forEach(function(i){ lever(s, i, [(i ? 1 : -1) * .42, c[0], c[1]], { x: .43, k: .74 }); grip(s, i); }); } }); })();
-(function(){ var d = X.dipmach, A = [.86, .16], B = [.52, .1], c = pivot(A, B, .72, [0, -1]); X.dipmach = mk(d, { p: arc(d, c), e: function(s){ seat(s, { y: .45, z: 0, d: .4, b: 92, bl: .7 }); beam(s, [0, .03, -.85], [0, .03, .3]); tow(s, { z: -.95, H: 1.25, lift: rise(s, hand, .8) }); side(function(i){ fr(s, [[i * .4, .03, -.72], [i * .4, c[0], c[1]]], .03); hub(s, [i * .4, c[0], c[1]]); }); s.put("dark", G.tube([[-.42, .026, -.72], [.42, .026, -.72]], .026, 1)); [0, 1].forEach(function(i){ var sg = i ? 1 : -1; Z.hose(s, "frame", .021, function(q){ var g = q.g[i]; return Z.soft([[sg * .4, c[0], c[1]], V.lrp([sg * .4, c[0], c[1]], [sg * .36, g[1], g[2]], .55), V.add(g, V.mul(q.th[i], -.11)), V.add(g, V.mul(q.th[i], -.05))], 3); }); grip(s, i); }); } }); })();
+(function(){ var d = X.dipmach, A = [.86, .16], B = [.52, .1], c = pivot(A, B, .72, [0, -1]); X.dipmach = mk(d, { p: arc(d, c), e: function(s){ seat(s, { y: .45, z: 0, d: .4, b: 92, bl: .7 }); beam(s, [0, .03, -.85], [0, .03, .3]); tow(s, { z: -.95, H: 1.25, lift: rise(s, hand, .8) }); side(function(i){ fr(s, [[i * .4, .03, -.72], [i * .4, c[0], c[1]]], .03); hub(s, [i * .4, c[0], c[1]]); }); s.put("dark", G.tube([[-.42, .026, -.72], [.42, .026, -.72]], .026, 1)); [0, 1].forEach(function(i){ var sg = i ? 1 : -1; Z.rod(s, "frame", .021, function(q){ var g = q.g[i]; return Z.soft([[sg * .4, c[0], c[1]], V.lrp([sg * .4, c[0], c[1]], [sg * .36, g[1], g[2]], .55), V.add(g, V.mul(q.th[i], -.11)), V.add(g, V.mul(q.th[i], -.05))], 3); }); grip(s, i); }); } }); })();
 /* ---------- rozpažky na stroji: svislý čep nad ramenem ---------- */
-function flyArms(s, y, zb){ var c = trace(s, function(q){ return [q.g[1][0], q.g[1][2]]; }), k = circ(c); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * k[0], y, k[1]]; hub(s, [P[0], y + .03, P[2]], "y", .046, .07); Z.hose(s, "frame", .02, function(q){ var g = q.g[i], top = [g[0], y, g[2]]; return Z.soft([P, V.lrp(P, top, .55), top, [g[0], y - .16, g[2]], V.add(g, [0, .1, 0])], 3); }); grip(s, i, .17); }); fr(s, [[-k[0], y + .07, k[1]], [k[0], y + .07, k[1]]], .026); fr(s, [[0, y + .07, k[1]], [0, y + .07, zb]], .032); return k; }
+function flyArms(s, y, zb){ var c = trace(s, function(q){ return [q.g[1][0], q.g[1][2]]; }), k = circ(c); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * k[0], y, k[1]]; hub(s, [P[0], y + .03, P[2]], "y", .046, .07); Z.rod(s, "frame", .02, function(q){ var g = q.g[i], top = [g[0], y, g[2]]; return Z.soft([P, V.lrp(P, top, .55), top, [g[0], y - .16, g[2]], V.add(g, [0, .1, 0])], 3); }); grip(s, i, .17); }); fr(s, [[-k[0], y + .07, k[1]], [k[0], y + .07, k[1]]], .026); fr(s, [[0, y + .07, k[1]], [0, y + .07, zb]], .032); return k; }
 X.pecdeck = mk(X.pecdeck, { e: function(s){ seat(s, { y: .45, z: 0, d: .4, b: 96, bl: .78 }); beam(s, [0, .03, -.7], [0, .03, .25]); tow(s, { z: -.72, H: 1.72, lift: rise(s, hand, .3) }); flyArms(s, 1.66, -.72); } });
-(function(){ var n = "Zadní deltoidy na pec decku (reverse fly)"; N[n] = mk(N[n], { e: function(s){ seat(s, { y: .46, z: -.06, d: .36 }); pad(s, .3, .46, .08, null, [0, 1.0, .215]); fr(s, [[0, 1.0, .25], [0, 1.0, .72]], .03); beam(s, [0, .03, -.1], [0, .03, .7]); tow(s, { z: .76, H: 1.72, f: -1, lift: rise(s, hand, .3) }); flyArms(s, 1.66, .76); } }); })();
+(function(){ var n = "Zadní deltoidy na pec decku (reverse fly)"; N[n] = mk(N[n], { e: function(s){ seat(s, { y: .46, z: -.06, d: .36 }); pad(s, .3, .46, .08, null, [0, 1.0, .215]); fr(s, [[0, 1.0, .25], [0, 1.0, .72]], .03); beam(s, [0, .03, -.1], [0, .03, .7]); tow(s, { z: .76, H: 1.72, f: -1, lift: rise(s, hand, .3) }); flyArms(s, 1.66, .76); } });
+  var o = [.14, -.034], r = .56, F = [], m; for (m = 0; m <= 8; m++){ var t = m / 8, f = (-12 + 92 * t) * D; F.push({ H: [o[0] + r * Math.sin(f), 1.115 + .03 * t, o[1] + r * Math.cos(f)], ep: [.4 - .4 * t, -.7 + .3 * t, -.5 - .5 * t] }); } N[n] = mk(N[n], { p: F }); })();
 /* ---------- upažování na stroji: čep za ramenem ---------- */
 (function(){ var n = "Boční zdvihy na stroji"; function pt(q, i){ var S = i ? "_l" : "_r", a = q.j("upper_arm" + S), b = q.j("forearm" + S), u = V.nrm(V.sub(b, a)), o = V.nrm(V.cross([0, 0, i ? 1 : -1], u)); return { p: V.add(V.lrp(a, b, .74), V.mul(o, .088)), o: o }; }
-  N[n] = mk(N[n], { e: function(s){ seat(s, { y: .45, z: 0, d: .4, b: 96, bl: .78 }); beam(s, [0, .03, -.7], [0, .03, .25]); tow(s, { z: -.72, H: 1.3, lift: rise(s, function(q){ return pt(q, 0).p; }, .6) }); var c = circ(trace(s, function(q){ var p = pt(q, 1).p; return [p[0], p[1]]; })); fr(s, [[-c[0], c[1], -.34], [c[0], c[1], -.34]], .026); fr(s, [[0, c[1], -.34], [0, c[1], -.72]], .03); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * c[0], c[1], -.3]; hub(s, P, "z", .046, .08); grp(s, [["pad", G.caps(.05, .2, 18)]], function(q){ var z = pt(q, i); return M(V.q2([1, 0, 0], [0, 1, 0], [0, 0, 1], z.o), z.p); }); Z.hose(s, "frame", .019, function(q){ var p = pt(q, i).p, b = [p[0], p[1], -.26]; return Z.soft([[P[0], P[1], -.26], V.lrp([P[0], P[1], -.26], b, .6), b, [p[0], p[1], p[2] - .1]], 3); }); grip(s, i, .12); }); } }); })();
+  N[n] = mk(N[n], { e: function(s){ seat(s, { y: .45, z: 0, d: .4, b: 96, bl: .78 }); beam(s, [0, .03, -.7], [0, .03, .25]); tow(s, { z: -.72, H: 1.3, lift: rise(s, function(q){ return pt(q, 0).p; }, .6) }); var c = circ(trace(s, function(q){ var p = pt(q, 1).p; return [p[0], p[1]]; })); fr(s, [[-c[0], c[1], -.34], [c[0], c[1], -.34]], .026); fr(s, [[0, c[1], -.34], [0, c[1], -.72]], .03); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * c[0], c[1], -.3]; hub(s, P, "z", .046, .08); grp(s, [["pad", G.caps(.05, .2, 18)]], function(q){ var z = pt(q, i); return M(V.q2([1, 0, 0], [0, 1, 0], [0, 0, 1], z.o), z.p); }); Z.rod(s, "frame", .019, function(q){ var p = pt(q, i).p, b = [p[0], p[1], -.26]; return Z.soft([[P[0], P[1], -.26], V.lrp([P[0], P[1], -.26], b, .6), b, [p[0], p[1], p[2] - .1]], 3); }); grip(s, i, .12); }); } }); })();
 /* ---------- biceps a triceps: čep v ose lokte ---------- */
-function elbowArm(s, x, bar, zst){ var c = circ(trace(s, function(q){ return [q.mid[1], q.mid[2]]; })); side(function(i){ hub(s, [i * x, c[0], c[1]]); }); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * x, c[0], c[1]]; Z.hose(s, "frame", .02, function(q){ var g = q.g[i], m = bar ? q.mid : V.lrp(g, q.mid, .0), e = [sg * x, m[1], m[2]], t = q.th[i]; return Z.soft([P, V.lrp(P, e, .5), e, bar ? [g[0] + sg * .05, m[1], m[2]] : V.add(g, V.mul(t, .1 * (t[0] * sg > 0 ? 1 : -1)))], 3); }); if (!bar) grip(s, i, .13); }); return c; }
+function elbowArm(s, x, bar, zst){ var c = circ(trace(s, function(q){ return [q.mid[1], q.mid[2]]; })); side(function(i){ hub(s, [i * x, c[0], c[1]]); }); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * x, c[0], c[1]]; Z.rod(s, "frame", .02, function(q){ var g = q.g[i], m = bar ? q.mid : V.lrp(g, q.mid, .0), e = [sg * x, m[1], m[2]], t = q.th[i]; return Z.soft([P, V.lrp(P, e, .5), e, bar ? [g[0] + sg * .05, m[1], m[2]] : V.add(g, V.mul(t, -.1))], 3); }); if (!bar) grip(s, i, .13); }); return c; }
 (function(){ var n = "Bicepsový zdvih na stroji"; N[n] = mk(N[n], { e: function(s){ seat(s, { y: .46, z: -.14, d: .32 }); pad(s, .56, .07, .36, Q([1, 0, 0], 42), [0, .795, .235]); fr(s, [[0, .74, .22], [0, .03, .34]], .032); beam(s, [0, .03, -.2], [0, .03, .75]); T3.vBar(s, .5, .0165); var c = elbowArm(s, .34, 1); side(function(i){ fr(s, [[i * .34, c[0], c[1]], [i * .34, .5, .5], [i * .12, .5, .72]], .024); }); tow(s, { z: .82, H: 1.25, f: -1, lift: rise(s, function(q){ return q.mid; }, .6) }); } }); })();
 X.trimach = mk(X.trimach, { e: function(s){ seat(s, { y: .45, z: -.04, d: .38, b: 92, bl: .5 }); pad(s, .5, .07, .24, Q([1, 0, 0], 38), [0, .74, .3]); fr(s, [[0, .7, .3], [0, .03, .42]], .03); beam(s, [0, .03, -.3], [0, .03, .75]); foot(s, .44, .24); var c = elbowArm(s, .31, 0); side(function(i){ fr(s, [[i * .31, c[0], c[1]], [i * .31, .62, .42], [i * .12, .62, .74]], .022); }); tow(s, { z: .82, H: 1.2, f: -1, lift: rise(s, hand, .6) }); } });
 /* ---------- pullover: čep v ose ramene ---------- */
-X.pullovermach = mk(X.pullovermach, { e: function(s){ seat(s, { y: .45, z: 0, d: .4, b: 96, bl: .74 }); beam(s, [0, .03, -.7], [0, .03, .25]); var c = circ(trace(s, function(q){ return [q.mid[1], q.mid[2]]; })); T3.vBar(s, .5, .017); tow(s, { z: -.75, H: 1.35, lift: rise(s, function(q){ return q.mid; }, .4) }); s.put("dark", G.tube([[-.45, .026, -.35], [.45, .026, -.35]], .026, 1)); side(function(i){ fr(s, [[i * .43, .03, -.35], [i * .43, c[0], c[1]]], .03); hub(s, [i * .43, c[0], c[1]], "x", .06); }); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * .4, c[0], c[1]]; Z.hose(s, "frame", .021, function(q){ var e = [sg * .385, q.mid[1], q.mid[2]]; return Z.soft([P, V.lrp(P, e, .6), e, [sg * .2, q.mid[1], q.mid[2]]], 3); }); }); } });
+X.pullovermach = mk(X.pullovermach, { e: function(s){ seat(s, { y: .45, z: 0, d: .4, b: 96, bl: .74 }); beam(s, [0, .03, -.7], [0, .03, .25]); var c = circ(trace(s, function(q){ return [q.mid[1], q.mid[2]]; })); T3.vBar(s, .5, .017); tow(s, { z: -.75, H: 1.35, lift: rise(s, function(q){ return q.mid; }, .4) }); s.put("dark", G.tube([[-.45, .026, -.35], [.45, .026, -.35]], .026, 1)); side(function(i){ fr(s, [[i * .43, .03, -.35], [i * .43, c[0], c[1]]], .03); hub(s, [i * .43, c[0], c[1]], "x", .06); }); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * .4, c[0], c[1]]; Z.rod(s, "frame", .021, function(q){ var e = [sg * .385, q.mid[1], q.mid[2]]; return Z.soft([P, V.lrp(P, e, .6), e, [sg * .2, q.mid[1], q.mid[2]]], 3); }); }); } });
 /* ---------- břicho a bedra ---------- */
-X.crunchmach = mk(X.crunchmach, { e: function(s){ seat(s, { y: .45, z: 0, d: .4, b: 94, bl: .5 }); beam(s, [0, .03, -.7], [0, .03, .25]); function cp(q){ return q.pt("spine_05", [0, -.03, .245]); } var c = circ(trace(s, function(q){ var p = cp(q); return [p[1], p[2]]; })); tow(s, { z: -.72, H: 1.35, lift: rise(s, cp, .55) }); side(function(i){ hub(s, [i * .3, c[0], c[1]]); fr(s, [[i * .3, c[0], c[1]], [i * .3, .2, -.22], [i * .1, .2, -.3]], .024); }); s.put("dark", G.tube([[-.32, .19, -.24], [.32, .19, -.24]], .024, 1)); grp(s, [["pad", G.caps(.055, .4, 20)]], function(q){ return M(null, cp(q)); });
-  [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * .3, c[0], c[1]]; Z.hose(s, "frame", .019, function(q){ var p = cp(q), e = [sg * .28, p[1], p[2]]; return Z.soft([P, V.lrp(P, e, .55), e, [sg * .19, p[1], p[2]]], 3); }); Z.hose(s, "frame", .013, function(q){ var p = cp(q), g = q.g[i], t = q.th[i], e = V.add(g, V.mul(t, t[2] > 0 ? .08 : -.08)); return Z.soft([[sg * .16, p[1], p[2]], [sg * .16, p[1] + .05, p[2] + .06], e, V.add(g, V.mul(t, t[2] > 0 ? .05 : -.05))], 2); }); grip(s, i, .12); }); } });
-X.backmach = mk(X.backmach, { e: function(s){ seat(s, { y: .46, z: -.02, d: .36 }); pad(s, .34, .16, .08, null, [0, .62, -.2]); fr(s, [[0, .6, -.24], [0, .03, -.34]], .03); s.put("dark", G.box(.44, .025, .3, .006), M(Q([1, 0, 0], -12), [0, .085, .54])); beam(s, [0, .03, -.8], [0, .03, .66]); foot(s, .6, .28); function bp(q){ return q.pt("spine_05", [0, .02, -.128]); } var c = circ(trace(s, function(q){ var p = bp(q); return [p[1], p[2]]; })); tow(s, { z: -.95, H: 1.25, lift: rise(s, bp, .45) }); side(function(i){ hub(s, [i * .3, c[0], c[1]]); fr(s, [[i * .3, c[0], c[1]], [i * .3, .03, -.34]], .024); }); s.put("dark", G.tube([[-.32, .026, -.34], [.32, .026, -.34]], .026, 1)); grp(s, [["pad", G.caps(.058, .42, 20)]], function(q){ return M(null, bp(q)); }); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * .3, c[0], c[1]]; Z.hose(s, "frame", .019, function(q){ var p = bp(q), e = [sg * .28, p[1], p[2]]; return Z.soft([P, V.lrp(P, e, .6), e, [sg * .2, p[1], p[2]]], 3); }); }); } });
+X.crunchmach = mk(X.crunchmach, { p: [X.crunchmach.p[0], mk(X.crunchmach.p[1], { th: [-.1, .9, -.48] })], e: function(s){ seat(s, { y: .45, z: 0, d: .4, b: 94, bl: .5 }); beam(s, [0, .03, -.7], [0, .03, .25]); function cp(q){ return q.pt("spine_05", [0, -.03, .245]); } var c = circ(trace(s, function(q){ var p = cp(q); return [p[1], p[2]]; })); tow(s, { z: -.72, H: 1.35, lift: rise(s, cp, .55) }); side(function(i){ hub(s, [i * .3, c[0], c[1]]); fr(s, [[i * .3, c[0], c[1]], [i * .3, .2, -.22], [i * .1, .2, -.3]], .024); }); s.put("dark", G.tube([[-.32, .19, -.24], [.32, .19, -.24]], .024, 1)); grp(s, [["pad", G.caps(.055, .4, 20)]], function(q){ return M(null, cp(q)); });
+  [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * .3, c[0], c[1]]; Z.rod(s, "frame", .019, function(q){ var p = cp(q), e = [sg * .28, p[1], p[2]]; return Z.soft([P, V.lrp(P, e, .55), e, [sg * .19, p[1], p[2]]], 3); }); Z.rod(s, "frame", .013, function(q){ var p = cp(q), g = q.g[i], t = q.th[i], e = V.add(g, V.mul(t, t[2] > 0 ? .08 : -.08)); return Z.soft([[sg * .16, p[1], p[2]], [sg * .16, p[1] + .05, p[2] + .06], e, V.add(g, V.mul(t, t[2] > 0 ? .05 : -.05))], 2); }); grip(s, i, .12); }); } });
+X.backmach = mk(X.backmach, { e: function(s){ seat(s, { y: .46, z: -.02, d: .36 }); pad(s, .34, .16, .08, null, [0, .62, -.2]); fr(s, [[0, .6, -.24], [0, .03, -.34]], .03); s.put("dark", G.box(.44, .025, .3, .006), M(Q([1, 0, 0], -12), [0, .085, .54])); beam(s, [0, .03, -.8], [0, .03, .66]); foot(s, .6, .28); function bp(q){ return q.pt("spine_05", [0, .02, -.128]); } var c = circ(trace(s, function(q){ var p = bp(q); return [p[1], p[2]]; })); tow(s, { z: -.95, H: 1.25, lift: rise(s, bp, .45) }); side(function(i){ hub(s, [i * .3, c[0], c[1]]); fr(s, [[i * .3, c[0], c[1]], [i * .3, .03, -.34]], .024); }); s.put("dark", G.tube([[-.32, .026, -.34], [.32, .026, -.34]], .026, 1)); grp(s, [["pad", G.caps(.058, .42, 20)]], function(q){ return M(null, bp(q)); }); [0, 1].forEach(function(i){ var sg = i ? 1 : -1, P = [sg * .3, c[0], c[1]]; Z.rod(s, "frame", .019, function(q){ var p = bp(q), e = [sg * .28, p[1], p[2]]; return Z.soft([P, V.lrp(P, e, .6), e, [sg * .2, p[1], p[2]]], 3); }); }); } });
 T3.stroj = { lp: lp, pivot: pivot, arc: arc, circ: circ, trace: trace, hub: hub, grip: grip, lever: lever, rise: rise, hand: hand, tow: tow, beam: beam, side: side };
 })();
 (function(){
@@ -7878,13 +7886,13 @@ var X = T3.X, N = T3.N, V = T3.V, G = T3.G, M = T3.M, Q = T3.Q, D = T3.D, mk = T
     fr(s, [[0, .98, .52], [0, .85, .4]], .02); [-1, 1].forEach(function(i){ fr(s, [[0, .98, .52], [i * .22, .98, .52]], .016); }); [0, 1].forEach(function(i){ S.grip(s, i, .14); });
     s.put("dark", G.box(.24, .02, .4, .006), M(null, [.1, .01, .06]));
     var x = -.32; fr(s, [[x, .03, c[1]], [x, c[0], c[1]]], .03); hub(s, [x, c[0], c[1]]); s.put("dark", G.tube([[x - .06, .026, c[1]], [.3, .026, c[1]]], .026, 1)); tow(s, { z: 1.0, f: -1, H: 1.3, lift: rise(s, sole, .5) }); fr(s, [[0, .03, .7], [0, .03, 1.0]], .032);
-    Z.hose(s, "frame", .022, function(q){ var p = sole(q), e = [x + .05, p[1], p[2]]; return Z.soft([[x + .05, c[0], c[1]], V.lrp([x + .05, c[0], c[1]], e, .6), e, [p[0], p[1], p[2]]], 3); });
+    Z.rod(s, "frame", .022, function(q){ var p = sole(q), e = [x + .05, p[1], p[2]]; return Z.soft([[x + .05, c[0], c[1]], V.lrp([x + .05, c[0], c[1]], e, .6), e, [p[0], p[1], p[2]]], 3); });
     grp(s, [["dark", G.box(.2, .022, .27, .008), M(null, [0, 0, 0])]], function(q){ return M(V.qm(q.q("foot_r"), [0, 0, 0, 1]), q.pt("foot_r", [0, -.088, .05])); }); } }); })();
 /* ---------- hip thrust: rameno s válcem na čepu za zády ---------- */
 (function(){ var n = "Hip thrust na stroji", d = N[n]; function hp(q){ return T3.hipAt(q, [0, .03, .152]); }
   N[n] = mk(d, { e: function(s){ var c = S.circ(S.trace(s, function(q){ var p = hp(q); return [p[1], p[2]]; })); pad(s, .6, .3, .1, Q([1, 0, 0], -18), [0, .338, -.57]); side(function(i){ fr(s, [[i * .24, .3, -.6], [i * .24, .03, -.62]], .028); fr(s, [[i * .42, .03, -.78], [i * .42, .03, .72]], .028); fr(s, [[i * .42, .03, c[1]], [i * .42, c[0], c[1]]], .03); hub(s, [i * .42, c[0], c[1]]); }); s.put("dark", G.tube([[-.44, .026, -.76], [.44, .026, -.76]], .026, 1)); s.put("dark", G.tube([[-.44, .026, .7], [.44, .026, .7]], .026, 1)); s.put("dark", G.box(.78, .02, .4, .004), M(null, [0, .012, .48]));
     grp(s, [["pad", G.caps(.06, .42, 20)], ["steel", G.cyl(.016, .86, .003, 14)]].concat([-1, 1].reduce(function(r, i){ return r.concat(T3.plate(.16, .05).map(function(p){ return [p[0], p[1], M(null, [i * .52, 0, 0])]; }), [["steel", G.cyl(.022, .22, .003, 14), M(null, [i * .52, 0, 0])]]); }, [])), function(q){ return M(null, hp(q)); });
-    side(function(i){ Z.hose(s, "frame", .021, function(q){ var p = hp(q); return [[i * .37, c[0], c[1]], [i * .37, p[1], p[2]]]; }); }); s.far.push(function(q){ return [[-.57, .5, -.1, .16], [.57, .5, -.1, .16]]; }); } }); })();
+    side(function(i){ Z.rod(s, "frame", .021, function(q){ var p = hp(q); return [[i * .37, c[0], c[1]], [i * .37, p[1], p[2]]]; }); }); s.far.push(function(q){ return [[-.57, .5, -.1, .16], [.57, .5, -.1, .16]]; }); } }); })();
 /* ---------- výpony ve stoje: vozík s opěrkami jede po sloupu ---------- */
 (function(){ var n = "Výpony ve stoje na stroji", d = N[n]; N[n] = mk(d, { e: function(s){ var o = new G.Scene(); X.calf.e(o, null); Object.keys(o.st).forEach(function(k){ if (k === "wood") s.put(k, o.st[k]); });
     function sh(q){ var a = q.j("upper_arm_r"), b = q.j("upper_arm_l"); return V.add(V.mul(V.add(a, b), .5), [0, .085, -.01]); } tow(s, { z: .72, H: 2.02, f: -1, lift: rise(s, sh, 1) }); side(function(i){ s.put("dark", G.tube([[i * .3, .026, -.32], [i * .3, .026, .72]], .024, 1)); }); s.put("dark", G.tube([[-.3, .026, .72], [.3, .026, .72]], .024, 1));
@@ -7899,7 +7907,7 @@ var X = T3.X, N = T3.N, V = T3.V, G = T3.G, M = T3.M, Q = T3.Q, D = T3.D, mk = T
     s.bb.push([-.42, 1.62, -.3, .18], [0, .05, -1.22, .05], [0, .03, .82, .05]);
     var ps = [["pad", G.caps(.048, .19, 18), M(FW, [-.115, .605, .02])], ["pad", G.caps(.048, .19, 18), M(FW, [.115, .605, .02])], ["frame", G.box(.5, .05, .04, .008), M(null, [0, .6, -.18])], ["frame", G.box(.5, .05, .04, .008), M(null, [0, .1, -.18])], ["steel", G.cyl(.02, 1.0, .003, 16), M(null, [0, .6, -.215])]].concat(T3.padParts(.36, .76, .075, M(null, [0, .31, -.125])), T3.padParts(.3, .2, .07, M(null, [0, .815, -.12])), [-1, 1].reduce(function(r, i){ return r.concat(T3.plate(.2, .05).map(function(p){ return [p[0], p[1], M(null, [i * .4, .6, -.215])]; })); }, []));
     grp(s, ps, function(q){ return M(Q([1, 0, 0], q.f.t), q.j("pelvis").map(function(x, i){ return i === 0 ? 0 : q.f.h[i - 1]; })); });
-    side(function(i){ [[.1, -.19], [.6, -.19]].forEach(function(b){ var loc = [i * .24, b[0], b[1]]; Z.hose(s, "frame", .024, function(q){ var w = V.add([0, q.f.h[0], q.f.h[1]], V.qv(Q([1, 0, 0], q.f.t), loc)); return [[i * .28, c[0], c[1]], w]; }); }); }); } }; })();
+    side(function(i){ [[.1, -.19], [.6, -.19]].forEach(function(b){ var loc = [i * .24, b[0], b[1]]; Z.rod(s, "frame", .024, function(q){ var w = V.add([0, q.f.h[0], q.f.h[1]], V.qv(Q([1, 0, 0], q.f.t), loc)); return [[i * .28, c[0], c[1]], w]; }); }); }); } }; })();
 /* ---------- orbitrek: klika vzadu, vpředu výkyvná páka; šlape se na tyči mezi nimi ---------- */
 (function(){ var C = [.37, -.74], r = .235, O = [.98, .62], ra = .63, L = 1.16, k = .66, ho = null;
   function solve(u){ var w = u * 2 * Math.PI, p = [C[0] + r * Math.cos(w), C[1] + r * Math.sin(w)], dy = O[0] - p[0], dz = O[1] - p[1], l = Math.hypot(dy, dz), a = (L * L - ra * ra + l * l) / (2 * l), h = Math.sqrt(Math.max(0, L * L - a * a)), ey = dy / l, ez = dz / l, b = [p[0] + ey * a - ez * h, p[1] + ez * a + ey * h]; var b2 = [p[0] + ey * a + ez * h, p[1] + ez * a - ey * h]; if (b2[0] < b[0]) b = b2; var m = [p[0] + (b[0] - p[0]) * k, p[1] + (b[1] - p[1]) * k], sl = Math.atan2(b[0] - p[0], b[1] - p[1]), ro = Math.atan2(b[1] - O[1], O[0] - b[0]); return { p: p, b: b, m: m, sl: sl, ro: ro }; }
@@ -7913,7 +7921,7 @@ var X = T3.X, N = T3.N, V = T3.V, G = T3.G, M = T3.M, Q = T3.Q, D = T3.D, mk = T
       fr(s, [[0, .04, .7], [0, 1.42, .6]], .034); s.put("dark", G.box(.3, .2, .045, .02), M(Q([1, 0, 0], -20), [0, 1.5, .57])); s.put("glass", G.box(.22, .11, .05, .006), M(Q([1, 0, 0], -20), [0, 1.505, .567])); s.put("dark", G.cyl(.03, .53, .006, 22), M(null, [0, O[0], O[1]])); s.bb.push([0, .05, -1.05, .05]);
       [0, 1].forEach(function(i){ var sg = i ? 1 : -1, x = sg * .225, st = function(q){ return solve(q.s + (i ? .5 : 0)); };
         Z.hose(s, "steel", .016, function(q){ var o = st(q); return [[x, C[0], C[1]], [x, o.p[0], o.p[1]]]; }); grp(s, [["dark", G.cyl(.03, .05, .006, 18)]], function(q){ var o = st(q); return M(null, [x, o.p[0], o.p[1]]); });
-        Z.hose(s, "frame", .02, function(q){ var o = st(q); return [[x, o.p[0], o.p[1]], [x, o.b[0], o.b[1]]]; }); grp(s, [["dark", G.cyl(.028, .05, .006, 18)]], function(q){ var o = st(q); return M(null, [x, o.b[0], o.b[1]]); });
+        Z.rod(s, "frame", .02, function(q){ var o = st(q); return [[x, o.p[0], o.p[1]], [x, o.b[0], o.b[1]]]; }); grp(s, [["dark", G.cyl(.028, .05, .006, 18)]], function(q){ var o = st(q); return M(null, [x, o.b[0], o.b[1]]); });
         grp(s, [["black", G.box(.14, .03, .36, .012), M(null, [0, .021, .02])], ["dark", G.box(.1, .02, .1, .004), M(null, [sg * .05, -.0, 0])]], function(q){ var o = st(q); return M(Q([1, 0, 0], -o.sl / D), [sg * .12, o.m[0], o.m[1]]); });
         Z.hose(s, "frame", .018, function(q){ var o = st(q), a = top(o.ro, [.06, -.02]), b = top(o.ro, [.3, -.16]), g = top(o.ro, H0), t = top(o.ro, H1), X0 = sg * .245; return Z.soft([[X0, o.b[0], o.b[1]], [X0, O[0], O[1]], [X0, a[0], a[1]], [X0, b[0], b[1]], [X0, g[0], g[1]], [X0, t[0], t[1]]], 3); });
         grp(s, [["black", G.cyl(.0215, .22, .006, 18)]], function(q){ var o = st(q), g = top(o.ro, H0), t = top(o.ro, H1); return ax([0, t[0] - g[0], t[1] - g[1]], q.g[i]); }); }); } }); })();
@@ -8210,17 +8218,24 @@ g.forEach(function(x){ x[1].split(";").forEach(function(n){ u[n] = x[0]; }); });
 /* 3.5.6: stahování shora na stroji: záda o opěrku, dvě nezávislá ramena jdou od osy za hlavou rovně nahoru, zaobleně se zlomí dopředu a na konci mají šikmá madla do V; závaží je zakryté a stojí vedle */
 (function(){
 "use strict";
-var X = T3.X, N = T3.N, V = T3.V, G = T3.G, M = T3.M, Q = T3.Q, D = T3.D, mk = T3.mk, W = T3.stroj, Z = T3.fyz, grp = T3.grp, ax = T3.ax, FW = T3.FW;
-var n = "Stahování shora na stroji", A = [1.595, .08], P = [1.27, -.53], R = Math.hypot(A[0] - P[0], A[1] - P[1]), By = 1.165, B = [By, P[1] + Math.sqrt(R * R - (By - P[0]) * (By - P[0]))], an0 = Math.atan2(A[0] - P[0], A[1] - P[1]);
-var PX = .27, CZ = .05, CY = A[0] - P[0] + .035;
-function turn(p, a){ var c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
+var X = T3.X, N = T3.N, V = T3.V, G = T3.G, M = T3.M, Q = T3.Q, D = T3.D, mk = T3.mk, W = T3.stroj, grp = T3.grp, ax = T3.ax, FW = T3.FW;
+var n = "Stahování shora na stroji";
+/* Rameno je pevný kus a jen se otáčí kolem osy O + t·ax0. H0 = dlaň nahoře, H1 = dlaň dole (levá strana, pravá je zrcadlo); osa je kolmá na spojnici H0–H1, takže obě polohy leží na stejné kružnici. */
+var O = [.27, 1.27, -.53], H0 = [.225, 1.595, .08], h0 = V.sub(H0, O), h1 = (function(){ var x = .38 - O[0], y = 1.165 - O[1]; return [x, y, Math.sqrt(V.dot(h0, h0) - x * x - y * y)]; })();
+var dh = V.nrm(V.sub(h1, h0)), AX = V.nrm(V.sub([1, 0, 0], V.mul(dh, dh[0]))), GR = V.nrm([1, .34, 0]);
+function flat(v, a){ return V.sub(v, V.mul(a, V.dot(v, a))); }
+function angle(u, v, a){ u = flat(u, a); v = flat(v, a); return Math.atan2(V.dot(V.cross(u, v), a), V.dot(u, v)) / D; }
+var TH = angle(h0, h1, AX);
+function mir(v, i){ return [v[0] * i, v[1], v[2]]; }
+/* zrcadlení otáčení: osa se překlopí jako (x, −y, −z) */
+function axis(i){ return i > 0 ? AX : [AX[0], -AX[1], -AX[2]]; }
 /* lomená trubka se zaoblenými rohy */
 function bend(L, r){ var o = [L[0]], j, k; for (j = 1; j < L.length - 1; j++){ var c = L[j], a = V.nrm(V.sub(L[j - 1], c)), b = V.nrm(V.sub(L[j + 1], c)), p = V.add(c, V.mul(a, r)), q = V.add(c, V.mul(b, r)); for (k = 0; k <= 8; k++){ var t = k / 8; o.push(V.add(V.add(V.mul(p, (1 - t) * (1 - t)), V.mul(c, 2 * t * (1 - t))), V.mul(q, t * t))); } } o.push(L[L.length - 1]); return o; }
 function pipe(s, L, r, c){ s.put("dark", G.tube(bend(L, c || .07), r, 0, 14)); }
 /* zakryté závaží: skříň s průzorem, po stranách zaoblený rám */
 function cabinet(s, x, z){
   var H = 1.3, w = .36, d = .19, g = .075, sw = (w - g) / 2, A2 = function(a, h, b){ return [x + a, h, z + b]; };
-  T3.stackW(s, A2, { H: H, w: .2, d: .09, n: 14, k: 6, lift: W.rise(s, W.hand, .6) });
+  T3.stackW(s, A2, { H: H, w: .2, d: .09, n: 14, k: 6, lift: function(q){ return Math.max(0, angle(mir(h0, -1), V.sub(q.g[0], mir(O, -1)), axis(-1))) * D * .36; } });
   W.side(function(j){ s.put("dark", G.box(sw, H - .16, .02, .008), M(null, A2(j * (g / 2 + sw / 2), .1 + (H - .16) / 2, d / 2))); s.put("dark", G.box(.02, H - .16, d, .008), M(null, A2(j * (w / 2 - .01), .1 + (H - .16) / 2, 0)));
     pipe(s, [A2(j * .245, .03, 0), A2(j * .215, H + .04, 0), A2(0, H + .04, 0)], .03, .13);
     s.put("dark", G.tube([A2(j * .245, .03, -.2), A2(j * .245, .03, .2)], .026, 0, 14)); [-1, 1].forEach(function(m){ s.put("black", G.cyl(.036, .028, .008, 20), M(T3.UP, A2(j * .245, .014, m * .19))); }); });
@@ -8230,7 +8245,7 @@ function cabinet(s, x, z){
   s.bb.push(A2(-.27, H + .05, 0).concat(.04), A2(.27, H + .05, 0).concat(.04), A2(-.27, .03, .2).concat(.04));
 }
 function build(s){
-  var lean = 9, k0 = s.put, sc = function(q, i){ return Math.atan2(q.g[i][1] - P[0], q.g[i][2] - P[1]) - an0; };
+  var P = [O[1], O[2]], PX = O[0], lean = 9, k0 = s.put, th = function(q, i){ var g = i > 0 ? 1 : 0, o = mir(O, i); return angle(mir(h0, i), V.sub(q.g[g], o), axis(i)); };
   /* sedák a opěrka zad padnou na tělo, nohy sedáku jsou vlastní */
   s.put = function(m, g, t){ return m === "pad" || m === "seam" ? k0.call(s, m, g, t) : s; };
   T3.seat(s, { y: .46, z: -.02, d: .4, b: 90 + lean, bl: .62, bw: .32, w: .38 }); delete s.put;
@@ -8248,23 +8263,24 @@ function build(s){
   /* závaží vedle, spojené dole a v půlce */
   var cx = -.8, cz = -.3; cabinet(s, cx, cz); pipe(s, [[cx + .2, .03, cz], [0, .03, cz]], .034); pipe(s, [[cx + .2, .66, cz], [-.38, .66, cz - .03], [-.16, .66, -.57], [.16, .66, -.57]], .036, .09);
   W.side(function(i){
-    var k = i > 0 ? 1 : 0, xo = i * (PX + .055);
-    s.put("dark", G.cyl(.045, .05, .008, 28), M(null, [i * PX, P[0], P[1]]));
-    /* kotouč a protizávaží se otáčejí s ramenem */
-    grp(s, [["dark", G.cyl(.125, .03, .008, 40), M(null, [0, -.085, -.03])], ["dark", G.cyl(.06, .032, .008, 28)], ["black", G.cyl(.03, .036, .006, 20), M(null, [0, -.1, -.05])], ["dark", G.cyl(.07, .06, .01, 32), M(null, [i * .045, .02, -.21])], ["dark", G.tube([[i * .012, 0, 0], [i * .03, .015, -.2]], .017, 0, 12)]], function(q){ return M(Q([1, 0, 0], -sc(q, k) / D), [xo, P[0], P[1]]); });
-    s.put("dark", G.cyl(.055, .024, .005, 30), M(null, [xo, .7, -.5])); s.put("dark", G.tube([[i * .16, .66, -.57], [xo, .7, -.5]], .014, 0, 12));
-    T3.line(s, [xo, P[0] - .17, P[1] - .1], function(){ return [xo, .72, -.55]; });
-    /* rameno: rovně nahoru, zaoblený roh, rovně dopředu ke konci madla */
-    Z.hose(s, "dark", .029, function(q){
-      var g = q.g[k], t = q.th[k], e = V.add(g, V.mul(t, (t[0] * i < 0 ? 1 : -1) * .1)), r = sc(q, k), u = turn([CZ, CY], r), co = [i * (.19 + .3 * (Math.abs(e[0]) - .12)), P[0] + u[1], P[1] + u[0]], f = V.nrm(V.sub(e, co));
-      return bend([[i * PX, P[0], P[1]], co, V.add(e, V.mul(f, .035))], .085); });
-    W.grip(s, k, .17);
-    grp(s, [["black", G.cyl(.0245, .014, .004, 22)]], function(q){ var t = q.th[k]; return ax(t, V.add(q.g[k], V.mul(t, (t[0] * i < 0 ? -1 : 1) * .092))); });
+    var o = mir(O, i), a = mir(AX, i), out = mir(GR, i), e = V.sub(mir(h0, i), V.mul(out, .1)), co = [i * -.075, .36, .05], f = V.nrm(V.sub(e, co)), w = V.mul(a, .062), wo = V.add(o, w);
+    s.put("dark", G.cyl(.046, .07, .008, 28), ax(a, o));
+    /* rameno, madlo, kotouč a protizávaží jsou jeden pevný kus */
+    var parts = [["dark", G.tube(bend([[0, 0, 0], co, V.add(e, V.mul(f, .035))], .085), .029, 0, 16)],
+      ["black", G.cyl(.0175, .17, .006, 20), ax(out, mir(h0, i))], ["steel", G.cyl(.0125, .2, .003, 14), ax(out, mir(h0, i))], ["black", G.cyl(.0245, .014, .004, 22), ax(out, V.add(mir(h0, i), V.mul(out, .092)))],
+      ["dark", G.cyl(.125, .03, .008, 44), ax(a, w)], ["dark", G.cyl(.05, .046, .008, 28), ax(a, w)], ["black", G.cyl(.026, .036, .006, 20), ax(a, V.add(w, [0, .02, -.08]))], ["black", G.cyl(.026, .036, .006, 20), ax(a, V.add(w, [0, -.075, .035]))],
+      ["dark", G.tube([V.mul(a, .085), V.add(V.mul(a, .1), [0, .02, -.21])], .017, 0, 12)], ["dark", G.cyl(.07, .06, .01, 32), ax(a, V.add(V.mul(a, .115), [0, .021, -.215]))]];
+    grp(s, parts, function(q){ return M(Q(axis(i), th(q, i)), o); });
+    /* lanko od kotouče k dolní kladce */
+    var lo = [wo[0] + i * .015, .7, -.52], tg = V.add(wo, [i * .02, -.075, -.1]);
+    s.put("dark", G.cyl(.055, .024, .005, 30), M(null, lo)); s.put("dark", G.tube([[i * .16, .66, -.57], lo], .014, 0, 12));
+    T3.line(s, tg, function(){ return [lo[0], lo[1] + .02, lo[2] - .052]; });
   });
-  s.bb.push([0, 1.86, P[1] + CZ, .04], [0, 1.86, .1, .04]); /* místo nad madly, ať je nezakryje štítek s tempem */
+  s.bb.push([0, 1.86, P[1], .04], [0, 1.86, .1, .04]); /* místo nad madly, ať je nezakryje štítek s tempem */
 }
-var HB = -.045, b = X.pulldown, th0 = [-1, -.42, 0], r0 = Math.atan2(B[0] - P[0], B[1] - P[1]) - an0, t1 = turn([th0[2], th0[1]], r0), th1 = [-1, t1[1], t1[0]];
-N[n] = mk(b, { y: 38, b: mk(b.b, { th: null }), p: W.arc(mk(b, { b: b.b, p: [mk(b.p[0], { H: [.225, A[0], A[1]], t: -10, n: 3, el: 9, th: th0 }), mk(b.p[1], { H: [.37, B[0], B[1]], t: -10, n: 3, el: -8, pr: -8, th: th1 })] }), P), e: build });
+var HB = -.045, b = X.pulldown, F = [], m, z = 8;
+for (m = 0; m <= z; m++){ var t = m / z, qr = Q(AX, TH * t), hp = V.add(O, V.qv(qr, h0)), tv = V.mul(V.qv(qr, GR), -1), fr0 = W.lp(b.p[0], b.p[1], t); F.push(mk(fr0, { H: hp, th: tv, t: -10, n: 3, el: 9 - 17 * t, pr: -8 * t })); }
+N[n] = mk(b, { y: 38, b: mk(b.b, { th: null }), p: F, e: build });
 T3.NS[n] = [["Sedák", "Na madla dosáhneš s nataženýma rukama a chodidla stojí celá na zemi.", "sd"], ["Opěrka", "Leží na ní celá záda i hlava.", "bk"]];
 })();
 /* ---- 3D přehrávač ukázek: nahrazuje kreslenou figurínu, když telefon umí WebGL2 ---- */
@@ -10926,20 +10942,24 @@ function wipePhone(msgEl, btn){
 }
 
 /* ---------- displej nezhasíná ----------
-   Dokud je appka na obrazovce, displej drží. Po půl minutě bez doteku se jen ztlumí, dotyk nebo konec pauzy ho rozjasní.
+   Dokud je appka na obrazovce, displej drží. Po minutě bez doteku se jen trochu ztlumí (během pauzy ne), dotyk nebo konec pauzy ho rozjasní.
    Zapomenutý telefon se po 10 minutách (při tréninku po 30) zase nechá normálně zhasnout. */
-var wlock = null, wlBusy = false, wlTouch = Date.now(), wlTry = 0, wlDim = false;
+var wlock = null, wlBusy = false, wlTouch = Date.now(), wlTry = 0, wlDim = false, wlErr = 0, wlSaid = "";
 function wakeWant(){ return S.awake !== false && document.visibilityState === "visible" && Date.now() - wlTouch < (S.start ? 18e5 : 6e5); }
 function wakeSync(){
   try {
     var want = wakeWant();
+    if (wlBusy && Date.now() - wlTry > 8000) wlBusy = false;
     if (want && !wlock && !wlBusy && navigator.wakeLock && navigator.wakeLock.request){
       wlBusy = true; wlTry = Date.now();
       navigator.wakeLock.request("screen").then(function(l){
-        wlBusy = false; wlock = l;
+        wlBusy = false; wlErr = 0; wlock = l;
         l.addEventListener("release", function(){ if (wlock === l) wlock = null; });
         if (!wakeWant()){ try { l.release(); } catch (e) {} wlock = null; }
-      }, function(){ wlBusy = false; });
+      }, function(){
+        wlBusy = false; if (document.visibilityState !== "visible") return; wlErr++;
+        if (wlErr === 3 && S.start && wlSaid !== S.date){ wlSaid = S.date; toast("Telefon teď nechce držet displej zapnutý. Zkus vypnout spořič baterie."); }
+      });
     } else if (!want && wlock){ var l0 = wlock; wlock = null; try { l0.release(); } catch (e) {} }
   } catch (e) { wlBusy = false; }
 }
@@ -10953,7 +10973,7 @@ function wakeUp(){ wlTouch = Date.now(); dimSet(false); if (!wlock) wakeSync(); 
 function wakeTick(){
   var now = Date.now();
   if (wlock ? !wakeWant() : wakeWant() && now - wlTry > 5000) wakeSync();
-  dimSet(!!wlock && now - wlTouch > (document.getElementById("tipov") ? 150000 : 30000));
+  dimSet(!!wlock && !(S.restEnd && S.restEnd > now) && now - wlTouch > (document.getElementById("tipov") ? 150000 : 60000));
 }
 ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function(t){ document.addEventListener(t, wakeUp, { passive: true, capture: true }); });
 document.addEventListener("scroll", function(){ if (Date.now() - wlTouch > 1000) wakeUp(); }, { passive: true, capture: true });
@@ -12355,7 +12375,7 @@ function openAppSet(){
 
   if ((box = setSec(card, "train", "Průběh tréninku", "Pauza, zvuk, krok váhy, týdenní cíl"))){
     var wlOk = !!(navigator.wakeLock && navigator.wakeLock.request);
-    box.appendChild(swRow("Displej nezhasíná", wlOk ? "Dokud máš Sérii na obrazovce. Po půl minutě se jen ztlumí, dotykem ho rozjasníš." : "Tenhle prohlížeč to neumí.", S.awake !== false, function(v){ S.awake = v; wakeSync(); again(); }));
+    box.appendChild(swRow("Displej nezhasíná", !wlOk ? "Tenhle prohlížeč to neumí." : S.awake === false ? "Vypnuto, displej zhasne podle nastavení telefonu." : wlock ? "Telefon displej drží. Když na něj minutu nesáhneš, jen se trochu ztlumí." : wlErr ? "Telefon to teď odmítá. Nejčastěji kvůli spořiči baterie, zkus ho vypnout." : "Dokud máš Sérii na obrazovce. Po minutě se jen trochu ztlumí, dotykem ho rozjasníš.", S.awake !== false, function(v){ S.awake = v; wakeSync(); again(); setTimeout(again, 400); }));
     box.appendChild(h("div", { class: "lbl" }, "Obvyklý krok váhy u činek (u stroje se nastavuje na kartě cviku ⚙)"));
     box.appendChild(segCtl([[1, "1 kg"], [1.25, "1,25"], [2.5, "2,5 kg"], [5, "5 kg"]], S.kgStep, function(v){ S.kgStep = v; again(); render(); }));
     box.appendChild(h("div", { class: "lbl" }, "Výchozí pauza mezi sériemi"));
