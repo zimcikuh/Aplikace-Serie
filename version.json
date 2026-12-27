@@ -1,12 +1,12 @@
 {
- "ver": "3.6.1",
+ "ver": "3.6.2",
  "changes": [
+  "Obrázek na sdílení má logo a název appky",
   "Konec pauzy vibruje výrazně, zápis série jemně",
   "Volba Nevypínat displej je hned na první obrazovce Nastavení",
   "Nové plovoucí okénko s odpočtem pauzy zůstane i nad jinou aplikací. Zapneš ho v Nastavení, Průběh tréninku",
   "Displej během tréninku drží rozsvícený i druhá cesta, protože v některých telefonech první nestačila",
   "Ramena strojů v ukázkách jsou pevná a jen se otáčejí kolem osy, nikde se už neohýbají",
-  "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní",
-  "Stahování shora na stroji (Vertical traction) má stroj, jaký znáš z posilovny: lomená ramena, šikmá madla a zakryté závaží"
+  "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní"
  ]
 }
