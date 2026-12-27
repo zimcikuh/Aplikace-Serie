@@ -1,12 +1,12 @@
 {
- "ver": "3.5.4",
+ "ver": "3.5.5",
  "changes": [
+  "Stahování shora na stroji (Vertical traction) má nový model stroje se zaoblenými rameny",
   "Mezi rozcvičkami je pauza jen 30 s, po poslední minuta. Změníš ji v Nastavení",
   "Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky",
   "Karta společná pro víc strojů ukáže, který cvik na ní právě je",
   "Rezerva u série je zase jednoduchá: ?, selhání, 1, 2, 3+",
   "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg",
-  "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje",
-  "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty"
+  "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje"
  ]
 }
