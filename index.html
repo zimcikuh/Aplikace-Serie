@@ -2558,7 +2558,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.7.3", APP_CHANGES = ["Postava v Regeneraci svalů má svalová vlákna a je větší", "Obrázek na sdílení má nové styly: Maska zlatá a Půl na půl i s celým shrnutím", "Na obrázku je krátká poznámka, co je Série za aplikaci", "Do obrázku si můžeš dát vlastní fotku a posunout ji prstem. Zůstává jen v telefonu", "Na obrázku je i cvik, který se ti dnes povedl nejvíc, a kolikátý trénink v měsíci to je", "Postavy se svaly u cviků vypadají zase jako dřív"];
+var APP_VER = "3.7.4", APP_CHANGES = ["Postava v Regeneraci svalů má svalová vlákna a je větší", "Obrázek na sdílení má nové styly: Maska zlatá, Půl na půl s celým shrnutím a Půl světlý", "Na obrázku je krátká poznámka, co je Série za aplikaci", "Do obrázku si můžeš dát vlastní fotku a posunout ji prstem. Zůstává jen v telefonu", "Na obrázku je i cvik, který se ti dnes povedl nejvíc, a kolikátý trénink v měsíci to je", "Postavy se svaly u cviků vypadají zase jako dřív"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -10646,7 +10646,7 @@ function storyRibbon(x, W, card, rx, ry, FONT, sh, sp){
 }
 /* ---------- styly obrázku na sdílení ----------
    Každý styl kreslí stejný trénink. Vybraný si appka pamatuje; fotka zůstává jen v telefonu. */
-var STORY = [["card", "Klasik"], ["light", "Světlý"], ["dark", "Tmavý"], ["half", "Půl na půl"], ["photo", "Moje fotka"], ["mask", "Maska světlá"], ["maskd", "Maska zlatá"], ["halfm", "Půl, maska"]];
+var STORY = [["card", "Klasik"], ["light", "Světlý"], ["dark", "Tmavý"], ["half", "Půl na půl"], ["halfl", "Půl světlý"], ["photo", "Moje fotka"], ["mask", "Maska světlá"], ["maskd", "Maska zlatá"], ["halfm", "Půl, maska"]];
 if (STORY.some(function(o){ return o[0] === S.story; })) storyMode = S.story;
 var storyPhoto = null, SYF = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif';
 var SY_MON = ["lednu", "únoru", "březnu", "dubnu", "květnu", "červnu", "červenci", "srpnu", "září", "říjnu", "listopadu", "prosinci"];
@@ -10730,10 +10730,11 @@ function syLines(x, t, w, px, max, n){ x.font = w + " " + px + "px " + SYF; var 
 function syPromo(x, y, ink, mute, al, X){ syT(x, "Analytická aplikace pro posilování nejen v gymu", X || 540, y, 700, 36, ink, al || "center", 900); syT(x, "Zapíše trénink, hlídá progres i regeneraci svalů", X || 540, y + 42, 500, 30, mute, al || "center", 900); }
 /* ---------- styly ---------- */
 /* mk: 0 s pozadím, 1 průhledná se světlým písmem, -1 průhledná s tmavým písmem. half: jedna postava půl zepředu, půl zezadu, na tmavém pozadí a ve zlaté */
-function syCard(s, logo, o, mk, half){
+function syCard(s, logo, o, mk, half, bgc){
   var c = syNew(), x = c.getContext("2d"), gold = half || mk < 0, hue = gold ? 42 : sumHue(s), d = s.date.split("-"), ink = mk < 0 ? "#14161b" : "#fff", mute = mk < 0 ? "rgba(20,22,27,.78)" : mk ? "rgba(255,255,255,.88)" : "rgba(255,255,255,.78)";
   function sp(px){ try { x.letterSpacing = px + "px"; } catch (e) {} }
   function sh(on){ x.shadowColor = !mk || on === false ? "transparent" : mk < 0 ? "rgba(255,255,255,.7)" : "rgba(0,0,0,.6)"; x.shadowBlur = mk && on !== false ? 20 : 0; x.shadowOffsetY = mk && on !== false ? 2 : 0; }
+  if (bgc){ x.fillStyle = bgc; x.fillRect(0, 0, 1080, 1920); }
   if (!mk && half){ var bd = x.createLinearGradient(0, 0, 0, 1920); bd.addColorStop(0, "#161922"); bd.addColorStop(1, "#0b0c11"); x.fillStyle = bd; x.fillRect(0, 0, 1080, 1920); }
   else if (!mk){
     var bg = x.createLinearGradient(0, 0, 1080, 1920), rg = x.createRadialGradient(540, 930, 40, 540, 930, 760);
@@ -10790,7 +10791,7 @@ function syPhoto(s, logo, o){
 }
 /* nakreslí styl a předá plátno, jakmile je načtené logo */
 function drawStory(s, mode, logo, o){
-  o = o || storyHero(s); return mode === "photo" ? syPhoto(s, logo, o) : mode === "mask" ? syCard(s, logo, o, 1) : mode === "maskd" ? syCard(s, logo, o, -1) : mode === "card" ? syCard(s, logo, o) : mode === "half" ? syCard(s, logo, o, 0, true) : mode === "halfm" ? syCard(s, logo, o, -1, true) : syCalm(s, logo, o, mode);
+  o = o || storyHero(s); return mode === "photo" ? syPhoto(s, logo, o) : mode === "mask" ? syCard(s, logo, o, 1) : mode === "maskd" ? syCard(s, logo, o, -1) : mode === "card" ? syCard(s, logo, o) : mode === "half" ? syCard(s, logo, o, 0, true) : mode === "halfm" ? syCard(s, logo, o, -1, true) : mode === "halfl" ? syCard(s, logo, o, -1, true, "#fdfcfa") : syCalm(s, logo, o, mode);
 }
 function storyMake(s, mode, o, cb){ storyLogo(function(logo){ cb(drawStory(s, mode, logo, o)); }); }
 function storyLoadPhoto(file, cb){
@@ -10821,7 +10822,7 @@ function buildStoryView(){
     storyMake(s, m, o, function(cv){ if (my !== run) return; try { out(cv, my); } catch (e) { note.textContent = "Obrázek se nepodařilo vytvořit: " + (e && e.message ? e.message : e); } });
   }
   function out(cv, my){
-    img.src = cv.toDataURL(storyMode === "photo" ? "image/jpeg" : "image/png", .92); prev.classList.remove("ld"); small(storyMode, cv); var ph = storyMode === "photo", fname = "trenink-" + s.date + (storyMode === "card" ? "" : "-" + { light: "svetly", dark: "tmavy", half: "pul-na-pul", photo: "fotka", mask: "maska", maskd: "maska-zlata", halfm: "pul-maska" }[storyMode]) + (ph ? ".jpg" : ".png"), ty = ph ? "image/jpeg" : "image/png"; sv.textContent = ph ? "Uložit JPG" : "Uložit PNG";
+    img.src = cv.toDataURL(storyMode === "photo" ? "image/jpeg" : "image/png", .92); prev.classList.remove("ld"); small(storyMode, cv); var ph = storyMode === "photo", fname = "trenink-" + s.date + (storyMode === "card" ? "" : "-" + { light: "svetly", dark: "tmavy", half: "pul-na-pul", photo: "fotka", mask: "maska", maskd: "maska-zlata", halfm: "pul-maska", halfl: "pul-svetly" }[storyMode]) + (ph ? ".jpg" : ".png"), ty = ph ? "image/jpeg" : "image/png"; sv.textContent = ph ? "Uložit JPG" : "Uložit PNG";
     cv.toBlob(function(blob){
       if (my !== run) return; if (!blob){ note.textContent = "Obrázek se nepodařilo vytvořit (prohlížeč vrátil prázdný výsledek)."; return; }
       storyBlob = blob; if (storyUrl){ try { URL.revokeObjectURL(storyUrl); } catch (e) {} } storyUrl = URL.createObjectURL(blob); share.disabled = sv.disabled = false;
