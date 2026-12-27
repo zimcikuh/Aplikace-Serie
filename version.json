@@ -1,12 +1,12 @@
 {
- "ver": "3.5.5",
+ "ver": "3.5.6",
  "changes": [
-  "Stahování shora na stroji (Vertical traction) má nový model stroje se zaoblenými rameny",
+  "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní",
+  "Stahování shora na stroji (Vertical traction) má stroj, jaký znáš z posilovny: lomená ramena, šikmá madla a zakryté závaží",
   "Mezi rozcvičkami je pauza jen 30 s, po poslední minuta. Změníš ji v Nastavení",
   "Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky",
   "Karta společná pro víc strojů ukáže, který cvik na ní právě je",
   "Rezerva u série je zase jednoduchá: ?, selhání, 1, 2, 3+",
-  "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg",
-  "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje"
+  "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg"
  ]
 }
