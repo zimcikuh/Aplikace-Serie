@@ -1585,6 +1585,7 @@ body.dopen .rest.top{display:block}
 .gset-p{margin:0;font-size:12.5px;line-height:1.4;color:var(--mute)}.gset-p b{color:var(--ink);font-variant-numeric:tabular-nums}
 .fd-src a,.setp a{color:inherit}
 .nsv{position:fixed;inset:0;width:100%;height:100%;object-fit:fill;opacity:.004;pointer-events:none;z-index:-1}
+.setq{margin:8px 0 0;padding:3px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}.setq>*{border:0!important}
 /* ztlumený displej */
 #dim{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease}
 #dim.on{opacity:.38;transition:opacity 1.6s ease}
@@ -2032,6 +2033,10 @@ if (!S.plan || !Array.isArray(S.plan.items)) S.plan = { items: [], skip: {}, ski
 if (!S.plan.skip) S.plan.skip = {};
 if (!S.plans || typeof S.plans !== "object") S.plans = {};
 function vib(p){ try { if (S.vib !== false && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+/* sílu motorku web nastavit neumí, výraznost dělá délka: po zápisu jedno krátké ťuknutí, na konci pauzy tři dlouhé; bez doteku se po 6 s jednou zopakuje a dotyk je hned utiší */
+var VIB_LOG = 60, VIB_END = [700, 160, 700, 160, 1200], vibT = null, vibEndAt = 0;
+function vibEnd(){ clearTimeout(vibT); vib(VIB_END); vibEndAt = Date.now(); vibT = setTimeout(function(){ vibT = null; if (S.restEnd && S.restEnd <= Date.now() && document.visibilityState === "visible"){ vib(VIB_END); vibEndAt = Date.now(); } }, 6000); }
+document.addEventListener("pointerdown", function(){ clearTimeout(vibT); vibT = null; if (vibEndAt && Date.now() - vibEndAt < 4000){ vibEndAt = 0; try { navigator.vibrate(0); } catch (e) {} } }, { passive: true, capture: true });
 function effKg(name, kg){ return (S.bodyKg > 0 && isBW(name) && !isBand(name)) ? S.bodyKg + (kg || 0) : kg; }
 applyTheme();
 try { if (darkMq){ if (darkMq.addEventListener) darkMq.addEventListener("change", applyTheme); else if (darkMq.addListener) darkMq.addListener(applyTheme); } } catch (e) {}
@@ -2546,7 +2551,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.6.0", APP_CHANGES = ["Nové plovoucí okénko s odpočtem pauzy zůstane i nad jinou aplikací. Zapneš ho v Nastavení, Průběh tréninku", "Displej během tréninku drží rozsvícený i druhá cesta, protože v některých telefonech první nestačila", "Ramena strojů v ukázkách jsou pevná a jen se otáčejí kolem osy, nikde se už neohýbají", "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní", "Stahování shora na stroji (Vertical traction) má stroj, jaký znáš z posilovny: lomená ramena, šikmá madla a zakryté závaží", "Mezi rozcvičkami je pauza jen 30 s, po poslední minuta. Změníš ji v Nastavení", "Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky"];
+var APP_VER = "3.6.1", APP_CHANGES = ["Konec pauzy vibruje výrazně, zápis série jemně", "Volba Nevypínat displej je hned na první obrazovce Nastavení", "Nové plovoucí okénko s odpočtem pauzy zůstane i nad jinou aplikací. Zapneš ho v Nastavení, Průběh tréninku", "Displej během tréninku drží rozsvícený i druhá cesta, protože v některých telefonech první nestačila", "Ramena strojů v ukázkách jsou pevná a jen se otáčejí kolem osy, nikde se už neohýbají", "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní", "Stahování shora na stroji (Vertical traction) má stroj, jaký znáš z posilovny: lomená ramena, šikmá madla a zakryté závaží"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -5520,7 +5525,6 @@ function logSet(name, fw){
     var hs0 = hist[name], best = -1;
     if (hs0) hs0.sets.forEach(function(x){ best = Math.max(best, setScore(x.kg, x.reps)); });
     prev.forEach(function(x){ best = Math.max(best, setScore(x.kg, x.reps)); });
-    vib(18);
     if (!isW && kg > 0 && !isHold(name)){
       var bE = 0, hsA = (histAll[name] || []).filter(function(x){ return x.date !== S.date; });
       hsA.forEach(function(x){ x.sets.forEach(function(y){ bE = Math.max(bE, e1rm(y)); }); });
@@ -5545,7 +5549,7 @@ function logSet(name, fw){
   S.restEx = restTarget() || "";
   if (S.restEnd && PAUSE && PAUSE.sync) PAUSE.sync();
   save(); render(); flush(); try { ptAfter(pt0); } catch (e) {}
-  try { vib(30); } catch(e){}
+  try { vib(VIB_LOG); } catch(e){}
 }
 function findSheetRow(r){
   var ts = Math.round(r.at / 1000);
@@ -8976,7 +8980,7 @@ function beepWeb(){
 }
 function beep(){
   try { if (S.snd !== false && !NTFY && !TMR && !alarmActive()) beepWeb(); } catch(e){}
-  try { vib([200, 100, 200, 100, 200]); } catch(e){}
+  try { vibEnd(); } catch(e){}
 }
 document.addEventListener("pointerdown", unlockAudio, { once: true });
 
@@ -10810,7 +10814,7 @@ function logCardio(name){
   cvDerive(name, min, cv);
   var now = Date.now(); ensureStart();
   var prev = todaysSets(name);
-  try { vib(18); } catch (e) {}
+  try { vib(VIB_LOG); } catch (e) {}
   S.log.push({ id: ++S.seq, date: S.date, start: hhmm(S.start), ex: name, grp: groupOf(name) || "Kardio", n: prev.length + 1, reps: min, kg: 0, rir: null, cv: cv, sent: false, at: now, place: S.place || "" });
   S.restEnd = null; stopAlarm();
   planAfterLog(name);
@@ -12449,10 +12453,10 @@ function openAppSet(){
     box.appendChild(segCtl([["light", "Světlý"], ["dark", "Tmavý"], ["auto", "Podle telefonu"]], S.theme, function(v){ S.theme = v; applyTheme(); again(); }));
   }
   grp("Trénink");
+  var wlOk = !!(navigator.wakeLock && navigator.wakeLock.request);
+  card.appendChild(h("div", { class: "setq" }, swRow("Nevypínat displej", !wlOk && !nsOk ? "Tenhle prohlížeč to neumí." : S.awake === false ? "Vypnuto, displej zhasne podle nastavení telefonu." : wlock || nsOk ? "Zapnuto, prohlížeč to přijal. Když na displej minutu nesáhneš, jen se trochu ztlumí." + (S.wlOff && Date.now() - S.wlOff.at < 864e5 ? " Naposledy zhasl (nebo jsi odešel z appky) po " + (S.wlOff.s < 120 ? S.wlOff.s + " s" : Math.round(S.wlOff.s / 60) + " min") + " bez doteku." : "") : wlErr ? "Telefon to teď odmítá. Nejčastěji kvůli spořiči baterie, zkus ho vypnout." : "Dokud máš Sérii na obrazovce. Po minutě se jen trochu ztlumí, dotykem ho rozjasníš.", S.awake !== false, function(v){ S.awake = v; wakeSync(); again(); setTimeout(again, 400); })));
 
-  if ((box = setSec(card, "train", "Průběh tréninku", "Pauza, zvuk, krok váhy, týdenní cíl"))){
-    var wlOk = !!(navigator.wakeLock && navigator.wakeLock.request);
-    box.appendChild(swRow("Displej nezhasíná", !wlOk && !nsOk ? "Tenhle prohlížeč to neumí." : S.awake === false ? "Vypnuto, displej zhasne podle nastavení telefonu." : wlock || nsOk ? "Zapnuto, prohlížeč to přijal. Když na displej minutu nesáhneš, jen se trochu ztlumí." + (S.wlOff && Date.now() - S.wlOff.at < 864e5 ? " Naposledy zhasl (nebo jsi odešel z appky) po " + (S.wlOff.s < 120 ? S.wlOff.s + " s" : Math.round(S.wlOff.s / 60) + " min") + " bez doteku." : "") : wlErr ? "Telefon to teď odmítá. Nejčastěji kvůli spořiči baterie, zkus ho vypnout." : "Dokud máš Sérii na obrazovce. Po minutě se jen trochu ztlumí, dotykem ho rozjasníš.", S.awake !== false, function(v){ S.awake = v; wakeSync(); again(); setTimeout(again, 400); }));
+  if ((box = setSec(card, "train", "Průběh tréninku", "Pauza, vibrace, zvuk, okénko, týdenní cíl"))){
     box.appendChild(h("div", { class: "lbl" }, "Obvyklý krok váhy u činek (u stroje se nastavuje na kartě cviku ⚙)"));
     box.appendChild(segCtl([[1, "1 kg"], [1.25, "1,25"], [2.5, "2,5 kg"], [5, "5 kg"]], S.kgStep, function(v){ S.kgStep = v; again(); render(); }));
     box.appendChild(h("div", { class: "lbl" }, "Výchozí pauza mezi sériemi"));
@@ -12460,8 +12464,10 @@ function openAppSet(){
     box.appendChild(h("div", { class: "lbl" }, "Pauza mezi rozcvičkami (po poslední aspoň minuta)"));
     box.appendChild(segCtl([[0, "Bez"], [30, "0:30"], [60, "1:00"], [-1, "Stejná"]], S.restWarm == null ? 30 : S.restWarm, function(v){ S.restWarm = v; again(); render(); }));
     if (PAUSE && PAUSE.ui) box.appendChild(PAUSE.ui(again));
-    box.appendChild(swRow("Zvuk po pauze", PAUSE ? "Vypnuto: upozornění zůstane tiše v liště a nevyskočí." : "Vypne zvuk, časovač telefonu i upozornění.", S.snd !== false, function(v){ S.snd = v; if (!v) stopAlarm(); again(); }));
-    box.appendChild(swRow("Vibrace", "Po zapsání série a po pauze.", S.vib !== false, function(v){ S.vib = v; again(); if (v) vib(30); }));
+    box.appendChild(swRow("Zvuk po pauze", PAUSE ? (S.snd !== false ? "Když ho vypneš, upozornění zůstane tiše v liště a nevyskočí." : "Vypnuto: upozornění zůstane tiše v liště a nevyskočí.") : "Vypne zvuk, časovač telefonu i upozornění.", S.snd !== false, function(v){ S.snd = v; if (!v) stopAlarm(); again(); }));
+    if (S.vib !== false && navigator.vibrate) var vbt = h("button", { type: "button", class: "btn ghost", onclick: function(){ setTimeout(function(){ vib(VIB_END); }, 30); } }, "Vyzkoušet vibraci na konci pauzy"); else vbt = null;
+    box.appendChild(swRow("Vibrace", "Po zapsání série jemně, na konci pauzy výrazně.", S.vib !== false, function(v){ S.vib = v; again(); if (v) vib(VIB_END); }));
+    if (vbt) box.appendChild(vbt);
     box.appendChild(h("div", { class: "lbl" }, "Týdenní cíl tréninků"));
     box.appendChild(segCtl([[0, "Vyp."], [1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"]], S.weekGoal, function(v){ S.weekGoal = v; again(); render(); }));
     box.appendChild(swRow("Po splnění cviku z plánu otevřít další", "Jinak jen nabídne tlačítko Další.", S.planAuto !== false, function(v){ S.planAuto = v; again(); }));
