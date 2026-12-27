@@ -2558,7 +2558,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.7.2", APP_CHANGES = ["Postava v Regeneraci svalů má svalová vlákna a je větší", "Obrázek na sdílení má nové styly: Maska zlatá a Půl na půl i s celým shrnutím", "Na obrázku je krátká poznámka, co je Série za aplikaci", "Do obrázku si můžeš dát vlastní fotku a posunout ji prstem. Zůstává jen v telefonu", "Na obrázku je i cvik, který se ti dnes povedl nejvíc, a kolikátý trénink v měsíci to je", "Postavy se svaly u cviků vypadají zase jako dřív"];
+var APP_VER = "3.7.3", APP_CHANGES = ["Postava v Regeneraci svalů má svalová vlákna a je větší", "Obrázek na sdílení má nové styly: Maska zlatá a Půl na půl i s celým shrnutím", "Na obrázku je krátká poznámka, co je Série za aplikaci", "Do obrázku si můžeš dát vlastní fotku a posunout ji prstem. Zůstává jen v telefonu", "Na obrázku je i cvik, který se ti dnes povedl nejvíc, a kolikátý trénink v měsíci to je", "Postavy se svaly u cviků vypadají zase jako dřív"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -10727,7 +10727,7 @@ function syBody(x, s, P, top, bot, k){
 }
 function syLines(x, t, w, px, max, n){ x.font = w + " " + px + "px " + SYF; var l = wrapLines(x, t, max), k = l.length, q, m = max; while (k > 1 && m > 200){ q = wrapLines(x, t, m -= 20); if (q.length > k) break; l = q; } return l.slice(0, n || 2); }
 /* co je Série zač, dole pod čísly */
-function syPromo(x, y, ink, mute, al, X){ syT(x, "Analytická aplikace pro posilování", X || 540, y, 700, 36, ink, al || "center", 900); syT(x, "Zapíše trénink, hlídá pokrok i regeneraci svalů", X || 540, y + 42, 500, 30, mute, al || "center", 900); }
+function syPromo(x, y, ink, mute, al, X){ syT(x, "Analytická aplikace pro posilování nejen v gymu", X || 540, y, 700, 36, ink, al || "center", 900); syT(x, "Zapíše trénink, hlídá progres i regeneraci svalů", X || 540, y + 42, 500, 30, mute, al || "center", 900); }
 /* ---------- styly ---------- */
 /* mk: 0 s pozadím, 1 průhledná se světlým písmem, -1 průhledná s tmavým písmem. half: jedna postava půl zepředu, půl zezadu, na tmavém pozadí a ve zlaté */
 function syCard(s, logo, o, mk, half){
