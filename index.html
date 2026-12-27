@@ -2544,7 +2544,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.5.3", APP_CHANGES = ["Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky", "Karta společná pro víc strojů ukáže, který cvik na ní právě je", "Rezerva u série je zase jednoduchá: ?, selhání, 1, 2, 3+", "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg", "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje", "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty", "Opravené modely: ruce drží madla, záda se opírají o opěrky a pohyby jsou plynulejší"];
+var APP_VER = "3.5.4", APP_CHANGES = ["Mezi rozcvičkami je pauza jen 30 s, po poslední minuta. Změníš ji v Nastavení", "Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky", "Karta společná pro víc strojů ukáže, který cvik na ní právě je", "Rezerva u série je zase jednoduchá: ?, selhání, 1, 2, 3+", "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg", "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje", "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -5403,8 +5403,8 @@ function warmSkip(name){
   ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.2 4.5 5 4.5 9a4.5 4.5 0 0 1-9 0c0-1.7.8-2.8 1.6-3.8C9.8 9.6 10 10.4 11 11c.5-2.4.3-5.2 1-8z"/></svg>';
   card.appendChild(ic);
   card.appendChild(h("h2", null, "Chvíli se rozcvič"));
-  card.appendChild(h("p", null, "Pár lehčích sérií s rostoucí váhou připraví svaly, klouby i pohyb, než přijde těžká zátěž. První pracovní série pak jde líp. Nespěchej, zabere to jen pár minut."));
-  card.appendChild(h("p", { class: "wsm" }, "Že rozcvička v posilovně sama snižuje riziko zranění, studie přímo neprokázaly. Dobře doložený je její přínos pro výkon v první sérii."));
+  card.appendChild(h("p", null, "Pár lehčích sérií s rostoucí váhou připraví svaly i pohyb, než přijde těžká zátěž. Pauzy mezi nimi jsou krátké, celé to zabere jen pár minut."));
+  card.appendChild(h("p", { class: "wsm" }, "Nejvíc se vyplatí před těžkou váhou. U váhy na zhruba 10 opakování vyšel výkon s rozcvičkou i bez ní podobně (Enes 2025). Že snižuje riziko zranění, studie přímo neprokázaly."));
   var wb = h("div", { class: "wbtns" });
   wb.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ S.warmTip = true; ov.remove(); doWarmSkip(name); } }, "Přesto přeskočit"));
   wb.appendChild(h("button", { type: "button", class: "btn", onclick: function(){ S.warmTip = true; save(); ov.remove(); } }, "Rozcvičím se"));
@@ -5477,7 +5477,7 @@ function logSet(name, fw){
   try { if (variantsOf(name).length > 1) setLast(name); } catch (e) {}
   if (isHold(name)){ S.log[S.log.length - 1].hw = now + 6000; setTimeout(flush, 6200); }
   /* po lehké zkušební sérii stačí minuta */
-  var rl = restOf(name); if (fw) rl = Math.min(60, rl); S.restTot = rl;
+  var rl = restOf(name); if (fw) rl = Math.min(60, rl); else if (isW) rl = restWarm(name, rl); S.restTot = rl;
   S.restEx = name;
   if (rl > 0){ S.restEnd = now + rl * 1000; S.restBeeped = false; startAlarm(rl * 1000); } else { S.restEnd = null; stopAlarm(); }
   inp.reps = reps; inp.kg = kgR; S.inputs[name] = inp;
@@ -9275,6 +9275,12 @@ function repNeed(n, w, nx){
   return Math.max(hi, Math.min(20, Math.ceil(30 * ((1 + lo / 30) * nx / w - 1) - 1 - 1e-6)));
 }
 function restOf(n){ var r = n ? xsOf(n).rest : null; return r == null ? S.restLen : r; }
+/* mezi rozcvičkami stačí krátká pauza (naše volba 30 s), po poslední aspoň minuta; nikdy ne víc než běžná pauza cviku */
+function restWarm(n, rl){
+  var w = S.restWarm == null ? 30 : S.restWarm, more = false; if (w < 0 || !(rl > 0)) return rl;
+  try { var c = coachState(n); more = !!(c && c.next && c.next.warm); } catch (e) {}
+  return Math.min(rl, more ? w : Math.max(60, w));
+}
 function restTot(){ return S.restTot > 0 ? S.restTot : S.restLen; }
 function restTxt(s){ return s > 0 ? mmss(s) : "bez"; }
 /* do Tabulky jako čitelná věta; začíná názvem cviku, takže se nepomíchá, ani když se řádky posunou */
@@ -12294,6 +12300,8 @@ function openAppSet(){
     box.appendChild(segCtl([[1, "1 kg"], [1.25, "1,25"], [2.5, "2,5 kg"], [5, "5 kg"]], S.kgStep, function(v){ S.kgStep = v; again(); render(); }));
     box.appendChild(h("div", { class: "lbl" }, "Výchozí pauza mezi sériemi"));
     box.appendChild(segCtl([[0, "Bez"], [60, "1:00"], [90, "1:30"], [120, "2:00"], [180, "3:00"]], S.restLen, function(v){ S.restLen = v; again(); render(); }));
+    box.appendChild(h("div", { class: "lbl" }, "Pauza mezi rozcvičkami (po poslední aspoň minuta)"));
+    box.appendChild(segCtl([[0, "Bez"], [30, "0:30"], [60, "1:00"], [-1, "Stejná"]], S.restWarm == null ? 30 : S.restWarm, function(v){ S.restWarm = v; again(); render(); }));
     if (PAUSE && PAUSE.ui) box.appendChild(PAUSE.ui(again));
     box.appendChild(swRow("Zvuk po pauze", PAUSE ? "Vypnuto: upozornění zůstane tiše v liště a nevyskočí." : "Vypne zvuk, časovač telefonu i upozornění.", S.snd !== false, function(v){ S.snd = v; if (!v) stopAlarm(); again(); }));
     box.appendChild(swRow("Vibrace", "Po zapsání série a po pauze.", S.vib !== false, function(v){ S.vib = v; again(); if (v) vib(30); }));
@@ -12340,11 +12348,11 @@ function openAppSet(){
      ["Odhad síly", "Z posledního tréninku se odhadne maximum jako váha × (1 + (opakování + rezerva) / 30). Bez zapsané rezervy se počítá 1,5. Starší tréninky odhad jen podrží po slabším dni."],
      ["Nový cvik a návrat po pauze", "U nového cviku navrhnu váhu a nejvýš třemi zkouškami najdeš tu svoji. Od 10 dní pauzy je první série o krok lehčí a podle ní se hned vrátíš. Po 4 týdnech začneme o 10 % níž, po 12 týdnech od poloviny."],
      ["Výdrže na čas", "První výdrž je zkouška, dvě třetiny z ní jsou cíl. Pak se přidává: u planku, hollow holdu a sedu u zdi 10 s až do minuty, u visu, L-situ a stojky 5 s do 30 s, u front leveru, planche a human flagu po 1 až 2 s do 10 s. Kroky a vrcholy jsou naše praktické pravidlo."],
-     ["Rozcvička", "Před první pracovní sérií navrhnu lehčí série: tři (40, 60, 80 % pracovní váhy, 8, 5 a 3 opakování), dvě (50 a 75 %) nebo jednu (60 %) podle zátěže. Když už stejný sval dnes pracoval, zkrátí se nebo odpadne. Nejde o výsledek jedné studie, ale o běžné praktické pravidlo. Rozcvičky se nepočítají do statistik ani regenerace."],
+     ["Rozcvička", "Před první pracovní sérií navrhnu lehčí série: tři (40, 60, 80 % pracovní váhy, 8, 5 a 3 opakování), dvě (50 a 75 %) nebo jednu (60 %) podle zátěže. Když už stejný sval dnes pracoval, zkrátí se nebo odpadne. Nejde o výsledek jedné studie, ale o běžné praktické pravidlo. Lehké série tě neunaví, proto je mezi nimi pauza jen 30 s a před první pracovní minuta. Délku pauz mezi rozcvičkami zatím žádná studie, kterou známe, přímo neporovnala, čísla jsou naše. U váhy na zhruba 10 opakování vyšel výkon s rozcvičkou i bez ní podobně, vyplatí se hlavně před těžkou zátěží. Rozcvičky se nepočítají do statistik ani regenerace."],
      ["Po každé sérii", "Z toho, co jsi opravdu zvládl, se přepočítá odhad síly a cíl další série: váha se drží, přidá nebo ubere, aby opakování zůstala v tvém rozsahu. Rezerva 3+ se počítá jako 3. Když ve všech sériích zbývají 3 a víc a podle odhadu by i těžší váha vyšla aspoň na spodní hranici, navrhne ji rovnou. Vyšší rezervy než 3 se neplánují, protože odhad bývá daleko od selhání nepřesný."]
     ].forEach(function(x){ box.appendChild(h("p", { class: "setp", style: "margin:0 0 8px" }, h("b", null, x[0] + ". "), x[1])); });
     var src = h("p", { class: "setp", style: "margin:0 0 6px" }, h("b", null, "Zdroje (PubMed). "));
-    [["Zourdos 2016, škála rezervy v opakováních", "10.1519/JSC.0000000000001049"], ["Zourdos 2021, přesnost odhadu rezervy", "10.1519/JSC.0000000000002995"], ["Schoenfeld 2017, lehčí vs těžší zátěž", "10.1519/JSC.0000000000002200"], ["Refalo 2023, blízkost k selhání a hypertrofie", "10.1007/s40279-022-01784-y"], ["Robinson 2024, rezerva a přírůstek svalu", "10.1007/s40279-024-02069-2"], ["Iversen 2021, rozcvička a rozsah opakování", "10.1007/s40279-021-01490-1"], ["Autoregulace tréninku, přehled 2020", "10.2478/hukin-2020-0011"]].concat(FIND_SRC).forEach(function(r){
+    [["Zourdos 2016, škála rezervy v opakováních", "10.1519/JSC.0000000000001049"], ["Zourdos 2021, přesnost odhadu rezervy", "10.1519/JSC.0000000000002995"], ["Schoenfeld 2017, lehčí vs těžší zátěž", "10.1519/JSC.0000000000002200"], ["Refalo 2023, blízkost k selhání a hypertrofie", "10.1007/s40279-022-01784-y"], ["Robinson 2024, rezerva a přírůstek svalu", "10.1007/s40279-024-02069-2"], ["Iversen 2021, rozcvička a rozsah opakování", "10.1007/s40279-021-01490-1"], ["Enes 2025, rozcvičovací série a výkon", "10.1016/j.smhs.2025.08.002"], ["Autoregulace tréninku, přehled 2020", "10.2478/hukin-2020-0011"]].concat(FIND_SRC).forEach(function(r){
       src.appendChild(h("a", { href: "https://doi.org/" + r[1], target: "_blank", rel: "noopener", style: "display:block;margin-top:3px" }, r[0] + " · " + r[1]));
     });
     box.appendChild(src);
