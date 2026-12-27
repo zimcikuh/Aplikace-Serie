@@ -1863,6 +1863,7 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .t3-pn.er b{color:#ff7a72}}html[data-theme="dark"] .t3-pn.er b{color:#ff7a72}
 @media (prefers-reduced-motion:reduce){.t3-ov .e,.t3-cue i{animation:none!important}}
 @media (max-width:359px){.t3-tb button{font-size:13px;padding:0 3px}}
+.dtitle .dv{display:block;font-size:14px;line-height:1.25;color:var(--mute);margin-top:1px}
 </style>
 </head>
 <body>
@@ -2543,7 +2544,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.5.2", APP_CHANGES = ["Rezerva u série je zase jednoduchá: ?, selhání, 1, 2, 3+", "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg", "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje", "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty", "Hlavní i pomocné svaly jsou výraznější, pomocné už nešednou", "Opravené modely: ruce drží madla, záda se opírají o opěrky a pohyby jsou plynulejší", "Verze se nově číslují třemi čísly podle toho, jak velká je změna. Z 6.4 je teď 3.5.0"];
+var APP_VER = "3.5.3", APP_CHANGES = ["Hledání najde každý cvik zvlášť: tvoje pod jejich názvem i všechny z nabídky", "Karta společná pro víc strojů ukáže, který cvik na ní právě je", "Rezerva u série je zase jednoduchá: ?, selhání, 1, 2, 3+", "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg", "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje", "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty", "Opravené modely: ruce drží madla, záda se opírají o opěrky a pohyby jsou plynulejší"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -9239,7 +9240,7 @@ function renderCard(name){
   var btn = h("button", { class: "head xh", type: "button", "aria-expanded": open ? "true" : "false", onclick: function(){ if (Date.now() - lpFired < 900) return; toggleOpen(name); } },
     mi ? pkMini(name) : h("span", { class: "pk-mini" }),
     h("span", { class: "name" }, h("span", { class: "nm" }, titleOf(name), ks.length > 1 ? hk("em", { class: "mvg o", "aria-label": ks.map(function(k){ return EQN[k].toLowerCase(); }).join(", ") }, ks.map(function(k){ var g = eqSvg(k, 19); if (k === eqKey(name)) g.classList.add("on"); return g; })) : multi ? h("em", { class: "vplc" }, vs.length + " " + pl(vs.length, "místo", "místa", "míst")) : null),
-      td ? h("span", { class: "xl td" }, "teď " + td + " " + (isCardio(name) ? pl(td, "blok", "bloky", "bloků") : pl(td, "série", "série", "sérií"))) : h("span", { class: "xl" }, exLast(last)),
+      td ? h("span", { class: "xl td" }, "teď " + td + " " + (isCardio(name) ? pl(td, "blok", "bloky", "bloků") : pl(td, "série", "série", "sérií"))) : h("span", { class: "xl" }, (ks.length > 1 && normKey(baseOf(last)) !== normKey(titleOf(name)) ? baseOf(last) + ": " : "") + exLast(last)),
       x ? h("span", { class: "xs" }, stTxt(x)) : null),
     x ? stRing(x) : h("span", { class: "chev" }, "›"));
   var card = h("div", { class: "card" + (open ? " open" : ""), style: "--gh:" + gHue(name) });
@@ -9884,7 +9885,7 @@ function renderDetail(name){
   /* hlavička: zpět, název, nastavení cviku */
   wrap.appendChild(h("div", { class: "dhead" },
     h("button", { class: "dback", type: "button", "aria-label": "Zpět na seznam cviků", onclick: function(){ toggleOpen(name); } }, "‹"),
-    h("div", { class: "dtitle" }, h("span", { class: "dn" }, titleOf(name)), grpEl(name)), eqBtn(name),
+    h("div", { class: "dtitle" }, h("span", { class: "dn" }, titleOf(name)), normKey(baseOf(name)) !== normKey(titleOf(name)) ? h("span", { class: "dv" }, baseOf(name)) : null, grpEl(name)), eqBtn(name),
     h("button", { class: "dgear", type: "button", "aria-label": "Nastavení cviku", onclick: function(){ openXs(name); } }, "⚙")));
   var xl = xsLine(name); if (xl) wrap.appendChild(xl);
   var vsn = sameEq(name), ab = askBox(name); if (vsn.indexOf(name) < 0) vsn = [name];
@@ -10053,12 +10054,12 @@ function qParse(q){
     voc.forEach(function(v){ if (Math.abs(v.length - w.length) > 2 && v.length < w.length) return; var d = Math.min(lev(w, v), v.length > w.length ? lev(w, v.slice(0, w.length)) + .4 : 9); if (d < bd){ bd = d; b = v; } });
     if (b !== w) fix = true; return b;
   });
-  return (QLAST = { q: q, t: tk, fix: fix });
+  return (QLAST = { q: q, t: tk, fix: fix, raw: normKey(q) });
 }
 function qDoc(name){
   var e = findEntry(name), k = name + (S.grp[name] || ""); if (QDOC[k]) return QDOC[k];
   var c = musCodes(name) || { p: [], s: [] };
-  return (QDOC[k] = { n: qWords(name).concat(XW[name] ? XW[name].split(" ") : []), a: e ? qWords(e.al.join(" ")) : [], al: e ? e.al : [normKey(name)], g: GWL[groupOf(name)] || [], k: groupOf(name) === "Kardio", p: c.p, s: c.s, e: e ? eqOf(e) : "" });
+  return (QDOC[k] = { n: qWords(name).concat(XW[name] ? XW[name].split(" ") : []), a: e ? qWords(e.al.join(" ")) : [], al: (e ? e.al : []).concat(normKey(baseOf(name))), nm: normKey(baseOf(name)), g: GWL[groupOf(name)] || [], k: groupOf(name) === "Kardio", p: c.p, s: c.s, e: e ? eqOf(e) : "" });
 }
 var QMC = {}, QEC = {};
 function isMusW(t){ if (QMC[t] != null) return QMC[t]; var r = false; for (var c in MWL) if (wBest(t, MWL[c]) >= .8){ r = true; break; } return (QMC[t] = r); }
@@ -10083,7 +10084,8 @@ function qScore(name, P, loose){
     if (s > best){ best = s; sec = used && !pr; hit = ok; }
   });
   if (!best) return null;
-  d.al.forEach(function(a){ if (a === nq) best = Math.max(best, 3); else if (a.indexOf(nq) === 0 && nq.length > 3 && !isMusW(tk[0]) && !isEqW(tk[0])) best = Math.max(best, 1.2); });
+  if (P.raw && d.nm === P.raw) best = 4;
+  d.al.forEach(function(a){ if (a === nq || a === P.raw) best = Math.max(best, 3); else if (a.indexOf(nq) === 0 && nq.length > 3 && !isMusW(tk[0]) && !isEqW(tk[0])) best = Math.max(best, 1.2); });
   return { s: best, sec: sec, hit: hit };
 }
 function exMatches(name, q){ return !!qScore(name, qParse(q)); }
@@ -11927,7 +11929,7 @@ function openPlanPicker(){
         ex.sort(function(a, b){ return matchReg(a) - matchReg(b); });
         var cat = g === "Ostatní" ? [] : DB.filter(function(e){ return e.g === g && !mine[e.n] && S.ex.indexOf(e.n) < 0 && (nq || !e.fm || !mf[e.fm.t]) && (!nq || hitN[e.n]) && matchReg(e.n) !== -1; });
         cat.sort(function(a, b){ return matchReg(a.n) - matchReg(b.n); });
-        cat = mvFold(cat.map(function(e){ return e.n; })).map(function(n){ return DB_INDEX[normKey(n)]; });
+        if (!nq) cat = mvFold(cat.map(function(e){ return e.n; })).map(function(n){ return DB_INDEX[normKey(n)]; });
         if (!ex.length && !cat.length) return;
         var c = g !== "Ostatní" && GHUE[g] != null ? GHUE[g] : 200;
         body.appendChild(h("div", { class: "pk-gh", style: "--gh:" + c }, h("b", null, g), h("span", null, ex.length ? ex.length + " " + pl(ex.length, "tvůj cvik", "tvoje cviky", "tvých cviků") : "zatím žádný tvůj cvik")));
@@ -12579,6 +12581,15 @@ function adNames(){
   Object.keys(hist).forEach(function(n){ if (!seen[n] && !findEntry(n) && S.ex.indexOf(n) < 0 && n.indexOf(" @ ") < 0){ seen[n] = 1; o.push(n); } });
   return { l: o, own: own };
 }
+/* při psaní se hledá ve všem zvlášť: každý můj cvik pod svým názvem a celá nabídka. Cvik z nabídky, který už mám pod jiným názvem, se podruhé nenabízí. */
+function adNamesQ(){
+  if (AD.as) return adNames();
+  var o = [], seen = {}, own = {}, have = {};
+  S.ex.forEach(function(n){ var e = findEntry(n); if (seen[n]) return; seen[n] = 1; own[n] = n; o.push(n); if (e) have[e.n] = 1; });
+  DB.forEach(function(e){ if (!seen[e.n] && !have[e.n]){ seen[e.n] = 1; o.push(e.n); } });
+  Object.keys(hist).forEach(function(n){ if (!seen[n] && !findEntry(n) && n.indexOf(" @ ") < 0){ seen[n] = 1; o.push(n); } });
+  return { l: o, own: own };
+}
 function adHue(n){ var g = groupOf(n); return g && GHUE[g] != null ? GHUE[g] : 200; }
 function adThumb(n){ var t = ADT[n + (S.gender || "")]; if (!t) t = ADT[n + (S.gender || "")] = pkMini(n); return t; }
 function adEqTxt(n){ var e = findEntry(n), o = []; if (!e || e.g === "Kardio") return ""; eqOf(e).split("").forEach(function(k){ if (EQ[k]) o.push(EQ[k]); }); return o.slice(0, 2).join(", "); }
@@ -12597,13 +12608,16 @@ function adAdd(n, g){
   if (e && e.fm) setLast(nice(n)); AD.added.push(e ? e.n : nice(n)); adPaint(true);
 }
 function adOpenEx(n){ closeAdd(); jumpToExercise(n); }
+/* můj cvik se jmenuje jinak, než co píšu: ukaž, pod čím je v nabídce */
+function adWhy(n, q){ var e = findEntry(n); if (!e || normKey(baseOf(n)) === normKey(e.n)) return ""; var w = qWords(n), t = qParse(AD.q.trim()).t; return t.every(function(x){ return wBest(x, w) >= .8; }) ? "" : "V nabídce: " + e.n; }
 function adRow(n, own, q, fold){
   var e = DB_INDEX[normKey(n)], f = (e && e.fm) || null, fo = f && !AD.as ? famOwn(f) : null, has = own[n], s = adSub(n, q), hs = hist[n], fam = !!(fold && f), nm = fam ? f.t : n, go = function(){ if (has) adOpenEx(has); else adDetail(n); };
   if (fam && fo) has = repOf(fo[0]);
   return h("div", { class: "pk-row ad-r" + (has ? " in" : ""), style: "--gh:" + adHue(n) },
     h("button", { type: "button", class: "pk-fb", tabindex: "-1", "aria-hidden": "true", onclick: function(){ adDetail(n); } }, adThumb(n)),
     h("button", { type: "button", class: "pk-mid", onclick: go }, h("b", null, nm), has ? null : h("small", null, fam ? s[0].split(" · ")[0] : s[0]), fam ? mvGlyphs(f, fo) : null,
-      has ? h("small", { class: "ad-has" }, pkLast(has) || "zatím bez záznamu") : fo ? h("small", { class: "ad-al" }, "Přidá se na kartu „" + titleOf(repOf(fo[0])) + "“") : s[1] ? h("small", { class: "ad-al" }, "Jinak také: " + s[1]) : hs && !findEntry(n) ? h("small", { class: "ad-al" }, "Dříve zapsáno") : null),
+      has ? h("small", { class: "ad-has" }, pkLast(has) || "zatím bez záznamu") : null, has && !fam && q && adWhy(n, q) ? h("small", { class: "ad-al" }, adWhy(n, q)) : null,
+      has ? null : fo ? h("small", { class: "ad-al" }, "Přidá se na kartu „" + titleOf(repOf(fo[0])) + "“") : s[1] ? h("small", { class: "ad-al" }, "Jinak také: " + s[1]) : hs && !findEntry(n) ? h("small", { class: "ad-al" }, "Dříve zapsáno") : null),
     has ? h("button", { type: "button", class: "pk-add", "aria-label": "Otevřít " + nm, onclick: function(){ adOpenEx(has); } }, "›")
         : h("button", { type: "button", class: "pk-add", "aria-label": AD.as ? "Vybrat " + nm : "Přidat " + nm, onclick: function(){ if (fam) adDetail(n); else adAdd(n); } }, AD.as ? "✓" : "+"));
 }
@@ -12675,7 +12689,7 @@ function adCustom(q, open, plain){
   return box;
 }
 function adPaint(keep){
-  var y = keep ? adBody.scrollTop : 0, N = adNames(), q = AD.q.trim(), nq = normKey(q), F = null, main = [], sec = [], own = [], i;
+  var y = keep ? adBody.scrollTop : 0, q = AD.q.trim(), N = q.length >= 2 ? adNamesQ() : adNames(), nq = normKey(q), F = null, main = [], sec = [], own = [], i;
   document.getElementById("adc").hidden = !adn.value; adBody.textContent = ""; document.getElementById("adt").textContent = AD.as ? "Který cvik je „" + baseOf(AD.as) + "“?" : "Najít nebo přidat cvik";
   if (AD.eq && (AD.eq.length > 1) !== (AD.g === "Kalistenika")) AD.eq = "";
   if (q.length >= 2){ F = qFind(N.l, q); main = F.r.filter(function(x){ return !x.sec; }).map(function(x){ return x.n; }); sec = F.r.filter(function(x){ return x.sec; }).map(function(x){ return x.n; }); }
@@ -12700,27 +12714,25 @@ function adPaint(keep){
   if (AD.eq){ main = main.filter(function(n){ return adEqHit(n, AD.eq); }); sec = sec.filter(function(n){ return adEqHit(n, AD.eq); }); }
   if (AD.eq === "g") adBody.appendChild(hk("p", { class: "ad-n" }, ["Podle souhrnu 8 studií roste síla s gumami podobně jako s jednoručkami a na strojích. ", h("a", { href: "https://doi.org/10.1177/2050312119831116", target: "_blank", rel: "noopener" }, "Lopes 2019")]));
   if (kl && !F && !AD.eq && !AD.as) adBody.appendChild(ptPromos(1));
-  /* z každého pohybu jeden řádek; při prohlížení s názvem pohybu, jinak s názvem konkrétní možnosti */
-  var fd = !F && !AD.eq, so0 = {};
-  main = mvFold(main, F ? N.own : null); sec = mvFold(sec, N.own);
-  if (F && !AD.as) main = main.filter(function(n){ var e = DB_INDEX[normKey(n)], f = e && e.fm; if (!f) return true; if (N.own[n]){ so0[f.t] = 1; return true; } return !so0[f.t]; });
+  /* při prohlížení z každého pohybu jeden řádek s názvem pohybu; při hledání každý cvik zvlášť */
+  var fd = !F && !AD.eq;
+  if (!F) main = mvFold(main, null);
   /* při psaní jsou nahoře cviky z Deníku; při prohlížení nabídky nezdržují a čekají sbalené dole */
   var mine = F ? main.filter(function(n){ return N.own[n] && AD.added.indexOf(n) < 0; }) : [];
   own = F ? [] : main.filter(function(n){ return adOwned(n, N, fd); }); main = main.filter(function(n){ return own.indexOf(n) < 0 && mine.indexOf(n) < 0; });
-  sec = sec.filter(function(n){ return !N.own[n] || AD.added.indexOf(n) >= 0; });
   if (mine.length){
     adBody.appendChild(h("h3", null, "Máš v deníku"));
-    (AD.own || mine.length < 5 ? mine : mine.slice(0, 3)).forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); });
-    if (mine.length > 4) adBody.appendChild(adFold(AD.own ? "Ukázat méně" : "Další v deníku (" + (mine.length - 3) + ")", AD.own, function(){ AD.own = !AD.own; adPaint(true); }));
+    (AD.own || mine.length < 9 ? mine : mine.slice(0, 6)).forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); });
+    if (mine.length > 8) adBody.appendChild(adFold(AD.own ? "Ukázat méně" : "Další v deníku (" + (mine.length - 6) + ")", AD.own, function(){ AD.own = !AD.own; adPaint(true); }));
     if (main.length) adBody.appendChild(h("h3", null, "Přidat z nabídky"));
   }
-  var lim = AD.all ? 1e9 : 24, last = null, by = null;
+  var lim = AD.all ? 1e9 : F ? 40 : 24, last = null, by = null;
   if (!F && main.length > 6) by = AD.g ? function(n){ var c = musCodes(n), r = c && REG_OF[c.p[0]]; return r ? r.n : ""; } : function(n){ return groupOf(n); };
   if (by){ var ord = []; main.forEach(function(n){ var k = by(n); if (ord.indexOf(k) < 0) ord.push(k); }); if (!AD.g) ord.sort(function(a, b){ return GROUPS.indexOf(a) - GROUPS.indexOf(b); }); if (ord.length < 2) by = null; else main = main.map(function(n, j){ return [ord.indexOf(by(n)), j, n]; }).sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; }).map(function(x){ return x[2]; }); }
   main.slice(0, lim).forEach(function(n){ if (by && by(n) !== last){ last = by(n); adBody.appendChild(h("h3", null, last)); } adBody.appendChild(adRow(n, N.own, nq, fd)); });
   if (main.length > lim) adBody.appendChild(h("button", { type: "button", class: "ad-fold", onclick: function(){ AD.all = true; adPaint(true); } }, h("span", null, "Ukázat dalších " + (main.length - lim)), h("i", null, "▾")));
   if (own.length){ var so = AD.own || (!main.length && !sec.length); adBody.appendChild(adFold("Už máš v deníku (" + own.length + ")", so, function(){ AD.own = !AD.own; adPaint(true); })); if (so) own.forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq, fd)); }); }
-  if (sec.length){ var ss = AD.sec || (!main.length && !own.length && !mine.length); adBody.appendChild(adFold("Zapojují sval jen pomocně (" + sec.length + ")", ss, function(){ AD.sec = !AD.sec; adPaint(true); })); if (ss) sec.slice(0, 40).forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); }); }
+  if (sec.length){ var ss = AD.sec || (!main.length && !own.length && !mine.length); adBody.appendChild(adFold("Zapojují sval jen pomocně (" + sec.length + ")", ss, function(){ AD.sec = !AD.sec; adPaint(true); })); if (ss) sec.forEach(function(n){ adBody.appendChild(adRow(n, N.own, nq)); }); }
   var none = !main.length && !own.length && !mine.length && !sec.length;
   if (none) adBody.appendChild(h("p", { class: "ad-n" }, F && F.r.length ? "S tímhle filtrem tu nic není." : F ? "„" + q + "“ v nabídce není. Můžeš si ho přidat jako vlastní cvik." : "Tady už máš všechno přidané."));
   if (F && !DB_INDEX[nq] && !S.ex.some(function(n){ return normKey(n) === nq; })) adBody.appendChild(adCustom(q, AD.cust || !F.r.length, F.mus.length > 0));
@@ -12738,7 +12750,7 @@ function adFoot(){
 }
 function adDetail(n){
   AD.det = n; adn.blur();
-  var d = document.getElementById("addet"), N = adNames(), has = N.own[n], c = musCodes(n) || { p: [], s: [] }, t = tipOf(n), eq = adEqTxt(n), card = h("div", { class: "pk-dc", style: "--gh:" + adHue(n) }), en = DB_INDEX[normKey(n)], f = en && en.fm, fo = f && !AD.as ? famOwn(f) : null, nd = needOf(en);
+  var d = document.getElementById("addet"), N = adNames(), has = !AD.as && S.ex.indexOf(n) >= 0 ? n : N.own[n], c = musCodes(n) || { p: [], s: [] }, t = tipOf(n), eq = adEqTxt(n), card = h("div", { class: "pk-dc", style: "--gh:" + adHue(n) }), en = DB_INDEX[normKey(n)], f = en && en.fm, fo = f && !AD.as ? famOwn(f) : null, nd = needOf(en);
   function shut(){ AD.det = ""; d.classList.remove("on"); d.textContent = ""; }
   d.textContent = "";
   card.appendChild(h("div", { class: "pk-dh" }, h("button", { type: "button", class: "pk-back", "aria-label": "Zpět", onclick: shut }, "‹"), h("h3", null, n)));
