@@ -1,9 +1,9 @@
 {
- "ver": "3.5.1",
+ "ver": "3.5.2",
  "changes": [
+  "Rezerva u série je zase jednoduchá: ?, selhání, 1, 2, 3+",
   "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg",
   "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje",
-  "Pohled Chyba předvede nejčastější chybu a červeně ukáže, kde vzniká",
   "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty",
   "Hlavní i pomocné svaly jsou výraznější, pomocné už nešednou",
   "Opravené modely: ruce drží madla, záda se opírají o opěrky a pohyby jsou plynulejší",

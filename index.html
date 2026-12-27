@@ -2543,7 +2543,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.5.1", APP_CHANGES = ["Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg", "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje", "Pohled Chyba předvede nejčastější chybu a červeně ukáže, kde vzniká", "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty", "Hlavní i pomocné svaly jsou výraznější, pomocné už nešednou", "Opravené modely: ruce drží madla, záda se opírají o opěrky a pohyby jsou plynulejší", "Verze se nově číslují třemi čísly podle toho, jak velká je změna. Z 6.4 je teď 3.5.0"];
+var APP_VER = "3.5.2", APP_CHANGES = ["Rezerva u série je zase jednoduchá: ?, selhání, 1, 2, 3+", "Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg", "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje", "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty", "Hlavní i pomocné svaly jsou výraznější, pomocné už nešednou", "Opravené modely: ruce drží madla, záda se opírají o opěrky a pohyby jsou plynulejší", "Verze se nově číslují třemi čísly podle toho, jak velká je změna. Z 6.4 je teď 3.5.0"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -4842,6 +4842,14 @@ function cycleCoach(){
 }
 function cRnd(w, u){ return Math.round(w / u * 1000) / 1000 === w / u ? w : Math.round(Math.round(w / u) * u * 100) / 100; }
 function cE(x, rd){ var r = x.rir != null ? Math.min(10, x.rir) : rd; return x.kg > 0 ? x.kg * (1 + (x.reps + r) / 30) : 0; }
+/* zbývala tři a víc a podle odhadu síly by i těžší váha vyšla aspoň na spodní hranici se dvěma v zásobě */
+function cEasy(x, nx, lo){ return x.rir != null && x.rir >= 3 && x.kg > 0 && nx > 0 && x.reps >= lo && 30 * (cE(x, 0) / nx - 1) - 2 >= lo - 1e-6; }
+/* 3+ je nejmíň tři. Když jsi oproti předminule přidal a zase zbývaly všude tři a víc, byl odhad nízko a počítá se pět */
+function cRx(a, b, lo){
+  function m(z){ var w = cWork(z || [], lo), l = (z || []).filter(function(x){ return x.kg === w; }); return l.length && w > 0 && l.every(function(x){ return x.rir != null && x.rir >= 3; }) ? Math.max.apply(null, l.map(function(x){ return x.kg * (1 + (x.reps + 3) / 30); })) : 0; }
+  var x = m(a), y = m(b); return x > 0 && y > x + 1e-6 ? 5 : 3;
+}
+function cR3(x, rx){ return x.rir != null && x.rir >= 3 && x.rir < rx ? { kg: x.kg, reps: x.reps, rir: rx } : x; }
 /* co mám za sebou: pracovní váha minule, opakování na ní, další krok, pauza a kolik tréninků se nic nepohnulo */
 function cWork(sets, lo){
   var ws = [], i; sets.forEach(function(x){ if (ws.indexOf(x.kg) < 0) ws.push(x.kg); });
@@ -4881,15 +4889,16 @@ function coachCtx(name){
   c.repsOnly = !ses.some(function(sx){ return sx.sets.some(function(x){ return x.kg > 0; }); });
   c.next = gridProg(v, Math.max(0, c.prevW), g, u); if (c.prevW > 0) c.need = repNeed(name, c.prevW, c.next);
   c.allTop = work.length >= Math.min(2, cCnt(last.sets, bottom)) && work.every(function(x){ return x.reps >= c.need; });
+  var rx = cRx((all[all.length - 2] || {}).sets, last.sets, bottom);
   /* ve všech sériích zbývalo hodně opakování: váha je lehká, není proč čekat na horní hranici */
-  c.easy = c.prevW > 0 && work.length >= Math.min(2, cCnt(last.sets, bottom)) && work.every(function(x){ return x.rir != null && x.rir >= 4 && x.reps >= bottom; });
+  c.easy = c.prevW > 0 && work.length >= Math.min(2, cCnt(last.sets, bottom)) && work.every(function(x){ return cEasy(cR3(x, rx), c.next, bottom); });
   /* zbývala aspoň tři: příště o jedno víc v každé sérii, ne jen v jedné */
   c.fast = work.every(function(x){ return x.rir != null && x.rir >= 3; });
   c.gap = dayDiff(last.date, S.date);
   var st = cStall(all, bottom); c.stall = st.n; c.stallN = st.sets;
   if (!c.repsOnly){
-    var es = ses.map(function(sx){ var m = 0; sx.sets.forEach(function(x){ m = Math.max(m, cE(x, 1.5)); }); return m; });
-    c.eL = cMed(last.sets.map(function(x){ return cE(x, 1.5); }));
+    var es = ses.map(function(sx){ var m = 0; sx.sets.forEach(function(x){ m = Math.max(m, cE(sx === last ? cR3(x, rx) : x, 1.5)); }); return m; });
+    c.eL = cMed(last.sets.map(function(x){ return cE(cR3(x, rx), 1.5); }));
     var el = es[es.length - 1], pr = es.slice(0, -1).filter(function(x){ return x > 0; });
     /* starší tréninky odhad jen podrží po slabším dni, nikdy ho nestáhnou pod to, co jsi dal naposledy */
     c.eRef = pr.length ? Math.max(el, el * 0.6 + (pr.reduce(function(a, b){ return a + b; }, 0) / pr.length) * 0.4) : el;
@@ -4999,7 +5008,7 @@ function coachState(name){
           tgt.reps = Math.min(tgt.reps, Math.max(c.need, c.top));
         }
         else if (pa.reps <= pp.reps - 2 || (pa.rir === 0 && pa.reps < pp.reps)) tgt.reps = Math.min(tgt.reps, pa.reps);
-        else if (pa.reps >= pp.reps + 2 || pa.rir >= 4) tgt.reps = Math.min(c.need, Math.max(tgt.reps, pa.reps));
+        else if (pa.reps >= pp.reps + 2 || pa.rir >= 3) tgt.reps = Math.min(c.need, Math.max(tgt.reps, pa.reps));
       }
     }
     /* třetí zkouška byla pořád lehká: druhá série jde o krok výš */
@@ -9201,9 +9210,9 @@ function lastText(name){
 }
 function rirChips(name){
   var inp = S.inputs[name] || (S.inputs[name] = {});
-  var cur = inp.rir == null ? null : inp.rir;
+  var cur = inp.rir == null ? null : inp.rir = Math.min(3, inp.rir);
   var wrap = h("div", { class: "rir" }, h("span", null, "Rezerva"));
-  [[null, "?"], [0, "selhání"], [1, "1"], [2, "2"], [3, "3–4"], [5, "5+"]].forEach(function(o){
+  [[null, "?"], [0, "selhání"], [1, "1"], [2, "2"], [3, "3+"]].forEach(function(o){
     wrap.appendChild(h("button", { type: "button", "data-v": o[0] == null ? "n" : String(o[0]), class: "chip" + (cur === o[0] ? " on" : ""), onclick: function(){ inp.rir = o[0]; save(); render(); } }, o[1]));
   });
   return wrap;
@@ -9359,7 +9368,7 @@ function xsWhy(){
   var nx = cs.next && !cs.next.warm ? cs.next : cs.plan[0], wd = cs.wd, w0 = c.prevW;
   if (!nx || (wd.length && wd.length >= cs.N)) return null;
   st.push([pkAgo(l.date).replace(/^./, function(x){ return x.toUpperCase(); }), kgTxt(n, w0) + " × " + l.sets.filter(function(x){ return x.kg === w0; }).map(function(x){ return x.reps; }).join(", ")]);
-  if (wd.length){ var a = wd[wd.length - 1]; st.push(["Poslední série dnes", kgTxt(n, a.kg) + " × " + a.reps + (a.rir != null ? ", rezerva " + a.rir : "")]); }
+  if (wd.length){ var a = wd[wd.length - 1]; st.push(["Poslední série dnes", kgTxt(n, a.kg) + " × " + a.reps + (a.rir != null ? ", rezerva " + a.rir + (a.rir >= 3 ? "+" : "") : "")]); }
   else if (!c.repsOnly && c.eRef > 0) st.push(["Odhad maxima na jedno opakování", "asi " + kgTxt(n, Math.round(c.eRef)) + (c.backW > 0 ? ", po pauze sníženo" : "")]);
   st.push([wd.length ? "Proto další série" : "Proto dnes", kgTxt(n, nx.kg) + " × " + nx.reps + (nx.rir != null ? ", " + (nx.rir ? "rezerva " + nx.rir : "na doraz") : "")]);
   return h("div", { class: "xs-c" }, h("h3", null, "Proč zrovna tenhle cíl"), hk("ol", { class: "xs-why" }, st.map(function(x, i){ return h("li", { class: i === st.length - 1 ? "on" : "" }, h("small", null, x[0]), h("b", null, x[1])); })),
@@ -10333,8 +10342,9 @@ function nextPlan(s){
     var bottom = repLo(n), u = S.kgStep > 0 ? S.kgStep : 2.5, mx = Math.max(0, cWork(ws.map(function(r){ return { kg: r.kg || 0, reps: r.reps }; }), bottom)), minR = 999;
     var at = ws.filter(function(r){ return Math.max(0, r.kg || 0) === mx; });
     at.forEach(function(r){ minR = Math.min(minR, r.reps); });
+    var rx = cRx(((histAll[n] || []).filter(function(x){ return x.date !== s.date && x.sets.length; }).slice(-1)[0] || {}).sets, ws.map(function(r){ return { kg: r.kg || 0, reps: r.reps, rir: r.rir }; }), bottom);
     var nk = gridProg(gridEff(n), mx, groupOf(n), u), top = mx > 0 ? repNeed(n, mx, nk) : repHi(n), goal = Math.min(top, minR + 1);
-    var allTop = at.length >= Math.min(2, ws.length) && (at.every(function(r){ return r.reps >= top; }) || (mx > 0 && at.every(function(r){ return r.rir != null && r.rir >= 4 && r.reps >= bottom; })));
+    var allTop = at.length >= Math.min(2, ws.length) && (at.every(function(r){ return r.reps >= top; }) || (mx > 0 && at.every(function(r){ return cEasy(cR3({ kg: mx, reps: r.reps, rir: r.rir }, rx), nk, bottom); })));
     if (mx > 0){
       if (allTop) out.push({ ex: n, k: "up", t: "máš na víc, zkus " + kgTxt(n, nk) + " a začni kolem " + bottom + " opakování" });
       else out.push({ ex: n, k: "hold", t: "drž " + kgTxt(n, mx) + ", dotáhni série na " + goal + " opakování" });
@@ -10724,7 +10734,7 @@ function setsList(name, sets){
         h("span", { class: "n" }, r.w ? "R" : sets.slice(0, i + 1).filter(function(x){ return !x.w; }).length),
         h("span", { class: "v" }, setTxt(r)),
         r.rec ? h("span", { class: "recb" }, "★ rekord") : null,
-        r.rir === 0 ? h("span", { class: "fail" }, "selhání") : (r.rir > 0 ? h("span", { class: "t" }, "rez. " + (r.rir >= 5 ? r.rir + "+" : r.rir)) : null),
+        r.rir === 0 ? h("span", { class: "fail" }, "selhání") : (r.rir > 0 ? h("span", { class: "t" }, "rez. " + (r.rir >= 3 ? r.rir + "+" : r.rir)) : null),
         h("span", { class: "t" }, hhmm(r.at)),
         r.sent ? h("span", { class: "s", style: "color:var(--ok)", title: "Uloženo v Tabulce" }, "✓") : h("span", { class: "s", style: "color:var(--warn)" }, "⏳"),
         h("button", { class: "del ed", type: "button", "aria-label": "Upravit sérii", onclick: function(){ S.editSet = r.id; S.confirmDel = false; S.rowDel = null; render(); } }, "✎"),
@@ -12329,7 +12339,7 @@ function openAppSet(){
      ["Nový cvik a návrat po pauze", "U nového cviku navrhnu váhu a nejvýš třemi zkouškami najdeš tu svoji. Od 10 dní pauzy je první série o krok lehčí a podle ní se hned vrátíš. Po 4 týdnech začneme o 10 % níž, po 12 týdnech od poloviny."],
      ["Výdrže na čas", "První výdrž je zkouška, dvě třetiny z ní jsou cíl. Pak se přidává: u planku, hollow holdu a sedu u zdi 10 s až do minuty, u visu, L-situ a stojky 5 s do 30 s, u front leveru, planche a human flagu po 1 až 2 s do 10 s. Kroky a vrcholy jsou naše praktické pravidlo."],
      ["Rozcvička", "Před první pracovní sérií navrhnu lehčí série: tři (40, 60, 80 % pracovní váhy, 8, 5 a 3 opakování), dvě (50 a 75 %) nebo jednu (60 %) podle zátěže. Když už stejný sval dnes pracoval, zkrátí se nebo odpadne. Nejde o výsledek jedné studie, ale o běžné praktické pravidlo. Rozcvičky se nepočítají do statistik ani regenerace."],
-     ["Po každé sérii", "Z toho, co jsi opravdu zvládl, se přepočítá odhad síly a cíl další série: váha se drží, přidá nebo ubere, aby opakování zůstala v tvém rozsahu. Rezerva 3–4 se počítá jako 3 a 5+ jako 5. Vyšší rezervy než 3 se neplánují, protože odhad bývá daleko od selhání nepřesný."]
+     ["Po každé sérii", "Z toho, co jsi opravdu zvládl, se přepočítá odhad síly a cíl další série: váha se drží, přidá nebo ubere, aby opakování zůstala v tvém rozsahu. Rezerva 3+ se počítá jako 3. Když ve všech sériích zbývají 3 a víc a podle odhadu by i těžší váha vyšla aspoň na spodní hranici, navrhne ji rovnou. Vyšší rezervy než 3 se neplánují, protože odhad bývá daleko od selhání nepřesný."]
     ].forEach(function(x){ box.appendChild(h("p", { class: "setp", style: "margin:0 0 8px" }, h("b", null, x[0] + ". "), x[1])); });
     var src = h("p", { class: "setp", style: "margin:0 0 6px" }, h("b", null, "Zdroje (PubMed). "));
     [["Zourdos 2016, škála rezervy v opakováních", "10.1519/JSC.0000000000001049"], ["Zourdos 2021, přesnost odhadu rezervy", "10.1519/JSC.0000000000002995"], ["Schoenfeld 2017, lehčí vs těžší zátěž", "10.1519/JSC.0000000000002200"], ["Refalo 2023, blízkost k selhání a hypertrofie", "10.1007/s40279-022-01784-y"], ["Robinson 2024, rezerva a přírůstek svalu", "10.1007/s40279-024-02069-2"], ["Iversen 2021, rozcvička a rozsah opakování", "10.1007/s40279-021-01490-1"], ["Autoregulace tréninku, přehled 2020", "10.2478/hukin-2020-0011"]].concat(FIND_SRC).forEach(function(r){
