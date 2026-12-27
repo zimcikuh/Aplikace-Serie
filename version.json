@@ -1,12 +1,12 @@
 {
- "ver": "6.4",
+ "ver": "3.5.0",
  "changes": [
   "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje",
   "Pohled Chyba předvede nejčastější chybu a červeně ukáže, kde vzniká",
   "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty",
   "Během ukázky vidíš, kam jde pohyb, jak rychle a kdy dýchat",
   "Hlavní i pomocné svaly jsou výraznější, pomocné už nešednou",
-  "Opravené modely: ruce drží madla, záda se opírají o opěrky a tělo neprochází podložkou",
-  "Pohyby jsou plynulejší, hlavně muscle-up, burpees a horolezec"
+  "Opravené modely: ruce drží madla, záda se opírají o opěrky a pohyby jsou plynulejší",
+  "Verze se nově číslují třemi čísly podle toho, jak velká je změna. Z 6.4 je teď 3.5.0"
  ]
 }
