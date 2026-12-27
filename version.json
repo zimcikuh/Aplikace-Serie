@@ -1,10 +1,10 @@
 {
- "ver": "3.7.0",
+ "ver": "3.7.1",
  "changes": [
-  "Obrázek na sdílení má výběr stylů: Klasik, Světlý, Tmavý, Půl na půl, Moje fotka, Plakát a dvě průhledné masky",
+  "Postavy se svaly v appce vypadají zase jako dřív",
+  "Obrázek na sdílení má výběr stylů: Klasik, Světlý, Tmavý, Půl na půl, Moje fotka a dvě průhledné masky",
   "Do obrázku si můžeš dát vlastní fotku a posunout ji prstem. Zůstává jen v telefonu",
   "Na obrázku je i cvik, který se ti dnes povedl nejvíc, a kolikátý trénink v měsíci to je",
-  "Ikona Série je ostrá na obrázku i v hlavičce",
-  "Postavy se svaly mají v celé appce ostřejší kresbu, hlavně v tmavém vzhledu"
+  "Ikona Série je ostrá na obrázku i v hlavičce"
  ]
 }
