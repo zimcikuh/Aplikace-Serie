@@ -463,6 +463,12 @@ body.sopen{overflow:hidden}
 .s-next b{color:var(--gc)}
 .s-btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .s-seg{margin:0 0 12px}
+.st-l{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;margin:0 -16px 14px;padding:4px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}.st-l::-webkit-scrollbar{display:none}
+.st-i{flex:none;width:72px;padding:0;border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;line-height:1.25;text-align:center;scroll-snap-align:center;cursor:pointer}
+.st-i i{display:flex;align-items:center;justify-content:center;width:72px;height:128px;margin-bottom:6px;border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--ink) 10%,var(--card));box-shadow:0 0 0 1px var(--line)}
+.st-i.m i{background:#8b8f8d}.st-i canvas{width:100%;height:100%;display:block}.st-i svg{width:26px;height:26px;opacity:.6}
+.st-i.on{color:var(--ink);font-weight:700}.st-i.on i{box-shadow:0 0 0 2px var(--card),0 0 0 4.500px var(--acc)}
+.s-prev.ph{cursor:grab;touch-action:none}.s-prev.ld img{opacity:.35}
 .s-prev{border-radius:20px;overflow:hidden;line-height:0;max-width:300px;margin:0 auto 14px;box-shadow:0 14px 30px -18px rgba(0,0,0,.5);aspect-ratio:9/16;background:#222}
 .s-prev img{width:100%;height:100%;display:block}
 .s-prev.chk{background-color:#3b3f3e;background-image:conic-gradient(#4a4f4e 25%,transparent 0 50%,#4a4f4e 0 75%,transparent 0);background-size:22px 22px}
@@ -1461,8 +1467,8 @@ html[data-theme="dark"] .rt{--rt-bg:#2e271c}
 .rgfig path.sel{stroke:var(--ink);stroke-width:1.2;paint-order:stroke;stroke-linejoin:round}
 .rg-stage{display:block;position:relative;padding:0;border:0;background:none;cursor:pointer}
 .rg-stage,.ph-fig,.hs-fig{--rb:#8b806f;--rn:#c2b8a9;--rt:#4d463b}
-:root[data-theme="dark"] :is(.rg-stage,.ph-fig,.hs-fig){--rb:#4a453c;--rn:#38342d;--rt:#c9bda8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.rg-stage,.ph-fig,.hs-fig){--rb:#4a453c;--rn:#38342d;--rt:#c9bda8}}
+:root[data-theme="dark"] :is(.rg-stage,.ph-fig,.hs-fig){--rb:#1d1a15;--rn:#4d483f;--rt:#c9bda8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.rg-stage,.ph-fig,.hs-fig){--rb:#1d1a15;--rn:#4d483f;--rt:#c9bda8}}
 .rg-stage .rg-figs{display:flex;justify-content:center;gap:0;transform-origin:0 0}
 .rg-stage figure{flex:0 1 142px;margin:0}.rg-stage .rgfig{max-height:284px;width:100%}
 .rg-stage.big figure{flex:1 1 50%}.rg-stage.big .rgfig{max-height:min(372px,46vh)}
@@ -1527,14 +1533,14 @@ html[data-theme="dark"] .rt{--rt-bg:#2e271c}
 .set-fig .bm{fill:color-mix(in srgb,var(--ink) 12%,var(--card))}.set-fig .bh{fill:color-mix(in srgb,var(--ink) 24%,var(--card))}.set-fig svg{--mc:color-mix(in srgb,var(--ink) 42%,var(--card))}
 /* ==/V3CSS== */
 /* ===== v4: celé tělo jako jedna silueta, svaly s vlákny ===== */
-.bsil{fill:color-mix(in srgb,var(--ink) var(--b2,19%),var(--card));stroke:none}
+.bsil{fill:color-mix(in srgb,var(--ink) var(--b2,24%),var(--card));stroke:none}
 .bodymap .bm,.hero svg .bm,.tfig svg .bm,.s-figs svg .bm,.pk-mini .bm,.pk-cov .bm,.pk-dc .bodymap .bm,.set-fig .bm,.rgfig path.bm,.pk-map .pk-b,.st-fig .st-off{fill:color-mix(in srgb,var(--ink) var(--b1,7%),var(--card))}
 .bodymap .bh,.hero svg .bh,.tfig svg .bh,.s-figs svg .bh,.pk-mini .bh,.pk-cov .bh,.pk-map .bh,.set-fig .bh,.rgfig path.bh,.st-fig .bh{fill:color-mix(in srgb,var(--ink) var(--b3,30%),var(--card))}
-.bfib{fill:none;stroke:color-mix(in srgb,var(--card) 88%,transparent);stroke-width:.22;stroke-linecap:round;opacity:.66;pointer-events:none}.bfib.lo{opacity:.72}
+.bfib{fill:none;stroke:#1c0c04;stroke-width:.3;stroke-linecap:round;opacity:.34;pointer-events:none}.bfib.lo{opacity:.2}
 .pk-mini .bfib,.pk-cov .bfib,.hin .bfib,[data-fib="0"] .bfib{display:none}.set-fig .bfib{stroke-width:.36;opacity:.85}.set-l{display:block;margin:12px 2px 6px;font-size:13px;color:var(--mute)}
 .hz svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 80%,transparent);mask-composite:intersect}
-:root[data-theme="dark"]{--b1:14%;--b2:29%;--b3:42%}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:14%;--b2:29%;--b3:42%}}
+:root[data-theme="dark"]{--b1:27%;--b2:5%;--b3:42%}:root[data-theme="dark"] .bfib{opacity:.5}:root[data-theme="dark"] .bfib.lo{opacity:.34}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:27%;--b2:5%;--b3:42%}:root:not([data-theme="light"]) .bfib{opacity:.5}:root:not([data-theme="light"]) .bfib.lo{opacity:.34}}
 /* ===== plovoucí odpočet pauzy ===== */
 .rest{left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));padding:0;background:none;border:0;z-index:75;pointer-events:none;transition:bottom .2s}
 body:not(.dopen):not(.sopen) .rest{bottom:calc(66px + env(safe-area-inset-bottom));padding-bottom:0}
@@ -2551,7 +2557,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.6.2", APP_CHANGES = ["Obrázek na sdílení má logo a název appky", "Konec pauzy vibruje výrazně, zápis série jemně", "Volba Nevypínat displej je hned na první obrazovce Nastavení", "Nové plovoucí okénko s odpočtem pauzy zůstane i nad jinou aplikací. Zapneš ho v Nastavení, Průběh tréninku", "Displej během tréninku drží rozsvícený i druhá cesta, protože v některých telefonech první nestačila", "Ramena strojů v ukázkách jsou pevná a jen se otáčejí kolem osy, nikde se už neohýbají", "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní"];
+var APP_VER = "3.7.0", APP_CHANGES = ["Obrázek na sdílení má výběr stylů: Klasik, Světlý, Tmavý, Půl na půl, Moje fotka, Plakát a dvě průhledné masky", "Do obrázku si můžeš dát vlastní fotku a posunout ji prstem. Zůstává jen v telefonu", "Na obrázku je i cvik, který se ti dnes povedl nejvíc, a kolikátý trénink v měsíci to je", "Ikona Série je ostrá na obrázku i v hlavičce", "Postavy se svaly mají v celé appce ostřejší kresbu, hlavně v tmavém vzhledu"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -10402,6 +10408,7 @@ function pickSlogan(s){
   var pool = s.prs > 0 ? SLOGANS.best.concat(SLOGANS.std.slice(0, 2)) : s.dur >= 4500 ? SLOGANS.long.concat(SLOGANS.std.slice(0, 2)) : s.dur < 1800 ? SLOGANS.short.concat(SLOGANS.std.slice(0, 2)) : SLOGANS.std;
   return pool[Math.floor(Math.random() * pool.length)];
 }
+function sloganOf(s){ return gx(s.slogan).replace(/\.$/, ""); }
 /* jeden trénink = série se stejným začátkem; dřívější ani další trénink dne se nepřičítá */
 function buildSummary(key, startTs, endAt, old){
   var rows = S.log.filter(function(r){ return !r.w && r.date === S.date && r.start === key; });
@@ -10546,7 +10553,7 @@ function buildInfoView(){
   w.appendChild(h("div", { class: "s-hero" },
     h("button", { class: "s-x", type: "button", "aria-label": "Zavřít", onclick: closeSummary }, "✕"),
     h("div", { class: "s-tag" }, "Trénink " + hhmm(s.startTs) + "–" + hhmm(s.endAt) + " · " + (+d[2]) + ". " + (+d[1]) + "."),
-    h("h2", null, gx(s.slogan)),
+    h("h2", null, sloganOf(s)),
     h("div", { class: "s-sub" }, gs.map(function(x){ return x[0]; }).join(", ") || "Kardio")));
   var st = h("div", { class: "s-stats" });
   function stat(v, l, extra){ return h("div", { class: "s-st" }, h("b", null, v), h("span", null, l), extra || null); }
@@ -10598,7 +10605,7 @@ function buildInfoView(){
   }
   w.appendChild(h("div", { class: "s-card" }, h("div", { class: "s-t" }, "Příště"), npEl, nxEl));
   w.appendChild(h("div", { class: "s-btns" },
-    h("button", { class: "btn", type: "button", onclick: function(){ S.sumView = "story"; paintSummary(true); } }, "Obrázek na story"),
+    h("button", { class: "btn", type: "button", onclick: function(){ S.sumView = "story"; paintSummary(true); } }, "Obrázek na sdílení"),
     h("button", { class: "btn ghost", type: "button", onclick: closeSummary }, "Hotovo")));
   return root;
 }
@@ -10611,84 +10618,15 @@ function wrapLines(x, text, maxW){
   if (cur) lines.push(cur);
   return lines;
 }
-/* logo z hlavičky; než se načte, obrázek počká */
+/* logo kreslené z vektoru úvodní obrazovky, takže je ostré v každé velikosti */
+var LOGO_URI = (function(){ var e = document.querySelector(".sp-logo svg"); if (!e) return ""; var t = new XMLSerializer().serializeToString(e).replace(/ class="[^"]*"/g, "").replace("<svg", '<svg width="512" height="512"'); return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(t); })();
+(function(){ var el = document.querySelector(".brand .logo"); if (!el || !LOGO_URI) return; var i = new Image(); i.onload = function(){ el.src = LOGO_URI; }; i.src = LOGO_URI; })();
 var storyLogoImg = null;
 function storyLogo(cb){
   if (storyLogoImg && storyLogoImg.complete){ cb(storyLogoImg.naturalWidth ? storyLogoImg : null); return; }
-  var el = document.querySelector(".brand .logo"); if (!el){ cb(null); return; }
+  var el = document.querySelector(".brand .logo"), src = LOGO_URI || (el && el.src); if (!src){ cb(null); return; }
   var done = false, i = storyLogoImg = new Image(), fin = function(ok){ if (done) return; done = true; if (!ok) storyLogoImg = null; cb(ok ? i : null); };
-  i.onload = function(){ fin(true); }; i.onerror = function(){ fin(false); }; setTimeout(function(){ fin(false); }, 1500); i.src = el.src;
-}
-function drawStory(s, mode, logo){
-  var W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
-  var x = c.getContext("2d"), hue = sumHue(s), card = mode === "card", dark = mode === "maskd";
-  var ink = dark ? "#101312" : "#ffffff", mute = dark ? "rgba(16,19,18,.72)" : "rgba(255,255,255,.8)";
-  var FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif';
-  if (card){
-    var bg = x.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "hsl(" + hue + ",42%,10%)"); bg.addColorStop(1, "hsl(" + ((hue + 35) % 360) + ",48%,17%)");
-    x.fillStyle = bg; x.fillRect(0, 0, W, H);
-    var rg = x.createRadialGradient(540, 980, 40, 540, 980, 660);
-    rg.addColorStop(0, "hsla(" + hue + ",85%,52%,.36)"); rg.addColorStop(1, "hsla(" + hue + ",85%,52%,0)");
-    x.fillStyle = rg; x.fillRect(0, 0, W, H);
-  }
-  function sh(on){
-    if (card || !on){ x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0; return; }
-    x.shadowColor = dark ? "rgba(255,255,255,.6)" : "rgba(0,0,0,.55)"; x.shadowBlur = 18; x.shadowOffsetY = 2;
-  }
-  function sp(px){ try { x.letterSpacing = px + "px"; } catch (e) {} }
-  x.textAlign = "center"; x.textBaseline = "alphabetic";
-  var d = s.date.split("-");
-  /* štítek + hláška */
-  x.fillStyle = mute; x.font = "700 32px " + FONT; sp(6); sh(true);
-  x.fillText("TRÉNINK HOTOV · " + (+d[2]) + ". " + (+d[1]) + ".", 540, 428);
-  sp(0); x.fillStyle = ink; x.font = "800 78px " + FONT;
-  var lines = wrapLines(x, gx(s.slogan), 900).slice(0, 3), y = 526;
-  lines.forEach(function(l){ x.fillText(l, 540, y); y += 90; });
-  /* logo a název appky */
-  sh(false); x.font = "800 62px " + FONT; var LS = 96, tw = x.measureText("Série").width, lw = logo ? LS + 24 + tw : tw, lx = 540 - lw / 2, ly = 252;
-  if (logo){ x.save(); x.beginPath(); if (x.roundRect) x.roundRect(lx, ly, LS, LS, 26); else x.rect(lx, ly, LS, LS); x.clip(); x.drawImage(logo, lx, ly, LS, LS); x.restore(); }
-  x.textAlign = "left"; x.fillStyle = ink; sh(true); x.fillText("Série", lx + lw - tw, ly + 70); x.textAlign = "center";
-  storyRibbon(x, W, card, lx + lw, ly, FONT, sh, sp);
-  /* tělo zepředu a zezadu */
-  var top = Math.max(y - 20, 680), sc = Math.min(2.8, (1290 - top) / 204), bx = [540 - 100 * sc - 14, 540 + 14];
-  [["front", MAP_F, bx[0]], ["back", MAP_B, bx[1]]].forEach(function(v){
-    x.save(); x.translate(v[2], top); x.scale(sc, sc); x.lineJoin = "round";
-    var F = figSpec(v[0], s.P, s.M || [], s.Sx), L = dark ? 42 : 62, gr = {};
-    Object.keys(F.grads).forEach(function(k){
-      var g = F.grads[k], y = g.ax === "y", lg = y ? x.createLinearGradient(0, 0, 0, 200) : x.createLinearGradient(0, 0, 100, 0);
-      g.st.forEach(function(q){ var cl = "hsla(" + hue + ",88%," + L + "%," + q[1].toFixed(3) + ")"; if (y) lg.addColorStop(q[0] / 200, cl); else { lg.addColorStop((50 - q[0]) / 100, cl); lg.addColorStop((50 + q[0]) / 100, cl); } });
-      gr[k] = lg;
-    });
-    F.items.forEach(function(p){
-      var pa = new Path2D(p.d);
-      if (p.sil){ x.fillStyle = dark ? "rgba(16,19,18,.16)" : "rgba(255,255,255,.12)"; x.fill(pa); return; }
-      x.lineWidth = .3;
-      x.fillStyle = dark ? "rgba(255,255,255,.34)" : p.hair ? "rgba(255,255,255,.26)" : "rgba(255,255,255,.15)"; x.fill(pa);
-      if (p.op){ x.fillStyle = p.fam ? gr[p.fam] : "hsla(" + hue + ",88%," + L + "%," + p.op.toFixed(2) + ")"; x.fill(pa); }
-      if (p.op && p.f && S.fib !== false){ x.lineCap = "round"; x.strokeStyle = dark ? "rgba(255,255,255," + (p.lv === 1 ? ".55" : ".35") + ")" : "rgba(20,8,10," + (p.lv === 1 ? ".42" : ".3") + ")"; x.stroke(new Path2D(p.f)); }
-    });
-    x.restore();
-  });
-  var fb = top + 204 * sc + 32;
-  x.fillStyle = mute; x.font = "600 28px " + FONT; sp(3); sh(true);
-  x.fillText("ZEPŘEDU", bx[0] + 50 * sc, fb); x.fillText("ZEZADU", bx[1] + 50 * sc, fb); sp(0);
-  /* partie */
-  var gs = sumGroups(s).map(function(g){ return g[0]; }), gl = gs.slice(0, 4).join(" · ") + (gs.length > 4 ? " +" + (gs.length - 4) : "");
-  x.fillStyle = ink; x.font = "700 50px " + FONT; sh(true);
-  x.fillText(gl, 540, fb + 100);
-  if (s.sets > 0 && (s.cN || 0) > 0){ x.fillStyle = mute; x.font = "600 36px " + FONT; sh(true); x.fillText("+ kardio " + fmtDur(s.cMin * 60) + (s.cKm > 0 ? " · " + fmtN(s.cKm) + " km" : ""), 540, fb + 160); }
-  /* čísla */
-  var sy = fb + 232;
-  var tcol = [540 - 310, (function(m){ return s.dur >= 3600 ? Math.floor(m / 60) + ":" + ("0" + m % 60).slice(-2) : String(m); })(Math.round(s.dur / 60)), s.dur >= 3600 ? "HODIN : MIN" : "MINUT"], cols;
-  if (s.sets > 0) cols = [tcol, [540, String(s.sets), s.sets === 1 ? "SÉRIE" : "SÉRIÍ"], [540 + 310, s.vol > 0 ? fmtCz(s.vol) : String(s.reps), s.vol > 0 ? "KG ZVEDNUTO" : "OPAKOVÁNÍ"]];
-  else cols = [tcol, [540, String(s.cN || 0), (s.cN || 0) === 1 ? "BLOK" : "BLOKŮ"], [540 + 310, (s.cKm || 0) > 0 ? fmtN(s.cKm) : String(Math.round(s.cMin || 0)), (s.cKm || 0) > 0 ? "KM" : "MIN AKTIVNĚ"]];
-  cols.forEach(function(cl){
-    x.fillStyle = ink; x.font = "800 84px " + FONT; sh(true); x.fillText(cl[1], cl[0], sy);
-    x.fillStyle = mute; x.font = "700 26px " + FONT; sp(4); x.fillText(cl[2], cl[0], sy + 48); sp(0);
-  });
-  sh(false);
-  return c;
+  i.onload = function(){ fin(true); }; i.onerror = function(){ fin(false); }; setTimeout(function(){ fin(false); }, 1500); i.src = src;
 }
 /* „Právě ve vývoji“: s pozadím stužka přes pravý horní roh, u masky šikmý štítek vedle názvu (roh průhledného obrázku by na fotce visel ve vzduchu) */
 function storyRibbon(x, W, card, rx, ry, FONT, sh, sp){
@@ -10698,41 +10636,238 @@ function storyRibbon(x, W, card, rx, ry, FONT, sh, sp){
   else { x.translate(rx + 142, ry + 2); x.rotate(-Math.PI / 15); x.beginPath(); if (x.roundRect) x.roundRect(-128, -25, 256, 50, 14); else x.rect(-128, -25, 256, 50); x.fill(); x.fillStyle = "#2a1c02"; x.font = "800 25px " + FONT; sp(.5); x.fillText("právě ve vývoji", 0, 9); }
   sp(0); x.restore();
 }
-function buildStoryView(){
-  var s = S.lastSum, root = h("div", { class: "sumv", id: "sumv", style: "--gh:" + sumHue(s) });
-  var w = h("div", { class: "smw" }); root.appendChild(w);
-  w.appendChild(h("div", { class: "s-t", style: "margin:6px 0 10px" }, "Obrázek na story"));
-  var seg = h("div", { class: "seg s-seg", role: "group" });
-  [["card", "S pozadím"], ["mask", "Maska světlá"], ["maskd", "Maska tmavá"]].forEach(function(o){
-    seg.appendChild(h("button", { class: "chip segb" + (storyMode === o[0] ? " on" : ""), type: "button", "aria-pressed": storyMode === o[0] ? "true" : "false", onclick: function(){ storyMode = o[0]; paintSummary(true); } }, o[1]));
+/* ---------- styly obrázku na sdílení ----------
+   Každý styl kreslí stejný trénink. Vybraný si appka pamatuje; fotka zůstává jen v telefonu. */
+var STORY = [["card", "Klasik"], ["light", "Světlý"], ["dark", "Tmavý"], ["half", "Půl na půl"], ["photo", "Moje fotka"], ["poster", "Plakát"], ["mask", "Maska světlá"], ["maskd", "Maska tmavá"]];
+if (STORY.some(function(o){ return o[0] === S.story; })) storyMode = S.story;
+var storyPhoto = null, SYF = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif';
+var SY_MON = ["lednu", "únoru", "březnu", "dubnu", "květnu", "červnu", "červenci", "srpnu", "září", "říjnu", "listopadu", "prosinci"];
+var SY_LEG = /^(qua|ham|glu|gme|gas|sol|add|abd|tib|per)/;
+function syName(n){ return String(n).replace(/ @ .*$/, "").replace(/\s*\([^)]*\)/g, ""); }
+function sySc(n, q){ if (isHold(n)) return q.reps + (q.kg || 0) / 10; return isBW(n) ? ((S.bodyKg > 0 ? S.bodyKg : 70) + (q.kg || 0)) * (1 + q.reps / 30) : q.kg > 0 ? q.kg * (1 + q.reps / 30) : q.reps; }
+function syBest(it){ return it.det.reduce(function(a, q){ return !a || sySc(it.ex, q) > sySc(it.ex, a) ? q : a; }, null); }
+/* co se dnes povedlo: cvik s největším posunem proti minule, nejdřív rekordy */
+function storyHero(s){
+  var all = pastSessions(), key = hhmm(s.startTs), me = all.filter(function(u){ return u.date === s.date && u.start === key; })[0], o = { nth: 0, ex: null, up: false };
+  if (!me) return o;
+  o.nth = all.filter(function(u){ return u.date.slice(0, 7) === s.date.slice(0, 7) && u.t0 <= me.t0; }).length;
+  var top = null, L = me.items.filter(function(it){ return !isCardio(it.ex) && it.det.length; });
+  L.forEach(function(it){
+    var h = []; all.forEach(function(y){ if (y.t0 < me.t0) y.items.forEach(function(z){ if (z.ex === it.ex && z.det.length) h.push({ d: y.date, b: syBest(z) }); }); });
+    if (!h.length) return; var b = syBest(it), v = sySc(it.ex, b), p = sySc(it.ex, h[0].b), m = Math.max.apply(null, h.map(function(q){ return sySc(it.ex, q.b); }));
+    if (p > 0 && v > p + .01){ var c = { it: it, b: b, h: h, rec: v > m + .01, g: v / p }; if (!top || c.rec && !top.rec || c.rec === top.rec && c.g > top.g) top = c; }
   });
-  w.appendChild(seg);
-  var img = h("img", { alt: "Náhled obrázku na story" });
-  w.appendChild(h("div", { class: "s-prev" + (storyMode === "card" ? "" : (storyMode === "maskd" ? " chk l" : " chk")) }, img));
-  w.appendChild(h("p", { class: "s-hint" }, storyMode === "card" ? "Hotový obrázek 1080 × 1920, ladí k partiím dnešního tréninku." : "Průhledné PNG. V Instagramu ho přidej přes svou fotku jako nálepku, nebo ho vlož ve fotoeditoru jako vrstvu."));
-  var share = h("button", { class: "btn", type: "button", disabled: true }, "Sdílet");
-  var save = h("button", { class: "btn ghost", type: "button", disabled: true }, "Uložit PNG");
-  w.appendChild(h("div", { class: "s-btns" }, share, save, h("button", { class: "btn ghost", type: "button", onclick: function(){ S.sumView = "info"; paintSummary(true); } }, "Zpět na shrnutí")));
-  var fname = "trenink-" + s.date + (storyMode === "card" ? "" : storyMode === "mask" ? "-maska" : "-maska-tmava") + ".png";
-  var note = h("p", { class: "s-hint", style: "color:var(--bad)" }); w.appendChild(note);
+  var it = top ? top.it : L.slice().sort(function(a, b){ return b.sets - a.sets; })[0]; if (!it) return o;
+  o.ex = it.ex; o.b = top ? top.b : syBest(it); o.up = !!top; o.name = syName(it.ex);
+  var hd = isHold(o.ex), kt = kgTxt(o.ex, o.b.kg), bw = isBW(o.ex) && !o.b.kg;
+  o.load = bw ? "" : kt; o.sub = o.name + (bw ? "" : " " + kt) + ", " + (hd ? "výdrž " + secT(o.b.reps) : o.b.reps + " opakování"); o.short = o.name + (bw ? "" : " " + kt) + " × " + (hd ? secT(o.b.reps) : o.b.reps);
+  if (top){
+    var p0 = top.h[0].b, dr = o.b.reps - p0.reps, dk = toRaw(o.ex, o.b.kg) - toRaw(o.ex, p0.kg);
+    o.same = Math.abs(dk) < .001;
+    o.t = o.same && dr > 0 ? "O " + (hd ? secT(dr) + " déle" : (["", "jedno", "dvě", "tři", "čtyři"][dr] || dr) + " víc") + " než minule" : dk > 0 && !(p0.kg < 0) ? "O " + fmtKg(dk) + " kg víc než minule" : "Silnější než minule";
+    o.dk = dk; o.rows = top.h.slice(0, 2).reverse().map(function(q){ return { d: czDate(q.d).replace(/ ?\d{4}$/, ""), b: q.b }; }).concat([{ d: s.date === isoDate() ? "dnes" : czDate(s.date), b: o.b, now: 1 }]);
+  }
+  return o;
+}
+function syMonth(s, o){ return o.nth ? o.nth + ". trénink v " + SY_MON[+s.date.split("-")[1] - 1] : "Trénink hotov"; }
+function sySub(s, o){ return o.up ? o.sub : s.sets > 0 ? syMonth(s, o) : "Kardio " + fmtDur((s.cMin || 0) * 60) + (s.cKm > 0 ? ", " + fmtN(s.cKm) + " km" : ""); }
+function syHead(s, o){ return o.up ? o.t : sloganOf(s); }
+/* ---------- kreslicí pomůcky ---------- */
+function syNew(){ var c = document.createElement("canvas"); c.width = 1080; c.height = 1920; return c; }
+function syT(x, t, X, Y, w, px, col, al, max, ls){
+  x.textAlign = al || "center"; x.textBaseline = "alphabetic"; x.fillStyle = col; try { x.letterSpacing = (ls || 0) + "px"; } catch (e) {}
+  x.font = w + " " + px + "px " + SYF; if (max) while (px > 22 && x.measureText(t).width > max){ px -= 2; x.font = w + " " + px + "px " + SYF; }
+  x.fillText(t, X, Y); try { x.letterSpacing = "0px"; } catch (e) {} return px;
+}
+function syRR(x, X, Y, W, H, r){ x.beginPath(); if (x.roundRect) x.roundRect(X, Y, W, H, r); else x.rect(X, Y, W, H); }
+function syLogo(x, logo, X, Y, z){ if (!logo) return; x.save(); syRR(x, X, Y, z, z, z * .25); x.clip(); x.drawImage(logo, X, Y, z, z); x.restore(); }
+/* logo s názvem na střed, pod ním drobně stav vývoje */
+function syBrand(x, logo, Y, col, tag, z){
+  z = z || 104; var px = Math.round(z * .62); x.font = "800 " + px + "px " + SYF; var tw = x.measureText("Série").width, g = z * .22, L = 540 - (z + g + tw) / 2;
+  syLogo(x, logo, L, Y, z); syT(x, "Série", L + z + g, Y + z * .72, 800, px, col, "left"); if (tag) syT(x, "právě ve vývoji", 540, Y + z + 44, 500, 29, tag, "center", 0, 1);
+}
+/* barvy postavy: plné, takže obrys i vlákna jsou ostré na každém pozadí */
+function syPal(k, hue){
+  return k === "light" ? { sil: "#cdc6ba", base: "#ebe6dd", h: "42,96%,45%", f: "70,36,0", f1: .4, f2: .24 }
+    : k === "card" ? { sil: "hsl(" + hue + ",42%,11%)", base: "hsl(" + hue + ",17%,38%)", h: hue + ",94%,63%", f: "4,8,22", f1: .46, f2: .3 }
+    : k === "poster" ? { sil: "rgba(0,0,0,.42)", base: "#e9e4dc", h: "42,98%,55%", f: "60,26,0", f1: .4, f2: .26 }
+    : { sil: "#232631", base: "#4d515c", h: "42,97%,56%", f: "20,10,0", f1: .44, f2: .3 };
+}
+function syFig(x, view, s, P, X, Y, sc, o){
+  o = o || {}; var F = figSpec(view, s.P, s.M || [], s.Sx), gr = {}, col = function(a){ return "hsla(" + P.h + "," + a + ")"; };
+  x.save(); if (o.half){ x.beginPath(); x.rect(X + (o.half > 0 ? 50 * sc + 4 : 0), Y - 20, 50 * sc - 4, 230 * sc); x.clip(); }
+  x.translate(X, Y); x.scale(sc, sc); x.lineJoin = "round";
+  Object.keys(F.grads).forEach(function(k){
+    var g = F.grads[k], y = g.ax === "y", lg = y ? x.createLinearGradient(0, 0, 0, 200) : x.createLinearGradient(0, 0, 100, 0);
+    g.st.forEach(function(q){ var c = col(q[1].toFixed(3)); if (y) lg.addColorStop(q[0] / 200, c); else { lg.addColorStop((50 - q[0]) / 100, c); lg.addColorStop((50 + q[0]) / 100, c); } });
+    gr[k] = lg;
+  });
+  F.items.forEach(function(p){
+    var pa = new Path2D(p.d);
+    if (p.sil){ x.fillStyle = P.sil; x.fill(pa); return; }
+    x.fillStyle = P.base; x.fill(pa);
+    if (p.op){ x.fillStyle = p.fam ? gr[p.fam] : col(p.op.toFixed(2)); x.fill(pa); }
+    if (p.op && p.f && S.fib !== false){ x.lineCap = "round"; x.lineWidth = .3; x.strokeStyle = "rgba(" + P.f + "," + (p.lv === 1 ? P.f1 : P.f2) + ")"; x.stroke(new Path2D(p.f)); }
+  });
+  x.restore();
+}
+/* postavy v pruhu od top do bot. Bez nohou se přiblíží na trup, který se dole rozplyne. k: pair, half */
+function syBody(x, s, P, top, bot, k){
+  var leg = (s.P || []).concat(s.M || []).some(function(c){ return SY_LEG.test(c); }), H = bot - top, c = syNew(), q = c.getContext("2d"), sc, cut = k === "half" ? 119 : 110;
+  if (k === "half"){ sc = Math.min(9.6, H / (leg ? 200 : cut)); syFig(q, "front", s, P, 540 - 50 * sc, top, sc, { half: -1 }); syFig(q, "back", s, P, 540 - 50 * sc, top, sc, { half: 1 }); }
+  else { sc = Math.min(leg ? 5.4 : 5.9, H / (leg ? 200 : cut)); var d = (leg ? 48.5 : 43.5) * sc; top += (H - sc * (leg ? 200 : cut)) / 2; syFig(q, "back", s, P, 540 + d - 50 * sc, top, sc); syFig(q, "front", s, P, 540 - d - 50 * sc, top, sc); }
+  if (!leg){ q.globalCompositeOperation = "destination-out"; var a = top + (cut - 18) * sc, b = top + (cut - 1) * sc, g = q.createLinearGradient(0, a, 0, b); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "#000"); q.fillStyle = g; q.fillRect(0, a, 1080, 1920); }
+  x.drawImage(c, 0, 0);
+}
+function syLines(x, t, w, px, max, n){ x.font = w + " " + px + "px " + SYF; var l = wrapLines(x, t, max), k = l.length, q, m = max; while (k > 1 && m > 200){ q = wrapLines(x, t, m -= 20); if (q.length > k) break; l = q; } return l.slice(0, n || 2); }
+/* ---------- styly ---------- */
+/* mk: 0 s pozadím, 1 průhledná se světlým písmem, -1 průhledná s tmavým písmem */
+function syCard(s, logo, o, mk){
+  var c = syNew(), x = c.getContext("2d"), hue = sumHue(s), d = s.date.split("-"), ink = mk < 0 ? "#14161b" : "#fff", mute = mk < 0 ? "rgba(20,22,27,.78)" : mk ? "rgba(255,255,255,.88)" : "rgba(255,255,255,.78)";
+  function sp(px){ try { x.letterSpacing = px + "px"; } catch (e) {} }
+  function sh(on){ x.shadowColor = !mk || on === false ? "transparent" : mk < 0 ? "rgba(255,255,255,.7)" : "rgba(0,0,0,.6)"; x.shadowBlur = mk && on !== false ? 20 : 0; x.shadowOffsetY = mk && on !== false ? 2 : 0; }
+  if (!mk){
+    var bg = x.createLinearGradient(0, 0, 1080, 1920), rg = x.createRadialGradient(540, 930, 40, 540, 930, 760);
+    bg.addColorStop(0, "hsl(" + hue + ",42%,10%)"); bg.addColorStop(1, "hsl(" + ((hue + 35) % 360) + ",48%,17%)"); x.fillStyle = bg; x.fillRect(0, 0, 1080, 1920);
+    rg.addColorStop(0, "hsla(" + hue + ",85%,52%,.4)"); rg.addColorStop(1, "hsla(" + hue + ",85%,52%,0)"); x.fillStyle = rg; x.fillRect(0, 0, 1080, 1920);
+    storyRibbon(x, 1080, true, 0, 0, SYF, function(){}, sp);
+  }
+  sh(); syBrand(x, logo, 236, ink, "", 116); if (mk){ storyRibbon(x, 1080, false, 700, 252, SYF, sh, sp); sh(); }
+  syT(x, (+d[2]) + ". " + (+d[1]) + ". · " + syMonth(s, o).toUpperCase(), 540, 424, 700, 30, mute, "center", 940, 4);
+  var sl = sloganOf(s), ls = syLines(x, sl, 800, 80, 940, 2), y = 518; ls.forEach(function(l){ syT(x, l, 540, y, 800, 80, ink, "center", 960); y += 88; });
+  if (o.up){ var ph = /^O /.test(o.t) ? ", o" + o.t.slice(1) : ""; if (/minule/.test(sl)) ph = ph.replace(" než minule", ""); syT(x, o.short + ph, 540, y - 22, 600, 38, mk < 0 ? "hsl(" + hue + ",80%,34%)" : "hsl(" + hue + ",95%,80%)", "center", 940); y += 40; }
+  var gs = sumGroups(s).map(function(g){ return g[0]; }), cd = s.sets > 0 && (s.cN || 0) > 0, P = syPal(mk < 0 ? "light" : "card", hue); if (mk < 0) P.h = hue + ",80%,46%";
+  sh(false); syBody(x, s, P, y - 24, 1330, "pair"); sh();
+  syT(x, gs.slice(0, 4).join(" · ") + (gs.length > 4 ? " +" + (gs.length - 4) : "") || (s.cEx || []).map(syName).join(" · "), 540, 1404, 700, 48, ink, "center", 960);
+  if (cd) syT(x, "+ kardio " + fmtDur(s.cMin * 60) + (s.cKm > 0 ? " · " + fmtN(s.cKm) + " km" : ""), 540, 1452, 600, 32, mute, "center", 900);
+  var m = Math.round(s.dur / 60), cols = [[230, s.dur >= 3600 ? Math.floor(m / 60) + ":" + ("0" + m % 60).slice(-2) : String(m), s.dur >= 3600 ? "HODIN : MIN" : "MINUT"]];
+  if (s.sets > 0) cols.push([540, String(s.sets), pl(s.sets, "SÉRIE", "SÉRIE", "SÉRIÍ")], [850, s.vol > 0 ? fmtCz(s.vol) : String(s.reps), s.vol > 0 ? "KG ZVEDNUTO" : "OPAKOVÁNÍ"]);
+  else cols.push([540, String(s.cN || 0), pl(s.cN || 0, "BLOK", "BLOKY", "BLOKŮ")], [850, s.cKm > 0 ? fmtN(s.cKm) : String(Math.round(s.cMin || 0)), s.cKm > 0 ? "KM" : "MIN AKTIVNĚ"]);
+  cols.forEach(function(q){ syT(x, q[1], q[0], 1536, 800, 84, ink); syT(x, q[2], q[0], 1582, 700, 26, mute, "center", 0, 4); });
+  return c;
+}
+/* klidné styly: jedna postava nebo dvojice, jedna věta a pod ní cvik */
+function syCalm(s, logo, o, mode){
+  var c = syNew(), x = c.getContext("2d"), li = mode === "light", ink = li ? "#221e18" : "#fff", g = x.createLinearGradient(0, 0, 0, 1920);
+  if (li){ x.fillStyle = "#f5f2ec"; } else { g.addColorStop(0, "#161922"); g.addColorStop(1, "#0b0c11"); x.fillStyle = g; } x.fillRect(0, 0, 1080, 1920);
+  syBrand(x, logo, 252, ink, li ? "#94711f" : "#dcae42");
+  var ls = syLines(x, syHead(s, o), 800, 76, 960, 2), y = 1478 - (ls.length - 1) * 84;
+  syBody(x, s, syPal(li ? "light" : "dark"), mode === "half" ? 424 : 440, y - 104, mode === "half" ? "half" : "pair");
+  ls.forEach(function(l){ syT(x, l, 540, y, 800, 76, ink, "center", 960); y += 84; });
+  syT(x, sySub(s, o), 540, y - 20, 500, 39, li ? "#6a6357" : "rgba(255,255,255,.68)", "center", 940);
+  return c;
+}
+/* vlastní fotka přes celý obrázek, dole tmavý přechod s textem */
+function syPhoto(s, logo, o){
+  var c = syNew(), x = c.getContext("2d"), g, f = storyPhoto;
+  if (f){ var k = Math.max(1080 / f.c.width, 1920 / f.c.height), w = f.c.width * k, h = f.c.height * k; f.x = Math.max(1080 - w, Math.min(0, f.x == null ? (1080 - w) / 2 : f.x)); f.y = Math.max(1920 - h, Math.min(0, f.y == null ? (1920 - h) / 2 : f.y)); x.drawImage(f.c, f.x, f.y, w, h); }
+  else {
+    g = x.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, "#8f979d"); g.addColorStop(.55, "#6c757c"); g.addColorStop(1, "#444b51"); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+    x.strokeStyle = "rgba(255,255,255,.75)"; x.lineWidth = 8; syRR(x, 430, 640, 220, 160, 28); x.stroke(); x.beginPath(); x.arc(540, 722, 46, 0, 7); x.stroke(); syT(x, "Vyber fotku z tréninku", 540, 890, 600, 46, "rgba(255,255,255,.9)");
+  }
+  g = x.createLinearGradient(0, 1000, 0, 1920); g.addColorStop(0, "rgba(8,9,12,0)"); g.addColorStop(.45, "rgba(8,9,12,.72)"); g.addColorStop(1, "rgba(8,9,12,.9)"); x.fillStyle = g; x.fillRect(0, 1000, 1080, 920);
+  var leg = (s.P || []).concat(s.M || []).some(function(q){ return SY_LEG.test(q); }), sc = leg ? 1.75 : 2.5, W = 47 * sc, t = syNew(), q = t.getContext("2d"), P = syPal("dark"), X2 = 1016 - W, X1 = X2 - W * 1.36, Y = 1572 - (leg ? 197 : 113) * sc;
+  syFig(q, "back", s, P, X2 - 50 * sc, Y, sc); syFig(q, "front", s, P, X1 - 50 * sc, Y, sc);
+  if (!leg){ q.globalCompositeOperation = "destination-out"; g = q.createLinearGradient(0, Y + 96 * sc, 0, Y + 113 * sc); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "#000"); q.fillStyle = g; q.fillRect(0, Y + 96 * sc, 1080, 900); }
+  x.drawImage(t, 0, 0);
+  var mw = X1 - W - 90, ls = syLines(x, syHead(s, o), 800, 74, mw, 3), y = 1504 - (ls.length - 1) * 80;
+  syLogo(x, logo, 64, y - 166, 74); syT(x, "Série", 156, y - 112, 800, 46, "#fff", "left"); syT(x, "právě ve vývoji", 288, y - 113, 500, 27, "#e2b54a", "left", 0, .5);
+  ls.forEach(function(l){ syT(x, l, 64, y, 800, 74, "#fff", "left", mw + 20); y += 80; });
+  syT(x, o.up ? o.short : sySub(s, o), 64, y - 18, 500, 38, "rgba(255,255,255,.84)", "left", mw + 40);
+  return c;
+}
+/* 3D postava v dolní nebo horní poloze cviku; vrací obrázek s průhledným pozadím */
+var SY_VIEW = { "Bench press (činka)": [-157, 33, 0] };
+function syStill(name, W, H){
+  var id = demoOf(name), en = id && findEntry(name).n, d = id && T3.of(en, id); if (!d || !TGL.init()) return Promise.resolve(null);
+  return t3load(S.gender === "f" ? "f" : "m").then(function(b){
+    var dm = new T3.Demo(b.rig, d), sc = new TGL.Scene(), V = TELO.v, k = b.rig.k; sc.rig = b.rig; sc.dm = dm; if (d.e) d.e(sc, d); dm.ready(sc);
+    var low = d.low != null ? d.low : id in DM_LOW || T3LOW[id], v = SY_VIEW[en] || [d.y, d.pi == null ? 9 : d.pi, d.hold || d.cyc ? .3 : /squat|dřep|výpad|lunge|leg press/i.test(id + en) ? .8 : low ? 0 : 1];
+    var q = dm.at(v[2]), f = TGL.fit(dm.pts(sc), v[0], v[1], W / H, .95); sc.up.forEach(function(u){ u(q); });
+    TGL.draw(b, sc, { WT: q.WT, cam: { yaw: v[0], pit: v[1], c: V.mul(f.c, k), d: f.d * k }, theme: "light", hue: 42, hl: { iv: t3lv(musCodes(name) || { p: [], s: [] }, b) }, w: W, h: H, ly: v[0] + (Math.abs(v[0]) > 90 ? -34 : 34), lc: [f.c[0], Math.max(.6, f.c[1] * .9), f.c[2]], lr: 1.5, glow: .4, ct: dm.ct(v[2], 0), nofloor: d.nofl });
+    var c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(TGL.canvas(), 0, 0); sc.free(); return c;
+  }).catch(function(){ return null; });
+}
+var syStills = {};
+function syPoster(s, logo, o, still){
+  var c = syNew(), x = c.getContext("2d"), h = sumHue(s); if (h > 30 && h < 70) h = 22;
+  var g = x.createRadialGradient(560, 820, 60, 560, 900, 1250), dk = "hsl(" + (h + 2) + ",74%,17%)", dk0 = "hsla(" + (h + 2) + ",74%,17%,0)"; g.addColorStop(0, "hsl(" + (h + 4) + ",72%,46%)"); g.addColorStop(.55, "hsl(" + h + ",70%,37%)"); g.addColorStop(1, "hsl(" + h + ",78%,22%)"); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  /* číslo dne za postavou: opakování, nebo o kolik kilo víc */
+  var cd = !o.ex, big = cd ? String(Math.round(s.cMin || s.dur / 60)) : o.up && !o.same && o.dk > 0 ? "+" + fmtKg(o.dk) : String(o.b.reps), un = cd ? "min" : o.up && !o.same && o.dk > 0 ? "kg" : isHold(o.ex) ? "s" : "×";
+  var wide = !still || SY_VIEW[o.ex], px = wide ? 600 : 520, us = un === "×" ? .54 : .34; for (;; px -= 10){ x.font = "900 " + px + "px " + SYF; var a = x.measureText(big).width; x.font = "900 " + px * us + "px " + SYF; var b = x.measureText(un).width; if (a + b + 14 < 930 || px < 200) break; }
+  var L = 540 - (a + b + 14) / 2, by = wide ? 790 : 744; syT(x, big, L, by, 900, px, "#fff", "left"); syT(x, un, L + a + 14, un === "×" ? by - (wide ? 30 : 120) : by - px * .37, 900, px * us, "#fff", "left");
+  if (still && wide) x.drawImage(still, 540 - still.width / 2, 388); else if (still){ var zw = still.width * .765, zh = still.height * .765; x.imageSmoothingQuality = "high"; x.drawImage(still, 540 - zw / 2, 430, zw, zh); } else syBody(x, s, syPal("poster"), 560, 1240, "pair");
+  g = x.createLinearGradient(0, 1170, 0, 1330); g.addColorStop(0, dk0); g.addColorStop(1, dk); x.fillStyle = g; x.fillRect(0, 1170, 1080, 160); g = x.createLinearGradient(0, 1330, 0, 1920); g.addColorStop(0, dk); g.addColorStop(1, "hsl(" + h + ",80%,12%)"); x.fillStyle = g; x.fillRect(0, 1330, 1080, 590);
+  syLogo(x, logo, 72, 250, 88); syT(x, "Série", 184, 313, 800, 54, "#fff", "left");
+  x.save(); x.translate(456, 294); x.rotate(-Math.PI / 22); x.fillStyle = "#ffc53d"; syRR(x, -112, -24, 224, 48, 12); x.fill(); syT(x, "právě ve vývoji", 0, 9, 700, 27, "#3a1204"); x.restore();
+  syT(x, cd ? syName((s.cEx || ["Kardio"])[0]) : o.name + (o.load ? " " + o.load : ""), 72, 1346, 900, 72, "#fff", "left", 936);
+  if (!o.up){ syT(x, sloganOf(s), 72, 1420, 600, 42, "#ffc53d", "left", 936); syT(x, syMonth(s, o), 72, 1478, 500, 38, "rgba(255,255,255,.8)", "left", 936); return c; }
+  var dots = o.same && o.rows.every(function(r){ return r.b.reps <= 12 && Math.abs((r.b.kg || 0) - (o.b.kg || 0)) < .001; }) && !isHold(o.ex), mx = Math.max.apply(null, o.rows.map(function(r){ return sySc(o.ex, r.b); }));
+  o.rows.forEach(function(r, i){
+    var y = 1424 + (i + 3 - o.rows.length) * 66 - (3 - o.rows.length) * 40, cl = r.now ? "#ffc53d" : "rgba(255,255,255,.88)"; syT(x, r.d, 72, y + 13, r.now ? 800 : 500, 38, cl, "left"); x.fillStyle = cl;
+    if (dots) for (var j = 0; j < r.b.reps; j++){ x.beginPath(); x.arc(262 + j * 58, y, 19, 0, 7); x.fill(); } else { syRR(x, 243, y - 17, Math.max(40, 500 * sySc(o.ex, r.b) / mx), 34, 17); x.fill(); }
+    syT(x, dots ? String(r.b.reps) : isBW(o.ex) && !r.b.kg ? (isHold(o.ex) ? secT(r.b.reps) : r.b.reps + "×") : goalTxt(o.ex, r.b.kg, r.b.reps), 1008, y + 15, 900, dots ? 44 : 36, cl, "right");
+  });
+  return c;
+}
+/* nakreslí styl a předá plátno; plakát čeká na 3D postavu, ostatní jsou hned po načtení loga */
+function drawStory(s, mode, logo, o, still){
+  o = o || storyHero(s); return mode === "card" ? syCard(s, logo, o) : mode === "photo" ? syPhoto(s, logo, o) : mode === "poster" ? syPoster(s, logo, o, still) : mode === "mask" ? syCard(s, logo, o, 1) : mode === "maskd" ? syCard(s, logo, o, -1) : syCalm(s, logo, o, mode);
+}
+function storyMake(s, mode, o, cb){
+  storyLogo(function(logo){
+    if (mode !== "poster"){ cb(drawStory(s, mode, logo, o)); return; }
+    var n = o.ex || (s.cEx || [])[0], k = n + "|" + S.gender, go = function(c){ cb(drawStory(s, mode, logo, o, c)); };
+    if (!n){ go(null); return; } if (syStills[k]){ go(syStills[k]); return; } syStill(n, 1330, 1154).then(function(c){ syStills[k] = c; go(c); });
+  });
+}
+function storyLoadPhoto(file, cb){
+  var u = URL.createObjectURL(file), i = new Image(); i.onerror = function(){ URL.revokeObjectURL(u); toast("Tuhle fotku se nepodařilo otevřít. Zkus jinou, nejlíp JPG."); };
+  i.onload = function(){ var w = i.naturalWidth, h0 = i.naturalHeight, k = Math.min(1, 2200 / Math.max(w, h0)), c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h0 * k); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); storyPhoto = { c: c }; cb(); }; i.src = u;
+}
+function buildStoryView(){
+  var s = S.lastSum, o = storyHero(s), root = h("div", { class: "sumv", id: "sumv", style: "--gh:" + sumHue(s) }), w = h("div", { class: "smw" }), T = {}, run = 0; root.appendChild(w);
+  w.appendChild(h("div", { class: "s-t", style: "margin:6px 0 10px" }, "Obrázek na sdílení"));
+  var list = h("div", { class: "st-l noswipe", role: "radiogroup", "aria-label": "Styl obrázku" }); w.appendChild(list);
+  STORY.forEach(function(q){
+    var i = h("i", null), b = h("button", { type: "button", class: "st-i" + (/^mask/.test(q[0]) ? " m" : ""), role: "radio", onclick: function(){ if (storyMode === q[0]) return; storyMode = S.story = q[0]; save(); mark(); show(); if (q[0] === "photo" && !storyPhoto) pick.click(); } }, i, q[1]);
+    T[q[0]] = { b: b, i: i }; list.appendChild(b);
+  });
+  var img = h("img", { alt: "Náhled obrázku", draggable: "false" }), prev = h("div", { class: "s-prev noswipe" }, img), hint = h("p", { class: "s-hint" }), note = h("p", { class: "s-hint", style: "color:var(--bad)" });
+  var pick = h("input", { type: "file", accept: "image/*", hidden: true }), pb = h("button", { class: "btn ghost", type: "button", onclick: function(){ pick.click(); } });
+  var share = h("button", { class: "btn", type: "button", disabled: true }, "Sdílet"), sv = h("button", { class: "btn ghost", type: "button", disabled: true }, "Uložit PNG");
+  [prev, hint, pick, h("div", { class: "s-btns" }, pb, share, sv, h("button", { class: "btn ghost", type: "button", onclick: function(){ S.sumView = "info"; paintSummary(true); } }, "Zpět na shrnutí")), note].forEach(function(e){ w.appendChild(e); });
+  pick.addEventListener("change", function(){ var f = pick.files && pick.files[0]; pick.value = ""; if (f) storyLoadPhoto(f, function(){ storyMode = S.story = "photo"; save(); mark(); show(); thumb("photo"); }); });
   img.addEventListener("error", function(){ note.textContent = "Náhled se v tomhle okně nezobrazil. Zkus tlačítko Sdílet nebo Uložit PNG, případně otevři aplikaci v samostatné verzi."; });
-  storyLogo(function(logo){ try {
-    var cv = drawStory(s, storyMode, logo);
-    try { img.src = cv.toDataURL("image/png"); } catch (e) { note.textContent = "Náhled se nepodařilo vytvořit: " + (e && e.message ? e.message : e); }
+  function mark(){ STORY.forEach(function(q){ var on = q[0] === storyMode; T[q[0]].b.classList.toggle("on", on); T[q[0]].b.setAttribute("aria-checked", on ? "true" : "false"); }); }
+  function small(m, cv){ var c = document.createElement("canvas"); c.width = 216; c.height = 384; var x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, 216, 384); T[m].i.textContent = ""; T[m].i.appendChild(c); }
+  function thumb(m, next){ try { storyMake(s, m, o, function(cv){ small(m, cv); if (next) next(); }); } catch (e) { if (next) next(); } }
+  function show(){
+    var m = storyMode, my = ++run, ph = m === "photo"; storyBlob = null; share.disabled = sv.disabled = true; note.textContent = ""; pb.hidden = !ph; pb.textContent = storyPhoto ? "Změnit fotku" : "Vybrat fotku"; pb.className = "btn" + (storyPhoto ? " ghost" : ""); share.hidden = sv.hidden = ph && !storyPhoto;
+    prev.className = "s-prev noswipe ld" + (m === "mask" ? " chk" : m === "maskd" ? " chk l" : "") + (ph && storyPhoto ? " ph" : "");
+    hint.textContent = ph ? (storyPhoto ? "Fotku posuneš prstem. Zůstává jen v tvém telefonu." : "Fotka zůstane jen v tvém telefonu.") : /^mask/.test(m) ? "Průhledné PNG. V Instagramu ho přidej přes svou fotku jako nálepku." : "";
+    storyMake(s, m, o, function(cv){ if (my !== run) return; try { out(cv, my); } catch (e) { note.textContent = "Obrázek se nepodařilo vytvořit: " + (e && e.message ? e.message : e); } });
+  }
+  function out(cv, my){
+    img.src = cv.toDataURL(storyMode === "photo" ? "image/jpeg" : "image/png", .92); prev.classList.remove("ld"); small(storyMode, cv); var ph = storyMode === "photo", fname = "trenink-" + s.date + (storyMode === "card" ? "" : "-" + { light: "svetly", dark: "tmavy", half: "pul-na-pul", photo: "fotka", poster: "plakat", mask: "maska", maskd: "maska-tmava" }[storyMode]) + (ph ? ".jpg" : ".png"), ty = ph ? "image/jpeg" : "image/png"; sv.textContent = ph ? "Uložit JPG" : "Uložit PNG";
     cv.toBlob(function(blob){
-      if (!blob){ if (!img.src) note.textContent = "Obrázek se nepodařilo vytvořit (prohlížeč vrátil prázdný výsledek)."; return; }
-      storyBlob = blob; if (storyUrl){ try { URL.revokeObjectURL(storyUrl); } catch (e) {} } storyUrl = URL.createObjectURL(blob);
-      share.disabled = false; save.disabled = false;
-      save.onclick = function(){ var a = document.createElement("a"); a.href = storyUrl; a.download = fname; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 500); };
+      if (my !== run) return; if (!blob){ note.textContent = "Obrázek se nepodařilo vytvořit (prohlížeč vrátil prázdný výsledek)."; return; }
+      storyBlob = blob; if (storyUrl){ try { URL.revokeObjectURL(storyUrl); } catch (e) {} } storyUrl = URL.createObjectURL(blob); share.disabled = sv.disabled = false;
+      sv.onclick = function(){ var a = document.createElement("a"); a.href = storyUrl; a.download = fname; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 500); };
       share.onclick = function(){
-        try {
-          var f = new File([blob], fname, { type: "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [f] })){ navigator.share({ files: [f] }).catch(function(){}); return; }
-        } catch (e) {}
-        save.onclick(); toast("Sdílení tu není k dispozici, obrázek se uložil");
+        try { var f = new File([blob], fname, { type: ty }); if (navigator.canShare && navigator.canShare({ files: [f] })){ navigator.share({ files: [f] }).catch(function(){}); return; } } catch (e) {}
+        sv.onclick(); toast("Sdílení tu není k dispozici, obrázek se uložil");
       };
-    }, "image/png");
-  } catch (e) { note.textContent = "Obrázek se nepodařilo vytvořit: " + (e && e.message ? e.message : e); } });
+    }, ty, .93);
+  }
+  /* posun fotky prstem */
+  var g0 = null, raf = 0;
+  prev.addEventListener("pointerdown", function(e){ if (storyMode !== "photo" || !storyPhoto) return; g0 = [e.clientX, e.clientY, storyPhoto.x, storyPhoto.y]; try { prev.setPointerCapture(e.pointerId); } catch (er) {} });
+  prev.addEventListener("pointermove", function(e){ if (!g0) return; var k = 1080 / (prev.clientWidth || 300); storyPhoto.x = g0[2] + (e.clientX - g0[0]) * k; storyPhoto.y = g0[3] + (e.clientY - g0[1]) * k; if (!raf) raf = requestAnimationFrame(function(){ raf = 0; storyLogo(function(l){ img.src = drawStory(s, "photo", l, o).toDataURL("image/jpeg", .7); }); }); });
+  ["pointerup", "pointercancel"].forEach(function(v){ prev.addEventListener(v, function(){ if (!g0) return; g0 = null; show(); }); });
+  mark(); show(); setTimeout(function(){ var b = T[storyMode].b; list.scrollLeft = b.offsetLeft - list.clientWidth / 2 + 36; }, 0);
+  var rest = STORY.map(function(q){ return q[0]; }).filter(function(m){ return m !== storyMode; }).sort(function(a, b){ return (a === "poster") - (b === "poster"); });
+  (function go(){ var m = rest.shift(); if (!m) return; setTimeout(function(){ if (!root.isConnected) return; thumb(m, go); }, 60); })();
   return root;
 }
 
@@ -10986,7 +11121,7 @@ function exportData(msgEl){
     msgEl.textContent = "Tabulka teď není dostupná, stáhl jsem jen to, co je v telefonu (" + rows.length + " řádků).";
   }
 }
-var BK_KEYS = ["theme", "gender", "bodyKg", "heightCm", "kgStep", "restLen", "weekGoal", "awake", "snd", "vib", "planOn", "planAuto", "planHint", "plan", "plans", "placeOn", "places", "hidePlaces", "recR", "tips", "noNutri", "top", "mach", "machPre", "machBase", "machR"];
+var BK_KEYS = ["theme", "gender", "bodyKg", "heightCm", "kgStep", "restLen", "weekGoal", "awake", "snd", "vib", "planOn", "planAuto", "planHint", "plan", "plans", "placeOn", "places", "hidePlaces", "recR", "tips", "noNutri", "story", "top", "mach", "machPre", "machBase", "machR"];
 function backupSettings(msgEl){
   var keep = {}; BK_KEYS.forEach(function(k){ if (S[k] !== undefined) keep[k] = S[k]; });
   var txt = JSON.stringify({ app: "Série", ver: APP_VER, saved: S.date, S: keep });

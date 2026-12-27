@@ -1,12 +1,10 @@
 {
- "ver": "3.6.2",
+ "ver": "3.7.0",
  "changes": [
-  "Obrázek na sdílení má logo a název appky",
-  "Konec pauzy vibruje výrazně, zápis série jemně",
-  "Volba Nevypínat displej je hned na první obrazovce Nastavení",
-  "Nové plovoucí okénko s odpočtem pauzy zůstane i nad jinou aplikací. Zapneš ho v Nastavení, Průběh tréninku",
-  "Displej během tréninku drží rozsvícený i druhá cesta, protože v některých telefonech první nestačila",
-  "Ramena strojů v ukázkách jsou pevná a jen se otáčejí kolem osy, nikde se už neohýbají",
-  "Do 75 kg pracovní váhy stačí dvě rozcvičky, tři jsou až nad ní"
+  "Obrázek na sdílení má výběr stylů: Klasik, Světlý, Tmavý, Půl na půl, Moje fotka, Plakát a dvě průhledné masky",
+  "Do obrázku si můžeš dát vlastní fotku a posunout ji prstem. Zůstává jen v telefonu",
+  "Na obrázku je i cvik, který se ti dnes povedl nejvíc, a kolikátý trénink v měsíci to je",
+  "Ikona Série je ostrá na obrázku i v hlavičce",
+  "Postavy se svaly mají v celé appce ostřejší kresbu, hlavně v tmavém vzhledu"
  ]
 }
