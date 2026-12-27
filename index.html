@@ -1734,7 +1734,7 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .xs-b em{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:5px;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);line-height:1}.still .xs-b i{animation:none}@keyframes xsUp{from{transform:scaleY(.1)}to{transform:none}}
 .xs-hero>p{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute);text-wrap:pretty}.xs-hero>p b,.xs-cap b{color:var(--ink);font-weight:650}
 .xs-rr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.xs-rr small{display:block;margin:0 0 5px 4px;font-size:13px;color:var(--mute)}
-.xs-st{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 4px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}.xs-hero .xs-st{background:var(--card)}.xs-st>button{flex:none;width:40px;height:40px;border-radius:12px;font-size:23px;line-height:1;color:var(--xt)}.xs-st>button:active{background:color-mix(in srgb,var(--xa) 18%,transparent)}.xs-st>b{min-width:0;font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.xs-st b small{display:inline;margin:0;font-size:13px;font-weight:500;color:var(--mute)}
+.xs-st{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 4px;border-radius:15px;background:var(--bg);border:1px solid var(--line)}.xs-hero .xs-st{background:var(--card)}.xs-st>button{flex:none;width:40px;height:40px;border-radius:12px;font-size:23px;line-height:1;color:var(--xt)}.xs-st>button:active{background:color-mix(in srgb,var(--xa) 18%,transparent)}.xs-st>b{min-width:0;font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.xs-nu{min-width:0;display:flex;align-items:baseline;justify-content:center;gap:4px;height:40px;line-height:40px;cursor:text}.xs-nu input{min-width:0;max-width:100%;height:32px;padding:0;border:0;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 32%,transparent);border-radius:0;background:none;color:var(--ink);font:inherit;font-size:20px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}.xs-nu input:focus,.xs-nu input:focus-visible{outline:none!important;box-shadow:none!important;border:0;border-bottom:2px solid var(--xt)}.xs-rr>div{min-width:0}.xs-in .xs-rr+.xs-e{margin:10px 2px 2px}@media (max-width:359px){.xs-in .xs-rr{display:grid;grid-template-columns:1fr}}.xs-nu small{margin:0!important;font-size:13px;font-weight:500;color:var(--mute)}.xs-st b small{display:inline;margin:0;font-size:13px;font-weight:500;color:var(--mute)}
 .xs-ch{display:flex;gap:8px;margin:12px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}.xs-ch::-webkit-scrollbar{display:none}.xs-ch.wrap{flex-wrap:wrap;margin:0;padding:0}.xs-ch button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:560;color:var(--ink);white-space:nowrap}.xs-ch button.on{background:var(--xa);border-color:transparent;color:#fff}
 .xs-ch .g{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 11px}.xs-ch .g i{width:10px;height:10px;border-radius:50%;background:hsl(var(--gh) 60% 52%)}.xs-ch .g.on{background:hsl(var(--gh) 60% 40%)}.xs-ch .g.on i{background:#fff}
 .xs-row{display:flex;align-items:center;gap:12px}.xs-row>div:first-child{flex:1;min-width:0}.xs-row>div:first-child>b{display:block;font-size:16px;font-weight:650}.xs-row .xs-st{flex:0 0 164px}.xs-rr+.xs-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.xs-c.slim{padding:12px 14px 12px 16px}
@@ -2543,7 +2543,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.5.0", APP_CHANGES = ["Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje", "Pohled Chyba předvede nejčastější chybu a červeně ukáže, kde vzniká", "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty", "Během ukázky vidíš, kam jde pohyb, jak rychle a kdy dýchat", "Hlavní i pomocné svaly jsou výraznější, pomocné už nešednou", "Opravené modely: ruce drží madla, záda se opírají o opěrky a pohyby jsou plynulejší", "Verze se nově číslují třemi čísly podle toho, jak velká je změna. Z 6.4 je teď 3.5.0"];
+var APP_VER = "3.5.1", APP_CHANGES = ["Závaží: nejmenší kotouč i prázdnou osu napíšeš rovnou číslem, třeba 1,25 kg", "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje", "Pohled Chyba předvede nejčastější chybu a červeně ukáže, kde vzniká", "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty", "Hlavní i pomocné svaly jsou výraznější, pomocné už nešednou", "Opravené modely: ruce drží madla, záda se opírají o opěrky a pohyby jsou plynulejší", "Verze se nově číslují třemi čísly podle toho, jak velká je změna. Z 6.4 je teď 3.5.0"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -4811,8 +4811,10 @@ function gridProg(v, w, g, u){
   if (!v) return Math.round((w + (w >= 20 ? Math.max(u, stepKg(g)) : u)) * 100) / 100;
   var x = gFl(v, Math.min(w + stepKg(g), w * 1.1)); return x > w ? x : gUp(v, w);
 }
+/* kotouče se přidávají po dvou (na každou stranu jeden), jen u osy zapřené jedním koncem po jednom */
+function plM(name){ return /t-?bar vesl|landmine/.test(normKey(name)) ? 1 : 2; }
 function gridTxt(name){
-  var g = gridOf(name); if (g.u > 0) return ({ s: "stoh", p: "kotouče", d: "jednoručky" }[g.t] || "") + (g.t ? " " : "") + "po " + fmtKg(g.u) + " kg";
+  var g = gridOf(name); if (g.t === "p" && g.u > 0) return "kotouče od " + fmtKg(g.u / plM(name)) + " kg"; if (g.u > 0) return ({ s: "stoh", p: "kotouče", d: "jednoručky" }[g.t] || "") + (g.t ? " " : "") + "po " + fmtKg(g.u) + " kg";
   return "jednoručky";
 }
 /* ---------- trenér: rozcvička a cíl každé série ----------
@@ -9391,16 +9393,21 @@ function xsMach(){
 }
 /* kotouče na jednu stranu od největšího */
 var XS_PL = [25, 20, 15, 10, 5, 2.5, 1.25, 0.5, 0.25], XS_PC = { 25: ["#c0392b", 76, 15], 20: ["#2563b8", 76, 14], 15: ["#d9a514", 72, 13], 10: ["#2f8f4e", 62, 12], 5: ["#8b8f96", 46, 10], 2.5: ["#c0392b", 36, 8], 1.25: ["#6b7078", 28, 7], .5: ["#6b7078", 22, 6], .25: ["#6b7078", 18, 5] };
-function xsPlates(w, base){ var s = Math.round((w - base) / 2 * 1000) / 1000, o = []; if (s < 0) return null; XS_PL.forEach(function(p){ while (s >= p - 1e-6 && o.length < 14){ o.push(p); s = Math.round((s - p) * 1000) / 1000; } }); return { l: o, rest: s }; }
+function xsPlates(w, base, m, min){
+  var l = XS_PL.filter(function(p){ return !min || p >= min - 1e-6; }), i, r = null; if (min && l.indexOf(min) < 0){ l.push(min); l.sort(function(a, b){ return b - a; }); }
+  if (w - base < -1e-6) return null;
+  for (i = 0; i < l.length; i++){ var s = Math.round((w - base) / m * 1000) / 1000, o = []; l.slice(i).forEach(function(p){ while (s >= p - 1e-6 && o.length < 14){ o.push(p); s = Math.round((s - p) * 1000) / 1000; } }); if (!r || s < r.rest) r = { l: o, rest: s }; if (!s) break; }
+  return r;
+}
 function xsScene(){
   var n = XS.n, g = gridOf(n), v = gridVals(n), c0 = coachCtx(n), w = c0.has && c0.prevW > 0 ? toRaw(n, c0.prevW) : num((S.inputs[n] || {}).kg), rc = gRecs(n), t = g.t || "s", s = "", cap = null;
   if (!(w > 0)) w = rc.length ? rc[rc.length - 1] : v[Math.min(3, v.length - 1)];
   function txt(x, y, q, on){ return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="13" font-weight="' + (on ? 750 : 550) + '" fill="' + (on ? "var(--xt)" : "var(--mute)") + '">' + q + "</text>"; }
   if (t === "p"){
-    var base = g.auto && kindOf(n) === "m" ? 0 : g.o, p = xsPlates(w, base), x = 92; if (p && p.rest > 0){ w = gFl(v, w) || w; p = xsPlates(w, base); }
+    var base = g.auto && kindOf(n) === "m" ? 0 : g.o, pm = plM(n), mi = g.auto ? 0 : g.u / pm, p = xsPlates(w, base, pm, mi), x = 92; if (p && p.rest > 0){ w = gFl(v, w) || w; p = xsPlates(w, base, pm, mi); }
     s = '<rect x="0" y="45" width="78" height="6" rx="2" fill="#9aa0a8"/><rect x="78" y="36" width="9" height="24" rx="3" fill="#7c828b"/><rect x="87" y="41" width="225" height="14" rx="4" fill="#b9bec5"/>';
-    if (p) p.l.forEach(function(q){ var c = XS_PC[q]; s += '<rect x="' + x + '" y="' + (48 - c[1] / 2) + '" width="' + c[2] + '" height="' + c[1] + '" rx="3.5" fill="' + c[0] + '"/><rect x="' + (x + 2) + '" y="' + (48 - c[1] / 2 + 3) + '" width="1.8" height="' + (c[1] - 6) + '" rx=".9" fill="#fff" opacity=".28"/>'; x += c[2] + 2; });
-    cap = !p ? null : p.l.length ? h("p", { class: "xs-cap" }, h("b", null, fmtKg(w) + " kg"), ": na každou stranu ", h("b", null, p.l.map(fmtKg).join(" + ")), base ? ", osa " + fmtKg(base) + " kg." : ".") : h("p", { class: "xs-cap" }, h("b", null, fmtKg(w) + " kg"), " je prázdná osa.");
+    if (p) p.l.forEach(function(q){ var c = XS_PC[q] || ["#6b7078", Math.round(22 + Math.min(1, q / 25) * 52), q < 5 ? 7 : 12]; s += '<rect x="' + x + '" y="' + (48 - c[1] / 2) + '" width="' + c[2] + '" height="' + c[1] + '" rx="3.5" fill="' + c[0] + '"/><rect x="' + (x + 2) + '" y="' + (48 - c[1] / 2 + 3) + '" width="1.8" height="' + (c[1] - 6) + '" rx=".9" fill="#fff" opacity=".28"/>'; x += c[2] + 2; });
+    cap = !p ? null : p.l.length ? h("p", { class: "xs-cap" }, h("b", null, fmtKg(w) + " kg"), pm > 1 ? ": na každou stranu " : ": na osu ", h("b", null, p.l.map(fmtKg).join(" + ")), base ? ", osa " + fmtKg(base) + " kg." : ".") : h("p", { class: "xs-cap" }, h("b", null, fmtKg(w) + " kg"), " je prázdná osa.");
   } else {
     var ix = v.indexOf(gNr(v, w)), a = Math.max(0, Math.min(v.length - 5, ix - 2)), l = v.slice(a, a + 5), W = 320 / l.length;
     l.forEach(function(q, k){
@@ -9411,6 +9418,13 @@ function xsScene(){
   }
   var e = h("div", { class: "xs-sc", "aria-hidden": "true" }); e.innerHTML = '<svg viewBox="0 0 320 96" width="100%">' + s + "</svg>"; return [e, cap];
 }
+/* číslo, které jde přepsat klepnutím; tečka i čárka platí stejně */
+function xsNum(lab, v, lo, hi, set){
+  function w(){ i.style.width = Math.max(1.4, i.value.length + .3) + "ch"; }
+  var i = h("input", { type: "text", inputmode: "decimal", value: fmtKg(v), maxlength: "6", "aria-label": lab + " v kg", autocomplete: "off", enterkeyhint: "done", onfocus: function(){ try { i.select(); } catch (e) {} }, oninput: w, onkeydown: function(e){ if (e.key === "Enter"){ e.preventDefault(); i.blur(); } } }); w();
+  i.addEventListener("change", function(){ var x = num(i.value); x = x == null ? null : Math.round(x * 100) / 100; if (x == null || x < lo || x > hi || x === v){ i.value = fmtKg(v); w(); return; } set(x); });
+  return h("label", { class: "xs-nu" }, i, h("small", null, "kg"));
+}
 function xsLoad(){
   var n = XS.n, m = S.grid && S.grid[n], g = gridOf(n), box = h("div", { class: "xs-in" }), sc = xsScene();
   function put(o){ S.grid = S.grid || {}; if (o) S.grid[n] = o; else delete S.grid[n]; S.exDirty = true; xsGoal(); }
@@ -9419,9 +9433,11 @@ function xsLoad(){
   box.appendChild(hk("div", { class: "xs-ch", role: "group", "aria-label": "Druh závaží" }, [["a", "Auto"], ["s", "Stoh"], ["p", "Kotouče"], ["d", "Jednoručky"]].map(function(q){ var on = q[0] === (m ? m.t : "a"); return h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){
     if (on) return; put(q[0] === "a" ? null : q[0] === "s" ? { t: "s", u: gFits(r, 5) ? 5 : 2.5, o: 5 } : q[0] === "p" ? { t: "p", u: 2.5, o: b === "b" ? 20 : b === "e" ? 10 : 0 } : { t: "d", u: hf ? 2.5 : 2, o: hf ? 2.5 : 2 }); } }, q[1]); })));
   if (m){
-    var f = function(lab, key, l){ var i = 0; l.forEach(function(x, k){ if (Math.abs(x - m[key]) < Math.abs(l[i] - m[key])) i = k; }); function st(x){ var o = { t: m.t, u: m.u, o: m.o }; o[key] = x; put(o); }
-      return h("div", null, h("small", null, lab), xsStep(lab, h("b", null, fmtKg(m[key]), h("small", null, " kg")), function(){ st(l[Math.max(0, m[key] <= l[i] ? i - 1 : i)]); }, function(){ st(l[Math.min(l.length - 1, m[key] >= l[i] ? i + 1 : i)]); })); };
-    box.appendChild(h("div", { class: "xs-rr" }, f(m.t === "p" ? "Nejmenší přidání" : m.t === "s" ? "Krok stohu" : "Krok činek", "u", m.t === "p" ? [.5, 1, 2.5, 5, 10] : [.5, 1, 1.25, 2, 2.5, 3, 4, 5, 7.5, 10, 15, 20]), f(m.t === "p" ? "Prázdná osa, stroj" : "Nejlehčí", "o", m.t === "p" ? [0, 5, 7, 7.5, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50] : [0, 1, 2, 2.5, 3, 4, 5, 6, 7, 7.5, 8, 10, 12.5, 15, 20])));
+    var pm = m.t === "p" ? plM(n) : 1, f = function(lab, key, l, k, lo, hi){ var c = Math.round(m[key] / k * 1000) / 1000, i = 0; l.forEach(function(x, j){ if (Math.abs(x - c) < Math.abs(l[i] - c)) i = j; }); function st(x){ var o = { t: m.t, u: m.u, o: m.o }; o[key] = Math.round(x * k * 100) / 100; put(o); }
+      return h("div", null, h("small", null, lab), xsStep(lab, xsNum(lab, c, lo, hi, st), function(){ st(l[Math.max(0, c <= l[i] ? i - 1 : i)]); }, function(){ st(l[Math.min(l.length - 1, c >= l[i] ? i + 1 : i)]); })); };
+    box.appendChild(h("div", { class: "xs-rr" }, m.t === "p" ? f("Nejmenší kotouč", "u", [.25, .5, 1, 1.25, 2, 2.5, 5, 10], pm, .1, 50) : f(m.t === "s" ? "Krok stohu" : "Krok činek", "u", [.5, 1, 1.25, 2, 2.5, 3, 4, 5, 7.5, 10, 15, 20], 1, .1, 50),
+      m.t === "p" ? f("Prázdná osa, stroj", "o", [0, 5, 7, 7.5, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50], 1, 0, 200) : f("Nejlehčí", "o", [0, 1, 2, 2.5, 3, 4, 5, 6, 7, 7.5, 8, 10, 12.5, 15, 20], 1, 0, 200)));
+    if (m.t === "p") box.appendChild(h("p", { class: "xs-e" }, pm > 1 ? "Přidáváš po dvou, na každou stranu jeden. Váha tak roste nejmíň o " + fmtKg(m.u) + " kg." : "Přidáváš po jednom. Váha tak roste nejmíň o " + fmtKg(m.u) + " kg."));
   }
   return box;
 }
