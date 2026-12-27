@@ -1,6 +1,12 @@
 {
- "ver": "6.3",
+ "ver": "6.4",
  "changes": [
-  "Otáčení 3D ukázky prstem už nepřehodí na další kartu ani nezavře okno"
+  "Ukázky cviků mají nově čtyři pohledy: ukázka, častá chyba, úchop zblízka a nastavení stroje",
+  "Pohled Chyba předvede nejčastější chybu a červeně ukáže, kde vzniká",
+  "Pohled Nastavení očísluje, co si na stroji upravit. Vedle uvidíš svoje uložené hodnoty",
+  "Během ukázky vidíš, kam jde pohyb, jak rychle a kdy dýchat",
+  "Hlavní i pomocné svaly jsou výraznější, pomocné už nešednou",
+  "Opravené modely: ruce drží madla, záda se opírají o opěrky a tělo neprochází podložkou",
+  "Pohyby jsou plynulejší, hlavně muscle-up, burpees a horolezec"
  ]
 }
