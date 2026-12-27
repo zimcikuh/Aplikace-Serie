@@ -1,10 +1,11 @@
 {
- "ver": "3.7.1",
+ "ver": "3.7.2",
  "changes": [
-  "Postavy se svaly v appce vypadají zase jako dřív",
-  "Obrázek na sdílení má výběr stylů: Klasik, Světlý, Tmavý, Půl na půl, Moje fotka a dvě průhledné masky",
+  "Postava v Regeneraci svalů má svalová vlákna a je větší",
+  "Obrázek na sdílení má nové styly: Maska zlatá a Půl na půl i s celým shrnutím",
+  "Na obrázku je krátká poznámka, co je Série za aplikaci",
   "Do obrázku si můžeš dát vlastní fotku a posunout ji prstem. Zůstává jen v telefonu",
   "Na obrázku je i cvik, který se ti dnes povedl nejvíc, a kolikátý trénink v měsíci to je",
-  "Ikona Série je ostrá na obrázku i v hlavičce"
+  "Postavy se svaly u cviků vypadají zase jako dřív"
  ]
 }
