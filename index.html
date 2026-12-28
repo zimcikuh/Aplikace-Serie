@@ -1028,6 +1028,7 @@ body.hasrest .dwrap{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .rqb{display:flex;flex:none;gap:7px}.rqb button{min-width:42px;height:42px;padding:0;border:0;border-radius:999px;background:#fff;color:#1c1917;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:transform .16s ease,opacity .2s ease,background .12s}
 .rqb [data-v="0"]{padding:0 12px;font-size:14px}.rqb button:active{transform:scale(.93)}
 .rqb .on{color:#fff}.rqb .on[data-v="0"]{background:#dc2626}.rqb .on[data-v="1"]{background:#ea580c}.rqb .on[data-v="2"]{background:#ca8a04}.rqb .on[data-v="3"]{background:#16a34a}
+.rqin .rqb button:not(.on){background:rgba(255,255,255,.2);color:#fff;font-weight:700}.rqin .rqb button:not(.on):active{background:rgba(255,255,255,.34)}
 .rqb.pk button{opacity:.35}.rqb.pk .on{opacity:1;transform:scale(1.08);box-shadow:0 0 0 2px #fff}
 .rqin.new .rqb button{animation:rqpop .3s cubic-bezier(.2,1.3,.5,1) backwards}.rqin.new button:nth-child(2){animation-delay:.04s}.rqin.new button:nth-child(3){animation-delay:.08s}.rqin.new button:nth-child(4){animation-delay:.12s}@keyframes rqpop{from{opacity:0;transform:scale(.5)}}
 @media (max-width:374px){.rqin{padding:0 7px 0 13px;gap:4px}.rqb{gap:5px}.rqb button{min-width:40px;height:40px}.rqb [data-v="0"]{padding:0 9px;font-size:13px}.rq-t span{font-size:12.5px}}@media (max-width:340px){.rqb{gap:4px}.rqb button{min-width:35px;height:38px;font-size:15px}.rqb [data-v="0"]{padding:0 7px;font-size:12px}.rq-t span{font-size:12px}}
@@ -2612,7 +2613,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.10.2", APP_CHANGES = ["Konec pauzy vibruje důrazněji: opakuje se, dokud se telefonu nedotkneš", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr", "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím"];
+var APP_VER = "3.10.3", APP_CHANGES = ["Konec pauzy vibruje důrazněji: opakuje se, dokud se telefonu nedotkneš", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr", "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
