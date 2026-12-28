@@ -2610,7 +2610,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.10.5", APP_CHANGES = ["Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr", "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím"];
+var APP_VER = "3.10.6", APP_CHANGES = ["Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -5050,6 +5050,10 @@ function coachCtx(name){
   c.lastN = cMed(ses.map(function(x){ return cCnt(x.sets, bottom); }));
   c.prevW = cWork(last.sets, bottom);
   var work = last.sets.filter(function(x){ return x.kg === c.prevW; }); c.at = work.map(function(x){ return x.reps; });
+  if (v && c.prevW > 0 && S.grid && S.grid[name] && S.grid[name].u > 0 && !v.some(function(x){ return Math.abs(x - c.prevW) < 0.3; })){
+    var gw = gNr(v, c.prevW), bf = all[all.length - 2];
+    if (cNear(c.prevW, gw) && !(bf && cWork(bf.sets, bottom) === c.prevW)){ work = work.map(function(x){ var q = cConv(x, gw, x.rir != null ? Math.min(3, x.rir) : 1); q.rir = x.rir; return q; }); c.at = work.map(function(x){ return x.reps; }); c.prevW = gw; }
+  }
   c.repsOnly = !ses.some(function(sx){ return sx.sets.some(function(x){ return x.kg > 0; }); });
   c.next = gridProg(v, Math.max(0, c.prevW), g, u); if (c.prevW > 0) c.need = repNeed(name, c.prevW, c.next);
   c.allTop = work.length >= Math.min(2, cCnt(last.sets, bottom)) && work.every(function(x){ return x.reps >= c.need; });
@@ -5057,6 +5061,7 @@ function coachCtx(name){
   /* ve všech sériích zbývalo hodně opakování: váha je lehká, není proč čekat na horní hranici */
   c.easy = c.prevW > 0 && work.length >= Math.min(2, cCnt(last.sets, bottom)) && work.every(function(x){ return cEasy(cR3(x, rx), c.next, bottom); });
   /* zbývala aspoň tři: příště o jedno víc v každé sérii, ne jen v jedné */
+  c.fail = work.some(function(x){ return x.rir == null || x.rir === 0; });
   c.fast = work.every(function(x){ return x.rir != null && x.rir >= 3; });
   c.gap = dayDiff(last.date, S.date);
   var st = cStall(all, bottom); c.stall = st.n; c.stallN = st.sets;
@@ -5071,13 +5076,27 @@ function coachCtx(name){
   c.pause = c.gap >= CGAP;
   return c;
 }
+/* blízká váha (do 10 %) je náhrada za tu z plánu, ne jiný plán; opakování se přepočítají tak, aby byla stejně těžká */
+function cNear(a, b){ return a > 0 && b > 0 && Math.abs(a / b - 1) <= 0.1 + 1e-6; }
+function cConv(x, kg, t, mx){ return { kg: kg, reps: Math.max(1, Math.min(mx || 99, Math.floor(x.kg / kg * (30 + x.reps + t) - 30 - t + 0.2))), rir: t }; }
+/* co jsi dnes zvedl, to v posilovně je; váha hned vedle, kterou jsi místo toho nevzal, nejspíš ne */
+function cSeen(v, wd){
+  if (!v || !wd.length) return v;
+  var u = []; wd.forEach(function(r){ if (r.kg > 0 && u.indexOf(r.kg) < 0) u.push(r.kg); });
+  u.forEach(function(k){
+    if (v.some(function(x){ return Math.abs(x - k) < 0.05; })) return;
+    v = v.filter(function(x){ return Math.abs(x - k) >= 1 || u.indexOf(x) >= 0; }); v.push(k);
+  });
+  return v.slice().sort(function(a, b){ return a - b; });
+}
 function cPick(e, Wc, t, lo, hi, c){
   var u = c.u, v = c.v, W = v ? gNr(v, Wc) : Wc, rOf = function(w){ return 30 * (e / w - 1) - t; }, r = rOf(W), n = 0, x;
   function up(w){ return v ? gUp(v, w) : w + u; }
   function dn(w){ return v ? gDn(v, w) : w - u >= u ? w - u : w; }
   while (r > hi + 0.4 && n < 4){ x = up(W); if (!(x > W)) break; W = x; r = rOf(W); n++; }
-  n = 0;
-  while (r < lo - 1.4 && n < 14){ x = dn(W); if (!(x < W)) break; W = x; r = rOf(W); n++; }
+  var mv = n; n = 0;
+  /* chybí jen pár opakování a lehčí váha by je vyhnala nad rozmezí: lepší je zůstat */
+  while (r < lo - 1.4 && n < 14){ x = dn(W); if (!(x < W) || (!mv && r >= lo - 4 && rOf(x) > hi + 0.4)) break; W = x; r = rOf(W); n++; }
   /* hrubý posun: těžší už nejde, tak se na lehčí váze přidávají opakování, nejvýš do dvaceti; pak se zkusí těžší i za cenu míň opakování */
   if (r > Math.max(hi, 20)){ x = up(W); if (x > W && rOf(x) >= 3){ W = x; r = rOf(W); } }
   W = Math.round(W * 100) / 100;
@@ -5120,7 +5139,7 @@ function cBase(c, N, P, mk, tM, tL){
     return { l: out, k: "up" };
   }
   /* váha byla na rozmezí moc těžká: radši o kousek níž a čistě */
-  if (!c.repsOnly && c.eRef > 0 && W > 0 && cMed(b) < c.bottom - 2){
+  if (!c.repsOnly && c.fail && c.eRef > 0 && W > 0 && cMed(b) < c.bottom - 2){
     x = cPick(c.eL || c.eRef, W, tM, c.bottom, c.top, c);
     if (x.kg < W){ for (i = 0; i < N; i++) out.push({ kg: x.kg, reps: Math.max(c.bottom, Math.min(c.top, x.reps)), rir: T(i) }); return { l: out, k: "down" }; }
   }
@@ -5158,9 +5177,10 @@ function coachState(name){
   var B = c.has ? cBase(c, N, P, mk, tM, tL) : { l: [], k: "new" }, base = B.l;
   var plan = [], i, e = c.eRef != null ? c.eRef * P.e0 : null, Wc = c.backW > 0 ? c.backW : c.prevW > 0 ? c.prevW : 0;
   /* zbývající série se dopočítají tak, jako by ty před nimi vyšly podle plánu; cap a flo drží úpravu až do konce cviku */
-  var sd = wd.slice(), cap = 0, flo = 0, react = function(pa, pp){
+  c.v = cSeen(c.v, wd);
+  var sub = 0, mxr = Math.max(c.need, c.top), lowB = base.reduce(function(m, x){ return Math.min(m, x.reps); }, 99), sd = wd.slice(), cap = 0, flo = 0, react = function(pa, pp){
     var q = pa.reps + (pa.rir === 0 && pp.rir > 0 ? -1 : pa.rir >= 3 && pp.rir < 3 ? 1 : 0);
-    if (q < pp.reps){ if (q === pp.reps - 1 && pa.rir != null && pa.rir >= pp.rir) return; cap = Math.max(q, Math.min(c.bottom, pa.reps)); flo = 0; }
+    if (q < pp.reps){ if (q === pp.reps - 1 && pa.rir != null && pa.rir >= pp.rir) return; cap = Math.max(q, Math.min(c.bottom, pa.reps, lowB)); flo = 0; }
     else if (q > pp.reps){ flo = q - pp.reps >= 2 || pa.rir >= 3 ? q : pp.reps; cap = 0; }
   }, fit = function(x){ if (cap) x.reps = Math.min(x.reps, cap); else if (flo) x.reps = Math.min(c.need, Math.max(x.reps, flo)); };
   for (i = 0; i <= Math.max(wd.length, N - 1); i++){
@@ -5172,10 +5192,18 @@ function coachState(name){
       } else {
         var soft = base[i - 1] && base[i - 1].soft && pp && pa.kg === pp.kg, ok = pp && pa.reps >= pp.reps - 1 && (pa.rir == null || pa.rir >= 1);
         if (soft && ok) { /* po pauze to šlo lehce: hned zpátky na svou váhu */ }
-        else if (!tgt || !pp || pa.kg !== pp.kg || pa.kg !== tgt.kg || pa.reps < c.bottom - 1){
+        else {
+          /* jiná, ale blízká váha: zbytek plánu se přepočítá na ni a pokračuje se s ní */
+          if (pp && pa.kg !== pp.kg){ cap = flo = 0; sub = bs && pa.kg !== bs.kg && cNear(pa.kg, bs.kg) ? pa.kg : 0; if (cNear(pa.kg, pp.kg)) pp = cConv(pp, pa.kg, pp.rir, mxr); }
+          /* dolů jen tehdy, když vyšlo míň než v plánu a bylo to do selhání; jinak zůstává váha, kterou máš v ruce */
+          var fell = pa.rir === 0 && (!pp || pa.reps < pp.reps);
+          if (sub && bs) tgt = cConv(bs, sub, t, mxr);
+        }
+        if (soft && ok){} else if (!tgt || !pp || pa.kg !== pp.kg || pa.kg !== tgt.kg || fell && pa.reps < Math.min(c.bottom - 1, pp.reps)){
           var lim = soft ? pa.kg : null; tgt = e > 0 && Wc > 0 ? cPick(e, lim || Wc, t, c.bottom, c.top, c) : { kg: pa.kg, reps: pa.reps, rir: t };
           if (lim && tgt.kg > lim) tgt = { kg: lim, reps: Math.max(c.bottom, pa.reps), rir: t };
-          tgt.reps = Math.min(tgt.reps, Math.max(c.need, c.top));
+          tgt.reps = Math.min(tgt.reps, mxr);
+          if (!fell && tgt.kg < pa.kg && e > 0) tgt = { kg: pa.kg, reps: Math.max(1, Math.min(mxr, Math.round(30 * (e / pa.kg - 1) - t))), rir: t };
         }
         else { react(pa, pp); fit(tgt); }
       }
@@ -5207,6 +5235,7 @@ function coachState(name){
     if (wd.length && plan[wd.length - 1]){
       var pt = plan[wd.length - 1], pz = wd[wd.length - 1];
       if (base[wd.length - 1] && base[wd.length - 1].soft && pz.kg === pt.kg) hint = cur.kg > pz.kg ? " · šlo to lehce, zpátky na svou váhu" : "";
+      else if (pz.kg > 0 && pz.kg !== pt.kg && cur.kg === pz.kg && wd.length < N) hint = " · počítám dál s " + kgTxt(name, cur.kg);
       else if (pz.reps <= pt.reps - 2 || cap && base[wd.length] && cur.reps < base[wd.length].reps) hint = " · upraveno podle dneška";
       else if (pz.reps >= pt.reps + 2 || flo && base[wd.length] && cur.reps > base[wd.length].reps) hint = " · jde ti to líp, upraveno";
     }
@@ -8918,6 +8947,7 @@ function endWorkout(){
     if (sm){ S.sums = (S.sums || []).filter(function(x){ return x.date === S.date && hhmm(x.startTs) !== key; }).concat([sm]); S.lastSum = sm; S.sumOpen = true; S.sumView = "info"; }
     else toast("Trénink ukončen. Nic zapsaného, takže se neukládá.");
   } catch (e) {}
+  S.log.forEach(function(r){ if (!r.sent && r.hw > Date.now()) r.hw = 0; });
   S.start = null; S.open = null; S.mark = {}; S.restEnd = null; S.place = ""; stopAlarm();
   try { if (planList().length && planNext(null) === null){ S.plan.items = []; S.plan.skip = {}; planSel = null; planPrev = null; } } catch (e) {}
   save(); render(); flush(); window.scrollTo(0, 0); sumTop = true;
