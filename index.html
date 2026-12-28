@@ -712,6 +712,18 @@ body.hasrest:not(.dopen):not(.sopen):not(.wopen) .nt-wrap{bottom:calc(138px + en
 .ng-r{display:flex;align-items:flex-start;gap:10px}.ng-r i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff;background:#b45309}.ng-r.ok i{background:#15803d}
 .ng-r b{display:block;font-size:15px;line-height:1.6}.ng-r small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
 .pipv{position:fixed;left:0;bottom:0;width:2px;height:1px;opacity:.01;pointer-events:none;z-index:-1}
+
+/* účet v hlavičce a profil */
+.acct{position:relative;font-weight:750;font-size:17px;color:var(--acc);background:var(--acc-soft);border-color:transparent}.acct[hidden]{display:none}
+.ac-f{display:grid;place-items:center;line-height:1}.ac-b{display:none;position:absolute;right:-3px;top:-3px;width:18px;height:18px;border-radius:50%;background:var(--bad);color:#fff;font:800 12px/18px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.acct.out{background:var(--card);color:var(--mute);border-color:var(--line)}.acct.out .ac-b{display:block}
+.slog{margin-left:auto;border:0;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:14px;padding:8px 16px;min-height:36px;cursor:pointer}.slog[hidden]{display:none}.slog:disabled{opacity:.7}
+.pf{display:flex;align-items:center;gap:14px;margin:10px 0 6px}.pf-t{min-width:0;flex:1}.pf-t b{display:block;font-size:17px;font-weight:700;overflow-wrap:anywhere;line-height:1.25}
+.pf-a{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:24px;color:var(--acc);background:var(--acc-soft)}.pf-a svg{width:30px;height:30px}.pf-a.out{color:var(--mute);background:var(--line)}
+.pf-s{display:block;margin-top:3px;font-size:14px;color:var(--ok)}.pf-s.bad{color:var(--bad)}.pf-p{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--ink)}
+.pf-m{margin:8px 0 0;font-size:14px;color:var(--bad)}.pf-m:empty{display:none}
+.ovl-card .pf-go{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775;box-shadow:none}.pf-go svg{flex:none}
+@media (max-width:374px){.top-r{gap:7px}.topgear{width:38px;height:38px}.acct{font-size:15px}.ac-b{right:-5px;top:-6px;width:16px;height:16px;font-size:11px;line-height:16px}}
 .musb{font-size:13px;color:var(--mute);margin:0 0 10px;line-height:1.45}
 .musb b{color:var(--ink);font-weight:600}
 .rir{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
@@ -2610,7 +2622,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.10.6", APP_CHANGES = ["Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr"];
+var APP_VER = "3.11.0", APP_CHANGES = ["Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením", "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím", "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -3348,11 +3360,13 @@ function closeSetup(){ var o = document.getElementById("setup"); if (o) o.remove
 function openSetup(){
   closeSetup();
   if (!cfgOk()){ openWelcome(); return; }
-  var gm = CFG.mode === "google";
-  var conn = h("div", { class: "cn" },
-    h("div", { class: "cn-ic" }, ntIcon("link")),
-    h("div", null, h("b", null, net.state === "error" ? (gm && !gValid() ? "Přihlášení vypršelo" : "Tabulka neodpovídá") : (gm ? "Přihlášeno přes Google" : "Propojeno s tvou Google Tabulkou")),
-      h("small", null, gm ? G_TITLE : "…" + CFG.url.replace(/\/exec$/, "").slice(-10) + "/exec")));
+  var gm = CFG.mode === "google", out = acctOut(), n = acctPend(), face = h("span", { class: "pf-a" + (out ? " out" : "") }), lm = h("p", { class: "pf-m", role: "status" }, "");
+  acctFace(face); if (gm && gValid()) gMail();
+  var conn = h("div", { class: "pf" }, face,
+    h("div", { class: "pf-t" }, h("b", null, gm ? (GS.mail || "Účet Google") : "Vlastní Google Tabulka"),
+      h("span", { class: "pf-s" + (out || net.state === "error" ? " bad" : "") }, out ? "Přihlášení vypršelo" : net.state === "error" ? "Tabulka neodpovídá: " + net.msg : net.state === "connecting" ? "Připojuji…" : gm ? "Přihlášeno přes Google" : "Propojeno")));
+  var lb = h("button", { type: "button", class: "btn pf-go" }); lb.innerHTML = G_LOGO; lb.appendChild(h("span", null, "Přihlásit se přes Google"));
+  lb.addEventListener("click", function(){ gLogin(lb, lm); });
   var off = h("button", { type: "button", class: "btn ghost bad" }, gm ? "Odhlásit tento telefon" : "Odpojit tento telefon"), armed = false;
   off.addEventListener("click", function(){
     if (!armed){ armed = true; off.textContent = "Opravdu? Klepni znovu"; setTimeout(function(){ if (armed){ armed = false; off.textContent = gm ? "Odhlásit tento telefon" : "Odpojit tento telefon"; } }, 4000); return; }
@@ -3367,14 +3381,13 @@ function openSetup(){
     tmsg.textContent = TMR ? "Zapnuto. Klepni na „Vyzkoušet upozornění na pauzu“." : "Vypnuto.";
   });
   var kids = [
-    h("div", { class: "plsh-h" }, h("h2", null, "Propojení a upozornění"), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: closeSetup }, "✕")),
+    h("div", { class: "plsh-h" }, h("h2", null, "Profil"), h("button", { type: "button", class: "plsh-x", "aria-label": "Zavřít", onclick: closeSetup }, "✕")),
     conn,
+    out ? h("p", { class: "pf-p" }, acctWhy() + (n ? " " + n + " " + pl(n, "série čeká", "série čekají", "sérií čeká") + " v telefonu a po přihlášení se " + (n === 1 ? "uloží sama." : "uloží samy.") : "")) : null,
+    out ? lb : null, out ? lm : null,
     gm ? h("a", { class: "btn ghost", href: "https://docs.google.com/spreadsheets/d/" + GS.sheet + "/edit", target: "_blank", rel: "noopener", style: "display:block;text-align:center;text-decoration:none;margin-top:10px" }, "Otevřít moji Tabulku") : null,
-    gm && !gValid() ? h("button", { type: "button", class: "btn", onclick: function(){ closeSetup(); reloginShown = false; showRelogin(true); } }, "Přihlásit znovu") : null,
     gm ? null : h("button", { type: "button", class: "btn ghost", onclick: function(){ closeSetup(); openWelcome(); } }, "Vložit nový propojovací kód"),
-    off,
-    h("h2", { style: "margin-top:24px" }, "Upozornění na konec pauzy"),
-    h("p", { class: "setp" }, notiOn() ? "Zapnuto. Vypneš a vyzkoušíš ho v Nastavení → Průběh tréninku." : "Nejjednodušší je zapnout ho v Nastavení → Průběh tréninku.")].concat(isIOS() ? [h("h2", { style: "margin-top:24px" }, "Časovač telefonu"),
+    off].concat(isIOS() ? [h("h2", { style: "margin-top:24px" }, "Časovač telefonu"),
     h("p", { class: "setp" }, "iPhone: pauza spustí časovač přes zkratku „Pauza“ z aplikace Zkratky. Jednou si ji vytvoř: Zkratky → + → akce „Spustit časovač“ → doba = „Vstup zkratky“, jednotka sekundy → pojmenuj ji přesně Pauza."),
     tbtn, tmsg,
     h("button", { type: "button", class: "btn ghost", onclick: function(){ diagEl = tmsg; testAlarm(); } }, "Vyzkoušet upozornění na pauzu")] : []);
@@ -3388,7 +3401,9 @@ var G_SCOPE = "https://www.googleapis.com/auth/drive.file";
 var G_TITLE = "Série – deník";
 var GS = { tok: "", exp: 0, sheet: "", mail: "", meta: null, tc: null, pend: null, gsi: null };
 try { var g0 = JSON.parse(localStorage.getItem("serie_g") || "null"); if (g0){ GS.tok = g0.t || ""; GS.exp = g0.e || 0; GS.sheet = g0.s || ""; GS.mail = g0.m || ""; } } catch (e) {}
-function gSave(){ try { localStorage.setItem("serie_g", JSON.stringify({ t: GS.tok, e: GS.exp, s: GS.sheet, m: GS.mail })); } catch (e) {} }
+var gFail = ""; try { gFail = localStorage.getItem("serie_gfail") || ""; } catch (e) {}
+function gFailSet(c){ gFail = c || ""; try { if (gFail) localStorage.setItem("serie_gfail", gFail); else localStorage.removeItem("serie_gfail"); } catch (e) {} }
+function gSave(){ if (gFail && gValid()) gFailSet(""); try { localStorage.setItem("serie_g", JSON.stringify({ t: GS.tok, e: GS.exp, s: GS.sheet, m: GS.mail })); } catch (e) {} }
 function gValid(){ return !!GS.tok && Date.now() < GS.exp - 90000; }
 function gErr(msg, relogin){ var e = new Error(msg); if (relogin) e.relogin = true; return e; }
 function gsiLoad(){
@@ -3454,15 +3469,17 @@ function gKeep(back){
   gRenew().then(function(ok){
     if (ok){ if (net.state === "error"){ var n = document.getElementById("nt-relogin"); if (n) n.remove(); reloginShown = false; boot(); } return; }
     var a = document.activeElement, busy = document.querySelector(".ovl:not([hidden])") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
-    if (back && !busy && navigator.onLine !== false && GS.exp - Date.now() < 5 * 60000 && gSilentOk(true)) gRedirect({ silent: true });
+    var calm = back || (!(S.restEnd && S.restEnd > Date.now() - 20000) && !HT && !pipShown() && Date.now() - wlTouch > 25000);
+    if (calm && !busy && navigator.onLine !== false && GS.exp - Date.now() < 5 * 60000 && gSilentOk(true)){ save(); gRedirect({ silent: true }); return; }
+    paintStatus(); if (!gValid() && net.state === "error" && !gSilentOk(true)) showRelogin();
   });
 }
-setInterval(gKeep, 30000);
+setInterval(function(){ gKeep(); }, 30000);
 document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") setTimeout(function(){ gKeep(true); }, 250); });
 window.addEventListener("online", function(){ setTimeout(function(){ gKeep(true); }, 1500); });
 function gSilentOk(late){
   if (!APP_CONF.redir || !APP_CONF.gid || CFG.mode !== "google" || !cfgOk() || (gValid() && !late) || !GS.mail || !confAt || (booted && !late)) return false;
-  if (isIOS() && navigator.standalone) return false;
+  if (gFail || (isIOS() && navigator.standalone)) return false;
   var l = 0; try { l = +localStorage.getItem("serie_gsil") || 0; } catch (e) {}
   return Date.now() - l > 5 * 60000;
 }
@@ -3474,7 +3491,7 @@ function gSilentOk(late){
   try { history.replaceState(null, "", location.pathname); } catch (e) {}
   try { go = JSON.parse(localStorage.getItem("serie_go") || "null"); localStorage.removeItem("serie_go"); } catch (e) {}
   if (!go || !o.state || o.state !== go.st || Date.now() - go.at > 20 * 60000){ GRET = { err: "návrat z Googlu nejde ověřit, zkus to znovu" }; return; }
-  if (o.error || !o.access_token){ GRET = { err: o.error === "access_denied" ? "přihlášení jsi zrušil, nebo účet nemá k appce přístup" : "Google přihlášení odmítl", first: go.first, silent: go.silent }; return; }
+  if (o.error || !o.access_token){ GRET = { err: o.error === "access_denied" ? "přihlášení jsi zrušil, nebo účet nemá k appce přístup" : "Google přihlášení odmítl", first: go.first, silent: go.silent }; if (go.silent) gFailSet(o.error || "neznama"); return; }
   if ((" " + (o.scope || "") + " ").indexOf(" " + G_SCOPE + " ") < 0){ GRET = { err: "bez povolení k Disku appka nemůže ukládat", first: go.first }; return; }
   GS.tok = o.access_token; GS.exp = Date.now() + (+o.expires_in || 3600) * 1000; gSave();
   GRET = { ok: true, first: go.first, silent: go.silent, open: go.open };
@@ -3483,7 +3500,7 @@ window.addEventListener("pageshow", function(e){ var g = null; try { g = localSt
 /* e-mail zůstává jen v telefonu; díky němu Google příště nenabízí výběr účtu */
 function gMail(){
   if (CFG.mode !== "google" || GS.mail || !APP_CONF.redir) return;
-  gFetch("GET", "https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)").then(function(j){ if (j && j.user && j.user.emailAddress){ GS.mail = j.user.emailAddress; gSave(); } }).catch(function(){});
+  gFetch("GET", "https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)").then(function(j){ if (j && j.user && j.user.emailAddress){ GS.mail = j.user.emailAddress; gSave(); acctPaint(); var pb = document.querySelector("#setup .pf-t b"); if (pb) pb.textContent = GS.mail; } }).catch(function(){});
 }
 /* první přihlášení: najde nebo založí Tabulku a spustí appku */
 function gFinish(gb, gst){
@@ -3632,20 +3649,43 @@ try { relogSnooze = +localStorage.getItem("serie_relog") || 0; } catch (e) {}
 function showRelogin(force){
   if (!force && navigator.onLine === false){ setNet("error", "bez připojení"); return; }
   if (!force && Date.now() < relogSnooze){ setNet("error", "přihlášení vypršelo"); return; }
+  /* za chvilku se to nejspíš prodlouží samo, okno by jen rušilo; ikonka nahoře to mezitím ukazuje */
+  if (!force && booted && gSilentOk(true)){ setNet("error", "přihlášení vypršelo"); return; }
   if (CFG.mode !== "google" || reloginShown || document.getElementById("welcome")) return;
   reloginShown = true;
   if (APP_CONF.gid && !APP_CONF.redir) gsiLoad().catch(function(){});
   setNet("error", "přihlášení vypršelo");
-  notice({ id: "relogin", icon: "link", title: "Přihlas se znovu přes Google", sub: "Nešlo ho obnovit samo. Série zatím počkají v telefonu.", close: false,
-    actions: [{ t: "Teď ne", fn: function(){ reloginShown = false; relogSnooze = Date.now() + 8 * 36e5; try { localStorage.setItem("serie_relog", String(relogSnooze)); } catch (e) {} } }, { t: "Pokračovat", primary: true, fn: function(b){
-      b.disabled = true; b.textContent = "Přihlašuji…";
-      if (APP_CONF.redir){ gGo({}).catch(function(e){ b.disabled = false; b.textContent = "Zkusit znovu"; b.title = errText(e); }); return true; }
-      gAsk("").then(function(){
-        reloginShown = false; var n = document.getElementById("nt-relogin"); if (n) n.remove();
-        booted = true; boot();
-      }, function(e){ b.disabled = false; b.textContent = "Zkusit znovu"; if (e && e.message) b.title = e.message; });
-      return true;
-    } }] });
+  notice({ id: "relogin", icon: "link", title: "Přihlas se znovu přes Google", sub: (GS.mail ? GS.mail + ". " : "") + "Série zatím počkají v telefonu.", close: false,
+    actions: [{ t: "Později", fn: function(){ reloginShown = false; relogSnooze = Date.now() + 8 * 36e5; try { localStorage.setItem("serie_relog", String(relogSnooze)); } catch (e) {} } }, { t: "Přihlásit", primary: true, fn: function(b){ gLogin(b); return true; } }] });
+}
+/* jedno klepnutí: rovnou na Google a zpátky; b je tlačítko, na kterém se ukáže průběh */
+function gLogin(b, msg){
+  var t0 = b.textContent; b.disabled = true; b.textContent = "Přihlašuji…";
+  function bad(e){ b.disabled = false; b.textContent = t0 === "Přihlásit" ? t0 : "Zkusit znovu"; var t = "Nepovedlo se: " + errText(e) + "."; if (msg) msg.textContent = t; else toast(t); }
+  if (APP_CONF.redir){ save(); gGo({}).catch(bad); return; }
+  gAsk("").then(function(){ reloginShown = false; var n = document.getElementById("nt-relogin"); if (n) n.remove(); closeSetup(); booted = true; boot(); }, bad);
+}
+/* ---------- účet v hlavičce ---------- */
+var ACCT_P = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12.2a4.3 4.3 0 1 0 0-8.6 4.3 4.3 0 0 0 0 8.6zm0 2.1c-4 0-7.6 2-7.6 4.7 0 .9.7 1.4 1.5 1.4h12.2c.8 0 1.5-.5 1.5-1.4 0-2.7-3.6-4.7-7.6-4.7z"/></svg>';
+function acctOut(){ return CFG.mode === "google" && cfgOk() && !gValid() && !gRen && net.state !== "connecting" && navigator.onLine !== false; }
+function acctFace(el){ var m = GS.mail || ""; if (CFG.mode === "google" && /^[a-z0-9]/i.test(m)) el.textContent = m.charAt(0).toUpperCase(); else el.innerHTML = ACCT_P; }
+function acctPend(){ return S.log.filter(function(r){ return !r.sent; }).length; }
+function acctPaint(){
+  var g = document.getElementById("calb"), b = document.getElementById("acctb"), st = document.getElementById("stx"), out = acctOut(), lg = document.getElementById("slog");
+  if (!b){
+    b = h("button", { type: "button", class: "topgear acct", id: "acctb" }, h("span", { class: "ac-f" }), h("i", { class: "ac-b", "aria-hidden": "true" }, "!"));
+    b.addEventListener("click", function(){ openSetup(); }); g.parentNode.insertBefore(b, g);
+    lg = h("button", { type: "button", class: "slog", id: "slog", hidden: true }, "Přihlásit"); lg.addEventListener("click", function(){ gLogin(lg); }); st.parentNode.appendChild(lg);
+  }
+  b.hidden = !cfgOk(); acctFace(b.firstChild); b.classList.toggle("out", out); b.setAttribute("aria-label", out ? "Profil, přihlášení vypršelo" : "Profil");
+  lg.hidden = !out;
+  if (out){
+    var n = acctPend(); document.getElementById("dot").className = "dot err"; document.getElementById("sync").hidden = true;
+    st.textContent = "Přihlášení vypršelo" + (n ? ", " + n + " " + pl(n, "série čeká", "série čekají", "sérií čeká") + " v telefonu" : ""); st.parentNode.classList.remove("ok");
+  }
+}
+function acctWhy(){
+  return /consent|interaction|denied/.test(gFail) ? "Google chce přístup znovu potvrdit. Stačí klepnout a povolit ho." : /login|account/.test(gFail) ? "V tomhle prohlížeči teď nejsi přihlášený ke Googlu." : "Google ho po čase ukončí a tentokrát se neprodloužilo samo.";
 }
 function gLogout(){
   try {
@@ -12903,7 +12943,7 @@ function openAppSet(){
     wb.addEventListener("click", function(){ wipePhone(dmsg, wb); });
     box.appendChild(wb);
     box.appendChild(h("p", { class: "setp" }, "Smaže jen to, co je uložené v telefonu (neodeslané série, nastavení, plán). Záznamy v Google Tabulce zůstanou."));
-    if (typeof openSetup === "function") box.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ closeAppSet(); openSetup(); } }, "Propojení s Tabulkou a upozornění"));
+    if (typeof openSetup === "function") box.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ closeAppSet(); openSetup(); } }, "Profil a Google Tabulka"));
   }
 
   if ((box = setSec(card, "help", "Návod pro tvůj prohlížeč", "Přidání na plochu a upozornění"))) box.appendChild(helpUi(again));
@@ -12986,6 +13026,7 @@ function paintStatus(){
   tx.textContent = t;
   tx.parentNode.classList.toggle("ok", net.state === "ok" && !pend);
   sy.hidden = !(pend && net.state !== "connecting");
+  if (typeof acctPaint === "function") acctPaint();
 }
 /* plovoucí odpočet: všude mimo kartu cviku a taky nad otevřenými okny; klepnutí vrátí ke cviku */
 var restSig = "";

@@ -1,12 +1,12 @@
 {
- "ver": "3.10.6",
+ "ver": "3.11.0",
  "changes": [
+  "Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením",
+  "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím",
   "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou",
   "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání",
   "Na konci pauzy telefon dvakrát zavibruje",
   "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod",
-  "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá",
-  "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů",
-  "U běhu a chůze vidíš i tempo na kilometr"
+  "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"
  ]
 }
