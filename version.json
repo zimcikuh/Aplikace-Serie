@@ -1,11 +1,11 @@
 {
- "ver": "3.9.0",
+ "ver": "3.9.1",
  "changes": [
-  "Pod dnešním cílem je velká lišta režimu. Přejetím ho přepneš, klepnutím vybereš z tabulky",
-  "Klepnutí na horní část dlaždice otevře cíl a postup, tlačítko Proč? zmizelo",
+  "Dlaždice Dnešní cíl je čistší: tečky sérií vedle nadpisu a větší váha",
+  "Režim najdeš v dlaždici dole. Přejetím ho přepneš, klepnutím vybereš z tabulky",
+  "Klepnutí na horní část dlaždice otevře cíl a postup",
   "V grafu vidíš čárkovaně plán všech sérií",
-  "Plán se po každé sérii upraví podle toho, co jsi zvedl a kolik ti zbývalo. Úprava platí i pro další série",
-  "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl",
-  "Rezervu můžeš doplnit i zpětně, přes tužku u série"
+  "Plán se po každé sérii upraví podle toho, co jsi zvedl a kolik ti zbývalo",
+  "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl"
  ]
 }

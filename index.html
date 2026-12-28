@@ -1766,11 +1766,12 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .xs-c.list{padding:4px 16px}.list .xs-l{margin:0;min-height:54px}.list .xs-l:first-child{border-top:0}.list .xs-l>span{white-space:nowrap}.list .xs-l b{text-align:right}.xs-in{padding:2px 0 16px}.xs-in>.xs-seg{margin-bottom:0}
 .xs-go{display:flex;align-items:center;width:100%;text-align:left;color:var(--ink);background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 9%,var(--card));border-color:color-mix(in srgb,hsl(var(--gh) 60% 45%) 26%,var(--line))}.xs-go>span{flex:1}.xs-go b{display:block;font-size:16px;font-weight:680}.xs-go small{font-size:14px;color:var(--mute)}.xs-go em{font-style:normal;font-size:22px;color:var(--mute)}
 .goal{padding:0;overflow:hidden;justify-content:flex-start}
-.gup{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:11px 13px 10px;cursor:pointer;outline-offset:-3px}.gup:active{background:rgba(255,255,255,.08)}
-.gup .gl{display:flex;align-items:center;justify-content:space-between;opacity:1;color:rgba(255,255,255,.82)}.gup .gl em{flex:none;font-style:normal;font-weight:600;font-size:20px;line-height:.6;margin:-1px 0 1px;letter-spacing:0}.gup .gb{margin:4px 0 6px}
-.grw{display:flex;align-items:center;justify-content:space-between;gap:6px}.grw .gk{align-self:auto;white-space:nowrap}.grw .gdots{flex:none;margin:0}
-.gmb{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:42px;padding:0 13px;border:0;background:rgba(0,0,0,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:#fff;font:inherit;font-size:15.5px;font-weight:700;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}.gmb:active{background:rgba(0,0,0,.3)}
-.gmb-l{display:block}.gmb i{flex:none;font-style:normal;font-size:18px;line-height:1;opacity:.85}.gmb-l.inR{animation:gmR .24s ease-out}.gmb-l.inL{animation:gmL .24s ease-out}@keyframes gmR{from{opacity:0;transform:translateX(46px)}}@keyframes gmL{from{opacity:0;transform:translateX(-46px)}}
+.gup{flex:1;min-width:0;display:flex;flex-direction:column;padding:15px 14px 9px;cursor:pointer;outline-offset:-3px}.gup:active{background:rgba(255,255,255,.08)}
+.gup .gl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 6px;line-height:1.2;opacity:1;color:rgba(255,255,255,.82)}.gup .gdots{margin:0;flex:none}
+.gup .gb,.goal.done .gup .gb{margin:auto 0 0;padding-top:7px;font-size:max(20px,min(27px,calc((46vw - 43px)/(var(--n)*.51))));line-height:1.1}.gup>:last-child{margin-bottom:auto}
+.gup .gk{margin-top:5px;padding:0;background:none;font-size:13.5px;font-weight:600;line-height:1.3;opacity:.92;white-space:nowrap}.gup .gk i{margin-right:6px}.gup .gn{margin-top:4px}.gup .gbonus{margin-top:7px}
+.gmb{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:42px;padding:0 14px;border:0;background:none;color:#fff;font:inherit;font-size:13px;font-weight:650;line-height:1;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}.gmb::before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:rgba(255,255,255,.22)}.gmb:active{background:rgba(0,0,0,.12)}
+.gmb-l{display:block}.gmb i{flex:none;font-style:normal;font-size:15px;line-height:1;opacity:.82;transform:translateY(-1px)}.gmb-l.inR{animation:gmR .24s ease-out}.gmb-l.inL{animation:gmL .24s ease-out}@keyframes gmR{from{opacity:0;transform:translateX(46px)}}@keyframes gmL{from{opacity:0;transform:translateX(-46px)}}
 .ovl.gmov{display:block;background:rgba(20,15,10,.34);animation:gmF .16s ease-out;transition:opacity .15s}.ovl.gmov.out{opacity:0;pointer-events:none}@keyframes gmF{from{opacity:0}}
 .gmp{position:fixed;width:min(296px,calc(100vw - 20px));padding:13px 8px 8px;box-sizing:border-box;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 24px 50px -12px rgba(0,0,0,.45),0 0 0 1px var(--line);transform-origin:100% 100%;animation:gmU .22s cubic-bezier(.2,.9,.3,1.1)}@keyframes gmU{from{opacity:0;transform:translateY(18px) scale(.94)}}
 .gmp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 10px 7px;font-size:15.5px}.gmp-h small{color:var(--mute);font-size:12.5px}
@@ -2582,7 +2583,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.9.0", APP_CHANGES = ["Pod dnešním cílem je velká lišta režimu. Přejetím ho přepneš, klepnutím vybereš z tabulky", "Klepnutí na horní část dlaždice otevře cíl a postup, tlačítko Proč? zmizelo", "V grafu vidíš čárkovaně plán všech sérií", "Plán se po každé sérii upraví podle toho, co jsi zvedl a kolik ti zbývalo. Úprava platí i pro další série", "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl", "Rezervu můžeš doplnit i zpětně, přes tužku u série"];
+var APP_VER = "3.9.1", APP_CHANGES = ["Dlaždice Dnešní cíl je čistší: tečky sérií vedle nadpisu a větší váha", "Režim najdeš v dlaždici dole. Přejetím ho přepneš, klepnutím vybereš z tabulky", "Klepnutí na horní část dlaždice otevře cíl a postup", "V grafu vidíš čárkovaně plán všech sérií", "Plán se po každé sérii upraví podle toho, co jsi zvedl a kolik ti zbývalo", "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -5174,10 +5175,11 @@ function coachState(name){
     if (wd.length && plan[wd.length - 1]){
       var pt = plan[wd.length - 1], pz = wd[wd.length - 1];
       if (base[wd.length - 1] && base[wd.length - 1].soft && pz.kg === pt.kg) hint = cur.kg > pz.kg ? " · šlo to lehce, zpátky na svou váhu" : "";
-      else if (pz.reps <= pt.reps - 2 || cap && base[wd.length] && cur.reps < base[wd.length].reps) hint = " · upraveno podle síly dnes";
+      else if (pz.reps <= pt.reps - 2 || cap && base[wd.length] && cur.reps < base[wd.length].reps) hint = " · upraveno podle dneška";
       else if (pz.reps >= pt.reps + 2 || flo && base[wd.length] && cur.reps > base[wd.length].reps) hint = " · jde ti to líp, upraveno";
     }
-    next = { warm: false, kg: cur.kg, reps: cur.reps, idx: wd.length + 1, of: N, kind: kind, rir: cur.rir, why: B.k, light: !!cur.light,
+    var msg = wd.length >= N ? "" : !wd.length && mk === "n" ? cNote(name, c, B, xtra) : hint ? hint.slice(3).replace(/^./, function(x){ return x.toUpperCase(); }) + "." : cur.rir === 0 ? "Tuhle dej až do selhání." : xtra && wd.length === N - 1 ? "Ta navíc, ať se to pohne." : "";
+    next = { warm: false, msg: msg, kg: cur.kg, reps: cur.reps, idx: wd.length + 1, of: N, kind: kind, rir: cur.rir, why: B.k, light: !!cur.light,
       note: wd.length >= N ? "Plán hotový · bonusová série" : !wd.length && mk === "n" && cNote(name, c, B, xtra) || "Série " + (wd.length + 1) + "/" + N + " · " + (cur.rir === 0 ? "až do selhání" : "rezerva " + cur.rir) + (xtra && wd.length === N - 1 ? " · ta navíc" : "") + hint };
   }
   return { cold: false, mode: mk, N: N, plan: plan, fc: plan.slice(wd.length), base: base, warm: warm, wd: wd, wm: wm, next: next, xtra: xtra, stall: c.stall, W1: plan[0] ? plan[0].kg : null };
@@ -5409,7 +5411,7 @@ function holdState(name){
   if (tst) plan[0] = null;
   var n = wd.length, cur = plan[n], fc = []; for (i = n; i < Math.max(N, n + 1); i++) fc.push({ kg: cur.kg, reps: cur.reps });
   var note = n >= N ? "Plán hotový · bonusová série" : n && tst && n === 1 ? (tst < 5 ? "Vezmi si lehčí polohu a přidávej po vteřinách." : gn("Udržel", "Udržela") + " jsi " + secT(tst) + ", dvě třetiny z toho jsou tvůj cíl.") : n ? "Série " + (n + 1) + "/" + N + " · čistá poloha" : top ? "Tohle už máš! Přidej zátěž, nebo zkus těžší variantu." : gap >= CGAP ? "Vítej zpátky! Dnes zlehka." : up ? "Dnes o kousek déle." : "Drž čistou polohu.";
-  return { cold: false, hold: true, mode: mk, N: N, plan: plan, fc: fc, base: [], warm: [], wd: wd, wm: [], up: up && !n, W1: null, next: { warm: false, kg: cur.kg, reps: cur.reps, idx: n + 1, of: N, kind: up && !n ? "up" : "hold", rir: null, note: note } };
+  return { cold: false, hold: true, mode: mk, N: N, plan: plan, fc: fc, base: [], warm: [], wd: wd, wm: [], up: up && !n, W1: null, next: { warm: false, msg: n >= N || n && !(tst && n === 1) || up ? "" : note, kg: cur.kg, reps: cur.reps, idx: n + 1, of: N, kind: up && !n ? "up" : "hold", rir: null, note: note } };
 }
 /* stopky: tři vteřiny na zaujetí polohy, pak běží, i když je cíl splněný */
 var HT = null, HTL = null;
@@ -5505,7 +5507,7 @@ function goalBox(name, cs, right){
     right.appendChild(h("div", { class: "gb" }, "Cíl splněn"));
     var dd = h("div", { class: "gdots" });
     for (var q = 0; q < cs.wd.length; q++) dd.appendChild(h("i", { class: "s d" }));
-    right.appendChild(dd);
+    right.querySelector(".gl").appendChild(dd);
     if (S.bonusOff && S.bonusOff[name] === S.date) return;
     right.appendChild(h("div", { class: "gbonus" },
       h("span", { class: "gbl" }, nx.light ? "Lehčí série na výdrž?" : "Chceš pokračovat?"),
@@ -5513,13 +5515,12 @@ function goalBox(name, cs, right){
     return;
   }
   right.appendChild(h("div", { class: "gb" }, goalTxt(name, nx.kg, nx.reps)));
-  var gr = h("div", { class: "grw" }, h("span", { class: "gk" }, h("i", null, sym), txt));
-  right.appendChild(gr);
-  right.appendChild(h("p", { class: "gn" }, nx.note));
+  right.appendChild(h("span", { class: "gk" }, h("i", null, sym), txt));
+  if (nx.msg) right.appendChild(h("p", { class: "gn" }, nx.msg));
   var dots = h("div", { class: "gdots" }), wn = cs.warm.length, tot = Math.max(cs.N, cs.wd.length + (nx.warm ? 0 : 1));
   for (var k = 0; k < wn; k++) dots.appendChild(h("i", { class: "w" + (k < cs.wm.length || cs.wd.length ? " d" : "") + (nx.warm && k === cs.wm.length ? " c" : "") }));
   for (k = 0; k < tot; k++) dots.appendChild(h("i", { class: "s" + (k < cs.wd.length ? " d" : "") + (!nx.warm && k === cs.wd.length ? " c" : "") }));
-  gr.appendChild(dots);
+  right.querySelector(".gl").appendChild(dots);
 }
 function finishEx(name){
   S.bonusOff = S.bonusOff || {}; S.bonusOff[name] = S.date;
@@ -9378,7 +9379,7 @@ function progBox(name){
   }
   var up1 = h("div", { class: "gup", role: "button", tabindex: "0", "aria-label": "Cíl a postup: proč tenhle cíl a jak ho upravit" });
   while (right.firstChild) up1.appendChild(right.firstChild);
-  up1.querySelector(".gl").appendChild(h("em", { "aria-hidden": "true" }, "›"));
+  var gb1 = up1.querySelector(".gb"); if (gb1) gb1.style.setProperty("--n", gb1.textContent.length);
   up1.addEventListener("click", function(e){ if (!e.target.closest("button")) openXs(name, "g"); });
   up1.addEventListener("keydown", function(e){ if (e.target === up1 && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); openXs(name, "g"); } });
   right.appendChild(up1); if (cs) right.appendChild(modeBar(name));
