@@ -480,6 +480,8 @@ body.sopen{overflow:hidden}
 .cplan ul{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.45;font-variant-numeric:tabular-nums}
 .cplan .cs{margin-top:6px;font-size:13px;color:var(--mute)}
 .cplan .ch{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--gc) 30%,transparent);font-size:13.5px}
+.detail .fields .fld.auto .step{background:color-mix(in srgb,var(--gc) 7%,var(--card));box-shadow:none;outline:1.5px dashed color-mix(in srgb,var(--gc) 55%,transparent);outline-offset:-1.5px}.fld.auto label{color:var(--gc);font-weight:650}.edrow .fld.auto input{border-style:dashed;border-color:var(--gc)}
+.cauto{margin:9px 6px 0;font-size:13.5px;line-height:1.35;color:var(--mute)}
 .cedrow{flex-wrap:wrap}.cedrow .fld{flex:1 1 40%}
 .tfig svg.kfig{padding:8px 14px}
 .tfig svg.kfig .hrt{fill:var(--gc);fill-opacity:.2}
@@ -2282,16 +2284,16 @@ var DB_RAW = [
   ["Fitify – horní část těla", "fitify horni cast tela|fitify horni telo|fitify upper body|fitify ruce|fitify hrudnik", "Celé tělo", "pecS,delA,tri,lat,rho", "bic,delL", "min"],
   ["Běh na pásu", "treadmill|beh|behani|running|jogging|bezecky pas|pas|beh na behatku|behatko|jogging na pasu", "Kardio", "qua,ham,glu,gas", "sol,rec", "min,km,kmh,inc"],
   ["Chůze do kopce", "incline walk|incline treadmill|chuze do svahu|chuze se sklonem|12 3 30|chuze na pasu|walking|chuze", "Kardio", "glu,ham,gas,qua", "sol", "min,km,kmh,inc"],
-  ["Venkovní běh", "outdoor run|beh venku|beh v prirode|venkovni beh|run|bezeni", "Kardio", "qua,ham,glu,gas", "sol,rec", "min,km"],
-  ["Rotoped", "stationary bike|exercise bike|bike|spinning|kolo|cyklo|cyklistika|rotoped vlezo|recumbent|recumbent bike|bicykl", "Kardio", "qua,glu", "ham,gas", "min,km,lvl"],
-  ["Orbitrek (eliptický trenažér)", "elliptical|cross trainer|crosstrainer|elipticky trenazer|eliptik|stojici rotoped|rotoped ve stoje|arc trainer", "Kardio", "qua,glu,ham", "gas,delA,tri", "min,km,lvl,inc"],
+  ["Venkovní běh", "outdoor run|beh venku|beh v prirode|venkovni beh|run|bezeni", "Kardio", "qua,ham,glu,gas", "sol,rec", "min,km,kmh"],
+  ["Rotoped", "stationary bike|exercise bike|bike|spinning|kolo|cyklo|cyklistika|rotoped vlezo|recumbent|recumbent bike|bicykl", "Kardio", "qua,glu", "ham,gas", "min,km,kmh,lvl"],
+  ["Orbitrek (eliptický trenažér)", "elliptical|cross trainer|crosstrainer|elipticky trenazer|eliptik|stojici rotoped|rotoped ve stoje|arc trainer", "Kardio", "qua,glu,ham", "gas,delA,tri", "min,km,kmh,lvl,inc"],
   ["Schodový stroj (Stairmaster)", "stairmaster|stair master|stair climber|stepper|schody|schodiste|step mill|stepmill|chuze po schodech|schodovy stroj", "Kardio", "glu,qua", "ham,gas", "min,flr,lvl"],
-  ["Veslovací trenažér", "rowing machine|rower|concept2|concept 2|ergometr|veslo|veslovaci ergometr|veslovani na trenazeru|veslovani trenazer", "Kardio", "lat,rho,qua,glu", "ham,bic,ere,rec", "min,m,spm,lvl"],
-  ["SkiErg", "ski erg|skierg|lyzarsky trenazer|vertikalni veslo|stahovani ve stoje|lyzarsky ergometr", "Kardio", "lat,tri,rec", "glu,qua,delP,ham", "min,m,spm,lvl"],
-  ["Air bike (Assault bike)", "assault bike|airdyne|air bike|vzduchove kolo|assault|echo bike", "Kardio", "qua,glu,delA,lat,tri", "ham,gas,bic", "min,km,kcal"],
+  ["Veslovací trenažér", "rowing machine|rower|concept2|concept 2|ergometr|veslo|veslovaci ergometr|veslovani na trenazeru|veslovani trenazer", "Kardio", "lat,rho,qua,glu", "ham,bic,ere,rec", "min,m,p500,spm,lvl"],
+  ["SkiErg", "ski erg|skierg|lyzarsky trenazer|vertikalni veslo|stahovani ve stoje|lyzarsky ergometr", "Kardio", "lat,tri,rec", "glu,qua,delP,ham", "min,m,p500,spm,lvl"],
+  ["Air bike (Assault bike)", "assault bike|airdyne|air bike|vzduchove kolo|assault|echo bike", "Kardio", "qua,glu,delA,lat,tri", "ham,gas,bic", "min,km,kmh,kcal"],
   ["Šplhací stroj (VersaClimber)", "versaclimber|versa climber|splhaci stroj|jacobs ladder|jakubuv zebrik|vertikalni splhani|zebrik", "Kardio", "delA,lat,qua,glu", "tri,bic,rec", "min,m,lvl"],
   ["Skákací lano", "jump rope|skipping|skakaci lano|lano|preskakovani lana", "Kardio", "gas,sol,delA", "qua,rec,brr", "min,kcal"],
-  ["Plavání", "swimming|plavani|bazen|plavat", "Kardio", "lat,delA,pecS", "tri,qua,rec", "min,m"],
+  ["Plavání", "swimming|plavani|bazen|plavat", "Kardio", "lat,delA,pecS", "tri,qua,rec", "min,m,p100"],
   ["Bicepsový zdvih s gumou", "band curl|resistance band curl|biceps s gumou", "Ruce", "bic", "bra,fle"],
   ["Upažování s gumou", "band lateral raise|upazovani s odporovou gumou", "Ruce", "delL", "delA,trU"],
   ["Tlak na ramena s gumou", "band overhead press|band shoulder press|tlak nad hlavu s gumou", "Ruce", "delA,delL", "tri,trU"],
@@ -2583,7 +2585,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.9.1", APP_CHANGES = ["Dlaždice Dnešní cíl je čistší: tečky sérií vedle nadpisu a větší váha", "Režim najdeš v dlaždici dole. Přejetím ho přepneš, klepnutím vybereš z tabulky", "Klepnutí na horní část dlaždice otevře cíl a postup", "V grafu vidíš čárkovaně plán všech sérií", "Plán se po každé sérii upraví podle toho, co jsi zvedl a kolik ti zbývalo", "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl"];
+var APP_VER = "3.10.0", APP_CHANGES = ["U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr", "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím", "V grafu vidíš čárkovaně plán všech sérií a po každé sérii se upraví", "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -10430,6 +10432,7 @@ var HINTS = ["Otevři partii a podrž prst na cviku. Nastavíš kladky, upraví�
   "Lištu pod dnešním cílem přejeď prstem a přepneš Pohodičku, Trénink, Limit nebo Vlastní.",
   "Když cvičíš podle plánu, přejetím do strany přejdeš na další cvik.",
   "Klepnutím na postavu u cviku ji otočíš.",
+  "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti. Třetí se dopočítá.",
   "Hledat můžeš vlastními slovy, třeba „spodní sval na předloktí“.",
   "V Plánu klepni na odcvičený trénink. Uvidíš všechny cviky i váhy."];
 function tipLine(){
@@ -10940,7 +10943,7 @@ function buildStoryView(){
 }
 
 /* ---------- kardio ---------- */
-var CMET = { min: ["Čas (min)", 1, "decimal"], km: ["Vzdálenost (km)", 0.1, "decimal"], m: ["Vzdálenost (m)", 50, "numeric"], kmh: ["Rychlost (km/h)", 0.5, "decimal"],
+var CMET = { min: ["Čas (min)", 1, "decimal"], km: ["Vzdálenost (km)", 0.1, "decimal"], m: ["Vzdálenost (m)", 50, "numeric"], kmh: ["Rychlost (km/h)", 0.5, "decimal"], p500: ["Tempo (na 500 m)", 1, "decimal"], p100: ["Tempo (na 100 m)", 1, "decimal"],
   inc: ["Sklon (%)", 0.5, "decimal"], lvl: ["Úroveň / odpor", 1, "numeric"], spm: ["Tempo (záběry/min)", 1, "numeric"], flr: ["Podlaží", 5, "numeric"], kcal: ["Kalorie (kcal)", 10, "numeric"] };
 var CARDIO_SEED = ["Běh na pásu", "Chůze do kopce", "Rotoped", "Orbitrek (eliptický trenažér)", "Schodový stroj (Stairmaster)", "Veslovací trenažér", "SkiErg", "Air bike (Assault bike)"];
 function cfgOf(name){ var e = findEntry(name); if (e && e.c) return e.c; return groupOf(name) === "Kardio" ? ["min", "km", "kmh"] : null; }
@@ -10952,10 +10955,11 @@ function cvParse(t){
   var o = {}; String(t || "").split(";").forEach(function(p){ var a = p.split("="); if (a.length === 2 && CMET[a[0]] && a[0] !== "min"){ var v = parseFloat(a[1]); if (v > 0) o[a[0]] = v; } });
   return o;
 }
-function cvTxt(r){
-  var cv = r.cv || {}, o = [fmtN(r.reps) + " min"];
+function cvTxt(r, nm){
+  var cv = r.cv || {}, o = [fmtN(r.reps) + " min"], T = cv.m > 0 && r.reps > 0 ? triOf(r.ex || nm || "") : null;
   if (cv.km) o.push(fmtN(cv.km) + " km");
   if (cv.m) o.push(fmtN(cv.m) + " m");
+  if (T && T.q) o.push(pace(r.reps * 60 / (cv.m / T.q)) + "/" + T.q + " m");
   if (cv.kmh) o.push(fmtN(cv.kmh) + " km/h");
   if (cv.inc) o.push("sklon " + fmtN(cv.inc) + " %");
   if (cv.lvl) o.push("úroveň " + fmtN(cv.lvl));
@@ -10964,12 +10968,76 @@ function cvTxt(r){
   if (cv.kcal) o.push(fmtN(cv.kcal) + " kcal");
   return o.join(" · ");
 }
+/* ---------- čas, vzdálenost a rychlost ----------
+   Ze dvou hodnot se třetí dopočítá. Drží se ty dvě, na které jsi sáhl naposledy; o je výchozí pořadí, než na něco sáhneš.
+   U veslování, SkiErgu a plavání je místo rychlosti tempo (vteřiny na 500 nebo 100 m), do Tabulky se nezapisuje, plyne z času a metrů. */
+function triOf(name){
+  var c = cfgOf(name) || [], has = function(k){ return c.indexOf(k) >= 0; };
+  if (!has("min")) return null;
+  if (has("km") && has("kmh")) return { d: "km", s: "kmh", o: /venkovn/i.test(name) ? ["min", "km", "kmh"] : ["min", "kmh", "km"] };
+  if (has("m") && has("p500")) return { d: "m", s: "p500", q: 500, o: ["min", "m", "p500"] };
+  if (has("m") && has("p100")) return { d: "m", s: "p100", q: 100, o: ["min", "m", "p100"] };
+  return null;
+}
+function triCalc(T, k, v){
+  var r = function(x, d){ return isFinite(x) && x > 0 ? Math.round(x * d) / d : null; };
+  if (T.q) return k === "min" ? r(v.m / T.q * v[T.s] / 60, 10) : k === "m" ? r(v.min * 60 / v[T.s] * T.q, 1) : r(v.min * 60 / (v.m / T.q), 1);
+  return k === "min" ? r(v.km / v.kmh * 60, 10) : k === "km" ? r(v.kmh * v.min / 60, 100) : r(v.km / (v.min / 60), 10);
+}
+/* vrátí klíč, který se má dopočítat: chybějící, jinak ten, na který jsi sáhl nejdřív */
+function triPick(T, ord, v, skip){
+  var e = T.o.filter(function(k){ return !(v[k] > 0); });
+  if (e.length > 1 || (e.length && e[0] === skip)) return null;
+  return e.length ? e[0] : ord[2];
+}
+function triTouch(ord, k){ return [k].concat(ord.filter(function(x){ return x !== k; })); }
+function cIsP(k){ return k === "p500" || k === "p100"; }
+function cShow(k, v){ return v == null || v === "" ? "" : cIsP(k) ? Math.floor(v / 60) + ":" + ("0" + Math.round(v % 60)).slice(-2) : String(v).replace(".", ","); }
+/* tempo se dá psát jako 2:05 i 2,05 a čas jako 26:30 */
+function cRead(k, t){
+  t = String(t == null ? "" : t).trim(); if (!t) return null;
+  var p = (cIsP(k) ? t.replace(/[.,]/, ":") : t).split(":");
+  if (p.length < 2) return cIsP(k) ? (num(t) || 0) * 60 || null : num(t);
+  var sc = p[1] === "" ? 0 : p[1].length === 1 ? +p[1] * 10 : +p[1].slice(0, 2), mi = +p[0] || 0; if (!isFinite(sc)) return null;
+  return cIsP(k) ? mi * 60 + Math.min(59, sc) : Math.round((mi + Math.min(59, sc) / 60) * 100) / 100;
+}
 function cvDerive(name, min, cv){
-  var cfg = cfgOf(name) || [];
-  if (cfg.indexOf("km") >= 0 && cfg.indexOf("kmh") >= 0 && min > 0){
-    if (cv.kmh && !cv.km) cv.km = Math.round(cv.kmh * min / 60 * 100) / 100;
-    else if (cv.km && !cv.kmh) cv.kmh = Math.round(cv.km / (min / 60) * 10) / 10;
+  var T = triOf(name); if (!T || !(min > 0)) return;
+  var v = { min: min }; v[T.d] = cv[T.d]; v[T.s] = cv[T.s];
+  var k = !(v[T.d] > 0) ? T.d : !(v[T.s] > 0) ? T.s : null; if (k && (v[T.d] > 0 || v[T.s] > 0)) cv[k] = triCalc(T, k, v);
+  if (T.q) delete cv[T.s];
+}
+function pace(sec){ return Math.floor(Math.round(sec) / 60) + ":" + ("0" + Math.round(sec) % 60).slice(-2); }
+/* pole kardia: g a w čtou a píšou hodnoty, el jsou políčka; edit(klíč) po každé změně dopočítá třetí */
+function triBind(T, st, g, w, mark){
+  function vals(){ var v = {}; T.o.forEach(function(k){ v[k] = g(k); }); return v; }
+  function fill(skip){ var v = vals(), k = triPick(T, st.ord, v, skip); if (k){ var x = triCalc(T, k, v); if (x) w(k, x); } st.auto = k; mark(k, vals()); }
+  return { edit: function(k){ if (g(k) > 0) st.ord = triTouch(st.ord, k); else st.ord = st.ord.filter(function(x){ return x !== k; }).concat(k); fill(k); }, fill: fill, show: function(){ mark(st.auto || null, vals()); } };
+}
+function cPaceTxt(name, T, v){ return !T.q && v.min > 0 && v.km > 0 && /běh|chůze/i.test(name) ? "Tempo " + pace(v.min * 60 / v.km) + " na kilometr." : ""; }
+function cardioFields(name, cfg){
+  var inp = S.inputs[name] || (S.inputs[name] = {}), T = triOf(name), fl = h("div", { class: "fields" }), I = {}, F = {}, B = null, note = null;
+  cfg.forEach(function(k){
+    var m = CMET[k], tri = T && T.o.indexOf(k) >= 0, i = I[k] = h("input", { type: "text", inputmode: m[2], "data-ex": name, "data-k": k, value: cShow(k, inp[k]), "aria-label": m[0],
+      oninput: function(){ inp[k] = cRead(k, i.value); if (tri) B.edit(k); save(); },
+      onfocus: function(){ try { i.select(); } catch (x) {} },
+      onblur: function(){ if (tri && !(inp[k] > 0)) B.fill(); i.value = cShow(k, inp[k]); save(); } });
+    function bump(d){ inp[k] = Math.max(0, Math.round(((inp[k] || (cIsP(k) ? 120 : 0)) + d) * 100) / 100); i.value = cShow(k, inp[k]); if (tri) B.edit(k); save(); }
+    F[k] = h("div", { class: "fld" }, h("label", null, m[0]), h("div", { class: "step" }, h("button", { type: "button", "aria-label": "Méně", onclick: function(){ bump(-m[1]); } }, "−"), i, h("button", { type: "button", "aria-label": "Více", onclick: function(){ bump(m[1]); } }, "+")));
+    fl.appendChild(F[k]);
+  });
+  if (T){
+    note = h("p", { class: "cauto", "aria-live": "polite" });
+    if (!Array.isArray(inp.ord) || inp.ord.length !== 3 || inp.ord.some(function(k){ return T.o.indexOf(k) < 0; })) inp.ord = T.o.slice();
+    B = triBind(T, inp, function(k){ return inp[k]; }, function(k, x){ inp[k] = x; I[k].value = cShow(k, x); }, function(a, v){
+      T.o.forEach(function(k){ F[k].classList.toggle("auto", k === a && v[k] > 0); });
+      var on = a && v[a] > 0, pt = cPaceTxt(name, T, v);
+      note.textContent = on || pt ? (on ? { min: "Čas je dopočítaný", km: "Vzdálenost je dopočítaná", m: "Vzdálenost je dopočítaná", kmh: "Rychlost je dopočítaná" }[a] || "Tempo je dopočítané" : "") + (on && pt ? ". " : on ? "." : "") + pt : ("Stačí dvě hodnoty z " + (T.q ? "času, vzdálenosti a tempa" : "času, vzdálenosti a rychlosti") + ", třetí se dopočítá.");
+    });
+    if (triPick(T, inp.ord, inp) && !(inp[T.o[0]] > 0 && inp[T.o[1]] > 0 && inp[T.o[2]] > 0)) B.fill(); else B.show();
   }
+  if (cfg.length % 2 === 1 && fl.firstChild) fl.firstChild.style.gridColumn = "1 / -1";
+  return note ? [fl, note] : [fl];
 }
 function setTxt(r){ return isCardio(r.ex) ? cvTxt(r) : isHold(r.ex) ? goalTxt(r.ex, r.kg, r.reps) : r.reps + "× " + kgTxtRaw(r.ex, r.kr != null ? r.kr : r.kg) + (r.k && r.k !== 1 ? " ×" + fmtK(r.k) : "") + (r.tilt != null ? " · " + tiltTxt(r.tilt) : ""); }
 var FITIFY_SEED = [];
@@ -11030,9 +11098,12 @@ function prefillCardio(name){
   if (!src) return;
   inp.min = src.reps;
   cfg.forEach(function(k){ if (k !== "min") inp[k] = src.cv && src.cv[k] ? src.cv[k] : null; });
+  var T = triOf(name); if (T){ inp.ord = T.o.slice(); inp.auto = null; var k0 = triPick(T, inp.ord, inp); if (k0 && !(inp[k0] > 0)) inp[k0] = triCalc(T, k0, inp); }
 }
 function logCardio(name){
-  var inp = S.inputs[name] || (S.inputs[name] = {}), cfg = cfgOf(name), min = num(inp.min);
+  var inp = S.inputs[name] || (S.inputs[name] = {}), cfg = cfgOf(name), T0 = triOf(name);
+  if (T0 && !(inp.min > 0) && inp[T0.d] > 0 && inp[T0.s] > 0) inp.min = triCalc(T0, "min", inp);
+  var min = num(inp.min);
   if (!min || min <= 0){ flashField(name, "min"); return; }
   var cv = {}; cfg.forEach(function(k){ if (k === "min") return; var v = num(inp[k]); if (v > 0) cv[k] = v; });
   cvDerive(name, min, cv);
@@ -11054,20 +11125,24 @@ function cardioPlan(name){
   var tot = 0, km = 0; hs.sets.forEach(function(x){ tot += x.reps; km += cvKm(x.cv || {}); });
   box.appendChild(h("div", { class: "ct" }, "Minule · " + czDate(hs.date)));
   var ul = h("ul", null);
-  hs.sets.slice(0, 4).forEach(function(x){ ul.appendChild(h("li", null, cvTxt(x))); });
+  hs.sets.slice(0, 4).forEach(function(x){ ul.appendChild(h("li", null, cvTxt(x, name))); });
   if (hs.sets.length > 4) ul.appendChild(h("li", null, "+ " + (hs.sets.length - 4) + " dalších"));
   box.appendChild(ul);
   box.appendChild(h("div", { class: "cs" }, "Celkem " + fmtDur(tot * 60) + (km > 0 ? " · " + fmtN(km) + " km" : "")));
-  box.appendChild(h("div", { class: "ch" }, cfg.indexOf("kmh") >= 0 ? "Dnes zkus o 0,5 km/h rychleji, nebo o 2 minuty déle." : cfg.indexOf("lvl") >= 0 ? "Dnes zkus o úroveň výš, nebo o 2 minuty déle." : "Dnes zkus o 2 minuty déle."));
+  box.appendChild(h("div", { class: "ch" }, cfg.indexOf("lvl") >= 0 ? "Dnes zkus o úroveň výš, nebo o 2 minuty déle." : cfg.indexOf("kmh") >= 0 ? "Dnes zkus o 0,5 km/h rychleji, nebo o 2 minuty déle." : "Dnes zkus o 2 minuty déle."));
   return box;
 }
 function cardioEditorLi(r){
-  var cfg = cfgOf(r.ex), ins = {}, row = h("div", { class: "edrow cedrow" });
+  var cfg = cfgOf(r.ex), T = triOf(r.ex), FL = {}, ins = {}, row = h("div", { class: "edrow cedrow" });
   cfg.forEach(function(k){
-    var cur = k === "min" ? r.reps : (r.cv && r.cv[k]);
-    ins[k] = h("input", { type: "text", inputmode: "decimal", value: cur ? String(cur).replace(".", ",") : "" });
-    row.appendChild(h("div", { class: "fld" }, h("label", null, CMET[k][0]), ins[k]));
+    var cur = k === "min" ? r.reps : cIsP(k) ? (r.cv && r.cv.m > 0 ? triCalc(T, k, { min: r.reps, m: r.cv.m }) : null) : (r.cv && r.cv[k]);
+    ins[k] = h("input", { type: "text", inputmode: "decimal", value: cur ? cShow(k, cur) : "" });
+    row.appendChild(FL[k] = h("div", { class: "fld" }, h("label", null, CMET[k][0]), ins[k]));
   });
+  if (T){
+    var B = triBind(T, { ord: T.o.slice() }, function(k){ return cRead(k, ins[k].value); }, function(k, x){ ins[k].value = cShow(k, x); }, function(a, v){ T.o.forEach(function(k){ FL[k].classList.toggle("auto", k === a && v[k] > 0); }); });
+    T.o.forEach(function(k){ ins[k].addEventListener("input", function(){ B.edit(k); }); ins[k].addEventListener("blur", function(){ if (!ins[k].value.trim()) B.fill(); }); });
+  }
   return h("li", { class: "edit" }, row,
     h("div", { class: "edbtn" },
       h("button", { type: "button", class: "btn", onclick: function(){ saveEditCardio(r, ins); } }, "Uložit"),
@@ -11075,8 +11150,8 @@ function cardioEditorLi(r){
       h("button", { type: "button", class: "btn ghost", onclick: function(){ S.editSet = null; S.confirmDel = false; render(); } }, "Zrušit")));
 }
 function saveEditCardio(r, ins){
-  var min = num(ins.min.value); if (!min || min <= 0) return;
-  var cv = {}; Object.keys(ins).forEach(function(k){ if (k === "min") return; var v = num(ins[k].value); if (v > 0) cv[k] = v; });
+  var min = cRead("min", ins.min.value); if (!min || min <= 0) return;
+  var cv = {}; Object.keys(ins).forEach(function(k){ if (k === "min") return; var v = cRead(k, ins[k].value); if (v > 0) cv[k] = v; });
   cvDerive(r.ex, min, cv);
   if (!r.sent){ r.reps = min; r.cv = cv; finishEdit(); return; }
   setNet("connecting");
@@ -11133,10 +11208,7 @@ function renderDetailCardio(name){
   var pst = planStrip(name); if (pst) wrap.appendChild(pst);
   var hb = heroBox(name); if (hb) wrap.appendChild(hb);
   wrap.appendChild(cardioPlan(name));
-  var fl = h("div", { class: "fields" });
-  cfg.forEach(function(k){ fl.appendChild(stepper(name, k, CMET[k][1], CMET[k][0], CMET[k][2])); });
-  if (cfg.length % 2 === 1 && fl.firstChild) fl.firstChild.style.gridColumn = "1 / -1";
-  wrap.appendChild(fl);
+  cardioFields(name, cfg).forEach(function(x){ wrap.appendChild(x); });
   wrap.appendChild(h("button", { class: "btn log", type: "button", onclick: function(){ logCardio(name); } }, (cfgOf(name).length === 1 ? "Zapsat čas" : "Zapsat blok " + (sets.length + 1))));
   wrap.appendChild(setsList(name, sets));
   return h("div", { class: "detail", id: "detail", style: "--gh:" + gHue(name) }, wrap);
@@ -12060,7 +12132,7 @@ function hsCardio(x){ var o = { min: 0, km: 0, n: 0 }; x.items.forEach(function(
 /* „50 kg × 12, 10“: série se stejnou vahou pohromadě */
 function hsSets(it){
   var out = [], cur = null, tl = [];
-  if (isCardio(it.ex)) it.det.forEach(function(q){ out.push(h("span", null, cvTxt(q))); });
+  if (isCardio(it.ex)) it.det.forEach(function(q){ out.push(h("span", null, cvTxt(q, it.ex))); });
   else {
     if (isHold(it.ex)) return [h("span", null, h("b", null, "výdrž"), " " + it.det.map(function(q){ return q.reps; }).join(", ") + " s")];
     it.det.forEach(function(q){ var k = kgTxt(it.ex, q.kg || 0); if (!cur || cur.k !== k){ cur = { k: k, r: [] }; out.push(cur); } cur.r.push(q.reps); if (q.tilt != null && tl.indexOf(q.tilt) < 0) tl.push(q.tilt); });
