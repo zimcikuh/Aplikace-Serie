@@ -1,11 +1,11 @@
 {
- "ver": "3.10.1",
+ "ver": "3.10.2",
  "changes": [
+  "Konec pauzy vibruje důrazněji: opakuje se, dokud se telefonu nedotkneš",
+  "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod",
   "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá",
   "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů",
   "U běhu a chůze vidíš i tempo na kilometr",
-  "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím",
-  "V grafu vidíš čárkovaně plán všech sérií a po každé sérii se upraví",
-  "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl"
+  "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím"
  ]
 }
