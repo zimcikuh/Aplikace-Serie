@@ -1,5 +1,5 @@
 /* Série – service worker. Každá verze appky má vlastní paměť; nová verze čeká, až uživatel klepne na Aktualizovat. */
-const V = "serie-3.8.0-2d20b58b";
+const V = "serie-3.8.1-d5facc5d";
 const PC = "serie-pauza";
 const TC = "serie-telo-4";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./badge-96.png"];

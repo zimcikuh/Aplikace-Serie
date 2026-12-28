@@ -1018,12 +1018,19 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 body.dopen .rest{display:none}
 body.hasrest .dwrap{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .logw{margin-top:10px}.logw .btn.log{margin-top:0}
-.logw.q{border-radius:20px;background:color-mix(in srgb,var(--gc2) 78%,#000);box-shadow:0 16px 26px -16px var(--gc2)}.logw.q .rbtn,.logw.q .btn.log{box-shadow:none}
-.rq{padding:9px 14px 14px;color:#fff;animation:rqin .22s ease-out}.rq p{margin:0 0 9px;font-size:14.5px;font-weight:600;line-height:1.3}@keyframes rqin{from{opacity:0;transform:translateY(-6px)}}
-.rqb{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:8px}.rqb button{height:46px;padding:0;border:0;border-radius:14px;background:rgba(255,255,255,.17);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.rqb button:active{transform:scale(.96)}
-.rqb .on[data-v="0"]{background:#dc2626}.rqb .on[data-v="1"]{background:#ea580c}.rqb .on[data-v="2"]{background:#ca8a04}.rqb .on[data-v="3"]{background:#16a34a}.rq .on{box-shadow:0 0 0 2px #fff}
-.ed-rir{margin-top:10px}.ed-rir small{display:block;margin-bottom:6px;color:var(--mute);font-size:12.5px}.ed-rir .rqb button{height:42px;background:color-mix(in srgb,var(--ink) 8%,var(--card));color:var(--ink)}.ed-rir .rqb .on{color:#fff}.pdq{margin:4px 0 16px}
-@media (max-height:600px){.detail:has(.logw.q) .pstrip{display:none}.rq{padding:4px 14px 12px}.rqb button{height:42px}}
+.rin,.rqin{transition:opacity .22s ease}.rbtn.rqon{cursor:default}.rbtn.rqon .rin{opacity:0}.rbtn.rqon .r15{pointer-events:none}
+.rqin{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px 0 16px}.rbtn:not(.rqon) .rqin{opacity:0;pointer-events:none}
+.rq-t{flex:1;min-width:0;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;line-height:1.16;cursor:pointer}.rq-t span{display:block;font-size:13.5px;font-weight:700;white-space:nowrap}
+.rq-t small{display:block;margin-bottom:2px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.82}.rq-t small b{font-weight:800;font-variant-numeric:tabular-nums;margin-right:4px}.rq-t small i{font-style:normal}
+.rqb{display:flex;flex:none;gap:7px}.rqb button{min-width:42px;height:42px;padding:0;border:0;border-radius:999px;background:#fff;color:#1c1917;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:transform .16s ease,opacity .2s ease,background .12s}
+.rqb [data-v="0"]{padding:0 12px;font-size:14px}.rqb button:active{transform:scale(.93)}
+.rqb .on{color:#fff}.rqb .on[data-v="0"]{background:#dc2626}.rqb .on[data-v="1"]{background:#ea580c}.rqb .on[data-v="2"]{background:#ca8a04}.rqb .on[data-v="3"]{background:#16a34a}
+.rqb.pk button{opacity:.35}.rqb.pk .on{opacity:1;transform:scale(1.08);box-shadow:0 0 0 2px #fff}
+.rqin.new .rqb button{animation:rqpop .3s cubic-bezier(.2,1.3,.5,1) backwards}.rqin.new button:nth-child(2){animation-delay:.04s}.rqin.new button:nth-child(3){animation-delay:.08s}.rqin.new button:nth-child(4){animation-delay:.12s}@keyframes rqpop{from{opacity:0;transform:scale(.5)}}
+@media (max-width:374px){.rqin{padding:0 7px 0 13px;gap:4px}.rqb{gap:5px}.rqb button{min-width:40px;height:40px}.rqb [data-v="0"]{padding:0 9px;font-size:13px}.rq-t span{font-size:12.5px}}@media (max-width:340px){.rqb{gap:4px}.rqb button{min-width:35px;height:38px;font-size:15px}.rqb [data-v="0"]{padding:0 7px;font-size:12px}.rq-t span{font-size:12px}}
+@media (min-width:385px){.rq-t span{font-size:14.5px}.rq-t small{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.rqin.new .rqb button{animation:none}}
+.ed-rir{margin-top:10px}.ed-rir small{display:block;margin-bottom:8px;color:var(--mute);font-size:13px}.ed-rir .rqb button{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.ed-rir .rqb .on{color:#fff;box-shadow:none}.ed-rir .rqb .on[data-v="0"]{background:#dc2626}.ed-rir .rqb .on[data-v="1"]{background:#ea580c}.ed-rir .rqb .on[data-v="2"]{background:#ca8a04}.ed-rir .rqb .on[data-v="3"]{background:#16a34a}.pdq{margin:4px 0 18px}.pdq .rqb{justify-content:center}
 .logw .btn.log.ready{animation:rready .9s ease-out}
 @keyframes rready{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gc) 70%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
 .rbtn{position:relative;height:58px;border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--gc2) 78%,#000);color:#fff;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
@@ -2564,7 +2571,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.8.0", APP_CHANGES = ["Na rezervu se appka zeptá až po zapsání série, přímo v dlaždici s pauzou. Stačí jedno klepnutí", "Když neodpovíš, nic se neděje. Otázka počká a rezerva se odhadne", "Rezerva se už nepřenáší z předchozí série", "Rezervu můžeš doplnit i zpětně, přes tužku u série", "Postava v Regeneraci svalů má svalová vlákna a je větší", "Obrázek na sdílení má nové styly a jde na něj dát vlastní fotka"];
+var APP_VER = "3.8.1", APP_CHANGES = ["Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl. Klepneš na číslo a zůstane jen odpočet", "Když neodpovíš, nic se neděje a rezerva se odhadne", "Rezerva se už nepřenáší z předchozí série", "Rezervu můžeš doplnit i zpětně, přes tužku u série", "Postava v Regeneraci svalů má svalová vlákna a je větší", "Obrázek na sdílení má nové styly a jde na něj dát vlastní fotka"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -9373,7 +9380,7 @@ function lastText(name){
    Série se zapíše hned, rezerva se doplní potom. Ptá se v dlaždici s pauzou; bez odpovědi zůstane prázdná a trenér si ji odhadne. */
 var RIRS = [[0, "selhání"], [1, "1"], [2, "2"], [3, "3+"]], rirBusy = false;
 function rirBtns(cur, pick){
-  var w = h("div", { class: "rqb", role: "group", "aria-label": "Zbývající opakování" });
+  var w = h("div", { class: "rqb", role: "group", "aria-label": "Rezerva v opakováních" });
   RIRS.forEach(function(o){ var on = cur != null && Math.min(3, cur) === o[0]; w.appendChild(h("button", { type: "button", "data-v": String(o[0]), class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ pick(on ? null : o[0]); } }, o[1])); });
   return w;
 }
@@ -9387,18 +9394,24 @@ function rirSync(){
 }
 function askRec(){
   var r = null; S.log.forEach(function(x){ if (!r || x.at >= r.at) r = x; });
-  if (!r || !r.ask || r.w || !S.start || r.date !== S.date || r.start !== hhmm(S.start)) return null;
-  return r.rir != null ? (S.restEnd > Date.now() ? r : null) : Date.now() - r.at < 9e5 ? r : null;
+  return r && r.ask && !r.w && r.rir == null && S.start && r.date === S.date && r.start === hhmm(S.start) && Date.now() - r.at < 9e5 ? r : null;
 }
-function askPick(r, v){
-  var inp = S.inputs[r.ex], same = inp && r.pf && inp.reps + "|" + inp.kg === r.pf; setRir(r, v);
-  if (same){ try { prefill0(r.ex); } catch (e) {} r.pf = inp.reps + "|" + inp.kg; }
+/* v dlaždici se ptá, dokud běží pauza; kdo má pauzu vypnutou, má na odpověď 20 vteřin a pak se vrátí tlačítko */
+function askNow(lw, rest){ var r = lw._noask ? null : askRec(); return r && !r.later && (rest || Date.now() - r.at < 2e4 && !S.restEnd && !restOf(r.ex)) ? r : null; }
+function askDone(r){
+  var inp = S.inputs[r.ex];
+  if (inp && r.pf && inp.reps + "|" + inp.kg === r.pf){ try { prefill0(r.ex); } catch (e) {} r.pf = inp.reps + "|" + inp.kg; }
   save(); render();
 }
-function askPaint(lw){
-  var r = lw._noask || S.editSet ? null : askRec(), on = S.restEnd > Date.now(), k = r ? r.id + "|" + r.rir + "|" + on : ""; if (lw._ak === k) return; lw._ak = k;
-  var el = lw.querySelector(".rq"); if (el) el.remove(); lw.classList.toggle("q", !!r); if (!r) return;
-  lw.appendChild(h("div", { class: "rq noswipe" }, h("p", null, r.rir != null ? "Zapsáno. Klepnutím změníš." : (r.ex !== lw._ex ? r.ex.replace(/ @ .*$/, "").replace(/\s*\([^)]*\)/g, "") + ": kolik" : on ? "Kolik" : "Minulá série: kolik") + " opakování ti ještě zbývalo?"), rirBtns(r.rir, function(v){ askPick(r, v); })));
+function askPick(r, v){ setRir(r, v); askDone(r); }
+function askLayer(lw, r, panel, rem){
+  var nm = r.ex !== lw._ex ? r.ex.replace(/ @ .*$/, "").replace(/\s*\([^)]*\)/g, "") : "", b = rirBtns(null, function(v){
+    if (panel._pk) return; panel._pk = 1; var x = b.querySelector('[data-v="' + v + '"]'); if (x) x.classList.add("on"); b.classList.add("pk");
+    setTimeout(function(){ panel.classList.remove("rqon"); }, 260); setTimeout(function(){ setRir(r, v); askDone(r); }, 520);
+  });
+  return h("div", { class: "rqin" + (Date.now() - r.at < 900 ? " new" : "") },
+    h("button", { type: "button", class: "rq-t", "aria-label": "Kolik bys ještě " + gn("zvládl", "zvládla") + "? Klepnutím otázku přeskočíš", onclick: function(){ r.later = 1; panel.classList.remove("rqon"); save(); paintRestBtn(); } },
+      h("small", null, rem > 0 ? h("b", { class: "rtm" }, mmss(rem)) : null, h("i", null, nm || (rem > 0 ? "pauza" : "Zapsáno"))), h("span", null, "Kolik bys", h("br"), "ještě " + gn("zvládl", "zvládla") + "?")), b);
 }
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) return; var n = 0; S.log.forEach(function(r){ if (r.ask && !r.sent && r.hw > Date.now()){ r.hw = 0; n++; } }); if (n) flush(); });
 function editorLi(r){
@@ -9406,7 +9419,7 @@ function editorLi(r){
   var ri = h("input", { type: "text", inputmode: "numeric", value: String(r.reps) }), ki = h("input", { type: "text", inputmode: "decimal", value: String(r.kr != null ? r.kr : r.kg).replace(".", ",") });
   var tI = hasTilt(r.ex) ? h("input", { type: "text", inputmode: "numeric", value: r.tilt == null ? "" : String(r.tilt).replace(".", ",") }) : null;
   var wv = !!r.w, wb = h("button", { type: "button", class: "chip" + (wv ? " on" : ""), "aria-pressed": wv ? "true" : "false", style: "margin-top:8px", onclick: function(){ wv = !wv; wb.className = "chip" + (wv ? " on" : ""); wb.setAttribute("aria-pressed", wv ? "true" : "false"); } }, "Rozcvička (nepočítá se do statistik)");
-  var rv = r.rir, rb = r.w || isHold(r.ex) ? null : h("div", { class: "ed-rir" }), rbp = function(){ rb.textContent = ""; rb.appendChild(h("small", null, "Kolik opakování zbývalo")); rb.appendChild(rirBtns(rv, function(v){ rv = v; rbp(); })); }; if (rb) rbp();
+  var rv = r.rir, rb = r.w || isHold(r.ex) ? null : h("div", { class: "ed-rir" }), rbp = function(){ rb.textContent = ""; rb.appendChild(h("small", null, "Kolik opakování bys ještě " + gn("zvládl", "zvládla"))); rb.appendChild(rirBtns(rv, function(v){ rv = v; rbp(); })); }; if (rb) rbp();
   return h("li", { class: "edit" },
     h("div", { class: "edrow" }, h("div", { class: "fld" }, h("label", null, isHold(r.ex) ? "Čas (s)" : "Opakování"), ri), h("div", { class: "fld" }, h("label", null, isBand(r.ex) ? "Síla gumy (kg)" : isBW(r.ex) ? "Zátěž navíc (kg)" : "Váha (kg)"), ki), tI ? h("div", { class: "fld" }, h("label", null, "Náklon (°)"), tI) : null),
     rb, wb,
@@ -10127,7 +10140,7 @@ function renderDetail(name){
   lw._bonus = !!(bonusNow && wk > 0); lw._ex = name;
   var lm = h("div", { class: "lm" }); lm.appendChild(lw._btn);
   if (lq.firstChild) lw.appendChild(lq);
-  if (!bq) lw.appendChild(lm); lw._noask = !!bq; wrap.appendChild(lw); askPaint(lw);
+  if (!bq) lw.appendChild(lm); lw._noask = !!bq; wrap.appendChild(lw);
   var sa = setsList(name, sets);
   wrap.appendChild(sa);
   return h("div", { class: "detail" + (hOn ? " holding" : "") + (ff ? " finding" : ""), id: "detail", style: "--gh:" + gHue(name) }, wrap);
@@ -11675,7 +11688,7 @@ function openPlanDone(){
   card.appendChild(ring);
   card.appendChild(h("h2", null, "Plán splněn"));
   card.appendChild(h("p", { class: "setp" }, "Máš odcvičeno " + l.length + " " + (l.length === 1 ? "cvik" : l.length < 5 ? "cviky" : "cviků") + " z plánu (" + sets + " sérií). Co dál?"));
-  var qr = askRec(), qb = h("div", { class: "ed-rir pdq" }), qp = function(){ qb.textContent = ""; qb.appendChild(h("small", null, "Kolik opakování ti zbývalo v poslední sérii?")); qb.appendChild(rirBtns(qr.rir, function(v){ askPick(qr, v); qp(); })); }; if (qr){ qp(); card.appendChild(qb); }
+  var qr = askRec(), qb = h("div", { class: "ed-rir pdq" }), qp = function(){ qb.textContent = ""; qb.appendChild(h("small", null, "A poslední série? Kolik opakování bys ještě " + gn("zvládl", "zvládla") + "?")); qb.appendChild(rirBtns(qr.rir, function(v){ askPick(qr, v); qp(); })); }; if (qr){ qp(); card.appendChild(qb); }
   card.appendChild(h("button", { type: "button", class: "btn", onclick: function(){ closePlanDone(); endWorkout(); } }, "Ukončit trénink"));
   card.appendChild(h("button", { type: "button", class: "btn ghost", onclick: function(){ closePlanDone(); toast("Pokračuj free style. Zapsat můžeš cokoli."); render(); } }, "Pokračovat free style"));
   var ov = h("div", { class: "ovl", id: "plandone" }, card);
@@ -12673,7 +12686,7 @@ function openAppSet(){
      ["Nový cvik a návrat po pauze", "U nového cviku navrhnu váhu a nejvýš třemi zkouškami najdeš tu svoji. Od 10 dní pauzy je první série o krok lehčí a podle ní se hned vrátíš. Po 4 týdnech začneme o 10 % níž, po 12 týdnech od poloviny."],
      ["Výdrže na čas", "První výdrž je zkouška, dvě třetiny z ní jsou cíl. Pak se přidává: u planku, hollow holdu a sedu u zdi 10 s až do minuty, u visu, L-situ a stojky 5 s do 30 s, u front leveru, planche a human flagu po 1 až 2 s do 10 s. Kroky a vrcholy jsou naše praktické pravidlo."],
      ["Rozcvička", "Před první pracovní sérií navrhnu lehčí série: nad 75 kg tři (40, 60 a 80 % pracovní váhy na 8, 5 a 3 opakování), od 20 do 75 kg dvě (50 a 75 % na 8 a 4 opakování) a pod 20 kg nejvýš jednu (60 %). Když už stejný sval dnes pracoval, zkrátí se nebo odpadne. Nejde o výsledek jedné studie, ale o běžné praktické pravidlo. Lehké série tě neunaví, proto je mezi nimi pauza jen 30 s a před první pracovní minuta. Délku pauz mezi rozcvičkami zatím žádná studie, kterou známe, přímo neporovnala, čísla jsou naše. U váhy na zhruba 10 opakování vyšel výkon s rozcvičkou i bez ní podobně, vyplatí se hlavně před těžkou zátěží. Rozcvičky se nepočítají do statistik ani regenerace."],
-     ["Po každé sérii", "Po zapsání se zeptám, kolik opakování ti ještě zbývalo. Když neodpovíš, odhadnu to podle toho, jak série vyšla proti cíli. Z toho, co jsi opravdu zvládl, se přepočítá odhad síly a cíl další série: váha se drží, přidá nebo ubere, aby opakování zůstala v tvém rozsahu. Rezerva 3+ se počítá jako 3. Když ve všech sériích zbývají 3 a víc a podle odhadu by i těžší váha vyšla aspoň na spodní hranici, navrhne ji rovnou. Vyšší rezervy než 3 se neplánují, protože odhad bývá daleko od selhání nepřesný."]
+     ["Po každé sérii", "Po zapsání se zeptám, kolik opakování by ještě šlo. Když neodpovíš, odhadnu to podle toho, jak série vyšla proti cíli. Z toho, co jsi opravdu zvládl, se přepočítá odhad síly a cíl další série: váha se drží, přidá nebo ubere, aby opakování zůstala v tvém rozsahu. Rezerva 3+ se počítá jako 3. Když ve všech sériích zbývají 3 a víc a podle odhadu by i těžší váha vyšla aspoň na spodní hranici, navrhne ji rovnou. Vyšší rezervy než 3 se neplánují, protože odhad bývá daleko od selhání nepřesný."]
     ].forEach(function(x){ box.appendChild(h("p", { class: "setp", style: "margin:0 0 8px" }, h("b", null, x[0] + ". "), x[1])); });
     var src = h("p", { class: "setp", style: "margin:0 0 6px" }, h("b", null, "Zdroje (PubMed). "));
     [["Zourdos 2016, škála rezervy v opakováních", "10.1519/JSC.0000000000001049"], ["Zourdos 2021, přesnost odhadu rezervy", "10.1519/JSC.0000000000002995"], ["Schoenfeld 2017, lehčí vs těžší zátěž", "10.1519/JSC.0000000000002200"], ["Refalo 2023, blízkost k selhání a hypertrofie", "10.1007/s40279-022-01784-y"], ["Robinson 2024, rezerva a přírůstek svalu", "10.1007/s40279-024-02069-2"], ["Iversen 2021, rozcvička a rozsah opakování", "10.1007/s40279-021-01490-1"], ["Enes 2025, rozcvičovací série a výkon", "10.1016/j.smhs.2025.08.002"], ["Autoregulace tréninku, přehled 2020", "10.2478/hukin-2020-0011"]].concat(FIND_SRC).forEach(function(r){
@@ -12844,8 +12857,8 @@ function paintRest(){
 function skipRest(){ S.restEnd = null; stopAlarm(); save(); paintRest(); paintRestBtn(); }
 function ringPaint(el, rem){ var p = Math.round(Math.min(100, (rem / Math.max(restTot(), rem)) * 100)); el.style.background = "conic-gradient(#fff " + p + "%, rgba(255,255,255,.22) 0%)"; }
 function paintRestBtn(){
-  var lw = document.getElementById("logw"); if (!lw) return; askPaint(lw);
-  var rem = S.restEnd ? Math.ceil((S.restEnd - Date.now()) / 1000) : 0, on = rem > 0, cur = lw.getAttribute("data-m");
+  var lw = document.getElementById("logw"); if (!lw) return;
+  var rem = S.restEnd ? Math.max(0, Math.ceil((S.restEnd - Date.now()) / 1000)) : 0, qr = askNow(lw, rem > 0), on = rem > 0 || !!qr, cur = lw.getAttribute("data-m");
   if (on){
     if (cur !== "r"){
       var bon = !!lw._bonus, fill = h("i", { class: "rfill" }), skipEl = h("i", { class: "rskip" }, h("span", null, bon ? "Mám dost" : "Přeskočit"));
@@ -12856,9 +12869,9 @@ function paintRestBtn(){
       var inn = h("div", { class: "rin" }, ring, h("div", { class: "rl" }, h("small", null, "Pauza"), tm));
       if (!TMR) inn.appendChild(h("button", { type: "button", class: "r15", "aria-label": "Přidat 15 sekund", onclick: function(){ S.restEnd += 15000; S.restBeeped = false; startAlarm(S.restEnd - Date.now()); save(); paintRest(); paintRestBtn(); } }, "+15 s"));
       inn.appendChild(h("span", { class: "rhint" }, h("i", { class: "rar", "aria-hidden": "true" }, "\u2039\u2039"), bon ? "Mám dost" : "Přeskočit"));
-      panel.appendChild(inn);
+      panel.appendChild(inn); if (qr){ panel.classList.add("rqon"); panel.appendChild(askLayer(lw, qr, panel, rem)); }
       var x0 = null, dx = 0;
-      panel.addEventListener("pointerdown", function(e){ if (e.target.closest && e.target.closest(".r15")) return; x0 = e.clientX; dx = 0; try { panel.setPointerCapture(e.pointerId); } catch (x) {} });
+      panel.addEventListener("pointerdown", function(e){ if (e.target.closest && e.target.closest(".r15,.rqin") || panel.classList.contains("rqon")) return; x0 = e.clientX; dx = 0; try { panel.setPointerCapture(e.pointerId); } catch (x) {} });
       panel.addEventListener("pointermove", function(e){ if (x0 == null) return; dx = Math.min(0, e.clientX - x0); skipEl.style.width = (-dx) + "px"; panel.classList.toggle("drag", dx < -6); skipEl.classList.toggle("go", -dx > panel.offsetWidth * 0.4); });
       panel.addEventListener("pointerup", function(){ if (x0 == null) return; var go = -dx > panel.offsetWidth * 0.4; x0 = null; skipEl.style.width = "0"; skipEl.classList.remove("go"); panel.classList.remove("drag"); if (go){ if (bon){ S.restEnd = null; stopAlarm(); finishEx(lw._ex); paintRestBtn(); } else skipRest(); } });
       panel.addEventListener("pointercancel", function(){ x0 = null; panel.classList.remove("drag"); skipEl.style.width = "0"; skipEl.classList.remove("go"); });
@@ -12866,7 +12879,7 @@ function paintRestBtn(){
       fill.style.transition = "none"; fill.style.width = Math.max(0, Math.min(100, 100 - (rem / Math.max(restTot(), rem)) * 100)) + "%";
       void fill.offsetWidth; fill.style.transition = "";
     }
-    var t = lw.querySelector(".rtm"); if (t) t.textContent = mmss(rem);
+    [].forEach.call(lw.querySelectorAll(".rtm"), function(t){ t.textContent = mmss(rem); });
     var rg = lw.querySelector(".rring"); if (rg) ringPaint(rg, rem);
     var f = lw.querySelector(".rfill"); if (f) f.style.width = Math.max(0, Math.min(100, 100 - (rem / Math.max(restTot(), rem)) * 100)) + "%";
   } else if (cur !== "b"){

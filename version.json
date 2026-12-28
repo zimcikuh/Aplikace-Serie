@@ -1,8 +1,8 @@
 {
- "ver": "3.8.0",
+ "ver": "3.8.1",
  "changes": [
-  "Na rezervu se appka zeptá až po zapsání série, přímo v dlaždici s pauzou. Stačí jedno klepnutí",
-  "Když neodpovíš, nic se neděje. Otázka počká a rezerva se odhadne",
+  "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl. Klepneš na číslo a zůstane jen odpočet",
+  "Když neodpovíš, nic se neděje a rezerva se odhadne",
   "Rezerva se už nepřenáší z předchozí série",
   "Rezervu můžeš doplnit i zpětně, přes tužku u série",
   "Postava v Regeneraci svalů má svalová vlákna a je větší",
