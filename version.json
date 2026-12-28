@@ -1,7 +1,7 @@
 {
- "ver": "3.10.3",
+ "ver": "3.10.4",
  "changes": [
-  "Konec pauzy vibruje důrazněji: opakuje se, dokud se telefonu nedotkneš",
+  "Na konci pauzy telefon dvakrát zavibruje",
   "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod",
   "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá",
   "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů",

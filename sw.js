@@ -1,5 +1,5 @@
 /* Série – service worker. Každá verze appky má vlastní paměť; nová verze čeká, až uživatel klepne na Aktualizovat. */
-const V = "serie-3.10.3-79b2b4c0";
+const V = "serie-3.10.4-8250f999";
 const PC = "serie-pauza";
 const TC = "serie-telo-4";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./badge-96.png"];
@@ -33,7 +33,7 @@ async function ukaz(p) {
   const uz = await self.registration.getNotifications({ tag: "pauza" });
   if (uz.some((n) => n.data && n.data.tok === p.tok)) return;
   const o = { body: [p.ex, p.sub].filter(Boolean).join("\n"), tag: "pauza", renotify: true, icon: "icon-192.png", badge: "badge-96.png", lang: "cs", timestamp: p.end, data: { tok: p.tok, ex: p.ex } };
-  if (p.silent) o.silent = true; else if (p.vib) o.vibrate = [700, 160, 700, 160, 1200];
+  if (p.silent) o.silent = true; else if (p.vib) o.vibrate = [700, 300, 700];
   await self.registration.showNotification("Pauza skončila", o);
   /* ať po zavření upozornění nepřijde znovu jinou cestou */
   const ted = await pauza();

@@ -2069,12 +2069,9 @@ if (!S.plan || !Array.isArray(S.plan.items)) S.plan = { items: [], skip: {}, ski
 if (!S.plan.skip) S.plan.skip = {};
 if (!S.plans || typeof S.plans !== "object") S.plans = {};
 function vib(p){ try { if (S.vib !== false && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
-/* sílu motorku web nastavit neumí, výraznost dělá délka: po zápisu jedno krátké ťuknutí, na konci pauzy tři dlouhé; bez doteku se po 5 s třikrát zopakují a dotyk je hned utiší */
-var VIB_LOG = 60, VIB_END = [700, 160, 700, 160, 1200], vibT = null, vibEndAt = 0;
-function vibEnd(){
-  var n = 0; clearTimeout(vibT);
-  (function go(){ vib(VIB_END); vibEndAt = Date.now(); vibT = ++n < 4 ? setTimeout(function(){ vibT = null; if (S.restEnd && S.restEnd <= Date.now() && document.visibilityState === "visible") go(); }, 5000) : null; })();
-}
+/* sílu motorku web nastavit neumí, výraznost dělá délka: po zápisu jedno krátké ťuknutí, na konci pauzy dvě dlouhá; dotyk je hned utiší */
+var VIB_LOG = 60, VIB_END = [700, 300, 700], vibEndAt = 0;
+function vibEnd(){ vib(VIB_END); vibEndAt = Date.now(); }
 /* proč tady vibrace nejdou; prázdné = prohlížeč je umí a rozhoduje nastavení telefonu */
 function vibWhy(){
   var u = navigator.userAgent || "";
@@ -2088,17 +2085,17 @@ function vibGuide(st){
   plSheet(st ? "Když nevibruje" : "Zavibroval telefon?", function(card, shut){
     function btn(t, fn, g){ card.appendChild(h("button", { type: "button", class: "btn" + (g ? " ghost" : ""), style: "width:100%;margin-top:10px", onclick: fn }, t)); }
     if (!st){
-      card.appendChild(h("p", { class: "setp" }, "Právě teď měl třikrát dlouze zavibrovat, stejně jako na konci pauzy."));
+      card.appendChild(h("p", { class: "setp" }, "Právě teď měl dvakrát zavibrovat, stejně jako na konci pauzy."));
       btn("Ano", function(){ shut(); toast("Super, na konci pauzy zavibruje stejně"); }); btn("Ne", function(){ vibGuide(1); }, true); return;
     }
     var l = h("ol", { class: "vg-l" });
     ["Vypni tichý režim a režim Nerušit. V nich telefon vibrace z appek obvykle nepustí.", "Nastavení telefonu → Zvuk a vibrace: zapni vibrace a přidej jejich sílu.", "Vypni spořič baterie, na některých telefonech vibrace vypíná."].forEach(function(t){ l.appendChild(h("li", null, t)); });
     card.appendChild(h("p", { class: "setp" }, "Appka příkaz k vibraci poslala, zastavil ho nejspíš telefon. Projdi tohle:")); card.appendChild(l);
     card.appendChild(h("p", { class: "setp" }, h("b", null, "V jiné aplikaci nebo se zhasnutým displejem "), "smí zavibrovat jen upozornění a vibraci mu nastavuje telefon: až „Pauza skončila“ přijde, podrž na něm prst, klepni na ozubené kolo a zapni Vibrace."));
-    btn("Zkusit vibraci znovu", function(){ vib(VIB_END); setTimeout(function(){ vibGuide(); }, 2600); });
+    btn("Zkusit vibraci znovu", function(){ vib(VIB_END); setTimeout(function(){ vibGuide(); }, 1900); });
   });
 }
-document.addEventListener("pointerdown", function(){ clearTimeout(vibT); vibT = null; if (vibEndAt && Date.now() - vibEndAt < 4000){ vibEndAt = 0; try { navigator.vibrate(0); } catch (e) {} } }, { passive: true, capture: true });
+document.addEventListener("pointerdown", function(){ if (vibEndAt && Date.now() - vibEndAt < 4000){ vibEndAt = 0; try { navigator.vibrate(0); } catch (e) {} } }, { passive: true, capture: true });
 function effKg(name, kg){ return (S.bodyKg > 0 && isBW(name) && !isBand(name)) ? S.bodyKg + (kg || 0) : kg; }
 applyTheme();
 try { if (darkMq){ if (darkMq.addEventListener) darkMq.addEventListener("change", applyTheme); else if (darkMq.addListener) darkMq.addListener(applyTheme); } } catch (e) {}
@@ -2613,7 +2610,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.10.3", APP_CHANGES = ["Konec pauzy vibruje důrazněji: opakuje se, dokud se telefonu nedotkneš", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr", "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím"];
+var APP_VER = "3.10.4", APP_CHANGES = ["Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr", "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -12795,8 +12792,8 @@ function openAppSet(){
     box.appendChild(segCtl([[0, "Bez"], [30, "0:30"], [60, "1:00"], [-1, "Stejná"]], S.restWarm == null ? 30 : S.restWarm, function(v){ S.restWarm = v; again(); render(); }));
     if (PAUSE && PAUSE.ui) box.appendChild(PAUSE.ui(again));
     box.appendChild(swRow("Zvuk po pauze", PAUSE ? (S.snd !== false ? "Když ho vypneš, upozornění zůstane tiše v liště a nevyskočí." : "Vypnuto: upozornění zůstane tiše v liště a nevyskočí.") : "Vypne zvuk, časovač telefonu i upozornění.", S.snd !== false, function(v){ S.snd = v; if (!v) stopAlarm(); again(); }));
-    var vwy = vibWhy(), vbt = S.vib !== false && !vwy ? h("button", { type: "button", class: "btn ghost", onclick: function(){ setTimeout(function(){ vib(VIB_END); }, 30); setTimeout(function(){ closeAppSet(); vibGuide(); }, 2700); } }, "Vyzkoušet vibraci na konci pauzy") : null;
-    box.appendChild(swRow("Vibrace", vwy || "Po zapsání série jemně, na konci pauzy výrazně, dokud se telefonu nedotkneš (nejvýš čtyřikrát).", S.vib !== false, function(v){ S.vib = v; again(); if (v) vib(VIB_END); }));
+    var vwy = vibWhy(), vbt = S.vib !== false && !vwy ? h("button", { type: "button", class: "btn ghost", onclick: function(){ setTimeout(function(){ vib(VIB_END); }, 30); setTimeout(function(){ closeAppSet(); vibGuide(); }, 2000); } }, "Vyzkoušet vibraci na konci pauzy") : null;
+    box.appendChild(swRow("Vibrace", vwy || "Po zapsání série jemně, na konci pauzy dvakrát. V tichém režimu telefon nevibruje.", S.vib !== false, function(v){ S.vib = v; again(); if (v) vib(VIB_END); }));
     if (vbt) box.appendChild(vbt);
     box.appendChild(h("div", { class: "lbl" }, "Týdenní cíl tréninků"));
     box.appendChild(segCtl([[0, "Vyp."], [1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"]], S.weekGoal, function(v){ S.weekGoal = v; again(); render(); }));
