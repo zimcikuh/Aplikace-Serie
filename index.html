@@ -2610,7 +2610,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.10.4", APP_CHANGES = ["Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr", "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím"];
+var APP_VER = "3.10.5", APP_CHANGES = ["Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá", "U veslování, SkiErgu a plavání se místo rychlosti počítá tempo na 500 nebo 100 metrů", "U běhu a chůze vidíš i tempo na kilometr", "Dlaždice Dnešní cíl je čistší, režim přepneš dole přejetím nebo klepnutím"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -5670,7 +5670,13 @@ function findSheetRow(r){
     throw new Error("řádek v Tabulce jsem nenašel");
   });
 }
-function finishEdit(){ S.editSet = null; S.confirmDel = false; S.rowDel = null; S.confirmAll = null; save(); render(); pullHistory().then(function(){ render(); }, function(){}); }
+/* políčka drží návrh trenéra: po změně série se mají přepsat, ručně zadaná čísla ne */
+var onPlan = "";
+function planHold(name){
+  onPlan = ""; try { var c = coachState(name), i = S.inputs[name]; if (c && c.next && i && num(i.reps) === c.next.reps && Math.abs((num(i.kg) || 0) - (num(toRaw(name, c.next.kg)) || 0)) < 0.01) onPlan = name; } catch (e) {}
+}
+function planFill(){ if (!onPlan) return; var n = onPlan; onPlan = ""; try { prefill0(n); } catch (e) {} }
+function finishEdit(){ planFill(); S.editSet = null; S.confirmDel = false; S.rowDel = null; S.confirmAll = null; save(); render(); pullHistory().then(function(){ render(); }, function(){}); }
 function saveEdit(r, repsV, kgV, tiltV, wV){
   var reps = num(repsV), kg = num(kgV);
   if (!reps || reps <= 0) return;
@@ -5709,6 +5715,7 @@ function renumberEx(name){
 }
 function deleteSet(r){
   if (!S.confirmDel){ S.confirmDel = true; render(); return; }
+  planHold(r.ex);
   var gone = function(){ S.log = S.log.filter(function(x){ return x !== r; }); renumberEx(r.ex); };
   if (!r.sent){ gone(); finishEdit(); return; }
   setNet("connecting");
@@ -5726,12 +5733,14 @@ function delRow(r){
   }, function(e){ if (e && /nenašel/.test(e.message || "")) return null; throw e; }).then(gone);
 }
 function deleteRowDirect(r){
+  planHold(r.ex);
   setNet("connecting");
   delRow(r).then(function(){ setNet("ok"); finishEdit(); }, function(e){
     setNet(e && e.message === "nomcp" ? "off" : "error", errText(e));
   });
 }
 function deleteAllToday(name){
+  planHold(name);
   var rows = todaysSets(name).slice().reverse();
   setNet("connecting");
   rows.reduce(function(pr, r){ return pr.then(function(){ return delRow(r); }); }, Promise.resolve()).then(function(){ setNet("ok"); finishEdit(); }, function(e){
@@ -9507,7 +9516,7 @@ function editorLi(r){
     h("div", { class: "edrow" }, h("div", { class: "fld" }, h("label", null, isHold(r.ex) ? "Čas (s)" : "Opakování"), ri), h("div", { class: "fld" }, h("label", null, isBand(r.ex) ? "Síla gumy (kg)" : isBW(r.ex) ? "Zátěž navíc (kg)" : "Váha (kg)"), ki), tI ? h("div", { class: "fld" }, h("label", null, "Náklon (°)"), tI) : null),
     rb, wb,
     h("div", { class: "edbtn" },
-      h("button", { type: "button", class: "btn", onclick: function(){ if (rb) setRir(r, rv); saveEdit(r, ri.value, ki.value, tI ? tI.value : undefined, wv); } }, "Uložit"),
+      h("button", { type: "button", class: "btn", onclick: function(){ planHold(r.ex); if (rb) setRir(r, rv); saveEdit(r, ri.value, ki.value, tI ? tI.value : undefined, wv); } }, "Uložit"),
       h("button", { type: "button", class: "btn danger", onclick: function(){ deleteSet(r); } }, S.confirmDel ? "Opravdu smazat?" : "Smazat"),
       h("button", { type: "button", class: "btn ghost", onclick: function(){ S.editSet = null; S.confirmDel = false; render(); } }, "Zrušit")));
 }
