@@ -1,11 +1,11 @@
 {
- "ver": "3.8.1",
+ "ver": "3.9.0",
  "changes": [
-  "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl. Klepneš na číslo a zůstane jen odpočet",
-  "Když neodpovíš, nic se neděje a rezerva se odhadne",
-  "Rezerva se už nepřenáší z předchozí série",
-  "Rezervu můžeš doplnit i zpětně, přes tužku u série",
-  "Postava v Regeneraci svalů má svalová vlákna a je větší",
-  "Obrázek na sdílení má nové styly a jde na něj dát vlastní fotka"
+  "Pod dnešním cílem je velká lišta režimu. Přejetím ho přepneš, klepnutím vybereš z tabulky",
+  "Klepnutí na horní část dlaždice otevře cíl a postup, tlačítko Proč? zmizelo",
+  "V grafu vidíš čárkovaně plán všech sérií",
+  "Plán se po každé sérii upraví podle toho, co jsi zvedl a kolik ti zbývalo. Úprava platí i pro další série",
+  "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl",
+  "Rezervu můžeš doplnit i zpětně, přes tužku u série"
  ]
 }

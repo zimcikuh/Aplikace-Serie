@@ -1765,7 +1765,18 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .xs-why{list-style:none;margin:0;padding:0}.xs-why li{position:relative;padding:0 0 15px 26px}.xs-why li::before{content:"";position:absolute;left:4px;top:5px;width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--xa) 34%,var(--card))}.xs-why li:not(:last-child)::after{content:"";position:absolute;left:8px;top:19px;bottom:-1px;width:2px;border-radius:1px;background:color-mix(in srgb,var(--xa) 24%,var(--card))}.xs-why li.on{padding-bottom:4px}.xs-why li.on::before{background:var(--xa);box-shadow:0 0 0 4px color-mix(in srgb,var(--xa) 20%,transparent)}.xs-why small{display:block;font-size:13.5px;color:var(--mute)}.xs-why b{font-size:16.5px;font-weight:660;font-variant-numeric:tabular-nums}
 .xs-c.list{padding:4px 16px}.list .xs-l{margin:0;min-height:54px}.list .xs-l:first-child{border-top:0}.list .xs-l>span{white-space:nowrap}.list .xs-l b{text-align:right}.xs-in{padding:2px 0 16px}.xs-in>.xs-seg{margin-bottom:0}
 .xs-go{display:flex;align-items:center;width:100%;text-align:left;color:var(--ink);background:color-mix(in srgb,hsl(var(--gh) 60% 50%) 9%,var(--card));border-color:color-mix(in srgb,hsl(var(--gh) 60% 45%) 26%,var(--line))}.xs-go>span{flex:1}.xs-go b{display:block;font-size:16px;font-weight:680}.xs-go small{font-size:14px;color:var(--mute)}.xs-go em{font-style:normal;font-size:22px;color:var(--mute)}
-.goal.tap{cursor:pointer}.goal .gwhy{align-self:flex-end;margin:6px -5px -3px auto;padding:4px 9px;border-radius:99px;font-size:12.5px;font-weight:650;color:#fff;white-space:nowrap;background:rgba(255,255,255,.16)}.gdots .gwhy{margin:-4px -5px -4px auto}
+.goal{padding:0;overflow:hidden;justify-content:flex-start}
+.gup{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:11px 13px 10px;cursor:pointer;outline-offset:-3px}.gup:active{background:rgba(255,255,255,.08)}
+.gup .gl{display:flex;align-items:center;justify-content:space-between;opacity:1;color:rgba(255,255,255,.82)}.gup .gl em{flex:none;font-style:normal;font-weight:600;font-size:20px;line-height:.6;margin:-1px 0 1px;letter-spacing:0}.gup .gb{margin:4px 0 6px}
+.grw{display:flex;align-items:center;justify-content:space-between;gap:6px}.grw .gk{align-self:auto;white-space:nowrap}.grw .gdots{flex:none;margin:0}
+.gmb{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:42px;padding:0 13px;border:0;background:rgba(0,0,0,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:#fff;font:inherit;font-size:15.5px;font-weight:700;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}.gmb:active{background:rgba(0,0,0,.3)}
+.gmb-l{display:block}.gmb i{flex:none;font-style:normal;font-size:18px;line-height:1;opacity:.85}.gmb-l.inR{animation:gmR .24s ease-out}.gmb-l.inL{animation:gmL .24s ease-out}@keyframes gmR{from{opacity:0;transform:translateX(46px)}}@keyframes gmL{from{opacity:0;transform:translateX(-46px)}}
+.ovl.gmov{display:block;background:rgba(20,15,10,.34);animation:gmF .16s ease-out;transition:opacity .15s}.ovl.gmov.out{opacity:0;pointer-events:none}@keyframes gmF{from{opacity:0}}
+.gmp{position:fixed;width:min(296px,calc(100vw - 20px));padding:13px 8px 8px;box-sizing:border-box;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 24px 50px -12px rgba(0,0,0,.45),0 0 0 1px var(--line);transform-origin:100% 100%;animation:gmU .22s cubic-bezier(.2,.9,.3,1.1)}@keyframes gmU{from{opacity:0;transform:translateY(18px) scale(.94)}}
+.gmp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 10px 7px;font-size:15.5px}.gmp-h small{color:var(--mute);font-size:12.5px}
+.gmp button{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:7px 10px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.gmp button:active,.gmp button.on{background:hsl(var(--gh) 60% 50%/.14)}.gmp button span{flex:1}.gmp button b{display:block;font-size:15.5px}.gmp button small{display:block;margin-top:1px;color:var(--mute);font-size:12.8px;line-height:1.25}.gmp button i{font-style:normal;font-size:17px;font-weight:800;color:hsl(var(--gh) 60% 45%)}
+@media (prefers-reduced-motion:reduce){.gmp,.ovl.gmov,.gmb-l.inR,.gmb-l.inL{animation:none}}
+.pb.g.f{border-color:color-mix(in srgb,var(--gc) 42%,var(--card));background:none}.pb.g.f b{opacity:.5}.pleg .k.p{box-sizing:border-box;border:1.5px dashed var(--gc)}.goal .gwhy{align-self:flex-end;margin:6px -5px -3px auto;padding:4px 9px;border-radius:99px;font-size:12.5px;font-weight:650;color:#fff;white-space:nowrap;background:rgba(255,255,255,.16)}.gdots .gwhy{margin:-4px -5px -4px auto}
 .xs-au{display:block;margin-top:1px;font-size:13.5px;color:var(--mute);text-align:left}button.xs-au{min-height:28px;font-weight:600;color:var(--xt)}
 .xs-ms{display:grid;grid-template-columns:1fr 1fr;gap:10px}.xs-m{position:relative;padding:9px 0 0}.xs-m>span{display:block;margin:0 34px 6px 4px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xs-mx{position:absolute;right:0;top:0;width:34px;height:34px;font-size:12px;color:var(--mute)}
 .xs-m input,.xs-nw input,.xs-c textarea{width:100%;height:48px;padding:0 14px;border-radius:15px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink)}.xs-c textarea{display:block;height:auto;padding:12px 14px;resize:none;line-height:1.4}.xs-c :is(input,textarea):focus{outline:2px solid var(--xa);outline-offset:-1px}
@@ -2571,7 +2582,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.8.1", APP_CHANGES = ["Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl. Klepneš na číslo a zůstane jen odpočet", "Když neodpovíš, nic se neděje a rezerva se odhadne", "Rezerva se už nepřenáší z předchozí série", "Rezervu můžeš doplnit i zpětně, přes tužku u série", "Postava v Regeneraci svalů má svalová vlákna a je větší", "Obrázek na sdílení má nové styly a jde na něj dát vlastní fotka"];
+var APP_VER = "3.9.0", APP_CHANGES = ["Pod dnešním cílem je velká lišta režimu. Přejetím ho přepneš, klepnutím vybereš z tabulky", "Klepnutí na horní část dlaždice otevře cíl a postup, tlačítko Proč? zmizelo", "V grafu vidíš čárkovaně plán všech sérií", "Plán se po každé sérii upraví podle toho, co jsi zvedl a kolik ti zbývalo. Úprava platí i pro další série", "Po zapsání série se dlaždice s pauzou zeptá, kolik bys toho ještě zvládl", "Rezervu můžeš doplnit i zpětně, přes tužku u série"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -4924,12 +4935,41 @@ function coachMode(){
   if (S.coachDay !== S.date){ S.coachDay = S.date; if (S.coachMode !== "o") S.coachMode = "n"; }
   return CPAR[S.coachMode] ? S.coachMode : "n";
 }
-function cycleCoach(){
-  var i = 0; CMODES.forEach(function(m, k){ if (m[0] === coachMode()) i = k; });
-  S.coachMode = CMODES[(i + 1) % CMODES.length][0]; S.coachDay = S.date;
+function modeIx(){ var i = 0; CMODES.forEach(function(m, k){ if (m[0] === coachMode()) i = k; }); return i; }
+function modeStep(d){ setCoachMode(CMODES[(modeIx() + d + CMODES.length) % CMODES.length][0], d); }
+var GMD = { d: 0, t: 0 };
+function setCoachMode(m, d){
+  if (m === coachMode()) return;
+  GMD = { d: d || 0, t: Date.now() }; S.coachMode = m; S.coachDay = S.date;
   S.ex.forEach(function(n){ if (!workToday(n).length && S.inputs[n]) S.inputs[n].prefDay = null; });
   if (S.open) prefill(S.open);
-  save(); render();
+  save(); render(); vib(12);
+}
+/* lišta pod dnešním cílem: přejetím se režim přepne, klepnutím se otevře výběr */
+function modeBar(name){
+  var mn = CMODES[modeIx()][1], fresh = GMD.d && Date.now() - GMD.t < 500, lab = h("span", { class: "gmb-l" + (fresh ? GMD.d > 0 ? " inR" : " inL" : "") }, mn), x0 = null, dx = 0, sw = false;
+  var b = h("button", { type: "button", class: "gmb noswipe", "aria-haspopup": "dialog", "aria-label": "Jak naplno dnes: " + mn + ". Klepnutím vybereš, přejetím přepneš.", onclick: function(){ if (sw){ sw = false; return; } openModes(b, name); } }, lab, h("i", { "aria-hidden": "true" }, "⇄"));
+  function back(){ x0 = null; lab.style.transition = "transform .18s ease,opacity .18s ease"; lab.style.transform = ""; lab.style.opacity = ""; }
+  b.addEventListener("pointerdown", function(e){ x0 = e.clientX; dx = 0; sw = false; lab.style.transition = "none"; lab.classList.remove("inL", "inR"); try { b.setPointerCapture(e.pointerId); } catch (x) {} });
+  b.addEventListener("pointermove", function(e){ if (x0 == null) return; dx = e.clientX - x0; if (Math.abs(dx) > 7) sw = true; if (!sw) return; var m = Math.max(-70, Math.min(70, dx * .8)); lab.style.transform = "translateX(" + m + "px)"; lab.style.opacity = String(1 - Math.min(.75, Math.abs(m) / 80)); });
+  b.addEventListener("pointerup", function(){ if (x0 == null) return; if (Math.abs(dx) >= 28){ x0 = null; modeStep(dx < 0 ? 1 : -1); } else back(); });
+  b.addEventListener("pointercancel", back);
+  return b;
+}
+function openModes(btn, name){
+  var hd = isHold(name), cur = coachMode(), i0 = modeIx(), r = (btn.closest(".goal") || btn).getBoundingClientRect(), T = {
+    l: hd ? "o sérii míň, cíl jako minule" : "lehčí den, nech si 3 v zásobě", n: hd ? "pokaždé o kousek déle" : "běžný den, nech si 2, v poslední 1",
+    h: hd ? "o sérii víc" : "skoro na doraz, obvykle o sérii víc", o: "bez cílů, jen vidíš minule" };
+  var card = h("div", { class: "gmp", role: "dialog", "aria-modal": "true", "aria-label": "Jak naplno dnes" }, h("div", { class: "gmp-h" }, h("b", null, "Jak naplno dnes"), h("small", null, "pro všechny cviky")));
+  CMODES.forEach(function(m, k){ var on = m[0] === cur; card.appendChild(h("button", { type: "button", class: on ? "on" : "", "aria-pressed": on ? "true" : "false", onclick: function(){ shut(); setCoachMode(m[0], k > i0 ? 1 : -1); } }, h("span", null, h("b", null, m[1]), h("small", null, T[m[0]])), on ? h("i", { "aria-hidden": "true" }, "✓") : null)); });
+  var ov = h("div", { class: "ovl gmov", style: "--gh:" + gHue(name) }, card);
+  function shut(){ if (ov.classList.contains("out")) return; ov.classList.add("out"); setTimeout(function(){ ov.remove(); }, 160); }
+  ov.addEventListener("click", function(e){ if (e.target === ov) shut(); });
+  document.addEventListener("keydown", function k(e){ if (!ov.parentNode){ document.removeEventListener("keydown", k); return; } if (e.key === "Escape") shut(); });
+  card.style.right = Math.max(10, window.innerWidth - r.right) + "px"; card.style.bottom = Math.max(10, window.innerHeight - r.bottom) + "px";
+  document.body.appendChild(ov);
+  var t = card.getBoundingClientRect(); if (t.top < 10){ card.style.bottom = "auto"; card.style.top = "10px"; }
+  var f = card.querySelector(".on"); if (f) try { f.focus({ preventScroll: true }); } catch (x) {}
 }
 function cRnd(w, u){ return Math.round(w / u * 1000) / 1000 === w / u ? w : Math.round(Math.round(w / u) * u * 100) / 100; }
 function cE(x, rd){ var r = x.rir != null ? Math.min(10, x.rir) : rd; return x.kg > 0 ? x.kg * (1 + (x.reps + r) / 30) : 0; }
@@ -5084,12 +5124,18 @@ function coachState(name){
   if (nov){ N = 2; tM = Math.max(2, tM); tL = Math.max(2, tL); }
   var B = c.has ? cBase(c, N, P, mk, tM, tL) : { l: [], k: "new" }, base = B.l;
   var plan = [], i, e = c.eRef != null ? c.eRef * P.e0 : null, Wc = c.backW > 0 ? c.backW : c.prevW > 0 ? c.prevW : 0;
-  for (i = 0; i <= wd.length; i++){
-    var t = (i >= N - 1) ? tL : tM, bs = base.length ? base[Math.min(i, base.length - 1)] : null, tgt = bs ? { kg: bs.kg, reps: bs.reps, rir: t } : null, pa = i ? wd[i - 1] : null, pp = i ? plan[i - 1] : null;
+  /* zbývající série se dopočítají tak, jako by ty před nimi vyšly podle plánu; cap a flo drží úpravu až do konce cviku */
+  var sd = wd.slice(), cap = 0, flo = 0, react = function(pa, pp){
+    var q = pa.reps + (pa.rir === 0 && pp.rir > 0 ? -1 : pa.rir >= 3 && pp.rir < 3 ? 1 : 0);
+    if (q < pp.reps){ if (q === pp.reps - 1 && pa.rir != null && pa.rir >= pp.rir) return; cap = Math.max(q, Math.min(c.bottom, pa.reps)); flo = 0; }
+    else if (q > pp.reps){ flo = q - pp.reps >= 2 || pa.rir >= 3 ? q : pp.reps; cap = 0; }
+  }, fit = function(x){ if (cap) x.reps = Math.min(x.reps, cap); else if (flo) x.reps = Math.min(c.need, Math.max(x.reps, flo)); };
+  for (i = 0; i <= Math.max(wd.length, N - 1); i++){
+    var t = (i >= N - 1) ? tL : tM, bs = base.length ? base[Math.min(i, base.length - 1)] : null, tgt = bs ? { kg: bs.kg, reps: bs.reps, rir: t } : null, pa = i ? sd[i - 1] : null, pp = i ? plan[i - 1] : null;
     if (pa){
       if (repsOnly){
         if (!tgt) tgt = { kg: pa.kg, reps: pa.reps, rir: t };
-        else { tgt.kg = pa.kg; if (pp && pa.reps < pp.reps && !(base[i - 1] && base[i - 1].soft)) tgt.reps = Math.min(tgt.reps, pa.reps); else if (pp && pa.reps >= pp.reps + 2) tgt.reps = Math.max(tgt.reps, Math.min(c.need, pa.reps)); }
+        else { tgt.kg = pa.kg; if (pp && !(base[i - 1] && base[i - 1].soft)) react(pa, pp); fit(tgt); }
       } else {
         var soft = base[i - 1] && base[i - 1].soft && pp && pa.kg === pp.kg, ok = pp && pa.reps >= pp.reps - 1 && (pa.rir == null || pa.rir >= 1);
         if (soft && ok) { /* po pauze to šlo lehce: hned zpátky na svou váhu */ }
@@ -5098,8 +5144,7 @@ function coachState(name){
           if (lim && tgt.kg > lim) tgt = { kg: lim, reps: Math.max(c.bottom, pa.reps), rir: t };
           tgt.reps = Math.min(tgt.reps, Math.max(c.need, c.top));
         }
-        else if (pa.reps <= pp.reps - 2 || (pa.rir === 0 && pa.reps < pp.reps)) tgt.reps = Math.min(tgt.reps, pa.reps);
-        else if (pa.reps >= pp.reps + 2 || pa.rir >= 3) tgt.reps = Math.min(c.need, Math.max(tgt.reps, pa.reps));
+        else { react(pa, pp); fit(tgt); }
       }
     }
     /* třetí zkouška byla pořád lehká: druhá série jde o krok výš */
@@ -5113,7 +5158,10 @@ function coachState(name){
       else if (tgt) rd = a.reps >= tgt.reps ? tgt.rir : Math.max(0, tgt.rir - (tgt.reps - a.reps));
       else rd = 2;
       if (!repsOnly && a.kg > 0){ e = a.kg * (1 + (a.reps + rd) / 30) * P.fat; Wc = a.kg; }
-    }
+    } else if (tgt){
+      sd[i] = { kg: tgt.kg, reps: tgt.reps, rir: null };
+      if (!repsOnly && tgt.kg > 0){ e = tgt.kg * (1 + (tgt.reps + tgt.rir) / 30) * P.fat; Wc = tgt.kg; }
+    } else break;
   }
   var cur = plan[wd.length], warm = [], next = null;
   if (!repsOnly && plan[0] && !wd.length) warm = cWarmList(name, plan[0].kg, c);
@@ -5126,24 +5174,23 @@ function coachState(name){
     if (wd.length && plan[wd.length - 1]){
       var pt = plan[wd.length - 1], pz = wd[wd.length - 1];
       if (base[wd.length - 1] && base[wd.length - 1].soft && pz.kg === pt.kg) hint = cur.kg > pz.kg ? " · šlo to lehce, zpátky na svou váhu" : "";
-      else if (pz.reps <= pt.reps - 2) hint = " · upraveno podle síly dnes";
-      else if (pz.reps >= pt.reps + 2) hint = " · jde ti to líp, upraveno";
+      else if (pz.reps <= pt.reps - 2 || cap && base[wd.length] && cur.reps < base[wd.length].reps) hint = " · upraveno podle síly dnes";
+      else if (pz.reps >= pt.reps + 2 || flo && base[wd.length] && cur.reps > base[wd.length].reps) hint = " · jde ti to líp, upraveno";
     }
     next = { warm: false, kg: cur.kg, reps: cur.reps, idx: wd.length + 1, of: N, kind: kind, rir: cur.rir, why: B.k, light: !!cur.light,
-      note: wd.length >= N ? "Plán hotový · bonusová série" : !wd.length && mk === "n" ? cNote(name, c, B, xtra) : "Série " + (wd.length + 1) + "/" + N + " · " + (cur.rir === 0 ? "až do selhání" : "rezerva " + cur.rir) + (xtra && wd.length === N - 1 ? " · ta navíc" : "") + hint };
+      note: wd.length >= N ? "Plán hotový · bonusová série" : !wd.length && mk === "n" && cNote(name, c, B, xtra) || "Série " + (wd.length + 1) + "/" + N + " · " + (cur.rir === 0 ? "až do selhání" : "rezerva " + cur.rir) + (xtra && wd.length === N - 1 ? " · ta navíc" : "") + hint };
   }
-  return { cold: false, mode: mk, N: N, plan: plan, base: base, warm: warm, wd: wd, wm: wm, next: next, xtra: xtra, stall: c.stall, W1: plan[0] ? plan[0].kg : null };
+  return { cold: false, mode: mk, N: N, plan: plan, fc: plan.slice(wd.length), base: base, warm: warm, wd: wd, wm: wm, next: next, xtra: xtra, stall: c.stall, W1: plan[0] ? plan[0].kg : null };
 }
 /* věta u první série: co bylo minule a o co jde dnes */
 function cNote(name, c, B, xtra){
-  var L = c.at.slice(0, 5).join(", "), D = B.l.map(function(x){ return x.reps; }).slice(0, 5).join(", ");
   if (B.k === "back") return "Vítej zpátky! Začneme zlehka a hned zase přidáme.";
   if (B.k === "pause") return "Vítej zpátky! První série zlehka, pak " + (c.repsOnly ? "se vrátíš na svoje." : "se podle ní vrátíš na svou váhu.");
-  if (B.k === "up") return c.allTop ? "Minule " + L + ". Máš na víc!" : "Minule to bylo lehké. Máš na víc!";
-  if (B.k === "down") return "Minule " + L + ". Uber a dej " + c.bottom + " čistých, odtud porosteš.";
+  if (B.k === "up") return c.allTop ? "Všechno splněno, máš na víc!" : "Minule to bylo lehké, máš na víc!";
+  if (B.k === "down") return "Uber a dej " + c.bottom + " čistých, odtud porosteš.";
   if (xtra) return c.stall >= CSTALL * 2 ? "Zkus na pár týdnů jinou variantu cviku." : "Dnes jedna série navíc, ať se to pohne.";
-  if (B.k === "full") return c.at.length < 2 && B.l.length > 1 ? "Minule to na téhle váze byla jedna série. Dnes ji zkus ve všech." : "Minule " + L + ". " + (isBand(name) ? "Zkus silnější gumu." : "Drž váhu a dotahuj techniku.");
-  return "Minule " + L + ". Dnes zkus " + D + "." + (c.need > c.top ? " Další krok je velký, proto až na " + c.need + "." : "");
+  if (B.k === "full") return c.at.length < 2 && B.l.length > 1 ? "Minule to na téhle váze byla jedna série. Dnes ji zkus ve všech." : isBand(name) ? "Zkus silnější gumu." : "Drž váhu a dotahuj techniku.";
+  return c.need > c.top ? "Další krok je velký, proto až na " + c.need + " opakování." : "";
 }
 /* ---------- najdi svou váhu ----------
    Nový cvik: jediná otázka (znáš ho?), pak rovnou váha na zkoušku. Nejvýš tři zkoušky po 6–8 opakováních (spodek rozmezí cviku).
@@ -5360,9 +5407,9 @@ function holdState(name){
   var xn = xsOf(name).n; if (xn) N = Math.max(1, xn + P.setD);
   var g = goal, plan = [], i; for (i = 0; i <= wd.length; i++){ if (i && !(tst && i === 1) && wd[i - 1].reps < g * 0.7) g = holdRd(k, wd[i - 1].reps); plan.push({ kg: i ? wd[i - 1].kg || 0 : kg, reps: g, rir: null }); }
   if (tst) plan[0] = null;
-  var n = wd.length, cur = plan[n], L = last ? last.sets.map(function(x){ return x.reps; }).slice(0, 5).join(", ") : "";
-  var note = n >= N ? "Plán hotový · bonusová série" : n && tst && n === 1 ? (tst < 5 ? "Vezmi si lehčí polohu a přidávej po vteřinách." : gn("Udržel", "Udržela") + " jsi " + secT(tst) + ", dvě třetiny z toho jsou tvůj cíl.") : n ? "Série " + (n + 1) + "/" + N + " · čistá poloha" : top ? "Tohle už máš! Přidej zátěž, nebo zkus těžší variantu." : gap >= CGAP ? "Vítej zpátky! Dnes zlehka." : "Minule " + L + " s. " + (up ? "Dnes o kousek déle." : "Drž čistou polohu.");
-  return { cold: false, hold: true, mode: mk, N: N, plan: plan, base: [], warm: [], wd: wd, wm: [], up: up && !n, W1: null, next: { warm: false, kg: cur.kg, reps: cur.reps, idx: n + 1, of: N, kind: up && !n ? "up" : "hold", rir: null, note: note } };
+  var n = wd.length, cur = plan[n], fc = []; for (i = n; i < Math.max(N, n + 1); i++) fc.push({ kg: cur.kg, reps: cur.reps });
+  var note = n >= N ? "Plán hotový · bonusová série" : n && tst && n === 1 ? (tst < 5 ? "Vezmi si lehčí polohu a přidávej po vteřinách." : gn("Udržel", "Udržela") + " jsi " + secT(tst) + ", dvě třetiny z toho jsou tvůj cíl.") : n ? "Série " + (n + 1) + "/" + N + " · čistá poloha" : top ? "Tohle už máš! Přidej zátěž, nebo zkus těžší variantu." : gap >= CGAP ? "Vítej zpátky! Dnes zlehka." : up ? "Dnes o kousek déle." : "Drž čistou polohu.";
+  return { cold: false, hold: true, mode: mk, N: N, plan: plan, fc: fc, base: [], warm: [], wd: wd, wm: [], up: up && !n, W1: null, next: { warm: false, kg: cur.kg, reps: cur.reps, idx: n + 1, of: N, kind: up && !n ? "up" : "hold", rir: null, note: note } };
 }
 /* stopky: tři vteřiny na zaujetí polohy, pak běží, i když je cíl splněný */
 var HT = null, HTL = null;
@@ -5433,15 +5480,14 @@ function xsHold(){
   return box;
 }
 function goalBox(name, cs, right){
-  var mname = ""; CMODES.forEach(function(m){ if (m[0] === cs.mode) mname = m[1]; });
-  right.appendChild(h("span", { class: "gl" }, "Dnešní cíl", h("button", { type: "button", class: "gmode", "aria-label": "Režim dne: " + mname + ". Klepnutím změníš.", onclick: function(){ cycleCoach(); } }, mname + " ⇄")));
+  right.appendChild(h("span", { class: "gl" }, "Dnešní cíl"));
   if (cs.own){
     right.firstChild.firstChild.nodeValue = "Minule";
     var ho = hist[name], so = ho && ho.sets.length ? ho.sets : null;
     if (!so){ right.appendChild(h("div", { class: "gb" }, "První záznam")); right.appendChild(h("p", { class: "gn" }, "Zatím nemám žádnou minulou sérii.")); return; }
     var lo = so[so.length - 1];
     right.appendChild(h("div", { class: "gb" }, cs.hold ? secT(lo.reps) : kgTxt(name, lo.kg)));
-    right.appendChild(h("p", { class: "gn" }, czDate(ho.date) + " · " + so.map(function(x){ return x.reps; }).join(" · ") + (cs.hold ? " s" : " op.")));
+    right.appendChild(h("p", { class: "gn" }, "Bez cílů, jedeš podle sebe."));
     return;
   }
   if (cs.cold || !cs.next){
@@ -5457,7 +5503,6 @@ function goalBox(name, cs, right){
     right.classList.add("done");
     right.firstChild.firstChild.nodeValue = "✓ Splněno";
     right.appendChild(h("div", { class: "gb" }, "Cíl splněn"));
-    right.appendChild(h("p", { class: "gn" }, "Dnešní plán i zátěž máš za sebou."));
     var dd = h("div", { class: "gdots" });
     for (var q = 0; q < cs.wd.length; q++) dd.appendChild(h("i", { class: "s d" }));
     right.appendChild(dd);
@@ -5468,12 +5513,13 @@ function goalBox(name, cs, right){
     return;
   }
   right.appendChild(h("div", { class: "gb" }, goalTxt(name, nx.kg, nx.reps)));
-  right.appendChild(h("span", { class: "gk" }, h("i", null, sym), txt));
+  var gr = h("div", { class: "grw" }, h("span", { class: "gk" }, h("i", null, sym), txt));
+  right.appendChild(gr);
   right.appendChild(h("p", { class: "gn" }, nx.note));
   var dots = h("div", { class: "gdots" }), wn = cs.warm.length, tot = Math.max(cs.N, cs.wd.length + (nx.warm ? 0 : 1));
   for (var k = 0; k < wn; k++) dots.appendChild(h("i", { class: "w" + (k < cs.wm.length || cs.wd.length ? " d" : "") + (nx.warm && k === cs.wm.length ? " c" : "") }));
   for (k = 0; k < tot; k++) dots.appendChild(h("i", { class: "s" + (k < cs.wd.length ? " d" : "") + (!nx.warm && k === cs.wd.length ? " c" : "") }));
-  right.appendChild(dots);
+  gr.appendChild(dots);
 }
 function finishEx(name){
   S.bonusOff = S.bonusOff || {}; S.bonusOff[name] = S.date;
@@ -9292,8 +9338,8 @@ function progBox(name){
   var hs = hist[name], last = hs && hs.sets.length ? hs.sets : [], today = workToday(name), sg = suggestion(name), cs = coachState(name);
   if (cs && cs.next && !cs.next.warm) sg = { kind: cs.next.kind === "up" ? "up" : "hold", kg: cs.next.kg, reps: cs.next.reps };
   if (cs && cs.own) sg = null;
-  var n = Math.min(6, Math.max(last.length, today.length + 1, 3));
-  var maxR = !sg && !last.length ? 10 : 8; last.forEach(function(x){ maxR = Math.max(maxR, x.reps); }); today.forEach(function(x){ maxR = Math.max(maxR, x.reps); }); if (sg) maxR = Math.max(maxR, sg.reps);
+  var fc = cs && cs.fc ? cs.fc.filter(Boolean) : [], n = Math.min(6, Math.max(last.length, today.length + Math.max(1, fc.length), 3));
+  var maxR = !sg && !last.length ? 10 : 8; last.forEach(function(x){ maxR = Math.max(maxR, x.reps); }); today.forEach(function(x){ maxR = Math.max(maxR, x.reps); }); if (sg) maxR = Math.max(maxR, sg.reps); fc.forEach(function(x){ maxR = Math.max(maxR, x.reps); });
   var anyKg = false; last.concat(today).forEach(function(x){ if (x.kg > 0) anyKg = true; }); if (sg && sg.kg > 0) anyKg = true;
   var chart = h("div", { class: "pch" }), legend;
   if (S.pmode === "trend"){
@@ -9305,19 +9351,17 @@ function progBox(name){
       function bar(cls, reps, kg){ var b = h("i", { class: "pb " + cls, style: "height:" + Math.max(8, Math.round(reps / maxR * 100)) + "%" }); b.appendChild(h("u", null, String(reps))); if (anyKg && kg != null && kg !== "") b.appendChild(h("b", null, fmtN(kg))); return b; }
       if (last[i]) pair.appendChild(bar("l", last[i].reps, last[i].kg)); else pair.appendChild(h("i", { class: "pb none" }));
       if (today[i]) pair.appendChild(bar("t", today[i].reps, today[i].kg));
+      else if (fc[i - today.length]){ var fx = fc[i - today.length], fb = h("i", { class: "pb g" + (i > today.length ? " f" : ""), style: "height:" + Math.max(8, Math.round(fx.reps / maxR * 100)) + "%" }); fb.appendChild(h("u", null, String(fx.reps))); if (anyKg && fx.kg > 0) fb.appendChild(h("b", null, fmtN(fx.kg))); pair.appendChild(fb); }
       else if (i === today.length && !(cs && (cs.own || (cs.cold && cs.hold)))){ var gr = sg ? sg.reps : (last[i] ? last[i].reps : (last.length ? last[last.length - 1].reps : Math.min(10, repHi(name)))); var gb = h("i", { class: "pb g", style: "height:" + Math.max(8, Math.round(gr / maxR * 100)) + "%" }); gb.appendChild(h("u", null, String(gr))); if (anyKg && sg && sg.kg > 0) gb.appendChild(h("b", null, fmtN(sg.kg))); pair.appendChild(gb); }
       else pair.appendChild(h("i", { class: "pb none" }));
       col.appendChild(pair); col.appendChild(h("span", { class: "pn" }, String(i + 1)));
       chart.appendChild(col);
     }
-    legend = h("div", { class: "pleg" }, h("span", null, h("i", { class: "k l" }), hs && last.length ? "minule " + czDate(hs.date) : "minule –"), h("span", null, h("i", { class: "k t" }), "dnes"), isHold(name) ? h("span", null, "sekundy") : anyKg ? h("span", null, "v sloupci kg") : null);
+    legend = h("div", { class: "pleg" }, h("span", null, h("i", { class: "k l" }), hs && last.length ? "minule " + czDate(hs.date) : "minule –"), h("span", null, h("i", { class: "k t" }), "dnes"), fc.length ? h("span", null, h("i", { class: "k p" }), "plán") : null, isHold(name) ? h("span", null, "sekundy") : anyKg ? h("span", null, "v sloupci kg") : null);
   }
   var left = h("div", { class: "pcard" }, pTog(), chart, legend);
   var right = h("div", { class: "goal" });
   if (cs){ goalBox(name, cs, right); }
-  right.classList.add("tap"); right.addEventListener("click", function(e){ if (e.target.closest("button:not(.gwhy)")) return; openXs(name, "g"); });
-  var why = h("button", { type: "button", class: "gwhy", "aria-label": "Proč tenhle cíl a jak ho upravit" }, "Proč? ›");
-  if (cs){ var gd = right.querySelector(".gdots"); if (gd && !right.classList.contains("done")) gd.appendChild(why); else right.appendChild(why); }
   if (cs) {} else if (sg){
     var up = sg.kind === "up", big;
     if (up) big = kgTxt(name, sg.kg) + " × " + sg.reps;
@@ -9332,6 +9376,12 @@ function progBox(name){
     right.appendChild(h("div", { class: "gb" }, "První záznam"));
     right.appendChild(h("p", { class: "gn" }, "Zapiš první sérii, příště ti navrhnu cíl."));
   }
+  var up1 = h("div", { class: "gup", role: "button", tabindex: "0", "aria-label": "Cíl a postup: proč tenhle cíl a jak ho upravit" });
+  while (right.firstChild) up1.appendChild(right.firstChild);
+  up1.querySelector(".gl").appendChild(h("em", { "aria-hidden": "true" }, "›"));
+  up1.addEventListener("click", function(e){ if (!e.target.closest("button")) openXs(name, "g"); });
+  up1.addEventListener("keydown", function(e){ if (e.target === up1 && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); openXs(name, "g"); } });
+  right.appendChild(up1); if (cs) right.appendChild(modeBar(name));
   return h("div", { class: "prog" }, left, right);
 }
 var IC_CLOCK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
@@ -10376,7 +10426,7 @@ var HINTS = ["Otevři partii a podrž prst na cviku. Nastavíš kladky, upraví�
   "Plank, vis nebo L-sit měř stopkami přímo na kartě cviku. Běží dál i po splnění cíle.",
   "Pod ozubeným kolem u cviku si uložíš čísla ze stroje, vlastní pauzu a poznámku.",
   "Trénink ukončíš klepnutím na běžící čas nahoře.",
-  "Štítek v okénku Dnešní cíl přepíná Pohodičku, Trénink a Limit.",
+  "Lištu pod dnešním cílem přejeď prstem a přepneš Pohodičku, Trénink, Limit nebo Vlastní.",
   "Když cvičíš podle plánu, přejetím do strany přejdeš na další cvik.",
   "Klepnutím na postavu u cviku ji otočíš.",
   "Hledat můžeš vlastními slovy, třeba „spodní sval na předloktí“.",
@@ -12678,7 +12728,7 @@ function openAppSet(){
   }
 
   if ((box = setSec(card, "coach", "Jak se počítá dnešní cíl", "Režimy, odhad síly, rozcvička"))){
-    [["Režim dne", "Klepnutím na štítek v okénku Dnešní cíl přepneš Pohodičku, Trénink, Limit a Vlastní. Pohodička: zbývají 3 opakování v zásobě a o sérii méně, bez zvyšování váhy. Trénink: rezerva 2, u poslední série 1. Limit: rezerva 1, u poslední série 0 (u činkových cviků 1) a o sérii víc. Další den se vrací Trénink. Vlastní: trenér je vypnutý, žádné cíle ani rozcvičky, jen vidíš minulou váhu a opakování. Zůstane zapnutý, dokud ho nepřepneš."],
+    [["Režim dne", "Na liště pod dnešním cílem přejeď prstem, nebo na ni klepni a vyber Pohodičku, Trénink, Limit nebo Vlastní. Pohodička: zbývají 3 opakování v zásobě a o sérii méně, bez zvyšování váhy. Trénink: rezerva 2, u poslední série 1. Limit: rezerva 1, u poslední série 0 (u činkových cviků 1) a o sérii víc. Další den se vrací Trénink. Vlastní: trenér je vypnutý, žádné cíle ani rozcvičky, jen vidíš minulou váhu a opakování. Zůstane zapnutý, dokud ho nepřepneš."],
      ["Kdy přidat", "Pokaždé o kousek víc: nejdřív opakování, a až dáš horní hranici ve všech sériích, přidá se váha a začneš zase dole. Velké cviky jedou 6 až 10 opakování, leg press 8 až 12, malé cviky 10 až 15, kalistenika 8 až 12. Když je další krok víc než 10 %, nejdřív na staré váze přibudou opakování. Rozmezí si u cviku můžeš změnit."],
      ["Lehčí série na výdrž", "Když máš plán hotový, nabídnu ještě jednu dobrovolnou lehčí sérii na 15 až 20 opakování, hlavně na nohy se hodí. Do plánu dalšího tréninku se nepočítá. Důkazy, že víc opakování zlepší výdrž, jsou zatím slabé (Schoenfeld 2021)."],
      ["Když se to nehýbe", "Po 5 trénincích beze změny přidám jednu sérii. Když ani dalších 5 nic nezmění, poradím jinou variantu cviku. Zpomalování je přitom normální, čím jsi silnější, tím menší kroky přicházejí."],
@@ -12686,7 +12736,7 @@ function openAppSet(){
      ["Nový cvik a návrat po pauze", "U nového cviku navrhnu váhu a nejvýš třemi zkouškami najdeš tu svoji. Od 10 dní pauzy je první série o krok lehčí a podle ní se hned vrátíš. Po 4 týdnech začneme o 10 % níž, po 12 týdnech od poloviny."],
      ["Výdrže na čas", "První výdrž je zkouška, dvě třetiny z ní jsou cíl. Pak se přidává: u planku, hollow holdu a sedu u zdi 10 s až do minuty, u visu, L-situ a stojky 5 s do 30 s, u front leveru, planche a human flagu po 1 až 2 s do 10 s. Kroky a vrcholy jsou naše praktické pravidlo."],
      ["Rozcvička", "Před první pracovní sérií navrhnu lehčí série: nad 75 kg tři (40, 60 a 80 % pracovní váhy na 8, 5 a 3 opakování), od 20 do 75 kg dvě (50 a 75 % na 8 a 4 opakování) a pod 20 kg nejvýš jednu (60 %). Když už stejný sval dnes pracoval, zkrátí se nebo odpadne. Nejde o výsledek jedné studie, ale o běžné praktické pravidlo. Lehké série tě neunaví, proto je mezi nimi pauza jen 30 s a před první pracovní minuta. Délku pauz mezi rozcvičkami zatím žádná studie, kterou známe, přímo neporovnala, čísla jsou naše. U váhy na zhruba 10 opakování vyšel výkon s rozcvičkou i bez ní podobně, vyplatí se hlavně před těžkou zátěží. Rozcvičky se nepočítají do statistik ani regenerace."],
-     ["Po každé sérii", "Po zapsání se zeptám, kolik opakování by ještě šlo. Když neodpovíš, odhadnu to podle toho, jak série vyšla proti cíli. Z toho, co jsi opravdu zvládl, se přepočítá odhad síly a cíl další série: váha se drží, přidá nebo ubere, aby opakování zůstala v tvém rozsahu. Rezerva 3+ se počítá jako 3. Když ve všech sériích zbývají 3 a víc a podle odhadu by i těžší váha vyšla aspoň na spodní hranici, navrhne ji rovnou. Vyšší rezervy než 3 se neplánují, protože odhad bývá daleko od selhání nepřesný."]
+     ["Po každé sérii", "Po zapsání se zeptám, kolik opakování by ještě šlo. Když neodpovíš, odhadnu to podle toho, jak série vyšla proti cíli. Z toho, co jsi opravdu zvládl, se přepočítá odhad síly a cíl další série: váha se drží, přidá nebo ubere, aby opakování zůstala v tvém rozsahu. Úprava platí i pro zbývající série, v grafu je vidíš čárkovaně. Po sérii do selhání čekám v té další o jedno opakování míň, po rezervě 3+ o jedno víc. To číslo je naše pravidlo, ne výsledek studie. Rezerva 3+ se počítá jako 3. Když ve všech sériích zbývají 3 a víc a podle odhadu by i těžší váha vyšla aspoň na spodní hranici, navrhne ji rovnou. Vyšší rezervy než 3 se neplánují, protože odhad bývá daleko od selhání nepřesný."]
     ].forEach(function(x){ box.appendChild(h("p", { class: "setp", style: "margin:0 0 8px" }, h("b", null, x[0] + ". "), x[1])); });
     var src = h("p", { class: "setp", style: "margin:0 0 6px" }, h("b", null, "Zdroje (PubMed). "));
     [["Zourdos 2016, škála rezervy v opakováních", "10.1519/JSC.0000000000001049"], ["Zourdos 2021, přesnost odhadu rezervy", "10.1519/JSC.0000000000002995"], ["Schoenfeld 2017, lehčí vs těžší zátěž", "10.1519/JSC.0000000000002200"], ["Refalo 2023, blízkost k selhání a hypertrofie", "10.1007/s40279-022-01784-y"], ["Robinson 2024, rezerva a přírůstek svalu", "10.1007/s40279-024-02069-2"], ["Iversen 2021, rozcvička a rozsah opakování", "10.1007/s40279-021-01490-1"], ["Enes 2025, rozcvičovací série a výkon", "10.1016/j.smhs.2025.08.002"], ["Autoregulace tréninku, přehled 2020", "10.2478/hukin-2020-0011"]].concat(FIND_SRC).forEach(function(r){
