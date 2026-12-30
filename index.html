@@ -1943,6 +1943,13 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 /* ---------- 3.12: graf se přepíná posunem ---------- */
 .pgs{overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}.pgi{flex:1;min-width:0;display:flex;flex-direction:column;transition:transform .2s,opacity .2s}.pgi.drag{transition:none}
 .pgi.inR{animation:pgR .24s ease-out}.pgi.inL{animation:pgL .24s ease-out}.pgi.nudge{animation:pgN .9s ease-in-out}@keyframes pgR{from{opacity:0;transform:translateX(60px)}}@keyframes pgL{from{opacity:0;transform:translateX(-60px)}}@keyframes pgN{0%,100%{transform:none}35%{transform:translateX(-20px)}70%{transform:translateX(4px)}}
+.trb{flex:1;display:flex;flex-direction:column;min-height:0}.tro{display:flex;justify-content:space-between;gap:8px;margin:3px 2px 0}.tro>div{min-width:0}.tro>div+div{text-align:right}.tro b{display:block;line-height:24px;font-variant-numeric:tabular-nums;white-space:nowrap}.tro>div:first-child b{font-size:21px;font-weight:760;color:var(--gc)}.tro>div:first-child b.z0{font-size:16px}.tro b.lo,.tro b.z0{color:var(--mute)!important}.tro>div+div b{font-size:14.5px;font-weight:680}.tro .best:before{content:"★ ";color:#d1931a}@media (max-width:374px){.tro>div:first-child b{font-size:19px!important}.tro>div+div b{font-size:13.5px!important}}.tro small{display:block;font-size:12px;line-height:1.25;color:var(--mute);white-space:nowrap}
+.trg{margin:auto -4px 0;touch-action:pan-y;cursor:grab;outline-offset:2px}.trv{display:block;width:100%;max-width:270px;margin:0 auto;height:auto;overflow:visible}
+.tr-l{fill:none;stroke:var(--gc);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.tr-0{stroke:color-mix(in srgb,var(--ink) 26%,var(--card));stroke-width:1;stroke-dasharray:1.5 4;stroke-linecap:round}.tr-g{fill:none;stroke:var(--gc);stroke-width:2;stroke-dasharray:.5 4.5;stroke-linecap:round;opacity:.65}.tr-gp{fill:var(--card);stroke:var(--gc);stroke-width:1.5;stroke-dasharray:2.4 2;opacity:.8}
+.tr-d{fill:var(--card);stroke:var(--gc);stroke-width:2}.tr-d.best{fill:#e0a21b;stroke:var(--card);stroke-width:1.6}
+.tr-a{stroke:color-mix(in srgb,var(--ink) 13%,var(--card));stroke-width:5;stroke-linecap:round}.tr-f{stroke:var(--gc);stroke-width:5;stroke-linecap:round;opacity:.38}.tr-t{fill:color-mix(in srgb,var(--ink) 34%,var(--card))}.tr-v{stroke:var(--gc);stroke-width:1.2;stroke-dasharray:1.5 3;opacity:.6}
+.tr-k{fill:var(--gc);stroke:var(--card);stroke-width:2.6}.tr-k.best{fill:#e0a21b}.tr-h{fill:var(--card);stroke:var(--gc);stroke-width:3}.tr-k,.tr-h{transition:transform .16s ease-out}.trg.on .tr-h{r:10px}
+@media (prefers-reduced-motion:reduce){.tr-k,.tr-h{transition:none}}
 .pgt{display:flex;align-items:center;justify-content:space-between;height:26px;margin:0 0 2px 2px}.pgt b{font-size:15px;font-weight:680}.pgd{display:flex;margin-right:-5px}.pgd button{display:grid;place-items:center;width:17px;height:26px}.pgd i{width:7px;height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink) 20%,var(--card));transition:width .2s}.pgd .on{width:26px}.pgd .on i{width:17px;background:var(--gc)}
 /* ---------- 3.12: úsporné nastavení cviku ---------- */
 .ovl-card.xs.au{height:auto;max-height:92vh;max-height:92dvh}
@@ -2659,7 +2666,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.12.0", APP_CHANGES = ["Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením", "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím", "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"];
+var APP_VER = "3.13.0", APP_CHANGES = ["Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením", "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím", "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -9297,31 +9304,69 @@ function zoomHero(){
 var histRuns = [], histMore = {}, histAll = {}, histOk = false; /* histOk: historie z Tabulky je opravdu načtená */
 /* bez signálu (posilovna ve sklepě) se počítá s historií z minula */
 try { var h1 = JSON.parse(localStorage.getItem("cviceni_hist") || "null"); if (h1 && h1.a){ histAll = h1.a; histMore = h1.m || {}; histRuns = h1.u || []; histOk = true; } } catch (e) {}
-function trendChart(name, sg){
-  var ses = (histMore[name] || []).slice().reverse(), today = workToday(name), cols = [];
-  ses.forEach(function(x){ cols.push({ cls: "l", lbl: czDate(x.date).replace(/\s/g, ""), sets: x.sets }); });
-  if (today.length) cols.push({ cls: "t", lbl: "dnes", sets: today });
-  else if (sg && cols.length) cols.push({ cls: "g", lbl: "cíl", goal: sg });
-  var useKg = false; cols.forEach(function(c){ (c.sets || []).forEach(function(x){ if (x.kg > 0) useKg = true; }); if (c.goal && c.goal.kg > 0) useKg = true; });
-  var chart = h("div", { class: "pch trend" });
-  if (!cols.length){ chart.appendChild(h("div", { class: "pl-m", style: "align-self:center;padding:8px 2px" }, "Vývoj se ukáže po druhém tréninku tohoto cviku.")); return chart; }
-  var vals = cols.map(function(c){
-    if (c.goal) return useKg ? c.goal.kg : c.goal.reps;
-    var m = 0; c.sets.forEach(function(x){ m = Math.max(m, useKg ? x.kg : x.reps); }); return m;
-  });
-  var mx = Math.max.apply(null, vals.concat([1]));
-  cols.forEach(function(c, i){
-    var col = h("div", { class: "pcol" }), pair = h("div", { class: "ppair" });
-    var bar = h("i", { class: "pb " + c.cls, style: "height:" + Math.max(8, Math.round(vals[i] / mx * 100)) + "%" });
-    bar.appendChild(h("u", null, fmtN(vals[i])));
-    pair.appendChild(bar);
-    col.appendChild(pair);
-    col.appendChild(h("span", { class: "pn" }, c.lbl));
-    var tot = 0; (c.sets || []).forEach(function(x){ tot += x.reps; });
-    col.appendChild(h("span", { class: "pk " + c.cls }, (c.goal ? c.goal.reps : tot) + (isHold(name) ? " s" : "×")));
-    chart.appendChild(col);
-  });
-  return chart;
+/* čím se výkon měří: u vah odhad síly z váhy a opakování, u čisté vlastní váhy opakování, u výdrží vteřiny */
+function trMet(name, ses){
+  var any = false; ses.forEach(function(x){ x.sets.forEach(function(y){ if (y.kg) any = true; }); });
+  if (isHold(name)) return { t: "s", l: "výdrž", f: function(x){ return x.reps; } };
+  if (isBand(name) || !any) return { t: "r", l: "opak.", f: function(x){ return x.reps; } };
+  var b = isBW(name) ? (S.bodyKg > 0 ? S.bodyKg : 75) : 0;
+  return { t: "p", l: "síla", f: function(x){ return Math.max(0, b + (x.kg || 0)) * (1 + Math.min(20, x.reps) / 30); } };
+}
+/* hladká křivka, která mezi body nikdy nepřestřelí */
+function trPath(q){
+  var n = q.length, i, d = [], m = [], o = "M" + q[0][0].toFixed(1) + " " + q[0][1].toFixed(1);
+  for (i = 0; i < n - 1; i++) d.push((q[i + 1][1] - q[i][1]) / (q[i + 1][0] - q[i][0]));
+  for (i = 0; i < n; i++) m.push(i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]));
+  for (i = 0; i < n - 1; i++){ var w = (q[i + 1][0] - q[i][0]) / 3; o += "C" + [q[i][0] + w, q[i][1] + m[i] * w, q[i + 1][0] - w, q[i + 1][1] - m[i + 1] * w, q[i + 1][0], q[i + 1][1]].map(function(v){ return v.toFixed(1); }).join(" "); }
+  return o;
+}
+var TRS = { n: null, i: null };
+function trendChart(name, cs){
+  var ses = sessOf(name).filter(function(x){ return x.sets.length; }).slice(-6), M = trMet(name, ses), box = h("div", { class: "trb" });
+  var P = ses.map(function(x){ var b = x.sets[0], v = -1; x.sets.forEach(function(y){ var q = M.f(y); if (q > v){ v = q; b = y; } }); return { d: x.date, v: v, b: b }; }), n = P.length;
+  if (n < 2){ box.appendChild(h("div", { class: "pl-m", style: "margin:auto 0;padding:8px 2px" }, "Vývoj se ukáže po druhém tréninku tohoto cviku.")); return box; }
+  /* čárkovaně kam míří dnešní cíl, dokud dnes nic nemáš */
+  var g = P[n - 1].d !== S.date && cs && !cs.own && !cs.cold && cs.plan ? cs.plan[0] : null, gv = g ? M.f(g) : 0; if (!(gv > 0)) g = null;
+  var W = 170, X0 = 10, X1 = 160, AX = 82, sl = n - 1 + (g ? 1 : 0), vs = P.map(function(q){ return q.v; }).concat(g ? [gv] : []), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), mid = (mn + mx) / 2, rg = Math.max(mx - mn, mx * .08) || 1, bi = 0;
+  function X(i){ return X0 + (X1 - X0) * i / sl; }
+  function Y(v){ return 33 - (v - mid) / rg * 44; }
+  P.forEach(function(q, i){ if (q.v >= P[bi].v) bi = i; });
+  var pt = P.map(function(q, i){ return [X(i), Y(q.v)]; }), ln = trPath(pt), id = "tr" + (++PGID), f = function(v){ return v.toFixed(1); };
+  var o = '<svg viewBox="0 0 ' + W + ' 94" class="trv" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gc);stop-opacity:.3"/><stop offset="1" style="stop-color:var(--gc);stop-opacity:0"/></linearGradient></defs>'
+    + '<path d="' + ln + "L" + f(X(n - 1)) + " 70L" + X0 + ' 70Z" fill="url(#' + id + ')"/><path class="tr-0" d="M' + X0 + " " + f(pt[0][1]) + "H" + X1 + '"/>';
+  if (g) o += '<path class="tr-g" d="M' + f(X(n - 1)) + " " + f(pt[n - 1][1]) + "L" + f(X(n)) + " " + f(Y(gv)) + '"/><circle class="tr-gp" cx="' + f(X(n)) + '" cy="' + f(Y(gv)) + '" r="4"/>';
+  o += '<path class="tr-l" d="' + ln + '"/>'; pt.forEach(function(q, i){ o += '<circle class="tr-d' + (i === bi && i > 0 ? " best" : "") + '" cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="' + (i === bi && i > 0 ? 4.2 : 3.2) + '"/>'; });
+  o += '<path class="tr-a" d="M' + X0 + " " + AX + "H" + f(X(n - 1)) + '"/>'; pt.forEach(function(q){ o += '<circle class="tr-t" cx="' + f(q[0]) + '" cy="' + AX + '" r="1.9"/>'; });
+  o += '<path class="tr-f" d="M0 0"/><path class="tr-v" d="M0 0"/><circle class="tr-k" r="6.400"/><circle class="tr-h" r="8"/></svg>';
+  var big = h("b", null, ""), sub = h("small", null, ""), set = h("b", null, ""), day = h("small", null, ""), ch = h("div", { class: "trg noswipe", role: "slider", tabindex: "0", "aria-label": "Vývoj po trénincích", "aria-valuemin": "1", "aria-valuemax": String(n) });
+  ch.innerHTML = o; var q1 = function(c){ return ch.querySelector("." + c); }, K = q1("tr-k"), H = q1("tr-h"), F = q1("tr-f"), V = q1("tr-v"), cur = -1;
+  function dayT(d){ return d === S.date ? "dnes" : czDate(d); }
+  function show(i){
+    i = Math.max(0, Math.min(n - 1, i)); if (i === cur) return false; cur = i;
+    var q = P[i], z = P[0], df = M.t === "p" ? (z.v > 0 ? Math.round((q.v / z.v - 1) * 100) : 0) : q.v - z.v, x = pt[i][0], y = pt[i][1];
+    big.textContent = !i ? "Začátek" : (df > 0 ? "+" : df < 0 ? "−" : "") + Math.abs(df) + (M.t === "p" ? " %" : M.t === "s" ? " s" : ""); big.className = !i ? "z0" : df > 0 ? "" : "lo";
+    sub.textContent = !i ? "odsud se počítá" : M.l + " od " + czDate(z.d);
+    set.textContent = isHold(name) ? goalTxt(name, q.b.kg, q.b.reps) : isBW(name) && !q.b.kg ? q.b.reps + "×" : kgTxt(name, q.b.kg) + " × " + q.b.reps; if (set.textContent.length > 11) set.textContent = set.textContent.replace(" kg", ""); day.textContent = dayT(q.d); day.className = i === bi && i > 0 ? "best" : "";
+    K.style.transform = "translate(" + f(x) + "px," + f(y) + "px)"; H.style.transform = "translate(" + f(x) + "px," + AX + "px)"; K.classList.toggle("best", i === bi && i > 0);
+    F.setAttribute("d", "M" + X0 + " " + AX + "H" + f(x)); V.setAttribute("d", "M" + f(x) + " " + f(y + 8) + "V" + (AX - 9));
+    ch.setAttribute("aria-valuenow", String(i + 1)); ch.setAttribute("aria-valuetext", dayT(q.d) + (day.className ? ", nejlepší" : "") + ", " + set.textContent + ", " + big.textContent + " " + sub.textContent); return true;
+  }
+  if (TRS.n !== name) TRS = { n: name, i: null };
+  show(TRS.i == null ? n - 1 : TRS.i);
+  function pick(i){ if (show(i)){ TRS.i = cur === n - 1 ? null : cur; return true; } return false; }
+  /* tah po grafu posouvá mezi body, rychlé švihnutí dál přepíná karty */
+  var pid = null, x0 = 0, t0 = 0, i0 = 0, mv = false;
+  function at(e){ var r = ch.firstChild.getBoundingClientRect(); return Math.round(((e.clientX - r.left) / r.width * W - X0) / (X1 - X0) * sl); }
+  ch.addEventListener("pointerdown", function(e){ if (e.button > 0) return; e.stopPropagation(); pid = e.pointerId; x0 = e.clientX; t0 = Date.now(); i0 = cur; mv = false; });
+  ch.addEventListener("pointermove", function(e){ if (e.pointerId !== pid) return; if (!mv){ if (Math.abs(e.clientX - x0) < 6) return; mv = true; ch.classList.add("on"); try { ch.setPointerCapture(pid); } catch (x) {} } if (Date.now() - t0 > 90 && pick(at(e))) vib(8); });
+  function end(e, ok){
+    if (e.pointerId !== pid) return; pid = null; ch.classList.remove("on"); var dx = e.clientX - x0;
+    if (ok && mv && Date.now() - t0 < 230 && Math.abs(dx) > 34){ var nx = pIx() + (dx < 0 ? 1 : -1); if (nx >= 0 && nx < 3){ pick(i0); pGo(nx); return; } }
+    if (ok) pick(at(e));
+  }
+  ch.addEventListener("pointerup", function(e){ end(e, true); }); ch.addEventListener("pointercancel", function(e){ end(e, false); });
+  ch.addEventListener("keydown", function(e){ var d = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0; if (d){ e.preventDefault(); pick(cur + d); } });
+  box.appendChild(h("div", { class: "tro" }, h("div", null, big, sub), h("div", null, set, day))); box.appendChild(ch); return box;
 }
 S.pmode = S.pmode === "trend" || S.pmode === "stats" ? S.pmode : "sets";
 
@@ -9412,7 +9457,7 @@ function pBuckets(ses, useKg, month){
 }
 var PGM = [["sets", "Série"], ["trend", "Vývoj"], ["stats", "Progres"]], PGA = 0;
 function pIx(){ for (var i = 0; i < 3; i++) if (PGM[i][0] === S.pmode) return i; return 0; }
-function pGo(i){ if (i < 0 || i > 2 || i === pIx()) return; PGA = i > pIx() ? 1 : -1; S.pmode = PGM[i][0]; S.pgn = 1; pSel.i = null; save(); render(); PGA = 0; }
+function pGo(i){ if (i < 0 || i > 2 || i === pIx()) return; PGA = i > pIx() ? 1 : -1; S.pmode = PGM[i][0]; S.pgn = 1; pSel.i = null; TRS.i = null; save(); render(); PGA = 0; }
 /* záhlaví: kde jsem a kolik karet tu je; tečky jdou i klepnout (pro čtečky a klávesnici) */
 function pTog(){
   var c = pIx();
@@ -9513,8 +9558,7 @@ function progBox(name){
   var anyKg = false; last.concat(today).forEach(function(x){ if (x.kg > 0) anyKg = true; }); if (sg && sg.kg > 0) anyKg = true;
   var chart = h("div", { class: "pch" }), legend;
   if (S.pmode === "trend"){
-    chart = trendChart(name, sg);
-    legend = h("div", { class: "pleg" }, h("span", null, isHold(name) ? "nahoře nejdelší výdrž, dole součet" : "nahoře kg, dole součet opakování"));
+    chart = trendChart(name, cs); legend = null;
   } else {
     for (var i = 0; i < n; i++){
       var col = h("div", { class: "pcol" }), pair = h("div", { class: "ppair" });
