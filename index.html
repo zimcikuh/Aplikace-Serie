@@ -2666,7 +2666,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.13.0", APP_CHANGES = ["Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením", "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím", "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"];
+var APP_VER = "3.13.1", APP_CHANGES = ["Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením", "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím", "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -9355,13 +9355,14 @@ function trendChart(name, cs){
   show(TRS.i == null ? n - 1 : TRS.i);
   function pick(i){ if (show(i)){ TRS.i = cur === n - 1 ? null : cur; return true; } return false; }
   /* tah po grafu posouvá mezi body, rychlé švihnutí dál přepíná karty */
-  var pid = null, x0 = 0, t0 = 0, i0 = 0, mv = false;
+  var pid = null, x0 = 0, t0 = 0, i0 = 0, mv = false, tr = [];
   function at(e){ var r = ch.firstChild.getBoundingClientRect(); return Math.round(((e.clientX - r.left) / r.width * W - X0) / (X1 - X0) * sl); }
-  ch.addEventListener("pointerdown", function(e){ if (e.button > 0) return; e.stopPropagation(); pid = e.pointerId; x0 = e.clientX; t0 = Date.now(); i0 = cur; mv = false; });
-  ch.addEventListener("pointermove", function(e){ if (e.pointerId !== pid) return; if (!mv){ if (Math.abs(e.clientX - x0) < 6) return; mv = true; ch.classList.add("on"); try { ch.setPointerCapture(pid); } catch (x) {} } if (Date.now() - t0 > 90 && pick(at(e))) vib(8); });
+  ch.addEventListener("pointerdown", function(e){ if (e.button > 0) return; e.stopPropagation(); pid = e.pointerId; x0 = e.clientX; t0 = Date.now(); i0 = cur; mv = false; tr = [[e.timeStamp, x0]]; });
+  ch.addEventListener("pointermove", function(e){ if (e.pointerId !== pid) return; tr.push([e.timeStamp, e.clientX]); if (!mv){ if (Math.abs(e.clientX - x0) < 6) return; mv = true; ch.classList.add("on"); try { ch.setPointerCapture(pid); } catch (x) {} } if (Date.now() - t0 > 130 && pick(at(e))) vib(8); });
   function end(e, ok){
-    if (e.pointerId !== pid) return; pid = null; ch.classList.remove("on"); var dx = e.clientX - x0;
-    if (ok && mv && Date.now() - t0 < 230 && Math.abs(dx) > 34){ var nx = pIx() + (dx < 0 ? 1 : -1); if (nx >= 0 && nx < 3){ pick(i0); pGo(nx); return; } }
+    if (e.pointerId !== pid) return; pid = null; ch.classList.remove("on"); var dx = e.clientX - x0, l = tr[tr.length - 1], a = tr.filter(function(q){ return l[0] - q[0] <= 90; })[0], sp = l[0] > a[0] ? Math.abs(l[1] - a[1]) / (l[0] - a[0]) : 0;
+    /* švihnutí: krátké a prst se při zvednutí ještě hýbe; při posouvání mezi body se nakonec zastaví */
+    if (ok && mv && l[0] - tr[0][0] < 420 && Math.abs(dx) > 40 && sp > .22 && e.timeStamp - l[0] < 60){ var nx = pIx() + (dx < 0 ? 1 : -1); if (nx >= 0 && nx < 3){ pick(i0); pGo(nx); return; } }
     if (ok) pick(at(e));
   }
   ch.addEventListener("pointerup", function(e){ end(e, true); }); ch.addEventListener("pointercancel", function(e){ end(e, false); });
