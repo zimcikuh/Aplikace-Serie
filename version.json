@@ -1,8 +1,8 @@
 {
- "ver": "3.15.0",
+ "ver": "3.16.0",
  "changes": [
-  "Sérii smažeš přejetím zprava doleva a pár vteřin ji můžeš vrátit",
-  "Pod tlačítkem Zapsat vidíš poslední sérii i to, o kolik je lepší než minule, ostatní rozbalíš uprostřed dole",
+  "Sérii smažeš zatažením za červený proužek doleva a pár vteřin ji můžeš vrátit",
+  "Zapsané série jsou spojené čárou, vidíš, po kolika minutách šly za sebou, a rozbalené se vejdou do okna",
   "Karta Série má nový vzhled: modrozelený štítek je opakování navíc, zlatá šipka víc kil",
   "Vývoj je křivka posledních 6 tréninků, posouváním po ní vidíš, o kolik ses zlepšil",
   "Nastavení stroje a poznámka jsou schované pod jedním tlačítkem, hodnotu napíšeš, jak chceš, třeba 2z7",
