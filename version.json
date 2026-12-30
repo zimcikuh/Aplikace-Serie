@@ -1,12 +1,12 @@
 {
- "ver": "3.14.0",
+ "ver": "3.15.0",
  "changes": [
+  "Sérii smažeš přejetím zprava doleva a pár vteřin ji můžeš vrátit",
+  "Pod tlačítkem Zapsat vidíš poslední sérii i to, o kolik je lepší než minule, ostatní rozbalíš uprostřed dole",
   "Karta Série má nový vzhled: modrozelený štítek je opakování navíc, zlatá šipka víc kil",
   "Vývoj je křivka posledních 6 tréninků, posouváním po ní vidíš, o kolik ses zlepšil",
-  "Zapsané série jsou jako balíček: nahoře vidíš poslední, ostatní rozklikneš",
   "Nastavení stroje a poznámka jsou schované pod jedním tlačítkem, hodnotu napíšeš, jak chceš, třeba 2z7",
   "Série, Vývoj a Progres přepneš posunem do strany",
-  "Přidání do plánu je už jen malé tlačítko",
-  "Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením"
+  "Přidání do plánu je už jen malé tlačítko"
  ]
 }
