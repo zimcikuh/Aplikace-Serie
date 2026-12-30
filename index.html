@@ -1952,7 +1952,7 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 .lz{overflow:hidden;border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 24px -20px rgba(40,20,20,.55)}.lz small{display:flex;flex-wrap:wrap;gap:0 9px;margin-top:1px;font-size:13.5px;line-height:1.35;color:var(--mute)}.lz small span{white-space:nowrap}.lz small span+span:before{content:"";display:inline-block;width:3px;height:3px;margin:0 9px 3px 0;border-radius:50%;background:currentColor;opacity:.5}.lz small .bad{color:var(--bad);font-weight:620}.lz small .uq{color:var(--warn)}.lz small .st1{color:color-mix(in srgb,#eaa62a 66%,var(--ink));font-weight:680}
 .wd{--w:26px;position:relative;overflow:hidden;touch-action:pan-y;background:color-mix(in srgb,#d2372f 84%,var(--card));transition:background .15s}.lz-r:not(.big).wd{background:color-mix(in srgb,#d2372f 58%,var(--card))}.lz-r.wd.on{background:color-mix(in srgb,#d2372f 88%,var(--card))}.lz-r.wd.go,.wd.go{background:#c01f1f}.wd.out{transition:height .16s ease-in}.wd-b{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;gap:9px;color:#fff;font-size:15px}.wd-b b{font-weight:680;opacity:.9;transition:transform .15s;transform-origin:100% 50%}.wd.go .wd-b b{opacity:1;transform:scale(1.1)}.wd-b .ic{display:grid;place-items:center;width:var(--w)}
 .wd-f{position:relative;z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .2s cubic-bezier(.2,.8,.3,1)}.wd.on .wd-f{transition:none}.wd.hint .wd-f{animation:wdH 1.4s ease-in-out!important}@keyframes wdH{0%,100%{transform:none}30%,62%{transform:translateX(-84px)}}
-.lz-r .wd-f{width:calc(100% - var(--w));border-radius:0 15px 15px 0;box-shadow:3px 0 6px -3px rgba(60,10,10,.45)}.lz-r.big .wd-f{animation:wdN 7s var(--t,0ms) ease-in-out infinite}@keyframes wdN{0%,86%,100%{transform:none}90%{transform:translateX(-11px)}93.500%{transform:translateX(-2px)}96%{transform:translateX(-7px)}}.lz.op .lz-r:not(.big) .wd-f{animation:wdO .7s calc(var(--i)*70ms + 120ms) ease-in-out}@keyframes wdO{0%,100%{transform:none}45%{transform:translateX(-11px)}}.wd.on .wd-f,.wd.out .wd-f{animation:none!important}
+.lz-r .wd-f{width:calc(100% - var(--w));border-radius:0 15px 15px 0;box-shadow:3px 0 6px -3px rgba(60,10,10,.45)}.lz-r .wd-b .ic{animation:wdA 2.8s calc(var(--t,0ms) + var(--i,0)*140ms) ease-in-out infinite}.lz-r .wd-b path{animation:wdP 2.8s calc(var(--t,0ms) + var(--i,0)*140ms) ease-in-out infinite}.lz-r .wd-b path+path{animation-name:wdQ}@keyframes wdA{0%,45%,100%{transform:translateX(1.500px)}22%{transform:translateX(-3px)}}@keyframes wdP{0%,50%,100%{opacity:.62}24%{opacity:1}}@keyframes wdQ{0%,45%,100%{opacity:.62}12%{opacity:1}30%{opacity:.35}}.wd.on .wd-b .ic,.wd.on .wd-b path{animation:none}.wd.on .wd-f,.wd.out .wd-f{animation:none!important}
 .lz-l{position:relative;overscroll-behavior:contain}.lz-f{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 4px 4px 17px;text-align:left;color:var(--ink);background:var(--card)}.lz-r.big .lz-f{min-height:66px;padding:6px 4px 6px 12px}.lz.op .lz-f{min-height:var(--rh,52px);height:var(--rh,52px)}.lz.op .lz-r.big .lz-f{min-height:calc(var(--rh,52px) + 8px);height:calc(var(--rh,52px) + 8px)}
 .lz-r:not(.big) .dk-n{width:32px;height:32px;margin-right:3px}.lz-r:not(.big) .dk-n i{width:25px;height:25px;font-size:14px}.lz-r:not(.big) .dk-n.w i{font-size:12.5px}.lz.op .big .dk-n{width:36px;height:36px;margin:0 3px}.lz.op .big .dk-n i{width:28px;height:28px;font-size:16px}
 .lz.op .lz-f:before{content:"";position:absolute;z-index:-1;left:32px;top:0;bottom:0;border-left:2px dashed color-mix(in srgb,var(--gc) 46%,var(--card))}.lz.op .lz-r.big .lz-f:before{top:50%}.lz.op .lz-r:last-child .lz-f:before{bottom:50%}.lz.op .lz-f{isolation:isolate}
@@ -2692,7 +2692,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.16.0", APP_CHANGES = ["Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením", "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím", "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"];
+var APP_VER = "3.16.1", APP_CHANGES = ["Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením", "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím", "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -11476,7 +11476,7 @@ function setsList(name, sets){
   }
   function flip(){ lzFlip(function(){ S.sx = op ? null : { n: name, c: L.length }; S.confirmAll = null; save(); render(); }); }
   var top = row(last, true), list = h("div", { class: "lz-l" }, top), card = h("div", { class: "lz" + (op ? " op" : "") + (isNew ? " new" : "") }, list), m;
-  top.style.setProperty("--t", -(Date.now() % 7e3) + "ms");
+  card.style.setProperty("--t", -(Date.now() % 2800 + 2800) + "ms");
   if (op){
     var up = last; old.forEach(function(x, i){ var d = up.r.at - x.r.at; if (d > 0) list.appendChild(h("i", { class: "lz-g" }, h("span", null, gapTxt(d)))); up = x; var q = row(x); q.style.setProperty("--i", i + 1); list.appendChild(q); });
     m = lzSum(name, sets); if (m) card.appendChild(m);
@@ -11498,7 +11498,7 @@ function fitDeck(dv, w, l){
   if (rh < 47) z.classList.add("tg"); z.style.setProperty("--rh", Math.floor(Math.min(62, rh)) + "px"); return true;
 }
 /* ---------- přejetí doleva smaže ---------- */
-var IC_LL = '<svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3.500 9 8 14"/><path d="M14 4L9.500 9 14 14" opacity=".55"/></svg>', SWB = 0;
+var IC_LL = '<svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3.500 9 8 14"/><path d="M14 4L9.500 9 14 14" opacity=".62"/></svg>', SWB = 0;
 function swDel(front, cls, fn){
   var bin = h("span", { class: "wd-b", "aria-hidden": "true" }, h("b", null, "Smazat"), icon(IC_LL)), box = h("div", { class: "wd noswipe " + cls }, bin, front), x0 = null, y0 = 0, dx = 0, on = false, arm = false, id = null, last = 0, tr = [];
   front.classList.add("wd-f");
