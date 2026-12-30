@@ -1,12 +1,12 @@
 {
- "ver": "3.13.1",
+ "ver": "3.14.0",
  "changes": [
+  "Karta Série má nový vzhled: modrozelený štítek je opakování navíc, zlatá šipka víc kil",
   "Vývoj je křivka posledních 6 tréninků, posouváním po ní vidíš, o kolik ses zlepšil",
   "Zapsané série jsou jako balíček: nahoře vidíš poslední, ostatní rozklikneš",
   "Nastavení stroje a poznámka jsou schované pod jedním tlačítkem, hodnotu napíšeš, jak chceš, třeba 2z7",
   "Série, Vývoj a Progres přepneš posunem do strany",
   "Přidání do plánu je už jen malé tlačítko",
-  "Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením",
-  "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím"
+  "Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením"
  ]
 }

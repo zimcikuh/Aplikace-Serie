@@ -1943,6 +1943,20 @@ body.runvis .top .wt{opacity:0;pointer-events:none}
 /* ---------- 3.12: graf se přepíná posunem ---------- */
 .pgs{overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}.pgi{flex:1;min-width:0;display:flex;flex-direction:column;transition:transform .2s,opacity .2s}.pgi.drag{transition:none}
 .pgi.inR{animation:pgR .24s ease-out}.pgi.inL{animation:pgL .24s ease-out}.pgi.nudge{animation:pgN .9s ease-in-out}@keyframes pgR{from{opacity:0;transform:translateX(60px)}}@keyframes pgL{from{opacity:0;transform:translateX(-60px)}}@keyframes pgN{0%,100%{transform:none}35%{transform:translateX(-20px)}70%{transform:translateX(4px)}}
+.pgt small{display:flex;align-items:center;flex:1;margin-left:9px;font-size:12px;color:var(--mute);white-space:nowrap}.pgt small i{width:8px;height:8px;margin-right:5px;border-radius:2.5px;background:color-mix(in srgb,var(--ink) 20%,var(--card))}
+.sch{flex:1;display:flex;gap:2px;margin:1px -4px 0;--kg:#eaa62a;--re:#17a2a8}.sc-c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;padding:1px 0 4px;border-radius:12px}.sc-c.nx{background:color-mix(in srgb,var(--gc) 9%,transparent)}
+.sc-p{flex:1;display:flex;justify-content:center;gap:2px;width:100%;min-height:94px}.sc-b{flex:0 1 17px;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.sc-b i{flex:none;display:block;width:100%;border-radius:5.5px;transform-origin:bottom}.sc-b u{flex:none;height:15px;font-size:11px;line-height:14px;font-weight:620;text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc-b.l i{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 15%,var(--card)),color-mix(in srgb,var(--ink) 22%,var(--card)))}.sc-b.t i{background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 88%,#fff),var(--gc) 45%,var(--gc2))}.sc-b.g i{border:1.5px dashed var(--gc);background:color-mix(in srgb,var(--gc) 7%,transparent)}.sc-b.f{opacity:.5}
+.sc-b.t u,.sc-b.g u{font-size:13px;font-weight:760;color:color-mix(in srgb,var(--gc) 80%,var(--ink))}
+.sc-b em{flex:none;min-width:21px;height:14px;padding:0 4px;margin-bottom:2px;border-radius:7px;background:color-mix(in srgb,var(--re) 24%,var(--card));color:color-mix(in srgb,var(--re) 62%,var(--ink));font-style:normal;font-size:10.5px;font-weight:780;line-height:14px;text-align:center;font-variant-numeric:tabular-nums}
+.sc-k{display:flex;align-items:center;justify-content:center;height:16px;margin-top:4px;border-radius:8px;font-size:11px;line-height:16px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.sc-k b{font-weight:620}.sc-k s{text-decoration:none;font-weight:560}.sc-k i{margin:0 1.5px;font-style:normal;font-size:9.5px}.nx .sc-k b{color:var(--ink);font-weight:720}
+.sc-k.up b,.nx .sc-k.up b,.sc-k.up i{color:color-mix(in srgb,var(--kg) 64%,var(--ink));font-weight:780}
+.sc-n{display:grid;place-items:center;width:18px;height:18px;margin-top:5px;border-radius:50%;font-size:11px;font-weight:720;color:var(--mute);font-variant-numeric:tabular-nums}.sc-n.d{background:var(--gc);color:#fff}.sc-n.x{--x:color-mix(in srgb,var(--gc) 80%,var(--ink));box-shadow:inset 0 0 0 1.7px var(--x);color:var(--x)}
+.sch.sm .sc-b{flex-basis:12px}.sch.sm .sc-b i{border-radius:4px}.sch.sm .sc-b u{font-size:9.5px}.sch.sm :is(.t,.g) u{font-size:11px}.sc-b.eq u{visibility:hidden}.sch.sm .sc-b em{min-width:18px;padding:0 2px;font-size:9.5px}
+.detail.enter .sc-b i{animation:grow .45s cubic-bezier(.2,.9,.3,1.2) both}.sc-c.new .t i{animation:grow .5s cubic-bezier(.2,.9,.3,1.2) both}.sc-c.new em,.sc-c.new .sc-k.up{animation:dkB .45s .3s cubic-bezier(.2,.9,.3,1.6) both}
+@media (max-width:374px){.pgt small{margin-left:6px;font-size:11px}.pgt small i{margin-right:4px}.sc-b{flex-basis:15px}.sc-k{font-size:9.5px}.sc-k i{margin:0 .5px}}
+@media (prefers-reduced-motion:reduce){.detail.enter .sc-b i,.sc-c.new .t i,.sc-c.new em,.sc-c.new .sc-k.up{animation:none}}
 .trb{flex:1;display:flex;flex-direction:column;min-height:0}.tro{display:flex;justify-content:space-between;gap:8px;margin:3px 2px 0}.tro>div{min-width:0}.tro>div+div{text-align:right}.tro b{display:block;line-height:24px;font-variant-numeric:tabular-nums;white-space:nowrap}.tro>div:first-child b{font-size:21px;font-weight:760;color:var(--gc)}.tro>div:first-child b.z0{font-size:16px}.tro b.lo,.tro b.z0{color:var(--mute)!important}.tro>div+div b{font-size:14.5px;font-weight:680}.tro .best:before{content:"★ ";color:#d1931a}@media (max-width:374px){.tro>div:first-child b{font-size:19px!important}.tro>div+div b{font-size:13.5px!important}}.tro small{display:block;font-size:12px;line-height:1.25;color:var(--mute);white-space:nowrap}
 .trg{margin:auto -4px 0;touch-action:pan-y;cursor:grab;outline-offset:2px}.trv{display:block;width:100%;max-width:270px;margin:0 auto;height:auto;overflow:visible}
 .tr-l{fill:none;stroke:var(--gc);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.tr-0{stroke:color-mix(in srgb,var(--ink) 26%,var(--card));stroke-width:1;stroke-dasharray:1.5 4;stroke-linecap:round}.tr-g{fill:none;stroke:var(--gc);stroke-width:2;stroke-dasharray:.5 4.5;stroke-linecap:round;opacity:.65}.tr-gp{fill:var(--card);stroke:var(--gc);stroke-width:1.5;stroke-dasharray:2.4 2;opacity:.8}
@@ -2666,7 +2680,7 @@ function fillSelect(sel, current, firstLabel){
 }
 
 /* ===================== Série – samostatná verze (plocha telefonu) ===================== */
-var APP_VER = "3.13.1", APP_CHANGES = ["Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením", "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím", "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"];
+var APP_VER = "3.14.0", APP_CHANGES = ["Nahoře je ikonka profilu s tvým e-mailem, Tabulkou a přihlášením", "Když přihlášení vyprší, vrátíš se do něj jedním klepnutím", "Během cviku ti appka nechá váhu, kterou máš v ruce, i když navrhla jinou", "Ubere jen tehdy, když dáš míň než v plánu a zapíšeš selhání", "Na konci pauzy telefon dvakrát zavibruje", "Když telefon nevibruje, v Nastavení → Průběh tréninku najdeš zkoušku a návod", "U kardia stačí zapsat dvě hodnoty z času, vzdálenosti a rychlosti, třetí se dopočítá"];
 var APP_CONF = { stats: "", push: "", template: "" }, confAt = 0;
 try { var cf0 = JSON.parse(localStorage.getItem("serie_conf") || "null"); if (cf0) APP_CONF = cf0; } catch (e) {}
 
@@ -3749,6 +3763,8 @@ function hasTilt(name){
   return /sikm|incline|naklon/.test(normKey(name));
 }
 function tiltTxt(v){ return String(v).replace(".", ",") + "°"; }
+/* čas je klíč řádku v Tabulce na celé vteřiny, proto se v telefonu nesmí opakovat */
+function uniqAt(t){ var o = {}; S.log.forEach(function(r){ o[Math.round(r.at / 1000)] = 1; }); while (o[Math.round(t / 1000)]) t += 1000; return t; }
 function rowVals(r){ return [r.date, r.start, r.ex, r.n, isHold(r.ex) ? r.reps + " s" : r.reps, r.kr != null ? r.kr : r.kg, r.grp || "", hhmm(r.at), Math.round(r.at / 1000), r.rir == null ? "" : r.rir, r.cv ? cvStr(r.cv) : "", r.place || "", r.tilt == null ? "" : r.tilt, r.w ? 1 : "", r.k && r.k !== 1 ? r.k : ""]; }
 function hdrM(){
   if (S.hdrM) return Promise.resolve();
@@ -5754,7 +5770,7 @@ function logSet(name, fw){
     else if (fw) { /* zkušební série se s historií neporovnává */ } else if (recF) toast("★ Nový rekord: " + kgTxtRaw(name, kgR).replace(" ", "\u00a0") + "\u00a0×\u00a0" + reps);
     else if (best > 0 && setScore(kg, reps) > best + 0.01) toast("Lepší než minule ▲");
   } catch (e) {}
-  S.log.push({ id: ++S.seq, date: S.date, start: hhmm(S.start), ex: name, grp: groupOf(name), n: prev.length + 1, reps: reps, kg: kg, kr: kgR, k: kM, rir: fw == null || inp.rir == null ? null : inp.rir, sent: false, at: now, place: S.place || "", tilt: tilt, w: isW, rec: recF });
+  S.log.push({ id: ++S.seq, date: S.date, start: hhmm(S.start), ex: name, grp: groupOf(name), n: prev.length + 1, reps: reps, kg: kg, kr: kgR, k: kM, rir: fw == null || inp.rir == null ? null : inp.rir, sent: false, at: uniqAt(now), place: S.place || "", tilt: tilt, w: isW, rec: recF });
   var rNew = S.log[S.log.length - 1]; if (fw == null && !isW && !isHold(name)){ rNew.ask = 1; rNew.hw = now + 8000; setTimeout(flush, 8200); }
   try { if (variantsOf(name).length > 1) setLast(name); } catch (e) {}
   if (isHold(name)){ S.log[S.log.length - 1].hw = now + 6000; setTimeout(flush, 6200); }
@@ -9460,9 +9476,9 @@ var PGM = [["sets", "Série"], ["trend", "Vývoj"], ["stats", "Progres"]], PGA =
 function pIx(){ for (var i = 0; i < 3; i++) if (PGM[i][0] === S.pmode) return i; return 0; }
 function pGo(i){ if (i < 0 || i > 2 || i === pIx()) return; PGA = i > pIx() ? 1 : -1; S.pmode = PGM[i][0]; S.pgn = 1; pSel.i = null; TRS.i = null; save(); render(); PGA = 0; }
 /* záhlaví: kde jsem a kolik karet tu je; tečky jdou i klepnout (pro čtečky a klávesnici) */
-function pTog(){
+function pTog(day){
   var c = pIx();
-  return h("div", { class: "pgt" }, h("b", null, PGM[c][1]), hk("span", { class: "pgd", role: "group", "aria-label": "Graf" }, PGM.map(function(x, i){ return h("button", { type: "button", class: i === c ? "on" : "", "aria-pressed": i === c ? "true" : "false", "aria-label": x[1], onclick: function(){ pGo(i); } }, h("i")); })));
+  return h("div", { class: "pgt" }, h("b", null, PGM[c][1]), day ? h("small", { "aria-label": "minule " + day }, h("i"), day) : null, hk("span", { class: "pgd", role: "group", "aria-label": "Graf" }, PGM.map(function(x, i){ return h("button", { type: "button", class: i === c ? "on" : "", "aria-pressed": i === c ? "true" : "false", "aria-label": x[1], onclick: function(){ pGo(i); } }, h("i")); })));
 }
 /* posun prstem do stran přepne Série, Vývoj, Progres; obsah jde s prstem */
 function pSwipe(card){
@@ -9548,6 +9564,24 @@ function statsCard(name){
   return h("div", { class: "prog" }, pSwipe(card));
 }
 
+/* karta Série: vedle sebe minule a dnes (nebo plán); modrozelený štítek je opakování navíc, zlatá čísla víc kil, číslo série v kroužku */
+function setChart(name, last, today, n, plan, maxR, anyKg){
+  var hd = isHold(name), box = h("div", { class: "sch" + (n > 4 ? " sm" : "") }), lt = today[today.length - 1], fresh = !!(lt && DKN !== lt.id && Date.now() - lt.at < 4000);
+  function bar(cls, x, chip){ var p = Math.max(.12, x.reps / maxR); return h("div", { class: "sc-b " + cls }, chip ? h("em", null, chip) : null, h("u", null, x.reps + (hd ? "s" : "")), h("i", { style: "height:calc((100% - 34px)*" + p.toFixed(3) + ")" })); }
+  for (var i = 0; i < n; i++){
+    var a = last[i], t = today[i], p = t ? null : plan(i), b = t || p, up = !!(a && b && b.kg != null && b.kg > (a.kg || 0) + .01), more = t && a && t.reps > a.reps && (t.kg || 0) >= (a.kg || 0) - .01 ? "+" + (t.reps - a.reps) : "";
+    var col = h("div", { class: "sc-c" + (!t && p && !p.far ? " nx" : "") + (fresh && i === today.length - 1 ? " new" : "") });
+    col.appendChild(h("div", { class: "sc-p" }, a ? bar("l" + (n > 4 && b && b.reps === a.reps ? " eq" : ""), a) : null, t ? bar("t", t, more) : p ? bar("g" + (p.far ? " f" : ""), p) : a ? h("div", { class: "sc-b" }) : null));
+    if (anyKg){
+      var kb = b && b.kg != null ? fmtN(b.kg) : "", ka = a ? fmtN(a.kg || 0) : "", k = h("span", { class: "sc-k" + (up ? " up" : "") });
+      if (up && n < 5 && (ka + kb).length <= (n < 4 ? 8 : 5)){ k.appendChild(h("s", null, ka)); k.appendChild(h("i", { "aria-hidden": "true" }, "→")); k.appendChild(h("b", null, kb)); } else if (kb || ka) k.appendChild(h("b", null, (kb || ka) + (n < 5 && (kb || ka).length < 5 && !up ? " kg" : "")));
+      col.appendChild(k);
+    }
+    col.appendChild(h("span", { class: "sc-n" + (t ? " d" : p && !p.far ? " x" : "") }, String(i + 1)));
+    box.appendChild(col);
+  }
+  return box;
+}
 /* graf: minule vs dnes + cíl */
 function progBox(name){
   if (S.pmode === "stats") return statsCard(name);
@@ -9561,20 +9595,13 @@ function progBox(name){
   if (S.pmode === "trend"){
     chart = trendChart(name, cs); legend = null;
   } else {
-    for (var i = 0; i < n; i++){
-      var col = h("div", { class: "pcol" }), pair = h("div", { class: "ppair" });
-      function bar(cls, reps, kg){ var b = h("i", { class: "pb " + cls, style: "height:" + Math.max(8, Math.round(reps / maxR * 100)) + "%" }); b.appendChild(h("u", null, String(reps))); if (anyKg && kg != null && kg !== "") b.appendChild(h("b", null, fmtN(kg))); return b; }
-      if (last[i]) pair.appendChild(bar("l", last[i].reps, last[i].kg)); else pair.appendChild(h("i", { class: "pb none" }));
-      if (today[i]) pair.appendChild(bar("t", today[i].reps, today[i].kg));
-      else if (fc[i - today.length]){ var fx = fc[i - today.length], fb = h("i", { class: "pb g" + (i > today.length ? " f" : ""), style: "height:" + Math.max(8, Math.round(fx.reps / maxR * 100)) + "%" }); fb.appendChild(h("u", null, String(fx.reps))); if (anyKg && fx.kg > 0) fb.appendChild(h("b", null, fmtN(fx.kg))); pair.appendChild(fb); }
-      else if (i === today.length && !(cs && (cs.own || (cs.cold && cs.hold)))){ var gr = sg ? sg.reps : (last[i] ? last[i].reps : (last.length ? last[last.length - 1].reps : Math.min(10, repHi(name)))); var gb = h("i", { class: "pb g", style: "height:" + Math.max(8, Math.round(gr / maxR * 100)) + "%" }); gb.appendChild(h("u", null, String(gr))); if (anyKg && sg && sg.kg > 0) gb.appendChild(h("b", null, fmtN(sg.kg))); pair.appendChild(gb); }
-      else pair.appendChild(h("i", { class: "pb none" }));
-      col.appendChild(pair); col.appendChild(h("span", { class: "pn" }, String(i + 1)));
-      chart.appendChild(col);
-    }
-    legend = h("div", { class: "pleg" }, h("span", null, h("i", { class: "k l" }), hs && last.length ? "minule " + czDate(hs.date) : "minule –"), h("span", null, h("i", { class: "k t" }), "dnes"), fc.length ? h("span", null, h("i", { class: "k p" }), "plán") : null, isHold(name) ? h("span", null, "sekundy") : anyKg ? h("span", null, "v sloupci kg") : null);
+    chart = setChart(name, last, today, n, function(i){ /* co čeká v nehotové sérii */
+      var f = fc[i - today.length]; if (f) return { reps: f.reps, kg: f.kg, far: i > today.length };
+      if (i !== today.length || (cs && (cs.own || (cs.cold && cs.hold)))) return null;
+      return { reps: sg ? sg.reps : (last[i] ? last[i].reps : (last.length ? last[last.length - 1].reps : Math.min(10, repHi(name)))), kg: sg && sg.kg ? sg.kg : null };
+    }, maxR, anyKg); legend = null;
   }
-  var left = pSwipe(h("div", { class: "pcard" }, pTog(), chart, legend));
+  var left = pSwipe(h("div", { class: "pcard" }, pTog(S.pmode === "sets" && last.length ? czDate(hs.date) : ""), chart, legend));
   var right = h("div", { class: "goal" });
   if (cs){ goalBox(name, cs, right); }
   if (cs) {} else if (sg){
@@ -11347,7 +11374,7 @@ function logCardio(name){
   var now = Date.now(); ensureStart();
   var prev = todaysSets(name);
   try { vib(VIB_LOG); } catch (e) {}
-  S.log.push({ id: ++S.seq, date: S.date, start: hhmm(S.start), ex: name, grp: groupOf(name) || "Kardio", n: prev.length + 1, reps: min, kg: 0, rir: null, cv: cv, sent: false, at: now, place: S.place || "" });
+  S.log.push({ id: ++S.seq, date: S.date, start: hhmm(S.start), ex: name, grp: groupOf(name) || "Kardio", n: prev.length + 1, reps: min, kg: 0, rir: null, cv: cv, sent: false, at: uniqAt(now), place: S.place || "" });
   S.restEnd = null; stopAlarm();
   planAfterLog(name);
   save(); render(); flush();
